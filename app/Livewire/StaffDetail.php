@@ -178,7 +178,10 @@ class StaffDetail extends Component
         $education_groups,
         $education_types,
         $_educations,
+        $type,
+        $year,
         $ranks,
+        $rank,
         $divisions,
         $departments,
         $dica_departments,
@@ -191,6 +194,9 @@ class StaffDetail extends Component
         $award_types,
         $_awards,
         $award_id,
+        $reason,
+        $fromdate,
+        $todate,
         $sections,
         $penalty_types,
         $languages,
@@ -3694,7 +3700,7 @@ class StaffDetail extends Component
                 }
         
                 // ----------------- Punishments -----------------
-                $this->data = ChPunishments::datas($this->penalty_types);
+                $this->data = ChPunishments::datas($this->penalty_types,$this->reason,$this->from_date,$this->to_date);
         
                 $this->add_model = $type;
                 $this->submit_form = "save_punishments_modal";
@@ -3829,7 +3835,7 @@ class StaffDetail extends Component
         }
 
         // ----------------- Languages -----------------
-        $this->data = ChLanguages::datas($this->languages);
+        $this->data = ChLanguages::datas($this->languages, $this->rank);
 
         $this->add_model = $type;
         $this->submit_form = "save_languages_modal";
@@ -3986,7 +3992,7 @@ class StaffDetail extends Component
         }
 
         // ----------------- Rewards -----------------
-        $this->data = ChStaffRewards::datas();
+        $this->data = ChStaffRewards::datas($this->name,$this->type,$this->year);
 
         $this->add_model = $type;
         $this->submit_form = "save_staff_rewards_modal";

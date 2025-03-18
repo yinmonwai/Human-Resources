@@ -7,7 +7,7 @@ use Livewire\Component;
 
 class Punishments extends Component
 {
-    public static function datas($penalty_types){
+    public static function datas($penalty_types,$reason,$from_date,$to_date){
         return [
             'modal_title' => 'ပြစ်ဒဏ်ခံရခြင်း',
             'column_names' => ['ပြစ်ဒဏ်အမျိုးအစား', 'ပြစ်ဒဏ်ချမှတ်ခံရသည့် အကြောင်းအရင်း', 'မှ', 'ထိ'],
@@ -24,19 +24,19 @@ class Punishments extends Component
                     'type' => 'text',
                     'wire_array_name' => 'punishments',
                     'wire_array_key' => 'reason',
-                    'require' => false,
+                    'require' => true,
                 ],
                 [
                     'type' => 'date',
                     'wire_array_name' => 'punishments',
                     'wire_array_key' => 'from_date',
-                    'require' => false,
+                    'require' => true,
                 ],
                 [
                     'type' => 'date',
                     'wire_array_name' => 'punishments',
                     'wire_array_key' => 'to_date',
-                    'require' => false,
+                    'require' => true,
                 ],
             ]
         ];
@@ -46,7 +46,9 @@ class Punishments extends Component
     {
         return [
             'punishments_penalty_type' => 'required',
-
+            'punishments_reason' => 'required',
+            'punishments_from_date' => 'required',
+            'punishments_to_date' => 'required',
         ];
     }
 
@@ -54,6 +56,9 @@ class Punishments extends Component
     {
         return [
             'punishments_penalty_type.required' => 'penalty_type field is required.',
+            'punishments_reason.required' => 'Reason field is required.',
+            'punishments_from_date.required' => 'From Date field is required.',
+            'punishments_to_date.required' => 'To Date field is required.',
         ];
     }
 

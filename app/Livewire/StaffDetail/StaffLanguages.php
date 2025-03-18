@@ -7,7 +7,7 @@ use Livewire\Component;
 
 class StaffLanguages extends Component
 {
-    public static function datas($languages){
+    public static function datas($languages,$rank){
         return [
             'modal_title' => 'ဘာသာစကားကျွမ်းကျင်မှု',
             'column_names' => ['ဘာသာစကား', 'အဆင့်', 'အရေး', 'အဖတ်', 'အပြော', 'မှတ်ချက်'],
@@ -23,7 +23,7 @@ class StaffLanguages extends Component
                     'type' => 'text',
                     'wire_array_name' => 'staff_languages',
                     'wire_array_key' => 'rank',
-                    'require' => false,
+                    'require' => true,
                 ],
                 [
                     'type' => 'text',
@@ -57,7 +57,7 @@ class StaffLanguages extends Component
     {
         return [
             'staff_languages_language' => 'required',
-
+            'staff_languages_rank' => 'required',
         ];
     }
 
@@ -65,6 +65,7 @@ class StaffLanguages extends Component
     {
         return [
             'staff_languages_language.required' => 'Language Field is required.',
+            'staff_languages_rank.required' => 'Language Field is required.',
         ];
     }
 
