@@ -4180,7 +4180,17 @@ class StaffDetail extends Component
             $postings->delete();
             $this->removeModel('postings', Posting::class, $index, []);
             $this->alert_messages = 'Postings delete successfully!';
-        } elseif ($del_method == 'removeSchool') {
+        }elseif($del_method == 'removeEdu'){
+            $educations = StaffEducation::findOrFail($id);
+            if ($educations->degree_certificate) {
+                Storage::disk('upload')->delete($educations->degree_certificate);
+            }
+            $educations->delete();
+            $this->removeModel('educations', StaffLanguage::class, $index, []);
+            $this->alert_messages = 'Educations deleted successfully!';
+            
+        } 
+        elseif ($del_method == 'removeSchool') {
 
             $schools = School::findOrFail($id);
             $schools->delete();
