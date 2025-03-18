@@ -45,7 +45,7 @@ public function go_word()
         ['alignment' => \PhpOffice\PhpWord\SimpleType\Jc::CENTER, 'spaceAfter' => 240]
     );
     $section->addText(
-        "ရင်းနှီးမြှပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန\nဝန်ထမ်းများ၏ သားသမီးများ စာရင်း",
+        "ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန\nဝန်ထမ်းများ၏ သားသမီးများ စာရင်း",
         ['bold' => true, 'size' => 12],
         ['alignment' => \PhpOffice\PhpWord\SimpleType\Jc::CENTER, 'spaceAfter' => 240]
     );
@@ -97,7 +97,7 @@ public function go_word()
         $table->addCell(2000)->addText(en2mm($staff->children->where('gender_id', 1)->count()),null,$pStyle_6);
         $table->addCell(2000)->addText(en2mm($staff->children->where('gender_id', 2)->count()),null,$pStyle_6);
 
-        $childrenNames = $staff->children->pluck('name')->implode(', ');
+        $childrenNames = $staff->children->pluck('name')->implode('၊ ');
         $table->addCell(3000)->addText($childrenNames,null,$pStyle_6);
 
         $table->addCell(3000)->addText(''); // Placeholder for remarks

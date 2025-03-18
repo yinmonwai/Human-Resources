@@ -6,12 +6,11 @@
             <x-primary-button type="button" wire:click="go_excel()">Excel</x-primary-button>
             
             <h1 class="text-center mt-2 text-sm font-bold">
-                ရင်းနှီးမြှပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>
-                 {{-- {{mmDateFormat($year , $month )}} --}}ရက်နေ့  
-                ညွှန်ကြားရေးမှူးများ၏ လက်ရှိဌာနသို့ ရောက်ရှိတာဝန်ထမ်းဆောင်သည့်စာရင်း</h1>
+                ရင်းနှီးမြှုပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>
+                {{formatDMYmm(Carbon\Carbon::now())}} ရက်နေ့၏ ဝန်ထမ်းများစာရင်း  
+               </h1>
                 
             <div class="flex items-center space-x-6 mb-6 mt-10">
-                <!-- Rank Filter -->
                 <div class="w-48">
                     <select wire:model.live="rankId" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
                         <option value="" style="color: grey;">ရာထူးများအားလုံး</option>
@@ -21,38 +20,16 @@
                     </select>
                 </div>
 
-                <!-- Department Filter -->
+              
                 <div class="w-48">
                     <select wire:model.live="deptId" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-                        <option value="" style="color: grey;">ဌာနများအားလုံး</option>
+                        <option value="" style="color: grey;">ဌာနခွဲများအားလုံး</option>
                         @foreach ($depts as $dept)
                             <option value="{{ $dept->id }}">{{ $dept->name }}</option>
                         @endforeach
                     </select>
                 </div>
 
-                <!-- Age Range Filter -->
-                <div class="flex items-center space-x-4">
-                    <div class="flex items-center space-x-2">
-                        <x-input-label value="လုပ်သက်" class="whitespace-nowrap" />
-                        <x-text-input wire:model.live="age" class="!w-20 !border-2 rounded-md" />
-                    </div>
-                    <span>မှ</span>
-                    <x-text-input wire:model.live="ageTwo" class="!w-20 !border-2 rounded-md" />
-                    <span>ထိ</span>
-                </div>
-
-                <!-- Age Range Type -->
-                <div class="flex items-center space-x-2">
-                    <x-input-label value="လုပ်သက်အပိုင်းအခြားရွေးပါ" class="whitespace-nowrap" />
-                    <select wire:model.live="signID" class="w-32 bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg p-2.5">
-                        <option value="all">အားလုံး</option>
-                        <option value="between">နှစ်ကြား</option>
-                        <option value=">">နှစ်အထက်</option>
-                        <option value="=">နှစ်</option>
-                        <option value="<">နှစ်အောက်</option>
-                    </select>
-                </div>
             </div>
 
             <div class="overflow-x-auto mt-7">
@@ -80,7 +57,7 @@
                                 <td class="px-4 py-2 text-center text-sm text-gray-600">{{ en2mm($loop->index + 1)}}</td>
                                 <td class="px-4 py-2 text-center text-sm text-gray-600">{{$staff->name}}</td>
                                 <td class="px-4 py-2 text-center text-sm text-gray-600">{{$staff->currentRank?->name}}</td>
-                                <td class="px-4 py-2 text-center text-sm text-gray-600">{{$staff->nrc_region_id?->name . $staff->nrc_township_code?->name .'/'. $staff->nrc_sign?->name .en2mm( $staff->nrc_code ) }}</td>
+                                <td class="px-4 py-2 text-center text-sm text-gray-600">{{$staff->nrc_region_id?->name . $staff->nrc_township_code?->name . $staff->nrc_sign?->name .en2mm( $staff->nrc_code ) }}</td>
                                 
                                 <td class="px-4 py-2 text-center text-sm text-gray-600">
                                     {{formatDMYmm($staff->dob)}}
@@ -99,18 +76,10 @@
                                     <br>
                                     {{dateDiffYMDWithoutDays(Carbon\Carbon::parse($staff->postings->sortByDesc('from_date')->first()?->from_date)->format('j-n-Y') , now())}}
                                 </td>
-
-                                {{-- <td class="px-4 py-2 text-center text-sm text-gray-600">
-                                    {{en2mm(Carbon\Carbon::parse($staff->current_rank_date)->format('j-n-Y'))}}
-                                <br>
-                                {{dateDiffYMDWithoutDays(Carbon\Carbon::parse($staff->current_rank_date)->format('j-n-Y') , now())}}
-                                </td> --}}
                                 <td class="px-4 py-2 text-center text-sm text-gray-600">{{$staff->current_division?->nick_name}}</td>
                                 <td class="px-4 py-2 text-center text-sm text-gray-600">
                                     @foreach ($staff->staff_educations as  $key=>  $edu)
                                         <div class="mb-2">
-                                            {{-- <span class="font-semibold">{{ $edu->education_group?->name }}</span> - --}}
-                                            {{-- <span>{{ $edu->education_type?->name }}</span>, --}}
                                             <span>{{ $edu->education?->name }}</span>
                                             @if($key > 0 ) 
                                             ,
@@ -119,7 +88,6 @@
                                     @endforeach
                                 </td>
                                  <td class="text-sm text-left font-medium text-gray-600 px-2 py-3">
-                                    {{-- {{ en2mm(Carbon\Carbon::parse($staff->dob)->year + $pension_year->year) }} --}}
                                     {{ formatDMYmm(Carbon\Carbon::parse($staff->dob)->addYears($pension)->format('d-m-Y')) }}
                                 </td> 
                                 

@@ -61,7 +61,7 @@ class BloodStaffList6 extends Component
             'marginRight' => \PhpOffice\PhpWord\Shared\Converter::inchToTwip(0.7),
         ]);
         $phpWord->setDefaultFontSize(13); 
-        $section->addText('ရင်းနှီးမြှပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန', ['bold' => true, 'size' => 13], ['align' => 'center']);
+        $section->addText('ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန', ['bold' => true, 'size' => 13], ['align' => 'center']);
         $section->addText('သွေးအုပ်စု A ရှိသောဝန်ထမ်းစာရင်း', ['bold' => true, 'size' => 13], ['align' => 'center']);
         // Add a table
         $table = $section->addTable(['borderSize' => 6, 'cellMargin' => 4]);

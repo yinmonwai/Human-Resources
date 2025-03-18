@@ -6,7 +6,7 @@
             <br><br>
 
             <h1 class="font-bold text-center text-base mb-2">
-                ရင်းနှီးမြှပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန
+                ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန
             </h1>
             <h2 class="text-center text-base font-bold mb-1">သွေးအုပ်စု {{$bloodName    }}ရှိသောဝန်ထမ်းစာရင်း</h2>
             <div>

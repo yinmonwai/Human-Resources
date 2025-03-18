@@ -7,25 +7,17 @@
             <h2 class="font-semibold text-center">ရင်းနှီးမြှုပ်နှံမှုကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန</h2>
 
             <h2 class="font-semibold text-center">
-      
                {{$selsectedDivisionTypeId  == 1 ? ' ရုံးချုပ် ဌာနခွဲ' : ($selsectedDivisionTypeId  == 2 ? 'တိုင်းဒေသကြီး/ပြည်နယ်ညွှန်ကြားရေးမှူးရုံး' :  'ရုံးချုပ် ဌာနခွဲ နှင့် တိုင်းဒေသကြီး/ပြည်နယ်ညွှန်ကြား‌ရေးမှူးရုံး')  }} 
                 
                 များ၏ အရာထမ်း၊ အမှုထမ်းများစာရင်း
             
             </h2>
-
-                    
                 <x-select wire:model.live="selsectedDivisionTypeId" :values="$divisionTypes" 
-                placeholder='All'
-    
+                placeholder='အားလုံး'
     />
     <h1 class=" text-right ">
         ရက်စွဲ - {{getTdyDateInMyanmarYearMonthDay(2)}}
     </h1>
-
-
-
-
             <table class="md:w-full">
                 <thead>
                     <tr>
@@ -47,7 +39,7 @@
                     @foreach ($divisions as $division)
                         <tr>
                             <td class="border border-black text-center p-2">
-                                {{ $loop->index + 1 }}
+                                {{ en2mm($loop->index + 1) }}
                             </td>
                             <td class="border border-black text-left p-2">{{ $division->name }}</td>
                             <td class="border border-black text-center p-2">
@@ -81,8 +73,7 @@
                         
                     
                         
-                    
-                        
+            
                         @php
                         $divisionStaffCount = $divisions->sum(function($division) {
                             

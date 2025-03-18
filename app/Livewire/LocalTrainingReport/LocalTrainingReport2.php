@@ -52,10 +52,9 @@ class LocalTrainingReport2 extends Component
 
         $phpWord->addTitleStyle(1, ['bold' => true, 'size' => 13], ['alignment' => 'center','spaceBefore' => 200]);
         $phpWord->addTitleStyle(2, ['bold' => true, 'size' => 13], ['alignment' => 'center']);
-        // $phpWord->addTitleStyle(2, ['bold' => true, 'size' => 10], ['alignment' => 'center']);
         $section->addTitle('ရင်းနှီးမြှုပ်နှံမှုနှင့်နိုင်ငံခြားစီးပွားဆက်သွယ်ရေးဝန်ကြီးဌာန', 1);
         $section->addTitle('ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန', 1);
-        $section->addTitle($this->trainingLocation==1? 'Local Training Report' : 'Foreign  Training Report', 2);
+        $section->addTitle($this->trainingLocation==1? 'ပြည်တွင်းသင်တန်းများတတ်ရောက်မှု' : 'ပြည်ပသင်တန်းများတတ်ရောက်မှု', 2);
         $table = $section->addTable(['borderSize' => 6, 'cellMargin' => 4]);
         $table->addRow();
         $table->addCell(1000, ['vMerge' => 'restart'])->addText('စဥ်',['bold'=>true],['alignment'=>'center','spaceBefore'=>600]);

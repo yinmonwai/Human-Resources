@@ -26,6 +26,7 @@ class PA16 implements FromView ,WithStyles
     public $rankId;
     public $divId;
     public $pension_year;
+    public $ranks;
 
     public function __construct($year, $month, $filterRange, $previousMonthDate, $previousMonth, $staffs)
 {
@@ -34,54 +35,8 @@ class PA16 implements FromView ,WithStyles
     $this->filterRange = $filterRange;
     $this->previousMonthDate = $previousMonthDate;
     $this->previousMonth = $previousMonth;
-    $this->staffs = $staffs;  // Make sure this is correctly passed and assigned
+    $this->staffs = $staffs; 
 }
-    // public function view(): View
-    // {
-
-    // [$year, $month] = explode('-', $this->filterRange);
-    // $this->year = $year;
-    // $this->month = $month;
-
-    // // Get previous month and year
-    // $previousMonthDate = Carbon::createFromDate($year, $month)->subMonth();
-    // $this->previousYear = $previousMonthDate->year;
-    // $this->previousMonth = $previousMonthDate->month;
-
-    
-    // $staffQuery = Staff::query()->withWhereHas('postings', function ($query) use ($year, $month) {
-    //     $query->whereYear('from_date', '<=', $year)
-    //           ->whereMonth('from_date', '<=', $month);
-
-    //     if ($this->deptId) {
-    //         $query->where('department_id', $this->deptId);
-    //     }
-    //     if($this->rankId){
-    //         $query->where('rank_id', $this->rankId);
-    //     }
-    // });
-
-    // if ($this->deptId) {
-    //     $staffQuery->where('current_department_id', $this->deptId);
-    // }
-    // if ($this->rankId) {
-    //     $staffQuery->where('current_rank_id', $this->rankId);
-    // }
-    // $pension_year = PensionYear::where('id', 1)->value('year');
-
-    // $this->staffs = $staffQuery->get();
-    // $staffs = Staff::get();
-    
-    // $this->pension_year=$pension_year;
-
-    // // Prepare data for the view
-    // return view('excel_reports.staff_report_1', [
-    //     'staffs' => $this->staffs,
-    //     'pension'=>$this->pension_year,
-    //     'year' => $this->year,
-    //     'month' => $this->month,
-    // ]);
-    // }
     public function view(): View
     {
         // Extract year and month from the filter range
@@ -107,6 +62,7 @@ class PA16 implements FromView ,WithStyles
             'pension' => $this->pension_year,
             'year' => $this->year,
             'month' => $this->month,
+            
         ]);
     }
     
@@ -131,17 +87,17 @@ class PA16 implements FromView ,WithStyles
         $highestRow = $sheet->getHighestRow()-1; // e.g. 19
         $highestColumn = $sheet->getHighestColumn(); // e.g. 'N'
 
-        $sheet->getColumnDimension('A')->setWidth(6.45);
-        $sheet->getColumnDimension('B')->setWidth(27.67);
-        $sheet->getColumnDimension('C')->setWidth(21.45);
-        $sheet->getColumnDimension('D')->setWidth(28.11);
-        $sheet->getColumnDimension('E')->setWidth(16.56);
-        $sheet->getColumnDimension('F')->setWidth(16.67);
-        $sheet->getColumnDimension('G')->setWidth(15.34);
-        $sheet->getColumnDimension('H')->setWidth(17.45);
-        $sheet->getColumnDimension('I')->setWidth(31.67);
-        $sheet->getColumnDimension('J')->setWidth(37.67);
-        $sheet->getColumnDimension('K')->setWidth(17.45);
+        $sheet->getColumnDimension('A')->setWidth(5.82);
+        $sheet->getColumnDimension('B')->setWidth(27.09);
+        $sheet->getColumnDimension('C')->setWidth(20.82);
+        $sheet->getColumnDimension('D')->setWidth(27.55);
+        $sheet->getColumnDimension('E')->setWidth(15.91);
+        $sheet->getColumnDimension('F')->setWidth(16.09);
+        $sheet->getColumnDimension('G')->setWidth(14.64);
+        $sheet->getColumnDimension('H')->setWidth(16.82);
+        $sheet->getColumnDimension('I')->setWidth(31.09);
+        $sheet->getColumnDimension('J')->setWidth(37.09);
+        $sheet->getColumnDimension('K')->setWidth(16.82);
 
         $sheet->getRowDimension(1)->setRowHeight(27);
         $sheet->getRowDimension(2)->setRowHeight(27);
@@ -232,24 +188,7 @@ class PA16 implements FromView ,WithStyles
                 ],
             ],
         ]);
-
-       
-
-
-        // Auto-size columns based on dynamic range
-        // foreach (range('A', $highestColumn) as $column) {
-        //     $sheet->getColumnDimension($column)->setAutoSize(true);
-        // }
-
-        // Set row heights manually for dynamic rows
-        // foreach (range(3, $highestRow) as $row) {
-        //     $sheet->getRowDimension($row)->setRowHeight(-1); // Auto-adjust height
-        // }
-
-        // Define the print area dynamically
         $sheet->getPageSetup()->setPrintArea("A1:$highestColumn$highestRow");
-
-        // Set a margin for better printing output
         $sheet->getPageMargins()->setTop(0.748031496062992);
         $sheet->getPageMargins()->setRight(0.1968);
         $sheet->getPageMargins()->setLeft(0.7086);

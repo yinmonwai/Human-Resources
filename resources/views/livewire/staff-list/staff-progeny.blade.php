@@ -39,14 +39,13 @@
                             <td class="border border-black text-left p-2">
                                 {{ en2mm($staff->children->where('gender_id', 2)->count()) }}
                             </td>
+                            @php
+
+                            $childrenNames = $staff->children->pluck('name')->implode('၊ ');
+                            @endphp
+                         
                             <td class="border border-black text-center p-2">
-
-                                @foreach ($staff->children as $key => $child)
-                                    {{ $child->name }}
-                                @endforeach
-
-
-
+                            {{ $childrenNames}}
                             </td>
                             <td class="border border-black text-left p-2">
 

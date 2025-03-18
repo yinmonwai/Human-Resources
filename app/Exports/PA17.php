@@ -98,7 +98,7 @@ class PA17 implements FromView, WithStyles
         $sheet->getPageSetup()->setFitToWidth(1);
         $sheet->getPageSetup()->setFitToHeight(0);
 
-        // $sheet->getPageSetup()->setScale(80);
+        $sheet->getPageSetup()->setScale(70);
 
         $sheet->getPageMargins()->setTop(0.75);
         $sheet->getPageMargins()->setRight(0.18);
@@ -115,28 +115,24 @@ class PA17 implements FromView, WithStyles
         $highestRow = $sheet->getHighestRow()-1; // e.g. 19
         $highestColumn = $sheet->getHighestColumn(); // e.g. 'N'
 
-        $sheet->getColumnDimension('A')->setWidth(6.34);
-        $sheet->getColumnDimension('B')->setWidth(26.45);
-        $sheet->getColumnDimension('C')->setWidth(30.66);
-        $sheet->getColumnDimension('D')->setWidth(27.44);
-        $sheet->getColumnDimension('E')->setWidth(15.33);
-        $sheet->getColumnDimension('F')->setWidth(16.66);
-        $sheet->getColumnDimension('G')->setWidth(14.44);
-        $sheet->getColumnDimension('H')->setWidth(28.33);
-        $sheet->getColumnDimension('I')->setWidth(36.88);
-        $sheet->getColumnDimension('J')->setWidth(14.99);
-        $sheet->getColumnDimension('K')->setWidth(17.);
-        $sheet->getColumnDimension('L')->setWidth(10.77);
+        $sheet->getColumnDimension('A')->setWidth(5.64);
+        $sheet->getColumnDimension('B')->setWidth(25.82);
+        $sheet->getColumnDimension('C')->setWidth(30.09);
+        $sheet->getColumnDimension('D')->setWidth(26.82);
+        $sheet->getColumnDimension('E')->setWidth(14.64);
+        $sheet->getColumnDimension('F')->setWidth(16.09);
+        $sheet->getColumnDimension('G')->setWidth(13.82);
+        $sheet->getColumnDimension('H')->setWidth(27.64);
+        $sheet->getColumnDimension('I')->setWidth(36.18);
+        $sheet->getColumnDimension('J')->setWidth(14.36);
+        $sheet->getColumnDimension('K')->setWidth(17.36);
+        // $sheet->getColumnDimension('L')->setWidth(10.77);
 
         $sheet->getRowDimension(1)->setRowHeight(27);
         $sheet->getRowDimension(2)->setRowHeight(27);
 
         $sheet->getRowDimension(4)->setRowHeight(75);
         
-
-
-
-
         $sheet->removeRow(3);
 
         $sheet->getStyle('A1:A2')->applyFromArray([

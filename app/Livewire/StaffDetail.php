@@ -683,7 +683,8 @@ class StaffDetail extends Component
                         'from_date' => $tra->from_date,
                         'to_date' => $tra->to_date,
                         'location' => $tra->location,
-                        'country' => $tra->country->name,
+                        'country' => $tra->country_id ? $tra->country->name : '',
+                        // prepare
                         'training_location' => $tra->training_location->name,
                         'remark' => $tra->remark,
                     ];

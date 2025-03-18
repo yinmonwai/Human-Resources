@@ -48,7 +48,7 @@
                                 {{$staff->current_rank?->name}}
                             </td>
                             <td style="padding: 8px 16px; text-align: center; font-size: 0.875rem; color: #000000; font-weight: normal;">
-                                {{en2mm($staff->nrc_region_id?->name . $staff->nrc_township_code?->name . '/' . $staff->nrc_sign?->name . '/' . $staff->nrc_code)}}
+                                {{en2mm($staff->nrc_region_id?->name . $staff->nrc_township_code?->name . $staff->nrc_sign?->name . $staff->nrc_code)}}
                             </td>
             
                             <td style="padding: 8px 16px; text-align: center; font-size: 0.875rem; color: #000000; font-weight: normal;">

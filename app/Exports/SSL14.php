@@ -1,7 +1,6 @@
 <?php
 
 namespace App\Exports;
-
 use App\Models\Rank;
 use App\Models\Staff;
 use Carbon\Carbon;
@@ -17,10 +16,6 @@ class SSL14 implements FromView ,WithStyles
     /**
     * @return \Illuminate\Support\Collection
     */
-    // public function collection()
-    // {
-    //     return SSL14::all();
-    // }
     public $age, $ageTwo, $signID, $selectedRankId, $staffs, $ranks;
 
     public function __construct($age = null, $ageTwo = null, $signID = null, $selectedRankId = null)

@@ -6,11 +6,11 @@
              {{-- <x-primary-button type="button" wire:click="go_excel()">Excel</x-primary-button>  --}}
             <br><br>
             <h1 class="font-bold text-center text-base">
-                ရင်းနှီးမြှပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန
+                ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန
                 <br>
                 {{ is_null($selectedRankId) ? 'ဝန်ထမ်း' : getRankById($selectedRankId)->name }}များစာရင်း
             </h1>
-            <x-select wire:model.live="selectedRankId" :values="$ranks" placeholder='All' />
+            <x-select wire:model.live="selectedRankId" :values="$ranks" placeholder='အားလုံး' />
             <h1 class=" text-end ">
                 ရက်စွဲ - {{ getTdyDateInMyanmarYearMonthDay(1) }}
             </h1>
@@ -41,16 +41,17 @@
                             </td>
                             <td class="border border-black text-left p-2">
                                 {{ $staff->postings->first()?->department->name ?? '' }}
-                                (
+                                
                                 {{ $staff->postings->first()?->division?->nick_name ?? '' }}
-                                )
+                                
                             </td>
                             <td class="border border-black text-center p-2">
                                 @if ($staff->postings->isNotEmpty())
                                     @php
                                         $firstPosting = $staff->postings->first();
                                     @endphp
-                                    {{ en2mm($firstPosting->from_date ? \Carbon\Carbon::parse($firstPosting->from_date)->format('d-m-Y') : '') }}
+                                    {{-- {{ en2mm($firstPosting->from_date ? \Carbon\Carbon::parse($firstPosting->from_date)->format('d-m-Y') : '') }} --}}
+                                    {{ formatDMYmm($firstPosting->from_date) }}
                                     မှ
                                     <br>
                                     {{ en2mm($firstPosting->from_date ? \Carbon\Carbon::parse($firstPosting->from_date)->format('d-m-Y') : '') }}

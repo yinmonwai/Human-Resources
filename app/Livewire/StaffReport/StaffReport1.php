@@ -39,24 +39,6 @@ class StaffReport1 extends Component
             echo $pdf->output();
         }, 'staff_pdf_1.pdf');
     }
-   
-    // public function go_excel() 
-    // {
-    //     $staffs = Staff::where('current_department_id', $this->deptId)
-    //         ->where('current_rank_id', $this->rankId)
-    //         ->get();
-    //     $this->staffs = $staffs;
-    //     return Excel::download(new PA16($this->year, $this->month, $this->filterRange, $this->previousMonthDate, $this->previousMonth, $this->staffs), 'PA16.xlsx');
-    // }
-    // public function go_excel() 
-    // {
-    //     $staffs = Staff::where('current_department_id', $this->deptId)
-    //         ->where('current_rank_id', $this->rankId)
-    //         ->get();
-            
-    //     return Excel::download(new PA16($this->year, $this->month, $this->filterRange, $this->previousMonthDate, $this->previousMonth, $staffs), 'PA16.xlsx');
-    // }
-
     public function go_excel() 
     {
         // Get filtered staff records
@@ -68,8 +50,6 @@ class StaffReport1 extends Component
                 $query->where('current_rank_id', $this->rankId);
             })
             ->get();
-        
-        // Pass the filtered staff data to the PA16 class
         return Excel::download(new PA16(
             $this->year, 
             $this->month, 
@@ -178,6 +158,7 @@ class StaffReport1 extends Component
         'ranks' => Rank::where('is_dica',1)->get(),
         'year' => $year,
         'month' => $month,
+        'rankId' => $this->rankId, 
     ]);
 }
 
