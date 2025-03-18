@@ -577,13 +577,13 @@ class StaffDetail extends Component
                     return [
                         'id' => $sib->id,
                         'name' => $sib->name,
-                        'ethnic' => $sib->ethnic_id,
-                        'religion' => $sib->religion_id,
-                        'gender_id' => $sib->gender_id,
+                        'ethnic' => $sib->ethnic->name,
+                        'religion' => $sib->religion->name,
+                        'gender_id' => $sib->gender->name,
                         'place_of_birth' => $sib->place_of_birth,
                         'occupation' => $sib->occupation,
                         'address' => $sib->address,
-                        'relation' => $sib->relation_id,
+                        'relation' => $sib->relation->name,
                     ];
                 }
 
@@ -1379,7 +1379,6 @@ class StaffDetail extends Component
                 // $this->saveSocials($staff->id);
                 // $this->saveStaffLanguages($staff->id);
                 // $this->saveStaffRewards($staff->id);
-                // $this->saveSchools($staff->id);
                 // $this->saveAwards($staff->id);
                 // $this->saveTrainings($staff->id);
                 // $this->savePunishments($staff->id);
