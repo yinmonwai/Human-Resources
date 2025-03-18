@@ -202,6 +202,7 @@ class StaffDetail extends Component
         $nrc_region_ids,
         $ministrys,
         $_countries,
+        $degree_certificate,
         $nrc_signs;
 
 
