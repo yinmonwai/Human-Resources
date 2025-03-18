@@ -1354,7 +1354,7 @@ class StaffDetail extends Component
 
         switch ($this->tab) {
             case 'personal_info':
-                $this->saveEducations($staff->id);
+                // $this->saveEducations($staff->id);
                 break;
 
             case 'job_info':
@@ -1363,18 +1363,18 @@ class StaffDetail extends Component
                 break;
 
             case 'relative':
-                $this->saveRelatives($staff->id);
+                // $this->saveRelatives($staff->id);
                 break;
 
             case 'detail_personal_info':
-                $this->saveAbroads($staff->id);
-                $this->saveSocials($staff->id);
-                $this->saveStaffLanguages($staff->id);
-                $this->saveStaffRewards($staff->id);
-                $this->saveSchools($staff->id);
-                $this->saveAwards($staff->id);
-                $this->saveTrainings($staff->id);
-                $this->savePunishments($staff->id);
+                // $this->saveAbroads($staff->id);
+                // $this->saveSocials($staff->id);
+                // $this->saveStaffLanguages($staff->id);
+                // $this->saveStaffRewards($staff->id);
+                // $this->saveSchools($staff->id);
+                // $this->saveAwards($staff->id);
+                // $this->saveTrainings($staff->id);
+                // $this->savePunishments($staff->id);
                 break;
         }
 
@@ -1391,21 +1391,19 @@ class StaffDetail extends Component
                     3 => 'Reject Successfully',
                     4 => 'Sent Back Successfully',
                 };
-                session()->flash('message', $message);
-
+                // session()->flash('message', $message);
+                $this->dispatch('alert', ['message' => $message]);
                 return redirect()->route('staff', [
                     'status' => $_status,
                 ]);
             }
         }
 
-
-
         if ($this->confirm_add) {
 
-            $this->dispatch('showAlert', ['message' => 'Successfully Created ! ']);
+            $this->dispatch('alert', ['message' => 'Successfully Created ! ']);
         } else {
-            $this->dispatch('showAlert', ['message' => 'Successfully Updated ! ']);
+            $this->dispatch('alert', ['message' => 'Successfully Updated ! ']);
         }
     }
 
@@ -1716,189 +1714,189 @@ class StaffDetail extends Component
     //     ];
     // }
 
-    private function saveEducations($staffId)
-    {
-        $_validation = $this->validate_educations();
-        $this->validate($_validation['validate'], $_validation['messages']);
-        $degree_path = null;
+    // private function saveEducations($staffId)
+    // {
+    //     $_validation = $this->validate_educations();
+    //     $this->validate($_validation['validate'], $_validation['messages']);
+    //     $degree_path = null;
 
-        foreach ($this->educations as $education) {
-            (str_starts_with($education['degree_certificate'], 'staffs/') && $education['degree_certificate'])
-                ? $degree_path = $education['degree_certificate']
-                : $degree_path = Storage::disk('upload')->put('staffs', $education['degree_certificate']);
+    //     foreach ($this->educations as $education) {
+    //         (str_starts_with($education['degree_certificate'], 'staffs/') && $education['degree_certificate'])
+    //             ? $degree_path = $education['degree_certificate']
+    //             : $degree_path = Storage::disk('upload')->put('staffs', $education['degree_certificate']);
 
-            StaffEducation::updateOrCreate([
-                'id' => $education['id'],
-            ], [
-                // 'education_group_id' => $education['education_group'] == '' ? null : $education['education_group'],
-                // 'education_type_id' => $education['education_type'] == '' ? null : $education['education_type'],
-                'education_id' => $education['education'] == '' ? null : $education['education'],
-                'staff_id' => $staffId,
-                'country_id' => $education['country_id'] == '' ? null : $education['country_id'],
-                'degree_certificate' => $degree_path,
-            ]);
-        }
-    }
+    //         StaffEducation::updateOrCreate([
+    //             'id' => $education['id'],
+    //         ], [
+    //             // 'education_group_id' => $education['education_group'] == '' ? null : $education['education_group'],
+    //             // 'education_type_id' => $education['education_type'] == '' ? null : $education['education_type'],
+    //             'education_id' => $education['education'] == '' ? null : $education['education'],
+    //             'staff_id' => $staffId,
+    //             'country_id' => $education['country_id'] == '' ? null : $education['country_id'],
+    //             'degree_certificate' => $degree_path,
+    //         ]);
+    //     }
+    // }
 
-    public function validate_educations()
-    {
-        $validations = [
-            'educations.*.education_group' => 'required',
-            'educations.*.education_type' => 'required',
-        ];
+    // public function validate_educations()
+    // {
+    //     $validations = [
+    //         'educations.*.education_group' => 'required',
+    //         'educations.*.education_type' => 'required',
+    //     ];
 
-        $validation_messages = [
-            'educations.*.education_group.required' => 'Field is required.',
-            'educations.*.education_type.required' => 'Field is required.',
-        ];
+    //     $validation_messages = [
+    //         'educations.*.education_group.required' => 'Field is required.',
+    //         'educations.*.education_type.required' => 'Field is required.',
+    //     ];
 
-        return [
-            'validate' => $validations,
-            'messages' => $validation_messages,
-        ];
-    }
-
-
+    //     return [
+    //         'validate' => $validations,
+    //         'messages' => $validation_messages,
+    //     ];
+    // }
 
 
 
 
 
-    private function relativeFields($staffId, $relative)
-    {
-        $fields = [
-            'staff_id' => $staffId,
-            'name' => $relative['name'],
-            'ethnic_id' => $relative['ethnic'] == '' ? null : $relative['ethnic'],
-            'religion_id' => $relative['religion'] == '' ? null : $relative['religion'],
-            'place_of_birth' => $relative['place_of_birth'] == '' ? null : $relative['place_of_birth'],
-            'gender_id' => $relative['gender_id'] == '' ? null : $relative['gender_id'],
-            'occupation' => $relative['occupation'],
-            'address' => $relative['address'],
-            'relation_id' => $relative['relation'] == '' ? null : $relative['relation'],
-        ];
 
-        return $fields;
-    }
 
-    private function saveRelatives($staffId)
-    {
-        foreach ($this->siblings as $relative) {
-            $_validation = $this->validate_relatives('siblings');
-            $this->validate($_validation['validate'], $_validation['messages']);
-            Sibling::updateOrCreate(
-                [
-                    'id' => $relative['id'] == '' ? null : $relative['id'],
-                ],
-                $this->relativeFields($staffId, $relative)
-            );
-        }
+    // private function relativeFields($staffId, $relative)
+    // {
+    //     $fields = [
+    //         'staff_id' => $staffId,
+    //         'name' => $relative['name'],
+    //         'ethnic_id' => $relative['ethnic'] == '' ? null : $relative['ethnic'],
+    //         'religion_id' => $relative['religion'] == '' ? null : $relative['religion'],
+    //         'place_of_birth' => $relative['place_of_birth'] == '' ? null : $relative['place_of_birth'],
+    //         'gender_id' => $relative['gender_id'] == '' ? null : $relative['gender_id'],
+    //         'occupation' => $relative['occupation'],
+    //         'address' => $relative['address'],
+    //         'relation_id' => $relative['relation'] == '' ? null : $relative['relation'],
+    //     ];
 
-        foreach ($this->father_siblings as $relative) {
-            $_validation = $this->validate_relatives('father_siblings');
-            $this->validate($_validation['validate'], $_validation['messages']);
-            FatherSibling::updateOrCreate(
-                [
-                    'id' => $relative['id'] == '' ? null : $relative['id'],
-                ],
-                $this->relativeFields($staffId, $relative)
-            );
-        }
+    //     return $fields;
+    // }
 
-        foreach ($this->mother_siblings as $relative) {
-            $_validation = $this->validate_relatives('mother_siblings');
-            $this->validate($_validation['validate'], $_validation['messages']);
-            MotherSibling::updateOrCreate(
-                [
-                    'id' => $relative['id'] == '' ? null : $relative['id'],
-                ],
-                $this->relativeFields($staffId, $relative)
-            );
-        }
+    // private function saveRelatives($staffId)
+    // {
+    //     foreach ($this->siblings as $relative) {
+    //         $_validation = $this->validate_relatives('siblings');
+    //         $this->validate($_validation['validate'], $_validation['messages']);
+    //         Sibling::updateOrCreate(
+    //             [
+    //                 'id' => $relative['id'] == '' ? null : $relative['id'],
+    //             ],
+    //             $this->relativeFields($staffId, $relative)
+    //         );
+    //     }
 
-        foreach ($this->spouses as $relative) {
-            $_validation = $this->validate_relatives('spouses');
-            $this->validate($_validation['validate'], $_validation['messages']);
-            Spouse::updateOrCreate(
-                [
-                    'id' => $relative['id'] == '' ? null : $relative['id'],
-                ],
-                $this->relativeFields($staffId, $relative)
-            );
-        }
+    //     foreach ($this->father_siblings as $relative) {
+    //         $_validation = $this->validate_relatives('father_siblings');
+    //         $this->validate($_validation['validate'], $_validation['messages']);
+    //         FatherSibling::updateOrCreate(
+    //             [
+    //                 'id' => $relative['id'] == '' ? null : $relative['id'],
+    //             ],
+    //             $this->relativeFields($staffId, $relative)
+    //         );
+    //     }
 
-        foreach ($this->children as $relative) {
-            $_validation = $this->validate_relatives('children');
-            $this->validate($_validation['validate'], $_validation['messages']);
-            Children::updateOrCreate(
-                [
-                    'id' => $relative['id'] == '' ? null : $relative['id'],
-                ],
-                $this->relativeFields($staffId, $relative)
-            );
-        }
+    //     foreach ($this->mother_siblings as $relative) {
+    //         $_validation = $this->validate_relatives('mother_siblings');
+    //         $this->validate($_validation['validate'], $_validation['messages']);
+    //         MotherSibling::updateOrCreate(
+    //             [
+    //                 'id' => $relative['id'] == '' ? null : $relative['id'],
+    //             ],
+    //             $this->relativeFields($staffId, $relative)
+    //         );
+    //     }
 
-        foreach ($this->spouse_siblings as $relative) {
-            $_validation = $this->validate_relatives('spouse_siblings');
-            $this->validate($_validation['validate'], $_validation['messages']);
-            SpouseSibling::updateOrCreate(
-                [
-                    'id' => $relative['id'] == '' ? null : $relative['id'],
-                ],
-                $this->relativeFields($staffId, $relative)
-            );
-        }
+    //     foreach ($this->spouses as $relative) {
+    //         $_validation = $this->validate_relatives('spouses');
+    //         $this->validate($_validation['validate'], $_validation['messages']);
+    //         Spouse::updateOrCreate(
+    //             [
+    //                 'id' => $relative['id'] == '' ? null : $relative['id'],
+    //             ],
+    //             $this->relativeFields($staffId, $relative)
+    //         );
+    //     }
 
-        foreach ($this->spouse_father_siblings as $relative) {
-            $_validation = $this->validate_relatives('spouse_father_siblings');
-            $this->validate($_validation['validate'], $_validation['messages']);
-            SpouseFatherSibling::updateOrCreate(
-                [
-                    'id' => $relative['id'] == '' ? null : $relative['id'],
-                ],
-                $this->relativeFields($staffId, $relative)
-            );
-        }
+    //     foreach ($this->children as $relative) {
+    //         $_validation = $this->validate_relatives('children');
+    //         $this->validate($_validation['validate'], $_validation['messages']);
+    //         Children::updateOrCreate(
+    //             [
+    //                 'id' => $relative['id'] == '' ? null : $relative['id'],
+    //             ],
+    //             $this->relativeFields($staffId, $relative)
+    //         );
+    //     }
 
-        foreach ($this->spouse_mother_siblings as $relative) {
-            $_validation = $this->validate_relatives('spouse_mother_siblings');
-            $this->validate($_validation['validate'], $_validation['messages']);
-            SpouseMotherSibling::updateOrCreate(
-                [
-                    'id' => $relative['id'] == '' ? null : $relative['id'],
-                ],
-                $this->relativeFields($staffId, $relative)
-            );
-        }
-    }
+    //     foreach ($this->spouse_siblings as $relative) {
+    //         $_validation = $this->validate_relatives('spouse_siblings');
+    //         $this->validate($_validation['validate'], $_validation['messages']);
+    //         SpouseSibling::updateOrCreate(
+    //             [
+    //                 'id' => $relative['id'] == '' ? null : $relative['id'],
+    //             ],
+    //             $this->relativeFields($staffId, $relative)
+    //         );
+    //     }
 
-    public function validate_relatives($relative)
-    {
-        $validations = [
-            "{$relative}.*.name" => 'required',
-            "{$relative}.*.ethnic" => 'required',
-            "{$relative}.*.religion" => 'required',
-            "{$relative}.*.place_of_birth" => 'required',
-            "{$relative}.*.gender_id" => 'required',
-            "{$relative}.*.address" => 'required',
-            "{$relative}.*.relation" => 'required',
-        ];
+    //     foreach ($this->spouse_father_siblings as $relative) {
+    //         $_validation = $this->validate_relatives('spouse_father_siblings');
+    //         $this->validate($_validation['validate'], $_validation['messages']);
+    //         SpouseFatherSibling::updateOrCreate(
+    //             [
+    //                 'id' => $relative['id'] == '' ? null : $relative['id'],
+    //             ],
+    //             $this->relativeFields($staffId, $relative)
+    //         );
+    //     }
 
-        $validation_messages = [
-            "{$relative}.*.name.required" => 'Field is required',
-            "{$relative}.*.ethnic.required" => 'Field is required',
-            "{$relative}.*.religion.required" => 'Field is required',
-            "{$relative}.*.place_of_birth.required" => 'Field is required',
-            "{$relative}.*.gender_id.required" => 'Field is required',
-            "{$relative}.*.address.required" => 'Field is required',
-            "{$relative}.*.relation.required" => 'Field is required',
-        ];
+    //     foreach ($this->spouse_mother_siblings as $relative) {
+    //         $_validation = $this->validate_relatives('spouse_mother_siblings');
+    //         $this->validate($_validation['validate'], $_validation['messages']);
+    //         SpouseMotherSibling::updateOrCreate(
+    //             [
+    //                 'id' => $relative['id'] == '' ? null : $relative['id'],
+    //             ],
+    //             $this->relativeFields($staffId, $relative)
+    //         );
+    //     }
+    // }
 
-        return [
-            'validate' => $validations,
-            'messages' => $validation_messages,
-        ];
-    }
+    // public function validate_relatives($relative)
+    // {
+    //     $validations = [
+    //         "{$relative}.*.name" => 'required',
+    //         "{$relative}.*.ethnic" => 'required',
+    //         "{$relative}.*.religion" => 'required',
+    //         "{$relative}.*.place_of_birth" => 'required',
+    //         "{$relative}.*.gender_id" => 'required',
+    //         "{$relative}.*.address" => 'required',
+    //         "{$relative}.*.relation" => 'required',
+    //     ];
+
+    //     $validation_messages = [
+    //         "{$relative}.*.name.required" => 'Field is required',
+    //         "{$relative}.*.ethnic.required" => 'Field is required',
+    //         "{$relative}.*.religion.required" => 'Field is required',
+    //         "{$relative}.*.place_of_birth.required" => 'Field is required',
+    //         "{$relative}.*.gender_id.required" => 'Field is required',
+    //         "{$relative}.*.address.required" => 'Field is required',
+    //         "{$relative}.*.relation.required" => 'Field is required',
+    //     ];
+
+    //     return [
+    //         'validate' => $validations,
+    //         'messages' => $validation_messages,
+    //     ];
+    // }
 
     public function updatedCurrentAddressRegionId($value)
     {
