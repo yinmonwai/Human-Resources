@@ -22,9 +22,19 @@
 
             <tr
                 class="border-b font-arial dark:bg-gray-800 dark:border-gray-700  dark:hover:bg-gray-600 {{$index % 2 ? 'bg-white hover:bg-gray-50' : 'bg-gray-200 hover:bg-white'}}">
-                @foreach($columns as $key => $value )
 
-                {{-- @dd($add_modal) --}}
+                @if ($column_vals === $educations)
+                            <td class="px-4 py-4 min-w-[200px] text-gray-500 dark:text-gray-300">{{$column_val['education']}}</td>
+                            <td class="px-4 py-4 min-w-[200px] text-gray-500 dark:text-gray-300">{{$column_val['education_type']}}</td>
+                            <td class="px-4 py-4 min-w-[200px] text-gray-500 dark:text-gray-300">{{$column_val['education_group']}}</td>
+                            <td class="px-4 py-4 min-w-[200px] text-gray-500 dark:text-gray-300">{{$column_val['country_id']}}</td>
+                            <td class="px-4 py-4 min-w-[200px] text-gray-500 dark:text-gray-300">
+                                <a href="{{ asset('storage/upload/'.$column_val['degree_certificate']) }}" target="_blank" class="text-blue-600 hover:text-blue-800">
+                                    <i class="fa-solid fa-file size-[2rem] text-gray-500 dark:text-gray-300"></i>
+                                </a>
+                            </td>
+                {{-- @foreach($columns as $key => $value )
+
                 @if($value == 'country' && $add_modal === 'add_abroads_modal')
                 <td class="px-4 py-4 min-w-[200px] text-gray-500 dark:text-gray-300">
 
@@ -32,15 +42,13 @@
                     <div class="bg-blue-600 rounded-md text-white m-2 p-1">{{$country->name}}</div>
 
                     @endforeach
-                </td>
+                </td> --}}
 
                 @else
-
-                <td class="px-4 py-4 min-w-[200px] text-gray-500 dark:text-gray-300">{{$column_val[$value]}}</td>
-
-                @endif
-
-                @endforeach
+                            @foreach($columns as $key => $value)
+                                <td class="px-4 py-4 min-w-[200px] text-gray-500 dark:text-gray-300">{{$column_val[$value]}}</td>
+                            @endforeach
+                        @endif
 
                 <td class="px-4 py-2 min-w-[80px]">
                     <button type="button" wire:click='{{$add_modal}}("multiple_modal",{{$index}})'
