@@ -46,7 +46,7 @@ return [
 
         'upload' => [
             'driver' => 'local',
-            'root' => storage_path('app/upload'),
+            'root' => storage_path('app/public/upload'),
             'url' => env('APP_URL') . '/storage/upload',
             'visibility' => 'public',
         ],
