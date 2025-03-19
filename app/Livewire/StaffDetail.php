@@ -1622,10 +1622,11 @@ class StaffDetail extends Component
     //     $this->confirm_delete = false;
     // }
 
-    // public function closeModal()
-    // {
-    //     $this->displayAlertBox = false;
-    // }
+    //
+    public function closeModal()//sla
+    {
+        $this->displayAlertBox = false;
+    }
 
     public function saveDraft()
     {
