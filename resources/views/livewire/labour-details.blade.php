@@ -1,12 +1,11 @@
- <div>
+ <div class='mx-10 '>
 
 
-    <div>
+    <div class="mt-4">
         <x-input-label for="အမည်" :value="__('အမည်')" />
         <x-text-input wire:model="name" id="name" name="name" type="text" class="mt-1 block w-full" />
         <x-input-error class="mt-2" :messages="$errors->get('name')" />
     </div>
-    {{$nrc_region_id}}
     <div>
         <x-input-label for="မွေးသက္ကရာဇ်" :value="__('မွေးသက္ကရာဇ်')" />
        
