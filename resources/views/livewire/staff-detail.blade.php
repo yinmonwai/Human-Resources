@@ -1,4 +1,4 @@
-<div class="w-full 'h-[90vh]' overflow-y-auto">
+<div class="w-full h-[90vh] overflow-y-auto">
     
     @if ($displayAlertBox)
     @include('livewire.alert')

@@ -130,9 +130,9 @@ class Staff extends Component
         $rejectCount = ModelsStaff::where('status_id', 3)->count();
         $resubmitCount = ModelsStaff::where('status_id', 4)->count();
         $approveCount = ModelsStaff::where('status_id', 5)->count();
-    $staffQuery = ModelsStaff::with(['currentRank', 'current_department', 'current_division'])
-    ->where('status_id', $this->status)
-    ->when(Auth::user()->role_id != 2 && Auth::user()->role_id != 3, function ($q) {
+        $staffQuery = ModelsStaff::with(['currentRank', 'current_department', 'current_division'])
+        ->where('status_id', $this->status)
+        ->when(Auth::user()->role_id != 2 && Auth::user()->role_id != 3, function ($q) {
         if( Auth::user()->division_id !== 1){
             return $q->where('current_division_id', Auth::user()->division_id);
         }else{
