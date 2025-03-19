@@ -6,7 +6,7 @@
             <div class="md:w-full p-4">
                 <h1 class="text-center text-black font-semibold text-base mb-4">ကိုယ်ရေးမှတ်တမ်း</h1>
                 <h2 class="text-center text-black font-semibold text-base">[နည်းဥပဒေ ၃၅ (ဇ) (၄)၊ ၄၇ (စ) (၄)]</h2>
-                <img src="{{ $staff->staff_photo ? route('file', $staff->staff_photo) : asset('img/user.png') }}" alt="" class="w-20 h-20 float-right mr-28">
+                <img src="{{ $staff->staff_photo ? asset('storage/upload/'. $staff->staff_photo) : asset('img/user.png') }}" alt="" class="w-20 h-20 float-right mr-28">
                 <div class="flex justify-between w-full mb-2">
                     <label for="name" class="md:w-5">၁။ </label>
                     <label for="name" class="md:w-1/3">အမည်</label>

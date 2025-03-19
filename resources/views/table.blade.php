@@ -126,7 +126,7 @@
                                         {{ $val == 'education_type' ? $value?->$val?->name : $value?->$val?->name }}
                                         {{-- exclusive for only edu --}}
                                     @elseif ((is_string($value->$val) && Str::contains($value->$val, 'staffs/')) || Str::contains($value->$val, 'avatars/'))
-                                        <img src="{{ route('file', $value->$val) }}" alt="Image"
+                                        <img src="{{ asset('storage/upload/'. $value->$val) }}" alt="Image"
                                             class="w-20 h-20 mx-auto rounded-full">
                                     @else
                                         {{ $value->$val ? $value->$val : '-' }}

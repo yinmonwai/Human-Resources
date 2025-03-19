@@ -74,7 +74,7 @@ $sendVerification = function () {
     <form wire:submit="updateProfileInformation" class="mt-6 space-y-6">
         <div>
             @if ($user->avatar)
-                <img src="{{ $avatar ? $avatar->temporaryUrl() : route('file', $user->avatar)}}" class="w-20 h-20 rounded-full border-2 dark:border-green-600 border-green-400 mb-4">
+                <img src="{{ $avatar ? $avatar->temporaryUrl() : asset('storage/upload/'. $user->avatar)}}" class="w-20 h-20 rounded-full border-2 dark:border-green-600 border-green-400 mb-4">
             @else
                 <img src="{{ $avatar ? $avatar->temporaryUrl() : asset('img/user.png') }}" class="w-20 h-20 rounded-full border-2 dark:border-green-600 border-green-400 mb-4">
             @endif

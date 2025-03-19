@@ -1,7 +1,7 @@
 <div class="grid grid-cols-4 gap-4 py-5">
     <div class="col-span-4">
         @if ($staff_photo && $photo == null)
-        <img src="{{ route('file', $staff_photo) }}"
+        <img src="{{ asset('storage/upload/'. $staff_photo) }}"
             class="w-20 h-20 mb-4 border-2 border-green-400 rounded-full dark:border-green-600">
         @else
         <img src="{{ $photo ? $photo->temporaryUrl() :asset('img/user.png')}}"
@@ -171,7 +171,7 @@
             <div class="flex flex-col">
                 <div class="mb-4">
                     @if ($staff_nrc_front && $nrc_front == null)
-                    <img src="{{ route('file', $staff_nrc_front) }}"
+                    <img src="{{ asset('storage/upload/'. $staff_nrc_front) }}"
                         class="w-40 h-40 border-2 border-gray-400 rounded-md">
                     @else
                     <img src="{{ $nrc_front ? $nrc_front->temporaryUrl() : asset('img/img.png') }}"
@@ -188,7 +188,7 @@
             <div class="flex flex-col">
                 <div class="mb-4">
                     @if ($staff_nrc_back && $nrc_back == null)
-                    <img src="{{ route('file', $staff_nrc_back) }}"
+                    <img src="{{ asset('storage/upload/'. $staff_nrc_back) }}"
                         class="w-40 h-40 border-2 border-gray-400 rounded-md">
                     @else
                     <img src="{{ $nrc_back ? $nrc_back->temporaryUrl() : asset('img/img.png') }}"
