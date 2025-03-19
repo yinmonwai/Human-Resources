@@ -23,7 +23,6 @@ class Labour extends Component
     public $status;
     public function mount()
     {
-        $this->status = 4;
     }
 
     public function delete_confirm($id)
