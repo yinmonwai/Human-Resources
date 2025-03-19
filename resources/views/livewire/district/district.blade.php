@@ -8,7 +8,7 @@
                 'title' => 'ခရိုင်',
                 'search_id' => 'district_search',
                 'columns' => ['စဉ်', 'ခရိုင်','ပြည်နယ်/တိုင်းဒေသကြီး','လုပ်ဆောင်ချက်'],
-                'column_vals' => ['name', 'region'], //region ca foreign name
+                'column_vals' => ['name', 'region'],
             ])
         </div>
     </div>

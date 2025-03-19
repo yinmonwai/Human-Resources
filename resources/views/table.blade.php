@@ -145,9 +145,18 @@
                                             class="text-green-600 dark:text-green-500 hover:underline">Back</button>
                                     </div>
                                 @else
+                               
+
+                                <!-- staff/{id} will show reports button -->
+
+                                    @if (preg_match('/^staff\/\d+$/', \Request::path()))
+                                        
                                     <button type="button" wire:click='open_report({{ $value->id }})'
-                                        class="font-medium text-yellow-600 dark:text-yellow-500 hover:underline">Reports</button>
-                                    |
+                                                class="font-medium text-yellow-600 dark:text-yellow-500 hover:underline">Reports</button> |
+                                    @endif
+
+                                                                    
+                                    
                                     <button type="button" wire:click='edit_modal({{ $value->id }})'
                                         class=" font-medium text-green-600 dark:text-green-500 hover:underline">Edit</button>
                                     @if (!($disabledMode ?? false) == 'toggle')

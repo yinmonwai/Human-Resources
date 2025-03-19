@@ -26,7 +26,7 @@ class Educations extends Component
 
             'column_types' => [
                 [
-                    'type' => 'select',
+                    'type' => 'search_select',
                     'wire_array_name' => 'educations',
                     'wire_array_key' => 'education',
                     'select_values' => is_array($_educations) ? $_educations : collect($_educations)->toArray(),
