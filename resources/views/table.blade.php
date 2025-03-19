@@ -240,8 +240,10 @@
                                 @endif
                             </td>
                         @elseif (
-                            $value['comment'] == null &&
-                                ($value['status_id'] == 2 || $value['status_id'] == 3 || $value['status_id'] == 4 || $value['status_id'] == 5))
+                            // $value['comment'] == null &&
+                            //     ($value['status_id'] == 2 || $value['status_id'] == 3 || $value['status_id'] == 4 || $value['status_id'] == 5))
+                            $value['comment'] === null && in_array($value['status_id'], [2, 3, 4, 5]))
+
                             <td>
                                 <button type="button"
                                     class="font-arial text-red-600 dark:text-red-500 hover:underline">

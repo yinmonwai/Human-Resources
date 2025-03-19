@@ -6,7 +6,7 @@
             'modal' => '',
             'id' => $staff_id,
             'title' => 'နေ့စား',
-            'comment' => $status == 4 ,
+            'comment' => $status == 4,
             'is_labour' => true ,
             'search_id' => 'staff_search',
             'columns' => ['စဉ်', 'အမည်' ,'လုပ်ဆောင်ချက်','မှတ်ချက်'],

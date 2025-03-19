@@ -12,7 +12,6 @@ class Labour extends Component
     public $confirm_add = false;
     public $open_staff_report = false;
     public $message = null;
-    public $status;
     public $selectedComment;
 
     public $staff_search,
@@ -21,8 +20,10 @@ class Labour extends Component
 
     public $modal_title;
 
+    public $status;
     public function mount()
     {
+        $this->status = 4;
     }
 
     public function delete_confirm($id)
