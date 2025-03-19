@@ -323,7 +323,7 @@
                     <label for="name" class="md:w-1/3">လက်ရှိအလုပ်အကိုင်နှင့်အဆင့်</label>
                     <label for="" class="md:w-5">-</label>
 
-                        <label for="name" class="md:w-3/5">{{ $staff->current_rank->name }}</label>
+                        <label for="name" class="md:w-3/5">{{ $staff->current_rank?->name }}</label>
                                     </div>
 
                 <div class="flex justify-between w-full mb-4">
@@ -409,7 +409,7 @@
                                     <td class="border border-black text-center p-2">{{ '('.myanmarAlphabet($loop->index).')' }}</td>
                                     <td class="border border-black text-center p-2">{{ $posting->rank->name ?? '' }}</td>
                                     <td class="border border-black text-center p-2">{{ formatDMYmm($posting->from_date) }}</td>
-                                    <td class="border border-black text-center p-2">{{ $posting->to_date ? formatDMYmm($posting->to_date) : formatDMYmm(now()->toDateString())}}</td>
+                                    <td class="border border-black text-center p-2">{{ $posting->to_date ? formatDMYmm($posting->to_date) : formatDMYmm(now()->toDateString()).'(ယနေ့အထိ)'}}</td>
                                     <td class="border border-black text-center p-2">
                                         {{ $posting->division->name ?? '' }}၊{{ $posting->department->name ?? '' }}၊{{ $posting->location }}
                                     </td>

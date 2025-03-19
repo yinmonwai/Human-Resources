@@ -209,7 +209,7 @@ class PdfStaffReport68 extends Component
         $table->addCell(1300)->addText('၁၈။', null,  $pStyle_5);
         $table->addCell(13000)->addText('ရုံး', null,$pStyle_8);
         $table->addCell(700)->addText('-', null,  $pStyle_5);
-        $table->addCell(13000)->addText("ရင်းနှီးမြှုပ်နှံမှုကုမ္ပဏီများညွှန်ကြားမှု\nဦးစီးဌာန", null,$pStyle_8);
+        $table->addCell(13000)->addText("ရင်းနှီးမြှုပ်နှံမှုနှင့် ကုမ္ပဏီ များညွှန်ကြားမှု\nဦးစီးဌာန", null,$pStyle_8);
 
         $table->addRow();
         $table->addCell(1300)->addText('၁၉။', null,  $pStyle_5);
@@ -230,16 +230,43 @@ class PdfStaffReport68 extends Component
         $table->addCell(13000)->addText($staff->nrc_region_id->name . $staff->nrc_township_code->name . $staff->nrc_sign->name . $staff->nrc_code, null,$pStyle_8);
 
         $table->addRow();
-        $table->addCell(1300)->addText('၂၂။', null,  $pStyle_5);
-        $table->addCell(13000)->addText('လက်ရှိနေရပ်လိပ်စာအပြည့်အစုံ', null,$pStyle_8);
-        $table->addCell(700)->addText('-', null,  $pStyle_5);
-        $table->addCell(13000)->addText($staff->current_address_house_no.$staff->current_address_street.$staff->current_address_ward.$staff->current_address_township_or_town->name.'မြို့နယ်၊'.$staff->current_address_region->name.'ဒေသကြီး။',null ,$pStyle_8);
+        $table->addCell(1300)->addText('၂၂။', null, $pStyle_5);
+        $table->addCell(13000)->addText('လက်ရှိနေရပ်လိပ်စာအပြည့်အစုံ', null, $pStyle_8);
+        $table->addCell(700)->addText('-', null, $pStyle_5);
+        if ($staff->current_address_region_id == 1) {
+        $region_text = $staff->current_address_region->name.'။';
+    } else {
+    $region_text = $staff->current_address_region->name . 'ဒေသကြီး။';
+    }
+    $table->addCell(13000)->addText(
+    $staff->current_address_house_no . 
+    $staff->current_address_street . 
+    $staff->current_address_ward . 
+    $staff->current_address_township_or_town->name . 'မြို့နယ်၊' . 
+    $region_text,
+    null,
+    $pStyle_8
+);
 
-        $table->addRow(50);
-        $table->addCell(1300)->addText('၂၃။', null,  $pStyle_5);
-        $table->addCell(13000)->addText('အမြဲတမ်းနေရပ်လိပ်စာအပြည့်အစုံ', null,$pStyle_8);
-        $table->addCell(700)->addText('-', null,  $pStyle_5);
-        $table->addCell(13000)->addText($staff->permanent_address_house_no.$staff->permanent_address_street.$staff->permanent_address_ward.$staff->permanent_address_township_or_town->name.'မြို့နယ်၊'.$staff->permanent_address_region->name.'ဒေသကြီး။',null ,$pStyle_8);
+        $table->addRow();
+        $table->addCell(1300)->addText('၂၃။', null, $pStyle_5);
+        $table->addCell(13000)->addText('အမြဲတမ်းနေရပ်လိပ်စာအပြည့်အစုံ', null, $pStyle_8);
+        $table->addCell(700)->addText('-', null, $pStyle_5);
+        if ($staff->permanent_address_region_id == 1) {
+        $region_text = $staff->permanent_address_region->name.'။';
+    } else {
+    $region_text = $staff->permanent_address_region->name . 'ဒေသကြီး။';
+    }
+    $table->addCell(13000)->addText(
+    $staff->permanent_address_house_no . 
+    $staff->permanent_address_street . 
+    $staff->permanent_address_ward . 
+    $staff->permanent_address_township_or_town->name . 'မြို့နယ်၊' . 
+    $region_text,
+    null,
+    $pStyle_8
+);
+
         $table->addRow(50);
         $table->addCell(1300)->addText('၂၄။', null,  $pStyle_5);
         $table->addCell(13000)->addText("ယခင်နေခဲ့ဖူးသော‌ဒေသနှင့်နေရပ်လိပ်စာ\nအပြည့်အစုံ(တပ်မတော်သားဖြစ်က တပ်လိပ်စာဖော်ပြရန်မလိုပါ)", null,$pStyle_8);
@@ -342,7 +369,7 @@ class PdfStaffReport68 extends Component
         $table->addCell(1300)->addText('၅။', null,  $pStyle_5);
         $table->addCell(13000)->addText('ဦးစီးဌာန', null,$pStyle_8);
         $table->addCell(700)->addText('-', null,  $pStyle_5);
-        $table->addCell(13000)->addText("ရင်းနှီးမြှပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှု\nဦးစီးဌာန", null,$pStyle_8);
+        $table->addCell(13000)->addText("ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှု\nဦးစီးဌာန", null,$pStyle_8);
 
         $table->addRow(50);
         $table->addCell(1300)->addText('၆။', null,  $pStyle_5);
@@ -415,7 +442,7 @@ class PdfStaffReport68 extends Component
                 $table->addCell(2500)->addText($posting->location,null, $pStyle_6);
 
                 $table->addCell(4000)->addText(formatDMYmm($posting->from_date),null, $pStyle_6);
-                $table->addCell(4000)->addText($posting->to_date ? formatDMYmm($posting->to_date) : formatDMYmm(now()->toDateString()), null, $pStyle_6);
+                $table->addCell(4000)->addText($posting->to_date ? formatDMYmm($posting->to_date) : formatDMYmm(now()->toDateString())."\n".'('.'ယနေ့ထိ'.')', null, $pStyle_6);
 
 
             }
@@ -449,52 +476,66 @@ class PdfStaffReport68 extends Component
             $pStyle_8
         );
 
+        // $table->addRow(50);
+        // $table->addCell(1300)->addText('၂။', null, $pStyle_5);
+        // $table->addCell(13000)->addText('၎င်း၏ နေရပ်လိပ်စာ အပြည့်အစုံ', null, $pStyle_8);
+        // $table->addCell(700)->addText('-', null, $pStyle_5);
+        // $table->addCell(13000)->addText($staff->father_address_house_no.$staff->father_address_street.$staff->father_address_ward.$staff->father_address_township_or_town->name.'မြို့နယ်၊'.$staff->father_address_region->name.'ဒေသကြီး။',null ,$pStyle_8);
         $table->addRow(50);
-
         $table->addCell(1300)->addText('၂။', null, $pStyle_5);
         $table->addCell(13000)->addText('၎င်း၏ နေရပ်လိပ်စာ အပြည့်အစုံ', null, $pStyle_8);
         $table->addCell(700)->addText('-', null, $pStyle_5);
-        $table->addCell(13000)->addText($staff->father_address_house_no.$staff->father_address_street.$staff->father_address_ward.$staff->father_address_township_or_town->name.'မြို့နယ်၊'.$staff->father_address_region->name.'ဒေသကြီး။',null ,$pStyle_8);
-        // $table->addCell(13000)->addText($staff->father_address_house_no.
-        //     $staff->father_address_street ?? '' .
-        //     ( $staff->father_address_ward ? '၊' . $staff->father_address_ward :'') .
-        //     ($staff->father_address_township_or_town?->name ? '၊'. $staff->father_address_township_or_town?->name.'မြို့နယ်' :'' ).
-        //     ($staff->father_address_region?->name ? '၊' . $staff->father_address_region?->name .'ဒေသကြီး။':''),
-        //     null,
-        //     $pStyle_8
-        // );
+        if ($staff->father_address_region_id == 1) {
+        $region_text = $staff->father_address_region->name.'။';
+    } else {
+    $region_text = $staff->father_address_region->name . 'ဒေသကြီး။';
+    }
+    $table->addCell(13000)->addText(
+    $staff->father_address_house_no . 
+    $staff->father_address_street . 
+    $staff->father_address_ward . 
+    $staff->father_address_township_or_town->name . 'မြို့နယ်၊' . 
+    $region_text,
+    null,
+    $pStyle_8
+);
+       
 
         $table->addRow(50);
-
         $table->addCell(1300)->addText('၃။', null, $pStyle_5);
-
         $table->addCell(13000)->addText('အမိအမည်၊ လူမျိုး၊ ကိုးကွယ်သည့်ဘာသာ ဇာတိနှင့် အလုပ်အကိုင်', null, $pStyle_8);
         $table->addCell(700)->addText('-', null, $pStyle_5);
         $table->addCell(13000)->addText(
             ($staff->mother_name?? '') .'  '.
-            ($staff->mother_ethnic?->name ?''. $staff->mother_ethnic?->name :'') .'  '.
-            ( $staff->mother_religion?->name ? ''. $staff->mother_religion?->name : '') .'  '.
+            ($staff->mother_ethnic?->name ?''. $staff->mother_ethnic?->name :'၊') .'  '.
+            ( $staff->mother_religion?->name ? ''. $staff->mother_religion?->name : '၊') .'  '.
             ($staff->mother_place_of_birth ? ''. $staff->mother_place_of_birth : ''  ).
             ( $staff->mother_occupation ? ''. $staff->mother_occupation.'။':'') ,
             null,
             $pStyle_8
         );
-
         $table->addRow(50);
-
         $table->addCell(1300)->addText('၄။', null, $pStyle_5);
         $table->addCell(13000)->addText('၎င်း၏ နေရပ်လိပ်စာ အပြည့်အစုံ', null, $pStyle_8);
         $table->addCell(700)->addText('-', null, $pStyle_5);
-        $table->addCell(13000)->addText($staff->mother_address_house_no.$staff->mother_address_street.$staff->mother_address_ward.$staff->mother_address_township_or_town->name.'မြို့နယ်၊'.$staff->mother_address_region->name.'ဒေသကြီး။',null ,$pStyle_8);
-        // $table->addCell(13000)->addText($staff->mother_address_house_no.
+        if ($staff->mother_address_region_id == 1) {
+        $region_text = $staff->mother_address_region->name.'။';
+    } else {
+    $region_text = $staff->mother_address_region->name . 'ဒေသကြီး။';
+    }
+    $table->addCell(13000)->addText(
+    $staff->mother_address_house_no . 
+    $staff->mother_address_street . 
+    $staff->mother_address_ward . 
+    $staff->mother_address_township_or_town->name . 'မြို့နယ်၊' . 
+    $region_text,
+    null,
+    $pStyle_8
+);
+     
 
-        //     ($staff->mother_address_street ?? '') .
-        //     ($staff->mother_address_ward ? '၊' . $staff->mother_address_ward : '') .
-        //     ($staff->mother_address_township_or_town?->name ? '၊' . $staff->mother_address_township_or_town->name.'မြို့နယ်' : '') .
-        //     ($staff->mother_address_region?->name ? '၊' . $staff->mother_address_region->name .'ဒေသကြီး။': '') ,
-        //     null,
-        //     $pStyle_8
-        // );
+      
+      
         $section->addTextBreak();
         $section->addText('၅။ '.  ' ညီအစ်ကိုမောင်နှမများ', ['bold'=>true],null, ['spaceBefore' => 200]);
         $table = $section->addTable(['borderSize' => 6, 'cellMargin' => 4]);
@@ -778,7 +819,6 @@ class PdfStaffReport68 extends Component
              }
 
         $section->addTextBreak();
-
         $section->addText('၂။ ' . ' တက်ရောက်ခဲ့သောသင်တန်းများ', ['bold' => true],array('spaceBefore' => 200));
         $table = $section->addTable(['borderSize' => 6, 'cellMargin' => 4]);
         $table->addRow(50, array('tblHeader' => true));
@@ -872,7 +912,7 @@ class PdfStaffReport68 extends Component
                 $table->addCell(6000)->addText($posting->department->name ?? '', null, $pStyle_1);
                 $table->addCell(6000)->addText($posting->ministry->name ?? '', null, $pStyle_1);
                 $table->addCell(5000)->addText(formatDMYmm($posting->from_date), null, $pStyle_1);
-                $table->addCell(5000)->addText($posting->to_date ? formatDMYmm($posting->to_date) : formatDMYmm(now()->toDateString()), null, $pStyle_1);
+                $table->addCell(5000)->addText($posting->to_date ? formatDMYmm($posting->to_date) : formatDMYmm(now()->toDateString())."\n".'('.'ယနေ့ထိ'.')', null, $pStyle_1);
                 $table->addCell(2000)->addText($posting->remark, null, $pStyle_1);
             }
         } else {

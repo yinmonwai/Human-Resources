@@ -120,7 +120,7 @@
                     <label for="name" class="md:w-5">၁၈။ </label>
                     <label for="name" class="md:w-1/3">ရုံး</label>
                     <label for="name" class="md:w-5">-</label>
-                    <label for="name" class="md:w-3/5"> ရင်းနှီးမြှပ်နှံမှုကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန
+                    <label for="name" class="md:w-3/5"> ရင်းနှီးမြှုပ်နှံမှုကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန
                     </label>
 
                 </div>
@@ -329,7 +329,7 @@
                     <label for="name" class="md:w-1/3">ဦးစီးဌာန</label>
                     <label for="" class="md:w-5">-</label>
                     <label for="name"
-                        class="md:w-3/5">ရင်းနှီးမြှပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန</label>
+                        class="md:w-3/5">ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန</label>
                 </div>
                 <div class="flex justify-between w-full mb-2">
                     <label for="" class="md:w-5">၆။ </label>
