@@ -1552,13 +1552,13 @@ class StaffDetail extends Component
         $this->leave_modal_open = !$this->leave_modal_open;
     }
 
-    public function add_new()
-    {
-        $this->resetValidation();
-        $this->reset(['staff_name', 'leave_type_name', 'from_date', 'to_date', 'qty', 'order_no', 'remark']);
-        $this->confirm_add = true;
-        $this->confirm_edit = false;
-    }
+    // public function add_new()
+    // {
+    //     $this->resetValidation();
+    //     $this->reset(['staff_name', 'leave_type_name', 'from_date', 'to_date', 'qty', 'order_no', 'remark']);
+    //     $this->confirm_add = true;
+    //     $this->confirm_edit = false;
+    // }
 
     public function submitForm()
     {
@@ -1569,140 +1569,140 @@ class StaffDetail extends Component
         }
     }
 
-    public function createPosition()
-    {
-        $this->validate();
-        ModelsLeave::create([
-            'staff_id' => $this->staff_name,
-            'leave_type_id' => $this->leave_type_name,
-            'from_date' => $this->from_date,
-            'to_date' => $this->to_date,
-            'qty' => $this->qty,
-            'order_no' => $this->order_no,
-            'remark' => $this->remark,
-        ]);
-        $this->message = 'Created successfully.';
-        $this->close_modal();
-    }
+    // public function createPosition()
+    // {
+    //     $this->validate();
+    //     ModelsLeave::create([
+    //         'staff_id' => $this->staff_name,
+    //         'leave_type_id' => $this->leave_type_name,
+    //         'from_date' => $this->from_date,
+    //         'to_date' => $this->to_date,
+    //         'qty' => $this->qty,
+    //         'order_no' => $this->order_no,
+    //         'remark' => $this->remark,
+    //     ]);
+    //     $this->message = 'Created successfully.';
+    //     $this->close_modal();
+    // }
 
-    public function edit_modal($id)
-    {
-        $this->resetValidation();
-        $this->confirm_add = false;
-        $this->confirm_edit = true;
-        $this->leave_id = $id;
-        $leave = ModelsLeave::findOrFail($id);
-        $this->staff_name = $leave->staff_id;
-        $this->leave_type_name = $leave->leave_type_id;
-    }
+    // public function edit_modal($id)
+    // {
+    //     $this->resetValidation();
+    //     $this->confirm_add = false;
+    //     $this->confirm_edit = true;
+    //     $this->leave_id = $id;
+    //     $leave = ModelsLeave::findOrFail($id);
+    //     $this->staff_name = $leave->staff_id;
+    //     $this->leave_type_name = $leave->leave_type_id;
+    // }
 
     // update
-    public function updatePosition()
-    {
-        $this->validate();
-        $leave = ModelsLeave::findOrFail($this->leave_id);
-        $leave->update([
-            'staff_id' => $this->staff_name,
-            'leave_type_id' => $this->leave_type_name,
-        ]);
-        $this->message = 'Updated successfully.';
-        $this->close_modal();
-    }
+    // public function updatePosition()
+    // {
+    //     $this->validate();
+    //     $leave = ModelsLeave::findOrFail($this->leave_id);
+    //     $leave->update([
+    //         'staff_id' => $this->staff_name,
+    //         'leave_type_id' => $this->leave_type_name,
+    //     ]);
+    //     $this->message = 'Updated successfully.';
+    //     $this->close_modal();
+    // }
 
-    // delete confirm
-    public function delete_confirm($id)
-    {
-        $this->leave_id = $id;
-        $this->confirm_delete = true;
-    }
+    // // delete confirm
+    // public function delete_confirm($id)
+    // {
+    //     $this->leave_id = $id;
+    //     $this->confirm_delete = true;
+    // }
 
-    public function delete($id)
-    {
-        ModelsLeave::find($id)->delete();
-        $this->confirm_delete = false;
-    }
+    // public function delete($id)
+    // {
+    //     ModelsLeave::find($id)->delete();
+    //     $this->confirm_delete = false;
+    // }
 
-    public function closeModal()
-    {
-        $this->displayAlertBox = false;
-    }
+    // public function closeModal()
+    // {
+    //     $this->displayAlertBox = false;
+    // }
 
     public function saveDraft()
     {
         $this->saveDraftCheck = true;
     }
 
-    public function add_master($type)
-    {
+    // public function add_master($type)
+    // {
 
-        $this->add_model = $type;
-        $this->submit_form = "save_{$type}";
-    }
+    //     $this->add_model = $type;
+    //     $this->submit_form = "save_{$type}";
+    // }
 
-    public function add_modal($type)
-    {
-        $this->add_model = $type;
-        $this->submit_form = "save_{$type}";
-    }
+    // public function add_modal($type)
+    // {
+    //     $this->add_model = $type;
+    //     $this->submit_form = "save_{$type}";
+    // }
 
 
-    public function getEdu($id)
-    {
-        return Education::where('id', $id)->get();
-    }
-    public function save_edu_group()
-    {
-        EducationGroup::create([
-            'name' => $this->education_group_name,
-        ]);
-        $this->reset('education_group_name');
-        $this->render();
-        $this->message = 'Education Group Created Successfully.';
-        $this->add_model = null;
-    }
+    // public function getEdu($id)
+    // {
+    //     return Education::where('id', $id)->get();
+    // }
+    // public function save_edu_group()
+    // {
+    //     EducationGroup::create([
+    //         'name' => $this->education_group_name,
+    //     ]);
+    //     $this->reset('education_group_name');
+    //     $this->render();
+    //     $this->message = 'Education Group Created Successfully.';
+    //     $this->add_model = null;
+    // }
 
-    public function save_edu_type()
-    {
-        EducationType::create([
-            'name' => $this->education_type_name,
-            'education_group_id' => $this->education_group_name
-        ]);
-        $this->reset(['education_type_name', 'education_group_name']);
+    // public function save_edu_type()
+    // {
+    //     EducationType::create([
+    //         'name' => $this->education_type_name,
+    //         'education_group_id' => $this->education_group_name
+    //     ]);
+    //     $this->reset(['education_type_name', 'education_group_name']);
 
-        foreach ($this->educations as $index => $edu) {
-            $this->educations[$index]['education_group'] = '';
-            $this->educations[$index]['education_type'] = '';
-            $this->educations[$index]['education'] = '';
-            $this->educations[$index]['education_types'] = [];
-            $this->educations[$index]['_educations'] = [];
-        }
+    //     foreach ($this->educations as $index => $edu) {
+    //         $this->educations[$index]['education_group'] = '';
+    //         $this->educations[$index]['education_type'] = '';
+    //         $this->educations[$index]['education'] = '';
+    //         $this->educations[$index]['education_types'] = [];
+    //         $this->educations[$index]['_educations'] = [];
+    //     }
 
-        $this->message = 'Education Type Created successfully.';
-        $this->add_model = null;
-    }
+    //     $this->message = 'Education Type Created successfully.';
+    //     $this->add_model = null;
+    // }
 
-    public function save_edu()
-    {
-        Education::create([
-            'name' => $this->education_name,
-            'education_type_id' => $this->education_type_name
-        ]);
+    // public function save_edu()
+    // {
+    //     Education::create([
+    //         'name' => $this->education_name,
+    //         'education_type_id' => $this->education_type_name
+    //     ]);
 
-        foreach ($this->educations as $index => $edu) {
-            $this->educations[$index]['education_type'] = '';
-            $this->educations[$index]['education'] = '';
-            $this->educations[$index]['_educations'] = [];
-        }
+    //     foreach ($this->educations as $index => $edu) {
+    //         $this->educations[$index]['education_type'] = '';
+    //         $this->educations[$index]['education'] = '';
+    //         $this->educations[$index]['_educations'] = [];
+    //     }
 
-        $this->reset(['education_name', 'education_type_name']);
-        $this->message = 'Education Created successfully.';
-        $this->add_model = null;
-    }
+    //     $this->reset(['education_name', 'education_type_name']);
+    //     $this->message = 'Education Created successfully.';
+    //     $this->add_model = null;
+    // }
 
-    public function close_master_modal()
-    {
-        $this->add_model = null;
-    }
+    // public function close_master_modal()
+    // {
+    //     $this->add_model = null;
+    // }
 
     public $results;
     public $selectedValue;
