@@ -2718,7 +2718,7 @@ class StaffDetail extends Component
 
             $this->educations_education_type_text = $eduT->name;
             $this->educations_education_group_text = $eduG->name;
-            $this->educations_education = $oldData->id;
+            $this->educations_education = $edu->id;
             $this->educations_education_type = $oldData->particular;
             $this->educations_education_group = $eduG->id;
             $this->educations_country_id = $oldData->country_id;
