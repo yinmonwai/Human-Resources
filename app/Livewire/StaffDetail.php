@@ -2933,7 +2933,7 @@ class StaffDetail extends Component
             // -----------------start သင်တန်းအချက်အလက်များ--------------------
 
             $id = $this->trainings[$index]['id'];
-
+            $this->editId = $id;
             $oldData = Training::findOrFail($id);
             $this->trainings_training_type = $oldData->training_type_id;
             $this->trainings_from_date = Carbon::parse($oldData->from_date)->format('Y-m-d');
