@@ -41,6 +41,7 @@
                         <td class="border border-black text-center p-2">{{ $second_promotion ? en2mm(formatDMYmm($second_promotion->promotion_date)) .' မှ '. en2mm(formatDMYmm(\Carbon\Carbon::parse($first_promotion->promotion_date)->subDay())) .' ထိ ' : '' }}</td>
                         <td class="border border-black text-center p-2">{{ $third_promotion ? en2mm(formatDMYmm($third_promotion->promotion_date)) .' မှ '. en2mm(formatDMYmm(\Carbon\Carbon::parse($second_promotion->promotion_date)->subDay())) .' ထိ ' : '' }}</td>
                           <td class="border border-black text-center p-2">
+                           
                             {{ formatDMYmm($staff->government_staff_started_date) .' မှ '.formatDMYmm(\Carbon\Carbon::parse($third_promotion?->promotion_date)->subDay()) .' ထိ ' }}
                         </td>  
                         <td class="border border-black text-center p-2"></td>
@@ -51,9 +52,10 @@
                         <td class="border border-black text-center p-2">{{ $first_promotion ? dateDiffYMD($first_promotion->promotion_date, $today) : '' }}</td>
                         <td class="border border-black text-center p-2">{{ $second_promotion ? dateDiffYMD($second_promotion->promotion_date, \Carbon\Carbon::parse($first_promotion->promotion_date)->subDay()) : '' }}</td>
                         <td class="border border-black text-center p-2">{{ $third_promotion ? dateDiffYMD($third_promotion->promotion_date, \Carbon\Carbon::parse($second_promotion->promotion_date)->subDay()) : '' }}</td>
+                        
                         <td class="border border-black text-center p-2">
-                            {{ $fourth_promotion ? dateDiffYMD($government_staff_started_date,formatDMYmm($third_promotion->promotion_date)->subDay()) : '' }}
-                            {{-- {{ $fourth_promotion ? dateDiffYMD($government_staff_started_date, \Carbon\Carbon::parse($third_promotion->promotion_date)->subDay()) }}  --}}
+                            {{ $fourth_promotion ? dateDiffYMD($staff->government_staff_started_date, \Carbon\Carbon::parse($third_promotion->promotion_date)->subDay()) : '' }}
+                            
                         </td>
                         <td class="border border-black text-center p-2"></td>
                     </tr>
@@ -64,7 +66,7 @@
                         <td class="border border-black text-center p-2">{{ en2mm($second_promotion_points*2) }}</td>
                         <td class="border border-black text-center p-2">{{ en2mm($third_promotion_points*1) }}</td>
                         <td class="border border-black text-center p-2">{{ en2mm($fourth_promotion_points*0.5) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_points) }}</td>
+                        <td class="border border-black text-center p-2">{{ en2mm($first_promotion_points * 3+$second_promotion_points*2+$third_promotion_points*1+$fourth_promotion_points*0.5) }}</td>
                     </tr>
                  
                 </tbody>

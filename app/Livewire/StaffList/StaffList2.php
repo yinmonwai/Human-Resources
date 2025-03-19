@@ -11,6 +11,7 @@ use PhpOffice\PhpWord\PhpWord;
 class StaffList2 extends Component
 {
     public $staff_id;
+   
     public function mount($staff_id = 0){
         $this->staff_id = $staff_id;
     }
@@ -116,7 +117,7 @@ class StaffList2 extends Component
             $table->addCell(2000)->addText( $first_promotion ? en2mm(formatDMYmm($first_promotion->promotion_date)) .' မှ '. en2mm(formatDMYmm($today)) .' ထိ ' : '' ); // Current Rank
             $table->addCell(2000)->addText($second_promotion ? en2mm(formatDMYmm($second_promotion->promotion_date)) .' မှ '. en2mm(formatDMYmm(\Carbon\Carbon::parse($first_promotion->promotion_date)->subDay())) .' ထိ ' : ''  ); // First Promotion Rank
             $table->addCell(2000)->addText( $third_promotion ? en2mm(formatDMYmm($third_promotion->promotion_date)) .' မှ '. en2mm(formatDMYmm(\Carbon\Carbon::parse($second_promotion->promotion_date)->subDay())) .' ထိ ' : ''  ); // Second Promotion Rank
-            $table->addCell(2000)->addText(  $fourth_promotion ? en2mm(formatDMYmm($fourth_promotion->promotion_date)) .' မှ '. en2mm(formatDMYmm(\Carbon\Carbon::parse($third_promotion->promotion_date)->subDay())) .' ထိ ' : ''); // Third Promotion Rank
+            $table->addCell(2000)->addText(  $fourth_promotion ? en2mm(formatDMYmm($staff->government_staff_started_date)) .' မှ '. en2mm(formatDMYmm(\Carbon\Carbon::parse($third_promotion->promotion_date)->subDay())) .' ထိ ' : ''); // Third Promotion Rank
             $table->addCell(2000)->addText(''); 
             $table->addRow();
             $table->addCell(2000)->addText(''); // Serial number
@@ -130,12 +131,11 @@ class StaffList2 extends Component
             $table->addCell(2000)->addText(''); // Serial number
             $table->addCell(2000)->addText(''); // Serial number
             $table->addCell(4000)->addText( en2mm($first_promotion_points * 3) ); // Name, Rank, Department
-            $table->addCell(2000)->addText( en2mm($second_promotion_points*2) ); // Current Rank
-           
+            $table->addCell(2000)->addText( en2mm($second_promotion_points*2) ); 
 
             $table->addCell(4000)->addText( en2mm($third_promotion_points*1)); // Name, Rank, Department
             $table->addCell(2000)->addText( en2mm($fourth_promotion_points*0.5) ); // Current Rank
-            $table->addCell(2000)->addText( en2mm($total_points) ); // Current Rank
+            $table->addCell(2000)->addText( en2mm($first_promotion_points * 3+$second_promotion_points*2+$third_promotion_points*1+$fourth_promotion_points*0.5) ); // Current Rank
         // Save Word file
         $fileName = 'staff_list_report.docx';
         $filePath = storage_path('app/' . $fileName);
@@ -169,44 +169,8 @@ class StaffList2 extends Component
     
     //     return $points;
     // }
-    // public function render()
-    // {
-    //     $today = \Carbon\Carbon::now();
-    //     $staff = Staff::where('id', $this->staff_id)->first();
-    //     $promotions = Promotion::where('staff_id', $this->staff_id)->get();
-    //     $first_promotion = $this->promotion_stages($staff->current_rank_id);
-    //     $second_promotion = $first_promotion ? $this->promotion_stages($first_promotion->previous_rank_id) : null;
-    //     $third_promotion = $second_promotion ? $this->promotion_stages($second_promotion->previous_rank_id) : null;
-    //     $fourth_promotion = $third_promotion ? $this->promotion_stages($third_promotion->previous_rank_id) : null;
 
-       
-    //     $first_promotion_points = $this->calc_points(dateDiff($first_promotion?->promotion_date, $today));
-    //     $second_promotion_points = $second_promotion ? $this->calc_points(dateDiff($second_promotion->promotion_date, \Carbon\Carbon::parse($first_promotion->promotion_date)->subDay())) : 0;
-
-    //     $third_promotion_points = $third_promotion ? $this->calc_points(dateDiff($third_promotion->promotion_date, \Carbon\Carbon::parse($second_promotion->promotion_date)->subDay())) : 0;
-        
-    //     $fourth_promotion_points=$this->calc_points(dateDiff($staff->government_staff_started_date, \Carbon\Carbon::parse($third_promotion->promotion_date)->subDay()));
-     
-    //     $total_points = $first_promotion_points + $second_promotion_points + $third_promotion_points + $fourth_promotion_points;
-
-       
-    //     return view('livewire.staff-list.staff-list2',[
-    //         'staff' => $staff,
-    //         'promotions' => $promotions,
-    //         'today' => $today,
-    //         'first_promotion' => $first_promotion,
-    //         'second_promotion' => $second_promotion,
-    //         'third_promotion' => $third_promotion,
-    //         'fourth_promotion' => $fourth_promotion,
-    //         'first_promotion_points' => $first_promotion_points,
-    //         'second_promotion_points' => $second_promotion_points,
-    //         'third_promotion_points' => $third_promotion_points,
-    //         'fourth_promotion_points' => $fourth_promotion_points,
-    //         'total_points' => $total_points,
-    //     ]);
-    // }
-
-    public function render()
+public function render()
 {
     $today = \Carbon\Carbon::now();
     $staff = Staff::where('id', $this->staff_id)->first();
@@ -216,33 +180,38 @@ class StaffList2 extends Component
     $first_promotion = $this->promotion_stages($staff->current_rank_id);
     $second_promotion = $first_promotion ? $this->promotion_stages($first_promotion->previous_rank_id) : null;
     $third_promotion = $second_promotion ? $this->promotion_stages($second_promotion->previous_rank_id) : null;
-    // dd($third_promotion);
     $fourth_promotion = $third_promotion ? $this->promotion_stages($third_promotion->previous_rank_id) : null;
-    // dd($fourth_promotion);
+
+    // Convert promotion dates to Carbon instances
+    $first_promotion_date = $first_promotion ? \Carbon\Carbon::parse($first_promotion->promotion_date) : null;
+    $second_promotion_date = $second_promotion ? \Carbon\Carbon::parse($second_promotion->promotion_date) : null;
+    $third_promotion_date = $third_promotion ? \Carbon\Carbon::parse($third_promotion->promotion_date) : null;
+    $fourth_promotion_date = $fourth_promotion ? \Carbon\Carbon::parse($fourth_promotion->promotion_date) : null;
+    $government_staff_started_date = $staff->government_staff_started_date ? \Carbon\Carbon::parse($staff->government_staff_started_date) : null;
 
     // Ensure promotions exist before accessing their properties
     $first_promotion_points = $first_promotion 
-        ? $this->calc_points(dateDiff($first_promotion->promotion_date, $today)) 
+        ? $this->calc_points(dateDiff($first_promotion_date, $today)) 
         : 0;
 
     $second_promotion_points = ($second_promotion && $first_promotion)
         ? $this->calc_points(dateDiff(
-            $second_promotion->promotion_date,
-            \Carbon\Carbon::parse($first_promotion->promotion_date)->subDay()
+            $second_promotion_date,
+            $first_promotion_date->copy()->subDay()
         ))
         : 0;
 
     $third_promotion_points = ($third_promotion && $second_promotion)
         ? $this->calc_points(dateDiff(
-            $third_promotion->promotion_date,
-            \Carbon\Carbon::parse($second_promotion->promotion_date)->subDay()
+            $third_promotion_date,
+            $second_promotion_date->copy()->subDay()
         ))
         : 0;
 
-    $fourth_promotion_points = ($fourth_promotion && $staff->government_staff_started_date)
+    $fourth_promotion_points = ($fourth_promotion && $government_staff_started_date)
         ? $this->calc_points(dateDiff(
-            $staff->government_staff_started_date,
-            \Carbon\Carbon::parse($third_promotion->promotion_date)->subDay()
+            $government_staff_started_date,
+            $third_promotion_date->copy()->subDay()
         ))
         : 0;
 
@@ -263,6 +232,7 @@ class StaffList2 extends Component
         'total_points' => $total_points,
     ]);
 }
+
 
 
 }

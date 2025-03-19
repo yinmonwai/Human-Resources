@@ -223,11 +223,7 @@ class PdfStaffReport53 extends Component
     $pStyle_8
 );
 
-        // $table->addRow(50);
-        // $table->addCell(1300)->addText('၁၅။', null, $pStyle_5);
-        // $table->addCell(13000)->addText('အမြဲတမ်းနေရပ်လိပ်စာ', null, $pStyle_8);
-        // $table->addCell(700)->addText('-', null, $pStyle_5);
-        // $table->addCell(13000)->addText($staff->permanent_address_house_no.$staff->permanent_address_street.$staff->permanent_address_ward.$staff->permanent_address_township_or_town->name.'မြို့နယ်၊'.$staff->permanent_address_region->name.'ဒေသကြီး။',null ,$pStyle_8);
+        
 
         $table->addRow();
         $table->addCell(1300)->addText('၁၅။', null, $pStyle_5);
@@ -327,15 +323,7 @@ class PdfStaffReport53 extends Component
         $table->addCell(1300)->addText('၁၉။', null, $pStyle_5);
         $table->addCell(13000)->addText('အဘအမည်၊ လူမျိုး၊ ကိုးကွယ်သည့်ဘာသာ ဇာတိနှင့် အလုပ်အကိုင်', null, $pStyle_8);
         $table->addCell(700)->addText('-', null, $pStyle_5);
-        $table->addCell(13000)->addText(
-            ($staff->father_name ?? '') . 
-            ($staff->father_ethnic?->name ? '၊' . $staff->father_ethnic?->name:'') .
-            ($staff->father_religion?->name ? '၊'. $staff->father_religion?->name : '' ). 
-            ($staff->father_place_of_birth ? ''. $staff->father_place_of_birth : '' ). 
-            ($staff->father_occupation ? ''. $staff->father_occupation.'။':''),
-            null, 
-            $pStyle_8
-        );
+       $table->addCell(13000)->addText($staff->father_name.$staff->father_ethnic?->name.'၊'.$staff->father_religion?->name.'၊'.$staff->father_place_of_birth.$staff->father_occupation.'။',null,$pStyle_8);
 
         // $table->addRow(50);
         // $table->addCell(1300)->addText('၂၀။', null, $pStyle_5);
@@ -365,19 +353,7 @@ class PdfStaffReport53 extends Component
         $table->addCell(1300)->addText('၂၁။', null, $pStyle_5);
         $table->addCell(13000)->addText('အမိအမည်၊ လူမျိုး၊ ကိုးကွယ်သည့်ဘာသာ ဇာတိနှင့် အလုပ်အကိုင်', null, $pStyle_8);
         $table->addCell(700)->addText('-', null, $pStyle_5);
-        $table->addCell(13000)->addText(
-            ($staff->mother_name?? '') . ($staff->mother_ethnic?->name ?''. $staff->mother_ethnic?->name :'၊') .
-            ( $staff->mother_religion?->name ? ''. $staff->mother_religion?->name : '၊') . 
-            ($staff->mother_place_of_birth ? ''. $staff->mother_place_of_birth : ''  ).
-            ( $staff->mother_occupation ? ''. $staff->mother_occupation.'။':'') ,
-            null,
-            $pStyle_8
-        );
-        // $table->addRow(50);
-        // $table->addCell(1300)->addText('၂၂။', null, $pStyle_5);
-        // $table->addCell(13000)->addText('၎င်း၏ နေရပ်လိပ်စာ အပြည့်အစုံ', null, $pStyle_8);
-        // $table->addCell(700)->addText('-', null, $pStyle_5);
-        // $table->addCell(13000)->addText($staff->mother_address_house_no.$staff->mother_address_street.$staff->mother_address_ward.$staff->mother_address_township_or_town->name.'မြို့နယ်၊'.$staff->mother_address_region->name.'ဒေသကြီး။',null ,$pStyle_8);
+        $table->addCell(13000)->addText($staff->mother_name.$staff->mother_ethnic?->name.'၊'.$staff->mother_religion?->name.'၊'.$staff->mother_place_of_birth.$staff->mother_occupation.'။',null,$pStyle_8);
 
         $table->addRow(50);
         $table->addCell(1300)->addText('၂၂။', null, $pStyle_5);
