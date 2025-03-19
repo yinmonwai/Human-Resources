@@ -71,7 +71,7 @@
                     <label for="name" class="md:w-5">-</label>
                     <label for="name" class="md:w-3/5">
                         @if ($staff->children->count() > 1)
-                            {{ implode(', ', $staff->children->pluck('name')->toArray()) }}
+                            {{ implode('၊ ', $staff->children->pluck('name')->toArray()) }}
                         @else
                             {{ $staff->children->first()?->name }}
                         @endif

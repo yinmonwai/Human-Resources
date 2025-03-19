@@ -181,11 +181,29 @@ class PdfStaffReport15 extends Component
         $table->addCell(700)->addText('-', null, $pStyle_5);
         $table->addCell(13000)->addText(formatPeriodMM($joinDateDuration->y.'၊',         $joinDateDuration->m) . '၊ ' . formatDMYmm($joinDate), null, $pStyle_8);
 
-        $table->addRow();
-        $table->addCell(1300)->addText('၇။', null,$pStyle_5);
-        $table->addCell(13000)->addText(' လက်ရှိနေရပ်လိပ်စာ', null, $pStyle_8);
+        // $table->addRow();
+        // $table->addCell(1300)->addText('၇။', null,$pStyle_5);
+        // $table->addCell(13000)->addText(' လက်ရှိနေရပ်လိပ်စာ', null, $pStyle_8);
+        // $table->addCell(700)->addText('-', null, $pStyle_5);
+        // $table->addCell(13000)->addText($staff->current_address_house_no.$staff->current_address_street . $staff->current_address_ward .$staff->current_address_township_or_town->name.'မြို့နယ်'.'၊'. $staff->current_address_region->name.'ဒေသကြီး။', null, $pStyle_8);
+        $table->addRow(50);
+        $table->addCell(1300)->addText('၇။', null, $pStyle_5);
+        $table->addCell(13000)->addText('လက်ရှိနေရပ်လိပ်စာ', null, $pStyle_8);
         $table->addCell(700)->addText('-', null, $pStyle_5);
-        $table->addCell(13000)->addText($staff->current_address_house_no.$staff->current_address_street . $staff->current_address_ward .$staff->current_address_township_or_town->name.'မြို့နယ်'.'၊'. $staff->current_address_region->name.'ဒေသကြီး။', null, $pStyle_8);
+        if ($staff->current_address_region_id == 1) {
+        $region_text = $staff->current_address_region->name.'။';
+    } else {
+    $region_text = $staff->current_address_region->name . 'ဒေသကြီး။';
+    }
+    $table->addCell(13000)->addText(
+    $staff->current_address_house_no . 
+    $staff->current_address_street . 
+    $staff->current_address_ward . 
+    $staff->current_address_township_or_town->name . 'မြို့နယ်၊' . 
+    $region_text,
+    null,
+    $pStyle_8
+);
         $table->addRow();
         $table->addCell(1300)->addText('၈။', null,$pStyle_5);
         $table->addCell(13000)->addText('ပညာအရည်အချင်း', null, $pStyle_8);
