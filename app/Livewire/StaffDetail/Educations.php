@@ -12,7 +12,7 @@ class Educations extends Component
 {
     use WithFileUploads;
 
-    public static function datas($educations, $_educations, $education_types, $education_groups, $_countries, $degree_certificate)
+    public static function datas($educations, $_educations, $education_types, $education_groups, $_countries, )
     {
         return  [
             'column_names' => [
@@ -29,11 +29,12 @@ class Educations extends Component
                     'type' => 'search_select',
                     'wire_array_name' => 'educations',
                     'wire_array_key' => 'education',
-                    'select_values' => is_array($_educations) ? $_educations : collect($_educations)->toArray(),
-                    'next_col_update' => 'education_type',
-                    'next_col_model' => 'education_type',
-                    'next_col_model_related' => 'education_group',
-                    'ini_array' => 'eduTypesAndGroups',
+                    // 'select_values' => is_array($_educations) ? $_educations : collect($_educations)->toArray(),
+                    'select_values' => $_educations,
+                    // 'next_col_update' => 'education_type',
+                    // 'next_col_model' => 'education_type',
+                    // 'next_col_model_related' => 'education_group',
+                    // 'ini_array' => 'eduTypesAndGroups',
                     'disabled' => false,
                     'require' => true
 
@@ -81,7 +82,7 @@ class Educations extends Component
                     'type' => 'file',
                     'wire_array_name' => 'educations',
                     'wire_array_key' => 'degree_certificate',
-                    'require' => true
+                    'require' => false
 
                 ],
             ],
@@ -111,19 +112,20 @@ public function setCreate($id, $staffId, $education, $education_types, $educatio
 {
     $educationRecord = StaffEducation::find($id);
     $old_degree_path = $educationRecord ? $educationRecord->degree_certificate : null;
-    
+    $degree_path='';
+    if(isset($degree_certificate)){
     $degree_path = (str_starts_with($degree_certificate, 'staffs/') && $degree_certificate)
         ? $degree_certificate
         : Storage::disk('upload')->put('staffs', $degree_certificate);
 
-    // Create or update the education record
+    }
     $education = StaffEducation::updateOrCreate(
         ['id' => $id],
         [
             'education_id' => $education == '' ? null : $education,
             'staff_id' => $staffId,
             'country_id' => $country_id == '' ? null : $country_id,
-            'degree_certificate' => $degree_path,
+            'degree_certificate' => $degree_path == ''? null: $degree_path,
         ]
     );
 

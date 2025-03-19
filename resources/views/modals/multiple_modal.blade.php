@@ -20,7 +20,6 @@
                   !is_string($data['column_types'][$index]['select_values']))
                   <x-select
                       wire:model="{{$data['column_types'][$index]['wire_array_name']}}_{{$data['column_types'][$index]['wire_array_key']}}"
-                      wire:change='handleCustomColumnUpdateEducation($event.target.value,)'
                       id="{{$data['column_types'][$index]['wire_array_key']}}"
                       name="{{$data['column_types'][$index]['wire_array_key']}}"
                       class="block w-full p-2 text-sm border rounded"
@@ -40,14 +39,17 @@
                   </label>
                   <x-searchable-select placeholder="Select..."
                       :values="$data['column_types'][$index]['select_values']"
+                      wire:change='handleCustomColumnUpdateEducation($event.target.value,)'
                       property="{{$data['column_types'][$index]['wire_array_name']}}_{{$data['column_types'][$index]['wire_array_key']}}"
                       class="w-full p-3 text-base border border-gray-300 rounded-lg font-arial bg-white focus:ring-2 focus:ring-green-500 focus:border-green-500" />
-                  <x-input-error class="mt-2 text-sm text-red-500 font-arial"
-                      :messages="$errors->get($data['column_types'][$index]['wire_array_name'] . '_'. $data['column_types'][$index]['wire_array_key'])" />
+                  {{-- <x-input-error class="mt-2 text-sm text-red-500 font-arial"
+                      :messages="$errors->get($data['column_types'][$index]['wire_array_name'] . '_'. $data['column_types'][$index]['wire_array_key'])" /> --}}
               </div>
               
               @elseif ($data['column_types'][$index]['type'] == 'file')
-              <x-input-file
+              @if(isset($educations_degree_certificate) && $educations_degree_certificate)
+              <div class="relative flex items-center">
+                  <x-input-file
                   wire:model="{{$data['column_types'][$index]['wire_array_name']}}_{{$data['column_types'][$index]['wire_array_key']}}"
                   id="{{$data['column_types'][$index]['wire_array_key']}}"
                   name="{{$data['column_types'][$index]['wire_array_key']}}"
@@ -55,7 +57,37 @@
                   file="{{$this->getWireValue($data['column_types'][$index]['wire_array_name'], $index, $data['column_types'][$index]['wire_array_key'])}}"
                   class="block w-full text-sm border mb-1 rounded"
                   accept=".pdf"
+                  />
+                  <a href="{{ asset('storage/upload/'.$educations_degree_certificate) }}" target="_blank" class="text-blue-600 hover:text-blue-800 px-10">
+                    <i class="fa-solid fa-file text-3xl text-blue"></i>
+                </a>
+                {{-- <button wire:click="deleteEducationCertificate({{ $index }})" class="text-red-600 hover:text-red-800">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button> --}}
+              </div>
+          @else
+              <x-input-file
+              wire:model="{{$data['column_types'][$index]['wire_array_name']}}_{{$data['column_types'][$index]['wire_array_key']}}"
+              id="{{$data['column_types'][$index]['wire_array_key']}}"
+              name="{{$data['column_types'][$index]['wire_array_key']}}"
+              type="{{$data['column_types'][$index]['type']}}"
+              file="{{$this->getWireValue($data['column_types'][$index]['wire_array_name'], $index, $data['column_types'][$index]['wire_array_key'])}}"
+              class="block w-full text-sm border mb-1 rounded"
+              accept=".pdf"
               />
+          @endif
+          
+              {{-- <x-input-file
+                  wire:model="{{$data['column_types'][$index]['wire_array_name']}}_{{$data['column_types'][$index]['wire_array_key']}}"
+                  id="{{$data['column_types'][$index]['wire_array_key']}}"
+                  name="{{$data['column_types'][$index]['wire_array_key']}}"
+                  type="{{$data['column_types'][$index]['type']}}"
+                  file="{{$this->getWireValue($data['column_types'][$index]['wire_array_name'], $index, $data['column_types'][$index]['wire_array_key'])}}"
+                  class="block w-full text-sm border mb-1 rounded"
+                  accept=".pdf"
+              /> --}}
 
               @elseif($data['column_types'][$index]['type'] === 'show')
                 <div class="m-3 w-full">

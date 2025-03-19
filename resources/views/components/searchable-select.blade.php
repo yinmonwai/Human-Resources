@@ -148,6 +148,7 @@
     selectOption(option) {
         this.selectedId = (option === '') ? option : option.id;
         this.open = false;
+        $wire.handleCustomColumnUpdateEducation(this.selectedId);
     },
     setDropdownPosition(button) {
         const rect = button.getBoundingClientRect();
@@ -189,7 +190,7 @@ x-init="init"
     <input type="text" x-model="search" @input="handleSearch" placeholder="Search..." class=" font-arial block w-full border-0 border-b border-gray-300 bg-white pb-2 pl-3 text-left focus:ring-0">
     <ul class="max-h-60 overflow-auto font-arial">
         <li @click="selectOption('')" class="cursor-pointer select-none py-2 pl-3 pr-9 hover:bg-gray-100 hover:text-gray-800" :class="{'bg-sky-600 text-white': selectedOption == ''}">
-            <span class="font-normal block truncate text-left">Select...</span>
+            {{-- <span class="font-normal block truncate text-left">Select...</span> --}}
         </li>
         <template x-for="option in filteredOptions" :key="option.id">
             <li @click="selectOption(option)" class="cursor-pointer flex justify-start select-none py-2 pl-3 pr-9 hover:bg-gray-100 hover:text-gray-800" :class="{'bg-sky-600 text-white': selectedOption && selectedOption.id === option.id}">

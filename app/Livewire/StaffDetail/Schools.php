@@ -8,7 +8,7 @@ use Livewire\Component;
 class Schools extends Component
 {
 
-    public static function datas($education_groups,$education_types){
+    public static function datas($education_groups,$education_types,$education,$town,$school_name,$from_date,$to_date){
 
         return [
             'modal_title' => 'နေခဲ့ဖူးသောကျောင်းများ (ခုနှစ်၊ သက္ကရာဇ် ဖော်ပြရန်)',
@@ -34,7 +34,7 @@ class Schools extends Component
                     'type' => 'text',
                     'wire_array_name' => 'schools',
                     'wire_array_key' => 'education',
-                    'require' => false,
+                    'require' => true,
                 ],
                 [
                     'type' => 'text',
@@ -80,10 +80,10 @@ class Schools extends Component
             'schools_education_group' => 'required',
             'schools_education_type' => 'required',
             'schools_school_name' => 'required',
-            // 'schools_school_education' => 'required',
-            // 'schools_school_town' => 'required',
-            // 'schools_school_from_date' => 'required',
-            // 'schools_school_to_date' => 'required',
+            'schools_education' => 'required',
+            'schools_town' => 'required',
+            'schools_from_date' => 'required',
+            'schools_to_date' => 'required',
 
         ];
     }
@@ -92,12 +92,12 @@ class Schools extends Component
     {
         return [
             'schools_education_group.required' => 'education_group eield is required.',
-            'schools_education_type.required' => 'education_type date is required.',
-            'schools_school_name.required' => 'education_type date is required.',
-            // 'schools_school_education.required' => 'education_type date is required.',
-            // 'schools_school_town.required' => 'education_type date is required.',
-            // 'schools_school_from_date.required' => 'education_type date is required.',
-            // 'schools_school_to_date.required' => 'education_type date is required.',
+            'schools_education_type.required' => 'education_type Field is required.',
+            'schools_school_name.required' => 'school_name Field is required.',
+            'schools_education.required' => 'education Field is required.',
+            'schools_town.required' => 'Town Field is required.',
+            'schools_from_date.required' => 'From Date field is required.',
+            'schools_to_date.required' => 'To Date Field is required.',
         ];
     }
 

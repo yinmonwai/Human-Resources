@@ -1,5 +1,5 @@
 <div class="w-full overflow-x-auto">
-    <table class="w-full text-sm rounded-lg table-auto">
+    <table class="w-full text-sm rounded-lg table-auto max-h-40">
         <thead class="text-xs font-semibold  text-gray-900 uppercase font-arial bg-gray-50">
             <tr>
                 @foreach ($column_names as $index => $name)
@@ -25,9 +25,13 @@
                             <td class="px-4 py-4 min-w-[200px] text-gray-500 dark:text-gray-300">{{$column_val['education_group']}}</td>
                             <td class="px-4 py-4 min-w-[200px] text-gray-500 dark:text-gray-300">{{$column_val['country_id']}}</td>
                             <td class="px-4 py-4 min-w-[200px] text-gray-500 dark:text-gray-300">
+                                @if($column_val['degree_certificate'] !== null)
                                 <a href="{{ asset('storage/upload/'.$column_val['degree_certificate']) }}" target="_blank" class="text-blue-600 hover:text-blue-800">
                                     <i class="fa-solid fa-file size-[2rem] text-gray-500 dark:text-gray-300"></i>
                                 </a>
+                                @else
+                                <h1 class="text-gray-500 dark:text-gray-300 text-2xl">-</h1>
+                                @endif
                             </td>
 
                             <td class="px-4 py-2 min-w-[80px]">

@@ -91,8 +91,6 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
 
 class StaffDetail extends Component
-
-
 {
     use WithFileUploads;
     public $educations_all;
@@ -111,7 +109,7 @@ class StaffDetail extends Component
     public $nrc_township_codes = [];
     public $current_address_townships = [];
     public $permanent_address_townships = [];
-    public $staff_photo, $staff_nrc_front, $staff_nrc_back, $photo, $name, $nick_name, $other_name, $staff_no, $dob, $attendid, $gpms_staff_no, $spouse_name, $gender_id, $ethnic_id, $religion_id, $height_feet, $height_inch, $hair_color, $eye_color, $government_staff_started_date, $prominent_mark, $skin_color, $weight, $blood_type_id, $marital_status_id, $place_of_birth, $nrc_region_id, $nrc_township_code_id, $nrc_sign_id, $nrc_code, $nrc_front, $nrc_back, $phone, $mobile, $email, $current_address_street, $current_address_ward, $current_address_house_no, $current_address_region_id,  $current_address_township_or_town_id, $permanent_address_street, $permanent_address_ward, $permanent_address_house_no, $permanent_address_region_id, $permanent_address_township_or_town_id, $previous_addresses, $life_insurance_proposal, $life_insurance_policy_no, $life_insurance_premium, $military_solider_no, $military_join_date, $military_dsa_no, $military_gazetted_date, $military_leave_date, $military_leave_reason, $military_served_army, $military_brief_history_or_penalty, $military_pension, $military_gazetted_no, $veteran_no, $veteran_date, $last_serve_army, $health_condition, $tax_exception, $military_service_id;
+    public $staff_photo, $staff_nrc_front, $staff_nrc_back, $photo, $name, $nick_name, $other_name, $staff_no, $dob, $attendid, $gpms_staff_no, $spouse_name, $gender_id, $ethnic_id, $religion_id, $height_feet, $height_inch, $hair_color, $eye_color, $government_staff_started_date, $prominent_mark, $skin_color, $weight, $blood_type_id, $marital_status_id, $place_of_birth, $nrc_region_id, $nrc_township_code_id, $nrc_sign_id, $nrc_code, $nrc_front, $nrc_back, $phone, $mobile, $email, $current_address_street, $current_address_ward, $current_address_house_no, $current_address_region_id, $current_address_township_or_town_id, $permanent_address_street, $permanent_address_ward, $permanent_address_house_no, $permanent_address_region_id, $permanent_address_township_or_town_id, $previous_addresses, $life_insurance_proposal, $life_insurance_policy_no, $life_insurance_premium, $military_solider_no, $military_join_date, $military_dsa_no, $military_gazetted_date, $military_leave_date, $military_leave_reason, $military_served_army, $military_brief_history_or_penalty, $military_pension, $military_gazetted_no, $veteran_no, $veteran_date, $last_serve_army, $health_condition, $tax_exception, $military_service_id;
     public $leave_search, $leave_name, $leave_type_name, $leave_id, $staff_name, $from_date, $to_date, $qty, $order_no, $remark;
     public $cancel_action, $submit_form, $leave_types;
     public $abroads_types;
@@ -120,7 +118,7 @@ class StaffDetail extends Component
     //education_master
     public $education_group_name, $education_type_name, $education_name;
 
-    public $leave_modal_open  = false;
+    public $leave_modal_open = false;
 
     public $modal_title;
 
@@ -142,8 +140,8 @@ class StaffDetail extends Component
     public $father_townships = [];
     public $mother_townships = [];
     public $father_name, $father_ethnic_id, $father_religion_id, $father_place_of_birth, $father_occupation, $father_address_street, $father_address_house_no, $father_address_ward, $father_address_township_or_town_id, $father_address_region_id, $transfer_remark, $transfer_division_id, $is_newly_appointed = false,
-        $mother_name, $mother_ethnic_id, $mother_religion_id, $mother_place_of_birth, $mother_occupation, $mother_address_street, $mother_address_house_no, $mother_address_ward, $mother_address_township_or_town_id, $mother_address_region_id,
-        $family_in_politics = false, $family_in_politics_text;
+    $mother_name, $mother_ethnic_id, $mother_religion_id, $mother_place_of_birth, $mother_occupation, $mother_address_street, $mother_address_house_no, $mother_address_ward, $mother_address_township_or_town_id, $mother_address_region_id,
+    $family_in_politics = false, $family_in_politics_text;
 
     public $siblings = [];
     public $father_siblings = [];
@@ -168,48 +166,51 @@ class StaffDetail extends Component
 
     //master_tables
     public
-        $ethnics,
-        $religions,
-        $regions,
-        $genders,
-        $military_services,
-        $blood_types,
-        $marital_statuses,
-        $education_groups,
-        $education_types,
-        $_educations,
-        $type,
-        $year,
-        $ranks,
-        $rank,
-        $divisions,
-        $departments,
-        $dica_departments,
-        $payscales,
-        $posts,
-        $nationalities,
-        $countries,
-        $training_types,
-        $training_locations,
-        $award_types,
-        $_awards,
-        $award_id,
-        $reason,
-        $fromdate,
-        $todate,
-        $sections,
-        $penalty_types,
-        $languages,
-        $rewards,
-        $relatives,
-        $relations,
-        $spouse_father_townships,
-        $spouse_mother_townships,
-        $nrc_region_ids,
-        $ministrys,
-        $_countries,
-        $degree_certificate,
-        $nrc_signs;
+    $ethnics,
+    $religions,
+    $regions,
+    $genders,
+    $military_services,
+    $blood_types,
+    $marital_statuses,
+    $education_groups,
+    $education_types,
+    $_educations,
+    $education,
+    $town,
+    $school_name,
+    $type,
+    $year,
+    $ranks,
+    $rank,
+    $divisions,
+    $departments,
+    $dica_departments,
+    $payscales,
+    $posts,
+    $nationalities,
+    $countries,
+    $training_types,
+    $training_locations,
+    $award_types,
+    $_awards,
+    $award_id,
+    $reason,
+    $fromdate,
+    $todate,
+    $sections,
+    $penalty_types,
+    $languages,
+    $rewards,
+    $relatives,
+    $relations,
+    $spouse_father_townships,
+    $spouse_mother_townships,
+    $nrc_region_ids,
+    $ministrys,
+    $_countries,
+    $degree_certificate,
+    $nrc_signs;
 
 
 
@@ -389,7 +390,7 @@ class StaffDetail extends Component
 
     public function mount()
     {
-        $this->educations_all = Education::all()->toArray();
+        $this->educations_all = Education::all();
         $this->saveDraftCheck = false;
         $this->cancel_action = 'close_master_modal';
         $this->submit_button_text = 'သိမ်းရန်';
@@ -517,11 +518,11 @@ class StaffDetail extends Component
         switch ($this->tab) {
             case 'personal_info':
 
-                
+
                 break;
 
             case 'job_info':
-                $recommendations  = Recommendation::where('staff_id', $staff_id)->get();
+                $recommendations = Recommendation::where('staff_id', $staff_id)->get();
                 $postings = Posting::where('staff_id', $staff_id)->get();
 
                 // dd($postings);
@@ -543,8 +544,8 @@ class StaffDetail extends Component
                     $this->postings[] = [
                         'id' => $post->id,
                         'rank' => $post->rank->name,
-                        'from_date' =>  Carbon::parse($post->from_date)->format('d/m/Y'),
-                        'to_date' =>  Carbon::parse($post->to_date)->format('d/m/Y'),
+                        'from_date' => Carbon::parse($post->from_date)->format('d/m/Y'),
+                        'to_date' => Carbon::parse($post->to_date)->format('d/m/Y'),
 
                         'post' => $post->post_id,
                         'ministry' => $post->ministry->name,
@@ -864,7 +865,7 @@ class StaffDetail extends Component
         $this->current_rank_date = $staff->current_rank_date;
 
 
-        $this->current_department_id = $this->current_department_id ??  $staff->current_department_id;
+        $this->current_department_id = $this->current_department_id ?? $staff->current_department_id;
         $this->transfer_division_id = $staff->transfer_division_id;
         $this->transfer_remark = $staff->transfer_remark;
         $this->government_staff_started_date = $staff->government_staff_started_date;
@@ -996,7 +997,8 @@ class StaffDetail extends Component
 
     public function add_spouse_father_siblings()
     {
-        $this->spouse_father_siblings[] = ['id' => null, 'name' => '', 'ethnic' => null, 'religion' => null, 'place_of_birth' => '', 'occupation' => '', 'address' => '', 'relation' => null, 'gender_id' => null];;
+        $this->spouse_father_siblings[] = ['id' => null, 'name' => '', 'ethnic' => null, 'religion' => null, 'place_of_birth' => '', 'occupation' => '', 'address' => '', 'relation' => null, 'gender_id' => null];
+        ;
     }
 
     public function add_spouse_mother_siblings()
@@ -1107,17 +1109,17 @@ class StaffDetail extends Component
     public function remove_schools($index)
     {
 
-        $this->removeModel('schools',  School::class, $index, []);
+        $this->removeModel('schools', School::class, $index, []);
     }
 
     public function remove_trainings($index)
     {
-        $this->removeModel('trainings',  Training::class, $index, []);
+        $this->removeModel('trainings', Training::class, $index, []);
     }
 
     public function remove_awardings($index)
     {
-        $this->removeModel('awards',  Awarding::class, $index, []);
+        $this->removeModel('awards', Awarding::class, $index, []);
     }
 
     // public function remove_abroads($index)
@@ -1128,21 +1130,21 @@ class StaffDetail extends Component
 
     public function remove_socials($index)
     {
-        $this->removeModel('socials',  SocialActivity::class, $index, []);
+        $this->removeModel('socials', SocialActivity::class, $index, []);
     }
 
     public function remove_staff_languages($index)
     {
-        $this->removeModel('staff_languages',  StaffLanguage::class, $index, []);
+        $this->removeModel('staff_languages', StaffLanguage::class, $index, []);
     }
     public function remove_staff_rewards($index)
     {
-        $this->removeModel('staff_rewards',  Reward::class, $index, []);
+        $this->removeModel('staff_rewards', Reward::class, $index, []);
     }
 
     public function remove_punishments($index)
     {
-        $this->removeModel('punishments',  Punishment::class, $index, []);
+        $this->removeModel('punishments', Punishment::class, $index, []);
     }
 
 
@@ -1547,7 +1549,7 @@ class StaffDetail extends Component
     public function leave_modal()
     {
         $this->modal_title = 'ခွင့်';
-        $this->leave_modal_open = ! $this->leave_modal_open;
+        $this->leave_modal_open = !$this->leave_modal_open;
     }
 
     public function add_new()
@@ -1718,8 +1720,8 @@ class StaffDetail extends Component
 
 
 
-    
-      public function selectValue($value)
+
+    public function selectValue($value)
     {
         $this->selectedValue = $value;
         $this->search = ''; // Clear search input after selection
@@ -1769,7 +1771,7 @@ class StaffDetail extends Component
         $this->add_model = $type;
         $this->submit_form = "save_{$type}";
     }
-    function  edit_recommendation_modal($type, $index)
+    function edit_recommendation_modal($type, $index)
     {
         $value = $this->recommendations[$index];
 
@@ -1886,14 +1888,14 @@ class StaffDetail extends Component
             $id = $this->postings[$index]['id'];
 
             $oldData = Posting::findOrFail($id);
-            $this->postings_rank =  $oldData->rank_id;
+            $this->postings_rank = $oldData->rank_id;
             $this->postings_from_date = $oldData->from_date;
             $this->postings_to_date = $oldData->to_date;
             $this->postings_ministry = $oldData->ministry_id;
             $this->postings_department = $oldData->department_id;
             $this->postings_sub_department = $oldData->sub_department;
             $this->postings_location = $oldData->location;
-            $this->postings_remark =  $oldData->remark;
+            $this->postings_remark = $oldData->remark;
             // -----------------end လုပ်ကိုင်ခဲ့ဖူးသည့်အလုပ်အကိုင်--------------------
 
 
@@ -2667,664 +2669,677 @@ class StaffDetail extends Component
 
 
     // ---------------------------------start detail personal info-----------------------------
-            // ----------start educations------------
+    // ----------start educations------------
 
-            public $educations_education,$educations_education_type,$educations_education_group,$educations_country_id,$educations_degree_certificate,
-            $educations_education_type_text,$educations_education_group_text;
-            public $abroads_towns,$abroads_particular,$abroads_abroad_type_id,
-            $abroads_training_success_fail,$abroads_training_success_count,
-            $abroads_sponser,$abroads_meet_with,$abroads_from_date,$abroads_to_date,
-            $abroads_actual_abroad_date,$abroads_position;
-            public $abroads_country = [];
-    
-            public function handleCustomColumnUpdateEducation($index){
-                $edu= Education::findOrFail($index);
-                $eduG= $edu->education_group;
-                $eduT =  $edu->education_type;
-                // $educations_education_type_text,$educations_education_group_text;
-                $this->educations_education_type_text = $eduT->name;
-                $this->educations_education_group_text = $eduG->name;
-                $this->educations_education_type = $eduT->id;
-                $this->educations_education_group = $eduG->id;
-        
-                        // dd($edu->education_group);
-        
+    public $educations_education, $educations_education_type, $educations_education_group, $educations_country_id, $educations_degree_certificate,
+    $educations_education_type_text, $educations_education_group_text;
+    public $abroads_towns, $abroads_particular, $abroads_abroad_type_id,
+    $abroads_training_success_fail, $abroads_training_success_count,
+    $abroads_sponser, $abroads_meet_with, $abroads_from_date, $abroads_to_date,
+    $abroads_actual_abroad_date, $abroads_position;
+    public $abroads_country = [];
+
+    public function handleCustomColumnUpdateEducation($index)
+    {
+        $edu = Education::findOrFail($index);
+        $eduG = $edu->education_group;
+        $eduT = $edu->education_type;
+        // $educations_education_type_text,$educations_education_group_text;
+        $this->educations_education_type_text = $eduT->name;
+        $this->educations_education_group_text = $eduG->name;
+        $this->educations_education_type = $eduT->id;
+        $this->educations_education_group = $eduG->id;
+    }
+
+    // public function deleteEducationCertificate($index)
+    // {
+    //     if (!isset($this->educations[$index])) {
+    //         return;
+    //     }
+    //     $id = $this->educations[$index]['id'];
+    //     $education = StaffEducation::find($id);
+    //     if ($education && $education->degree_certificate) {
+    //         $education->update(['degree_certificate' => null]);
+    //     }
+    // }
+    public function add_edu_modal($type, $index = null)
+    {
+        if ($index !== null) {
+            $this->method = 'edit';
+            $this->editIndex = $index;
+            $id = $this->educations[$index]['id'];
+            $this->editId = $id;
+            $oldData = StaffEducation::findOrFail($id);
+            $edu = $oldData->education;
+            $eduG = $edu->education_group;
+            $eduT = $edu->education_type;
+            // dd($edu);
+
+            $this->educations_education_type_text = $eduT->name;
+            $this->educations_education_group_text = $eduG->name;
+            $this->educations_education = $oldData->id;
+            $this->educations_education_type = $oldData->particular;
+            $this->educations_education_group = $eduG->id;
+            $this->educations_country_id = $eduT->id;
+            // $this->educations_degree_certificate = $oldData->training_success_fail;
+            $this->educations_degree_certificate = $oldData->degree_certificate;
+
+
+
+        } else {
+            $this->educations_education = null;
+            $this->educations_education_type = null;
+            $this->educations_education_group = null;
+            $this->educations_country_id = null;
+            $this->educations_degree_certificate = null;
+
+
+            $this->method = 'create';
+        }
+        // dd($this->educations_all); 
+        $this->data = ChEducations::datas($this->educations, $this->educations_all, $this->education_types, $this->education_groups, $this->_countries);
+
+        // dd($this->educations_all);   
+        $this->add_model = $type;
+        $this->submit_form = "save_edu_modal";
+    }
+
+    public function save_edu_modal()
+    {
+        try {
+            $this->validate(
+                ChEducations::rules(),
+                ChEducations::messages()
+            );
+        } catch (ValidationException $e) {
+            $errors = $e->validator->errors()->all();
+            $this->dispatch('validation', [
+                'type' => 'Validation Error',
+                'message' => $errors[0],
+            ]);
+
+            return;
+        }
+        if ($this->editIndex === null) {
+            $this->editId = null;
+        }
+
+        $chtrainings = new ChEducations;
+
+        $education = $chtrainings->setCreate(
+            $this->editId,
+            $this->staff->id,
+            $this->educations_education,
+            $this->educations_education_type,
+            $this->educations_education_group,
+            $this->educations_country_id,
+            $this->educations_degree_certificate,
+
+        );
+
+        if ($education) {
+            $edu = $education->education;
+            $eduG = $edu->education_group;
+            $eduT = $edu->education_type;
+            $display = [
+
+                'id' => $education->id,
+                'education_group' => $eduG ? $eduG->name : null,
+                'education_type' => $eduT ? $eduT->name : null,
+                'education' => $edu ? $edu->name : null,
+                'country_id' => $education ? $education->country->name : 'Unknown',
+                'degree_certificate' => $education->degree_certificate,
+            ];
+
+            if ($this->editIndex === null) {
+                $this->educations[] = $display;
+                $this->alert_messages = 'Created Successfully!';
+            } else {
+                $this->educations[$this->editIndex] = $display;
+                $this->alert_messages = 'Updated Successfully!';
+
+
             }
-            public function add_edu_modal($type,$index=null){
-                if ($index !== null) {
-                    $this->method = 'edit';
-                    $this->editIndex = $index;
-                    $id = $this->educations[$index]['id'];
-                    
-                    $oldData = StaffEducation::findOrFail($id);
-                    $edu = $oldData->education;
-                    $eduG= $edu->education_group;
-                    $eduT =  $edu->education_type;
-                    // dd($edu);
+        }
 
-                    $this->educations_education_type_text = $eduT->name;
-                    $this->educations_education_group_text = $eduG->name;
 
-                    $this->educations_education = $oldData->id;
-                    $this->educations_education_type = $oldData->particular;
-                    $this->educations_education_group = $eduG->id;
-                    $this->educations_country_id = $eduT->id;
-                    // $this->educations_degree_certificate = $oldData->training_success_fail;
-                    $this->educations_degree_certificate = $oldData->degree_certificate;
+        $this->dispatch('alert', ['type' => 'success', 'message' => $this->alert_messages]);
 
-                    
+        $this->add_model = null;
+    }
+    // ----------end educations------------
 
-                } else {
-                    $this->educations_education = null;
-                    $this->educations_education_type = null;
-                    $this->educations_education_group = null;
-                    $this->educations_country_id = null;
-                    $this->educations_degree_certificate = null;
-                
 
-                    $this->method = 'create';
-                }
-                // dd($this->educations_all); 
-                $this->data = ChEducations::datas($this->educations, $this->educations_all, $this->education_types,$this->education_groups,$this->_countries, $this->degree_certificate);
+    // ----------start schools------------
+    public function add_schools_modal($type, $index = null)
+    {
+        if ($index !== null) {
+            $this->method = 'edit';
+            $this->editIndex = $index;
 
-                $this->add_model = $type;
-                $this->submit_form = "save_edu_modal";
+            $id = $this->schools[$index]['id'];
+            $this->editId = $id;
+            $oldData = School::findOrFail($id);
+
+            $this->schools_education_group = $oldData->education_group_id;
+            $this->schools_education_type = $oldData->education_type_id;
+            $this->schools_education = $oldData->education;
+            $this->schools_school_name = $oldData->school_name;
+            $this->schools_town = $oldData->town;
+            $this->schools_from_date = $oldData->from_date;
+            $this->schools_to_date = $oldData->to_date;
+            $this->schools_remark = $oldData->remark;
+        } else {
+            $this->schools_education_group = null;
+            $this->schools_education_type = null;
+            $this->schools_education = null;
+            $this->schools_school_name = null;
+            $this->schools_town = null;
+            $this->schools_from_date = null;
+            $this->schools_to_date = null;
+            $this->schools_remark = null;
+
+            $this->method = 'create';
+        }
+
+        $this->data = ChSchools::datas($this->education_groups, $this->education_types, $this->education, $this->town, $this->from_date, $this->to_date, $this->school_name);
+        $this->add_model = $type;
+        $this->submit_form = "save_schools_modal";
+    }
+
+    public function save_schools_modal()
+    {
+        try {
+            $this->validate(
+                ChSchools::rules(),
+                ChSchools::messages()
+            );
+        } catch (ValidationException $e) {
+            $errors = $e->validator->errors()->all();
+            $this->dispatch('validation', [
+                'type' => 'Validation Error',
+                'message' => $errors[0],
+            ]);
+            return;
+        }
+
+        $chschools = new ChSchools;
+
+        if ($this->editIndex === null) {
+            $this->editId = null;
+        }
+        $school = $chschools->schoolCreate(
+            $this->editId,
+            $this->staff->id,
+            $this->schools_education_group,
+            $this->schools_education_type,
+            $this->schools_education,
+            $this->schools_school_name,
+            $this->schools_town,
+            $this->schools_from_date,
+            $this->schools_to_date,
+            $this->schools_remark
+        );
+
+        if ($school) {
+            $display = [
+                'id' => $school->id,
+                'education_group' => $school->education_group->name,
+                'education_type' => $school->education_type->name,
+                'education' => $school->education,
+                'school_name' => $school->school_name,
+                'town' => $school->town,
+                'from_date' => $school->from_date,
+                'to_date' => $school->to_date,
+                'remark' => $school->remark,
+            ];
+
+            if ($this->editIndex === null) {
+                $this->schools[] = $display;
+                $this->alert_messages = 'Created Successfully!';
+            } else {
+                $this->schools[$this->editIndex] = $display;
+                $this->alert_messages = 'Updated successfully!';
             }
+        }
 
-            public function save_edu_modal()
-            {
-                try {
-                    $this->validate(
-                        ChEducations::rules(),
-                        ChEducations::messages()
-                    );
-                } catch (ValidationException $e) {
-                    $errors = $e->validator->errors()->all();
-                    $this->dispatch('validation', [
-                        'type' => 'Validation Error',
-                        'message' => $errors[0],
-                    ]);
-            
-                    return;
-                }
-                if($this->editIndex === null){
-                    $this->editId =null;
-                }
-            
-                $chtrainings = new ChEducations;
-        
-                     $education = $chtrainings->setCreate(
-                        $this->editId,
-                        $this->staff->id, 
-                        $this->educations_education, 
-                        $this->educations_education_type, 
-                        $this->educations_education_group, 
-                        $this->educations_country_id, 
-                        $this->educations_degree_certificate, 
-                       
-                    );
-                    
-                    if ($education) {
-                        $edu = $education->education;
-                        $eduG= $edu->education_group;
-                        $eduT =  $edu->education_type;
-                        $display = [
-        
-                        'id' => $education->id,
-                        'education_group' => $eduG ? $eduG->name : null,
-                        'education_type' => $eduT ? $eduT->name : null,
-                        'education' => $edu ? $edu->name : null,
-                        'country_id' => $education ? $education->country->name : 'Unknown',
-                        'degree_certificate' => $education->degree_certificate,
-                        ];
-        
-                        if($this->editIndex === null){
-                            $this->educations[] = $display;
-                            $this->alert_messages = 'Created Successfully!';
-                        }else{
-                            $this->educations[$this->editIndex] = $display;
-                            $this->alert_messages = 'Updated Successfully!';
-        
-        
-                        }
-                    }
-            
-                
-                    $this->dispatch('alert', ['type' => 'success', 'message' => $this->alert_messages]);
-        
-                $this->add_model = null;
+
+        $this->dispatch('alert', ['type' => 'success', 'message' => $this->alert_messages]);
+
+        $this->add_model = null;
+    }
+
+    #[On('removeSchool')]
+    public function removeSchools($index, $id)
+    {
+
+        $schools = School::findOrFail($id);
+
+        $schools->delete();
+        $this->removeModel('schools', School::class, $index, []);
+
+        $this->dispatch('alert', ['type' => 'success', 'message' => 'Deleted successfully!']);
+    }
+    // ----------emd schools------------
+
+    // ----------start trainings------------
+
+    public function add_trainings_modal($type, $index = null)
+    {
+        if ($index !== null) {
+            $this->method = 'edit';
+            $this->editIndex = $index;
+
+            // -----------------start သင်တန်းအချက်အလက်များ--------------------
+
+            $id = $this->trainings[$index]['id'];
+
+            $oldData = Training::findOrFail($id);
+            $this->trainings_training_type = $oldData->training_type_id;
+            $this->trainings_from_date = Carbon::parse($oldData->from_date)->format('Y-m-d');
+            $this->trainings_to_date = Carbon::parse($oldData->to_date)->format('Y-m-d');
+            $this->trainings_location = $oldData->location;
+            $this->trainings_country = $oldData->country_id;
+            $this->trainings_training_location = $oldData->training_location_id;
+            $this->trainings_batch = $oldData->batch;
+            $this->trainings_remark = $oldData->remark;
+
+            // -----------------end သင်တန်းအချက်အလက်များ--------------------
+        } else {
+            // -----------------သင်တန်းအချက်အလက်များ--------------------
+            $this->trainings_training_type = null;
+            $this->trainings_from_date = null;
+            $this->trainings_to_date = null;
+            $this->trainings_location = null;
+            $this->trainings_country = null;
+            $this->trainings_training_location = null;
+            $this->trainings_batch = null;
+            $this->trainings_remark = null;
+
+            $this->method = 'create';
+        }
+        // -----------------သင်တန်းအချက်အလက်များ--------------------
+        $this->data = ChTrainings::datas($this->training_types, $this->countries, $this->training_locations);
+
+        $this->add_model = $type;
+        $this->submit_form = "save_trainings_modal";
+    }
+    public function save_trainings_modal()
+    {
+        try {
+            $this->validate(
+                ChTrainings::rules(),
+                ChTrainings::messages()
+            );
+        } catch (ValidationException $e) {
+            $errors = $e->validator->errors()->all();
+            $this->dispatch('validation', [
+                'type' => 'Validation Error',
+                'message' => $errors[0],
+            ]);
+
+            return;
+        }
+        if ($this->editIndex === null) {
+            $this->editId = null;
+        }
+
+        $chtrainings = new ChTrainings;
+
+        $training = $chtrainings->setCreate(
+            $this->editId,
+            $this->staff->id,
+            $this->trainings_training_type,
+            $this->trainings_from_date,
+            $this->trainings_to_date,
+            $this->trainings_location,
+            $this->trainings_country,
+            $this->trainings_training_location,
+            $this->trainings_batch,
+            $this->trainings_remark
+        );
+        // dd($training);
+        // Training::with('training_type')
+        // ->with('training_location')->with('country')
+        // ->where('staff_id', $staff_id)->get();
+        if ($training) {
+            $display = [
+
+                'id' => $training->id,
+                'training_type' => $training->training_type->name,
+                'batch' => $training->batch,
+                'from_date' => Carbon::parse($training->from_date)->format('d/m/Y'),
+                'to_date' => Carbon::parse($training->to_date)->format('d/m/Y'),
+                'location' => $training->location,
+                'country' => $training->country->name,
+                'training_location' => $training->training_location->name,
+                'remark' => $training->remark,
+            ];
+
+            if ($this->editIndex === null) {
+                $this->trainings[] = $display;
+                $this->alert_messages = 'Created Successfully!';
+            } else {
+                $this->trainings[$this->editIndex] = $display;
+                $this->alert_messages = 'Updated Successfully!';
             }
-            // ----------end educations------------
+        }
 
-    
-            // ----------start schools------------
-            public function add_schools_modal($type, $index = null)
-            {
-                if ($index !== null) {
-                    $this->method = 'edit';
-                    $this->editIndex = $index;
-        
-                    $id = $this->schools[$index]['id'];
-                    $this->editId = $id;
-                    $oldData = School::findOrFail($id);
-        
-                    $this->schools_education_group =  $oldData->education_group_id;
-                    $this->schools_education_type =  $oldData->education_type_id;
-                    $this->schools_education = $oldData->education;
-                    $this->schools_school_name = $oldData->school_name;
-                    $this->schools_town = $oldData->town;
-                    $this->schools_from_date = $oldData->from_date;
-                    $this->schools_to_date = $oldData->to_date;
-                    $this->schools_remark =  $oldData->remark;
-                } else {
-                    $this->schools_education_group = null;
-                    $this->schools_education_type = null;
-                    $this->schools_education = null;
-                    $this->schools_school_name = null;
-                    $this->schools_town = null;
-                    $this->schools_from_date = null;
-                    $this->schools_to_date = null;
-                    $this->schools_remark = null;
-        
-                    $this->method = 'create';
-                }
-        
-                $this->data = ChSchools::datas($this->education_groups, $this->education_types);
-                $this->add_model = $type;
-                $this->submit_form = "save_schools_modal";
+        $this->dispatch('alert', ['type' => 'success', 'message' => $this->alert_messages]);
+
+        $this->add_model = null;
+    }
+    // ----------end trainings------------
+    // ----------start awards------------
+
+    public function add_awards_modal($type, $index = null)
+    {
+        if ($index !== null) {
+            $this->method = 'edit';
+            $this->editIndex = $index;
+
+            // -----------------ဘွဲ့ထူး၊ ဂုဏ်ထူးတံဆိပ်--------------------
+            $id = $this->awards[$index]['id'];
+            $this->editId = $id;
+            $oldData = Awarding::findOrFail($id);
+            $this->awards_award_type = $oldData->award_type_id;
+            $this->awards_award_id = $oldData->award_id;
+            $this->awards_order_no = $oldData->order_no;
+            $this->awards_remark = $oldData->remark;
+            // -----------------ဘွဲ့ထူး၊ ဂုဏ်ထူးတံဆိပ်--------------------
+
+        } else {
+            // -----------------ဘွဲ့ထူး၊ ဂုဏ်ထူးတံဆိပ်--------------------
+            $this->awards_award_type = null;
+            $this->awards_award_id = null;
+            $this->awards_order_no = null;
+            $this->awards_remark = null;
+
+            $this->method = 'create';
+        }
+
+
+        // -----------------ဘွဲ့ထူး၊ ဂုဏ်ထူးတံဆိပ်--------------------
+        $this->data = ChAwards::datas($this->award_types, $this->award_id);
+
+        $this->add_model = $type;
+        $this->submit_form = "save_awards_modal";
+    }
+
+    public function save_awards_modal()
+    {
+        try {
+            $this->validate(
+                ChAwards::rules(),
+                ChAwards::messages()
+            );
+        } catch (ValidationException $e) {
+            $errors = $e->validator->errors()->all();
+            $this->dispatch('validation', [
+                'type' => 'Validation Error',
+                'message' => $errors[0],
+            ]);
+            return;
+        }
+
+        $chawards = new ChAwards;
+
+        if ($this->editIndex === null) {
+            $this->editId = null;
+        }
+        $award = $chawards->awardCreate(
+            $this->editId,
+            $this->staff->id,
+            $this->awards_award_type,
+            $this->awards_award_id,
+            $this->awards_order_no,
+            $this->awards_remark
+        );
+
+        if ($award) {
+            $display = [
+                'id' => $award->id,
+                'award_type' => $award->award_type->name,
+                'award' => $award->award->name,
+                'order_no' => $award->order_no,
+                'remark' => $award->remark,
+            ];
+
+            if ($this->editIndex === null) {
+                $this->awards[] = $display;
+                $this->alert_messages = 'Created Successfully!';
+            } else {
+                $this->awards[$this->editIndex] = $display;
+                $this->alert_messages = 'Updated successfully!';
             }
-
-            public function save_schools_modal()
-            {
-                try {
-                    $this->validate(
-                        ChSchools::rules(),
-                        ChSchools::messages()
-                    );
-                } catch (ValidationException $e) {
-                    $errors = $e->validator->errors()->all();
-                    $this->dispatch('validation', [
-                        'type' => 'Validation Error',
-                        'message' => $errors[0],
-                    ]);
-                    return;
-                }
-
-                $chschools = new ChSchools;
-
-                if ($this->editIndex === null) {
-                    $this->editId = null;
-                }
-                $school = $chschools->schoolCreate(
-                    $this->editId,
-                    $this->staff->id,
-                    $this->schools_education_group,
-                    $this->schools_education_type,
-                    $this->schools_education,
-                    $this->schools_school_name,
-                    $this->schools_town,
-                    $this->schools_from_date,
-                    $this->schools_to_date,
-                    $this->schools_remark
-                );
-
-                if ($school) {
-                    $display = [
-                        'id' => $school->id,
-                        'education_group' => $school->education_group->name,
-                        'education_type' => $school->education_type->name,
-                        'education' => $school->education,
-                        'school_name' => $school->school_name,
-                        'town' => $school->town,
-                        'from_date' => $school->from_date,
-                        'to_date' => $school->to_date,
-                        'remark' => $school->remark,
-                    ];
-
-                    if ($this->editIndex === null) {
-                        $this->schools[] = $display;
-                        $this->alert_messages = 'Created Successfully!';
-                    } else {
-                        $this->schools[$this->editIndex] = $display;
-                        $this->alert_messages = 'Updated successfully!';
-                    }
-                }
+        }
 
 
-                $this->dispatch('alert', ['type' => 'success', 'message' => $this->alert_messages]);
+        $this->dispatch('alert', ['type' => 'success', 'message' => $this->alert_messages]);
 
-                $this->add_model = null;
+        $this->add_model = null;
+    }
+    // ----------end awards------------
+    // ----------start abroads------------
+    public function add_abroads_modal($type, $index = null)
+    {
+        if ($index !== null) {
+            $this->method = 'edit';
+            $this->editIndex = $index;
+            $id = $this->abroads[$index]['id'];
+
+            $oldData = Abroad::findOrFail($id);
+            $this->abroads_country = $oldData->countries()->pluck('country_id')->toArray();
+            $this->abroads_towns = $oldData->particular;
+            $this->abroads_particular = $oldData->training_success_fail;
+            $this->abroads_abroad_type_id = $oldData->abroad_type_id;
+            $this->abroads_training_success_fail = $oldData->training_success_fail;
+            $this->abroads_training_success_count = $oldData->training_success_count;
+            $this->abroads_sponser = $oldData->sponser;
+            $this->abroads_meet_with = $oldData->meet_with;
+            $this->abroads_from_date = $oldData->from_date;
+            $this->abroads_to_date = $oldData->to_date;
+            $this->abroads_actual_abroad_date = $oldData->actual_abroad_date;
+            $this->abroads_position = $oldData->position;
+
+        } else {
+            $this->abroads_country = [];
+            $this->abroads_towns = null;
+            $this->abroads_particular = null;
+            $this->abroads_abroad_type_id = null;
+            $this->abroads_training_success_fail = null;
+            $this->abroads_training_success_count = null;
+            $this->abroads_sponser = null;
+            $this->abroads_meet_with = null;
+            $this->abroads_from_date = null;
+            $this->abroads_to_date = null;
+            $this->abroads_actual_abroad_date = null;
+            $this->abroads_position = null;
+
+            $this->method = 'create';
+        }
+        // dd($this->abroads_types);
+        $this->data = ChAbroads::datas($this->abroads, $this->countries, $this->abroads_types);
+
+        $this->add_model = $type;
+        $this->submit_form = "save_abroads_modal";
+    }
+    public function save_abroads_modal()
+    {
+        try {
+            $this->validate(
+                ChAbroads::rules(),
+                ChAbroads::messages()
+            );
+        } catch (ValidationException $e) {
+            $errors = $e->validator->errors()->all();
+            $this->dispatch('validation', [
+                'type' => 'Validation Error',
+                'message' => $errors[0],
+            ]);
+            return;
+        }
+
+        $abroads = new ChAbroads;
+
+        if ($this->editIndex === null) {
+            $this->editId = null;
+        }
+        $abroad = $abroads->setCreate(
+            $this->editId,
+            $this->staff->id,
+            $this->abroads_country,
+            $this->abroads_towns,
+            $this->abroads_particular,
+            $this->abroads_abroad_type_id,
+            $this->abroads_training_success_fail,
+            $this->abroads_training_success_count,
+            $this->abroads_sponser,
+            $this->abroads_meet_with,
+            $this->abroads_from_date,
+            $this->abroads_to_date,
+            $this->abroads_actual_abroad_date,
+            $this->abroads_position,
+        );
+
+        if ($abroad) {
+            $display = [
+                'id' => $abroad->id,
+                'country' => $abroad->countries,
+                'particular' => $abroad->particular,
+                'training_success_fail' => $abroad->training_success_fail == 1 ? 'အောင်' : 'မအောင်',
+                'training_success_count' => $abroad->training_success_count,
+                'sponser' => $abroad->sponser,
+                'meet_with' => $abroad->meet_with,
+                'from_date' => $abroad->from_date,
+                'to_date' => $abroad->to_date,
+                'actual_abroad_date' => $abroad->actual_abroad_date,
+                'position' => $abroad->position,
+                'towns' => $abroad->towns,
+                'abroad_type_id' => $abroad->abroad_type_id == 1 ? 'ဟုတ်' : 'မဟုတ်'
+            ];
+
+            if ($this->editIndex === null) {
+                $this->abroads[] = $display;
+                $this->alert_messages = 'Cerated Successfully!';
+            } else {
+                $this->abroads[$this->editIndex] = $display;
+                $this->alert_messages = 'Updated successfully!';
             }
+        }
 
-            #[On('removeSchool')]
-            public function removeSchools($index, $id)
-            {
 
-                $schools = School::findOrFail($id);
+        $this->dispatch('alert', ['type' => 'success', 'message' => $this->alert_messages]);
 
-                $schools->delete();
-                $this->removeModel('schools', School::class, $index, []);
+        $this->add_model = null;
+    }
 
-                $this->dispatch('alert', ['type' => 'success', 'message' => 'Deleted successfully!']);
+    // ----------end abroads------------
+
+    // ----------start punishments------------
+    public function add_punishments_modal($type, $index = null)
+    {
+        if ($index !== null) {
+            $this->method = 'edit';
+            $this->editIndex = $index;
+
+            // ----------------- Punishments -----------------
+            $id = $this->punishments[$index]['id'];
+            $this->editId = $id;
+            $oldData = Punishment::findOrFail($id);
+            $this->punishments_penalty_type = $oldData->penalty_type_id;
+            $this->punishments_reason = $oldData->reason;
+            $this->punishments_from_date = $oldData->from_date;
+            $this->punishments_to_date = $oldData->to_date;
+            // ----------------- Punishments -----------------
+
+        } else {
+            // ----------------- Punishments -----------------
+            $this->punishments_penalty_type = null;
+            $this->punishments_reason = null;
+            $this->punishments_from_date = null;
+            $this->punishments_to_date = null;
+
+            $this->method = 'create';
+        }
+
+        // ----------------- Punishments -----------------
+        $this->data = ChPunishments::datas($this->penalty_types, $this->reason, $this->from_date, $this->to_date);
+
+        $this->add_model = $type;
+        $this->submit_form = "save_punishments_modal";
+    }
+
+
+    public function save_punishments_modal()
+    {
+        try {
+            $this->validate(
+                ChPunishments::rules(),
+                ChPunishments::messages()
+            );
+        } catch (ValidationException $e) {
+            $errors = $e->validator->errors()->all();
+            $this->dispatch('validation', [
+                'type' => 'Validation Error',
+                'message' => $errors[0],
+            ]);
+            return;
+        }
+
+        $chpunishments = new ChPunishments;
+
+        if ($this->editIndex === null) {
+            $this->editId = null;
+        }
+        $punishment = $chpunishments->punishmentCreate(
+            $this->editId,
+            $this->staff->id,
+            $this->punishments_penalty_type,
+            $this->punishments_reason,
+            $this->punishments_from_date,
+            $this->punishments_to_date
+        );
+
+        if ($punishment) {
+            $display = [
+                'id' => $punishment->id,
+                'penalty_type' => $punishment->penalty_type->name,
+                'reason' => $punishment->reason,
+                'from_date' => Carbon::parse($punishment->from_date)->format('d/m/Y'),
+                'to_date' => Carbon::parse($punishment->to_date)->format('d/m/Y'),
+            ];
+
+            if ($this->editIndex === null) {
+                $this->punishments[] = $display;
+                $this->alert_messages = 'Created Successfully!';
+            } else {
+                $this->punishments[$this->editIndex] = $display;
+                $this->alert_messages = 'Updated successfully!';
             }
-            // ----------emd schools------------
+        }
 
-            // ----------start trainings------------
 
-            public function add_trainings_modal($type, $index = null)
-            {
-                if ($index !== null) {
-                    $this->method = 'edit';
-                    $this->editIndex = $index;
+        $this->dispatch('alert', ['type' => 'success', 'message' => $this->alert_messages]);
 
-                    // -----------------start သင်တန်းအချက်အလက်များ--------------------
-
-                    $id = $this->trainings[$index]['id'];
-
-                    $oldData = Training::findOrFail($id);
-                    $this->trainings_training_type = $oldData->training_type_id;
-                    $this->trainings_from_date = Carbon::parse($oldData->from_date)->format('Y-m-d');
-                    $this->trainings_to_date = Carbon::parse($oldData->to_date)->format('Y-m-d');
-                    $this->trainings_location = $oldData->location;
-                    $this->trainings_country = $oldData->country_id;
-                    $this->trainings_training_location = $oldData->training_location_id;
-                    $this->trainings_batch = $oldData->batch;
-                    $this->trainings_remark = $oldData->remark;
-
-                    // -----------------end သင်တန်းအချက်အလက်များ--------------------
-                } else {
-                    // -----------------သင်တန်းအချက်အလက်များ--------------------
-                    $this->trainings_training_type = null;
-                    $this->trainings_from_date = null;
-                    $this->trainings_to_date = null;
-                    $this->trainings_location = null;
-                    $this->trainings_country = null;
-                    $this->trainings_training_location = null;
-                    $this->trainings_batch = null;
-                    $this->trainings_remark = null;
-
-                    $this->method = 'create';
-                }
-                // -----------------သင်တန်းအချက်အလက်များ--------------------
-                $this->data = ChTrainings::datas($this->training_types, $this->countries, $this->training_locations);
-
-                $this->add_model = $type;
-                $this->submit_form = "save_trainings_modal";
-            }
-            public function save_trainings_modal()
-            {
-                try {
-                    $this->validate(
-                        ChTrainings::rules(),
-                        ChTrainings::messages()
-                    );
-                } catch (ValidationException $e) {
-                    $errors = $e->validator->errors()->all();
-                    $this->dispatch('validation', [
-                        'type' => 'Validation Error',
-                        'message' => $errors[0],
-                    ]);
-
-                    return;
-                }
-                if ($this->editIndex === null) {
-                    $this->editId = null;
-                }
-
-                $chtrainings = new ChTrainings;
-
-                $training = $chtrainings->setCreate(
-                    $this->editId,
-                    $this->staff->id,
-                    $this->trainings_training_type,
-                    $this->trainings_from_date,
-                    $this->trainings_to_date,
-                    $this->trainings_location,
-                    $this->trainings_country,
-                    $this->trainings_training_location,
-                    $this->trainings_batch,
-                    $this->trainings_remark
-                );
-                // dd($training);
-                // Training::with('training_type')
-                // ->with('training_location')->with('country')
-                // ->where('staff_id', $staff_id)->get();
-                if ($training) {
-                    $display = [
-
-                        'id' => $training->id,
-                        'training_type' => $training->training_type->name,
-                        'batch' => $training->batch,
-                        'from_date' => Carbon::parse($training->from_date)->format('d/m/Y'),
-                        'to_date' => Carbon::parse($training->to_date)->format('d/m/Y'),
-                        'location' => $training->location,
-                        'country' => $training->country->name,
-                        'training_location' => $training->training_location->name,
-                        'remark' => $training->remark,
-                    ];
-
-                    if ($this->editIndex === null) {
-                        $this->trainings[] = $display;
-                        $this->alert_messages = 'Created Successfully!';
-                    } else {
-                        $this->trainings[$this->editIndex] = $display;
-                        $this->alert_messages = 'Updated Successfully!';
-                    }
-                }
-
-                $this->dispatch('alert', ['type' => 'success', 'message' => $this->alert_messages]);
-
-                $this->add_model = null;
-            }
-            // ----------end trainings------------
-            // ----------start awards------------
-
-            public function add_awards_modal($type, $index = null)
-            {
-                if ($index !== null) {
-                    $this->method = 'edit';
-                    $this->editIndex = $index;
-        
-                    // -----------------ဘွဲ့ထူး၊ ဂုဏ်ထူးတံဆိပ်--------------------
-                    $id = $this->awards[$index]['id'];
-                    $this->editId = $id;
-                    $oldData = Awarding::findOrFail($id);
-                    $this->awards_award_type = $oldData->award_type_id;
-                    $this->awards_award_id = $oldData->award_id;
-                    $this->awards_order_no = $oldData->order_no;
-                    $this->awards_remark = $oldData->remark;
-                    // -----------------ဘွဲ့ထူး၊ ဂုဏ်ထူးတံဆိပ်--------------------
-        
-                } else {
-                    // -----------------ဘွဲ့ထူး၊ ဂုဏ်ထူးတံဆိပ်--------------------
-                    $this->awards_award_type = null;
-                    $this->awards_award_id = null;
-                    $this->awards_order_no = null;
-                    $this->awards_remark = null;
-        
-                    $this->method = 'create';
-                }
-        
-        
-                // -----------------ဘွဲ့ထူး၊ ဂုဏ်ထူးတံဆိပ်--------------------
-                $this->data = ChAwards::datas($this->award_types, $this->award_id);
-        
-                $this->add_model = $type;
-                $this->submit_form = "save_awards_modal";
-            }
-        
-            public function save_awards_modal()
-            {
-                try {
-                    $this->validate(
-                        ChAwards::rules(),
-                        ChAwards::messages()
-                    );
-                } catch (ValidationException $e) {
-                    $errors = $e->validator->errors()->all();
-                    $this->dispatch('validation', [
-                        'type' => 'Validation Error',
-                        'message' => $errors[0],
-                    ]);
-                    return;
-                }
-        
-                $chawards = new ChAwards;
-        
-                if ($this->editIndex === null) {
-                    $this->editId = null;
-                }
-                $award = $chawards->awardCreate(
-                    $this->editId,
-                    $this->staff->id,
-                    $this->awards_award_type,
-                    $this->awards_award_id,
-                    $this->awards_order_no,
-                    $this->awards_remark
-                );
-        
-                if ($award) {
-                    $display = [
-                        'id' => $award->id,
-                        'award_type' => $award->award_type->name,
-                        'award' => $award->award->name,
-                        'order_no' => $award->order_no,
-                        'remark' => $award->remark,
-                    ];
-        
-                    if ($this->editIndex === null) {
-                        $this->awards[] = $display;
-                        $this->alert_messages = 'Created Successfully!';
-                    } else {
-                        $this->awards[$this->editIndex] = $display;
-                        $this->alert_messages = 'Updated successfully!';
-                    }
-                }
-        
-        
-                $this->dispatch('alert', ['type' => 'success', 'message' => $this->alert_messages]);
-        
-                $this->add_model = null;
-            }
-            // ----------end awards------------
-            // ----------start abroads------------
-            public function add_abroads_modal($type,$index=null){
-                if ($index !== null) {
-                    $this->method = 'edit';
-                    $this->editIndex = $index;
-                    $id = $this->abroads[$index]['id'];
-        
-                    $oldData = Abroad::findOrFail($id);
-                    $this->abroads_country = $oldData->countries()->pluck('country_id')->toArray();
-                    $this->abroads_towns = $oldData->particular;
-                    $this->abroads_particular = $oldData->training_success_fail;
-                    $this->abroads_abroad_type_id = $oldData->abroad_type_id;
-                    $this->abroads_training_success_fail = $oldData->training_success_fail;
-                    $this->abroads_training_success_count = $oldData->training_success_count;
-                    $this->abroads_sponser = $oldData->sponser;
-                    $this->abroads_meet_with =  $oldData->meet_with;
-                    $this->abroads_from_date = $oldData->from_date;
-                    $this->abroads_to_date = $oldData->to_date;
-                    $this->abroads_actual_abroad_date = $oldData->actual_abroad_date;
-                    $this->abroads_position =  $oldData->position;
-        
-                } else {
-                    $this->abroads_country = [];
-                    $this->abroads_towns = null;
-                    $this->abroads_particular = null;
-                    $this->abroads_abroad_type_id = null;
-                    $this->abroads_training_success_fail = null;
-                    $this->abroads_training_success_count = null;
-                    $this->abroads_sponser = null;
-                    $this->abroads_meet_with = null;
-                    $this->abroads_from_date = null;
-                    $this->abroads_to_date = null;
-                    $this->abroads_actual_abroad_date = null;
-                    $this->abroads_position = null;
-        
-                    $this->method = 'create';
-                }
-                // dd($this->abroads_types);
-                $this->data = ChAbroads::datas($this->abroads, $this->countries, $this->abroads_types);
-        
-                $this->add_model = $type;
-                $this->submit_form = "save_abroads_modal";
-            }
-            public function save_abroads_modal(){
-                try {
-                    $this->validate(
-                        ChAbroads::rules(),
-                        ChAbroads::messages()
-                    );
-                } catch (ValidationException $e) {
-                    $errors = $e->validator->errors()->all();
-                    $this->dispatch('validation', [
-                        'type' => 'Validation Error',
-                        'message' => $errors[0],
-                    ]);
-                    return;
-                }
-            
-                $abroads = new ChAbroads;
-                
-                if($this->editIndex === null){
-                    $this->editId = null;
-                }
-                 $abroad =$abroads->setCreate(
-                                $this->editId,
-                                $this->staff->id,
-                                $this->abroads_country,
-                                $this->abroads_towns,
-                                $this->abroads_particular,
-                                $this->abroads_abroad_type_id,
-                                $this->abroads_training_success_fail,
-                                $this->abroads_training_success_count,
-                                $this->abroads_sponser,
-                                $this->abroads_meet_with,
-                                $this->abroads_from_date,
-                                $this->abroads_to_date,
-                                $this->abroads_actual_abroad_date,
-                                $this->abroads_position,
-                            );
-        
-                    if($abroad){
-                            $display = [
-                                'id' => $abroad->id,
-                                'country' => $abroad->countries,
-                                'particular' => $abroad->particular,
-                                'training_success_fail' => $abroad->training_success_fail == 1 ? 'အောင်' : 'မအောင်',
-                                'training_success_count' => $abroad->training_success_count,
-                                'sponser' => $abroad->sponser,
-                                'meet_with' => $abroad->meet_with,
-                                'from_date' => $abroad->from_date,
-                                'to_date' => $abroad->to_date,
-                                'actual_abroad_date' => $abroad->actual_abroad_date,
-                                'position' => $abroad->position,
-                                'towns' => $abroad->towns,
-                                'abroad_type_id' => $abroad->abroad_type_id == 1 ? 'ဟုတ်' : 'မဟုတ်'
-                        ];
-        
-                        if($this->editIndex === null){
-                            $this->abroads[] = $display;
-                            $this->alert_messages = 'Cerated Successfully!';
-                        }else{
-                            $this->abroads[$this->editIndex] = $display;
-                            $this->alert_messages = 'Updated successfully!';
-                        }
-                    }
-            
-               
-                $this->dispatch('alert', ['type' => 'success', 'message' => $this->alert_messages]);
-        
-                $this->add_model = null;
-            }
-
-            // ----------end abroads------------
-
-            // ----------start punishments------------
-            public function add_punishments_modal($type, $index = null)
-            {
-                if ($index !== null) {
-                    $this->method = 'edit';
-                    $this->editIndex = $index;
-        
-                    // ----------------- Punishments -----------------
-                    $id = $this->punishments[$index]['id'];
-                    $this->editId = $id;
-                    $oldData = Punishment::findOrFail($id);
-                    $this->punishments_penalty_type = $oldData->penalty_type_id;
-                    $this->punishments_reason = $oldData->reason;
-                    $this->punishments_from_date = $oldData->from_date;
-                    $this->punishments_to_date = $oldData->to_date;
-                    // ----------------- Punishments -----------------
-        
-                } else {
-                    // ----------------- Punishments -----------------
-                    $this->punishments_penalty_type = null;
-                    $this->punishments_reason = null;
-                    $this->punishments_from_date = null;
-                    $this->punishments_to_date = null;
-        
-                    $this->method = 'create';
-                }
-        
-                // ----------------- Punishments -----------------
-                $this->data = ChPunishments::datas($this->penalty_types,$this->reason,$this->from_date,$this->to_date);
-        
-                $this->add_model = $type;
-                $this->submit_form = "save_punishments_modal";
-            }
-        
-        
-            public function save_punishments_modal()
-            {
-                try {
-                    $this->validate(
-                        ChPunishments::rules(),
-                        ChPunishments::messages()
-                    );
-                } catch (ValidationException $e) {
-                    $errors = $e->validator->errors()->all();
-                    $this->dispatch('validation', [
-                        'type' => 'Validation Error',
-                        'message' => $errors[0],
-                    ]);
-                    return;
-                }
-        
-                $chpunishments = new ChPunishments;
-        
-                if ($this->editIndex === null) {
-                    $this->editId = null;
-                }
-                $punishment = $chpunishments->punishmentCreate(
-                    $this->editId,
-                    $this->staff->id,
-                    $this->punishments_penalty_type,
-                    $this->punishments_reason,
-                    $this->punishments_from_date,
-                    $this->punishments_to_date
-                );
-        
-                if ($punishment) {
-                    $display = [
-                        'id' => $punishment->id,
-                        'penalty_type' => $punishment->penalty_type->name,
-                        'reason' => $punishment->reason,
-                        'from_date' => Carbon::parse($punishment->from_date)->format('d/m/Y'),
-                        'to_date' => Carbon::parse($punishment->to_date)->format('d/m/Y'),
-                    ];
-        
-                    if ($this->editIndex === null) {
-                        $this->punishments[] = $display;
-                        $this->alert_messages = 'Created Successfully!';
-                    } else {
-                        $this->punishments[$this->editIndex] = $display;
-                        $this->alert_messages = 'Updated successfully!';
-                    }
-                }
-        
-        
-                $this->dispatch('alert', ['type' => 'success', 'message' => $this->alert_messages]);
-        
-                $this->add_model = null;
-            }
-            // ----------end punishments------------
+        $this->add_model = null;
+    }
+    // ----------end punishments------------
 
 
 
     // ---------------------------------end detail personal info-----------------------------
 
 
-   
-    
 
 
-    
+
+
+
     //-----------------end မတန်း --------------------
 
-   
-    
+
+
     public function add_socials_modal($type, $index = null)
     {
         if ($index !== null) {
@@ -3541,7 +3556,7 @@ class StaffDetail extends Component
         }
 
         // ----------------- Rewards -----------------
-        $this->data = ChStaffRewards::datas($this->name,$this->type,$this->year);
+        $this->data = ChStaffRewards::datas($this->name, $this->type, $this->year);
 
         $this->add_model = $type;
         $this->submit_form = "save_staff_rewards_modal";
@@ -3633,8 +3648,8 @@ class StaffDetail extends Component
                 $this->postings[] = [
                     'id' => $post->id,
                     'rank' => $post->rank->name,
-                    'from_date' =>  Carbon::parse($post->from_date)->format('d/m/Y'),
-                    'to_date' =>  Carbon::parse($post->to_date)->format('d/m/Y'),
+                    'from_date' => Carbon::parse($post->from_date)->format('d/m/Y'),
+                    'to_date' => Carbon::parse($post->to_date)->format('d/m/Y'),
 
                     'post' => $post->post_id,
                     'ministry' => $post->ministry->name,
@@ -3658,8 +3673,8 @@ class StaffDetail extends Component
                 $this->postings[$this->editId] = [
                     'id' => $post->id,
                     'rank' => $post->rank->name,
-                    'from_date' =>  Carbon::parse($post->from_date)->format('d/m/Y'),
-                    'to_date' =>  Carbon::parse($post->to_date)->format('d/m/Y'),
+                    'from_date' => Carbon::parse($post->from_date)->format('d/m/Y'),
+                    'to_date' => Carbon::parse($post->to_date)->format('d/m/Y'),
                     'post' => $post->post_id,
                     'ministry' => $post->ministry->name,
                     'department' => $post->department->name,
@@ -3735,7 +3750,7 @@ class StaffDetail extends Component
             $postings->delete();
             $this->removeModel('postings', Posting::class, $index, []);
             $this->alert_messages = 'Postings delete successfully!';
-        }elseif($del_method == 'removeEdu'){
+        } elseif ($del_method == 'removeEdu') {
             $educations = StaffEducation::findOrFail($id);
             if ($educations->degree_certificate) {
                 Storage::disk('upload')->delete($educations->degree_certificate);
@@ -3743,9 +3758,8 @@ class StaffDetail extends Component
             $educations->delete();
             $this->removeModel('educations', StaffLanguage::class, $index, []);
             $this->alert_messages = 'Educations deleted successfully!';
-            
-        } 
-        elseif ($del_method == 'removeSchool') {
+
+        } elseif ($del_method == 'removeSchool') {
 
             $schools = School::findOrFail($id);
             $schools->delete();
@@ -3765,7 +3779,7 @@ class StaffDetail extends Component
         } elseif ($del_method == 'remove_abroads') {
             $abroad = Abroad::findOrFail($id);
             $abroad->delete();
-            $this->removeModel('abroads',  Abroad::class, $index, []);
+            $this->removeModel('abroads', Abroad::class, $index, []);
             $this->alert_messages = 'Abroad delete successfully!';
         } elseif ($del_method == 'removePunishments') {
             $punishments = Punishment::findOrFail($id);
@@ -3794,42 +3808,42 @@ class StaffDetail extends Component
         } elseif ($del_method == 'remove_siblings') {
             $sibling = Sibling::findOrFail($id);
             $sibling->delete();
-            $this->removeModel('siblings',  Sibling::class, $index, []);
+            $this->removeModel('siblings', Sibling::class, $index, []);
             $this->alert_messages = 'Sibling delete successfully!';
         } elseif ($del_method == 'remove_father_siblings') {
             $fatherSibling = FatherSibling::findOrFail($id);
             $fatherSibling->delete();
-            $this->removeModel('father_siblings',  FatherSibling::class, $index, []);
+            $this->removeModel('father_siblings', FatherSibling::class, $index, []);
             $this->alert_messages = 'Father Sibling delete successfully!';
         } elseif ($del_method == 'remove_mother_siblings') {
             $motherSibling = MotherSibling::findOrFail($id);
             $motherSibling->delete();
-            $this->removeModel('mother_siblings',  MotherSibling::class, $index, []);
+            $this->removeModel('mother_siblings', MotherSibling::class, $index, []);
             $this->alert_messages = 'Mother Sibling delete successfully!';
         } elseif ($del_method == 'remove_spouses') {
             $spouse = Spouse::findOrFail($id);
             $spouse->delete();
-            $this->removeModel('spouses',  Spouse::class, $index, []);
+            $this->removeModel('spouses', Spouse::class, $index, []);
             $this->alert_messages = 'Spouse delete successfully!';
         } elseif ($del_method == 'remove_children') {
             $children = Children::findOrFail($id);
             $children->delete();
-            $this->removeModel('children',  Children::class, $index, []);
+            $this->removeModel('children', Children::class, $index, []);
             $this->alert_messages = 'Children delete successfully!';
         } elseif ($del_method == 'remove_spouse_siblings') {
             $spouseSibling = SpouseSibling::findOrFail($id);
             $spouseSibling->delete();
-            $this->removeModel('spouse_siblings',  SpouseSibling::class, $index, []);
+            $this->removeModel('spouse_siblings', SpouseSibling::class, $index, []);
             $this->alert_messages = 'Spouse Sibling delete successfully!';
         } elseif ($del_method == 'remove_spouse_father_siblings') {
             $spouseFatherSibling = SpouseFatherSibling::findOrFail($id);
             $spouseFatherSibling->delete();
-            $this->removeModel('spouse_father_siblings',  SpouseFatherSibling::class, $index, []);
+            $this->removeModel('spouse_father_siblings', SpouseFatherSibling::class, $index, []);
             $this->alert_messages = 'Spouse Father Sibling delete successfully!';
         } elseif ($del_method == 'remove_spouse_mother_siblings') {
             $spouseMotherSibling = SpouseMotherSibling::findOrFail($id);
             $spouseMotherSibling->delete();
-            $this->removeModel('spouse_mother_siblings',  SpouseMotherSibling::class, $index, []);
+            $this->removeModel('spouse_mother_siblings', SpouseMotherSibling::class, $index, []);
             $this->alert_messages = 'Spouse Mother Sibling delete successfully!';
         }
 
