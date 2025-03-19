@@ -13,6 +13,7 @@ class Labour extends Component
     public $open_staff_report = false;
     public $message = null;
     public $status;
+    public $selectedComment;
 
     public $staff_search,
         $staff_name,
