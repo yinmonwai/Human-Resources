@@ -68,16 +68,31 @@ class PdfStaffReport53 extends Component
         'marginLeft' => 0, // Small spacing from the left
         
     ];
-    $imagePath = $staff->staff_photo ? storage_path('app/upload/' . $staff->staff_photo) : null;
-        if ($imagePath && file_exists($imagePath)) {
-            $textBox = $section->addTextBox($textBoxStyle);
-            $textBox->addImage($imagePath, ['width' => 62, 'height' => 69, 'align' => 'right']);
-        } else {
-        $defaultImagePath = public_path('img/user.png');
-        $textBox = $section->addTextBox($textBoxStyle);
+    // $imagePath = $staff->staff_photo ? storage_path('app/upload/' . $staff->staff_photo) : null;
+    //     if ($imagePath && file_exists($imagePath)) {
+    //         $textBox = $section->addTextBox($textBoxStyle);
+    //         $textBox->addImage($imagePath, ['width' => 62, 'height' => 69, 'align' => 'right']);
+    //     } else {
+       
+    //     $defaultImagePath = $staff->staff_photo ? storage_path('app/upload/' . $staff->staff_photo) : null;
 
-        $textBox->addImage($defaultImagePath, ['width' =>62, 'height' => 65, 'align' => 'center', 'padding'=>0 ]);
-       }
+
+    //     $textBox = $section->addTextBox($textBoxStyle);
+
+    //     $textBox->addImage($defaultImagePath, ['width' =>62, 'height' => 65, 'align' => 'center', 'padding'=>0 ]);
+    //    }
+    $imagePath = $staff->staff_photo ? storage_path('app/upload/staffs/' . $staff->staff_photo) : null;
+
+if ($imagePath && file_exists($imagePath) && exif_imagetype($imagePath)) {
+    $textBox = $section->addTextBox($textBoxStyle);
+    $textBox->addImage($imagePath, ['width' => 62, 'height' => 69, 'align' => 'right']);
+} else {
+    $defaultImagePath = public_path('img/user.png');
+
+    $textBox = $section->addTextBox($textBoxStyle);
+    $textBox->addImage($defaultImagePath, ['width' => 62, 'height' => 65, 'align' => 'center', 'padding' => 0]);
+}
+
        $header_page_1 = $section->addHeader();
        $header_page_1->firstPage();
        $header_page_1->addText('လျှို့ဝှက်', null, [

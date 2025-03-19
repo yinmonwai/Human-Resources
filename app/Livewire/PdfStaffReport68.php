@@ -64,15 +64,26 @@ class PdfStaffReport68 extends Component
             'posHorizontalRel' => 'margin', // Relative to margin (inline context)
             'marginLeft' => 0, // Small spacing from the left
         ];
-        $imagePath = $staff->staff_photo ? storage_path('app/upload/' . $staff->staff_photo) : null;
-        if ($imagePath && file_exists($imagePath)) {
-            $textBox = $section->addTextBox($textBoxStyle);
-            $textBox->addImage($imagePath, ['width' => 62, 'height' => 69, 'align' => 'right']);
-        } else {
-            $defaultImagePath = public_path('img/user.png');
-            $textBox = $section->addTextBox($textBoxStyle);
-            $textBox->addImage($defaultImagePath, ['width' => 62, 'height' => 65, 'align' => 'center', 'padding' => 0]);
-        }
+        // $imagePath = $staff->staff_photo ? storage_path('app/upload/' . $staff->staff_photo) : null;
+        // if ($imagePath && file_exists($imagePath)) {
+        //     $textBox = $section->addTextBox($textBoxStyle);
+        //     $textBox->addImage($imagePath, ['width' => 62, 'height' => 69, 'align' => 'right']);
+        // } else {
+        //     $defaultImagePath = public_path('img/user.png');
+        //     $textBox = $section->addTextBox($textBoxStyle);
+        //     $textBox->addImage($defaultImagePath, ['width' => 62, 'height' => 65, 'align' => 'center', 'padding' => 0]);
+        // }
+        $imagePath = $staff->staff_photo ? storage_path('app/upload/staffs/' . $staff->staff_photo) : null;
+
+if ($imagePath && file_exists($imagePath) && exif_imagetype($imagePath)) {
+    $textBox = $section->addTextBox($textBoxStyle);
+    $textBox->addImage($imagePath, ['width' => 62, 'height' => 69, 'align' => 'right']);
+} else {
+    $defaultImagePath = public_path('img/user.png');
+
+    $textBox = $section->addTextBox($textBoxStyle);
+    $textBox->addImage($defaultImagePath, ['width' => 62, 'height' => 65, 'align' => 'center', 'padding' => 0]);
+}
         $header_page_1 = $section->addHeader();
         $header_page_1->firstPage();
         $header_page_1->addText('လျှို့ဝှက်', null, [
@@ -209,7 +220,7 @@ class PdfStaffReport68 extends Component
         $table->addCell(1300)->addText('၁၈။', null,  $pStyle_5);
         $table->addCell(13000)->addText('ရုံး', null,$pStyle_8);
         $table->addCell(700)->addText('-', null,  $pStyle_5);
-        $table->addCell(13000)->addText("ရင်းနှီးမြှုပ်နှံမှုနှင့် ကုမ္ပဏီ များညွှန်ကြားမှု\nဦးစီးဌာန", null,$pStyle_8);
+        $table->addCell(13000)->addText("ရင်းနှီးမြှုပ်နှံမှုနှင့် ကုမ္ပဏီ များညွှန်ကြားမှု\n ဦးစီးဌာန", null,$pStyle_8);
 
         $table->addRow();
         $table->addCell(1300)->addText('၁၉။', null,  $pStyle_5);
@@ -961,7 +972,7 @@ class PdfStaffReport68 extends Component
         $table->addCell(1300)->addText('၁၃။', null, $pStyle_5);
         $table->addCell(13000)->addText("မိမိနှင့်ခင်မင်ရင်းနှီးသော နိုင်ငံခြားသားရှိ/မရှိ၊ ရှိက မည်သည့်အလုပ်အကိုင်၊ လူမျိုး၊ တိုင်းပြည်၊ မည်ကဲ့သို့ရင်းနှီးသည်", null, $pStyle_8);
         $table->addCell(700)->addText('-', null,$pStyle_5);
-        $table->addCell(13000)->addText(($staff->foreigner_friend_name ?? '') . ($staff->foreigner_friend_occupation ? '၊' . $staff->foreigner_friend_occupation : '') . ($staff->foreigner_friend_nationality?->name ? '၊' . $staff->foreigner_friend_nationality?->name : '') . ($staff->foreigner_friend_country?->name ? '၊' . $staff->foreigner_friend_country?->name : '')  . ($staff->foreigner_friend_how_to_know ? '၊' . $staff->foreigner_friend_how_to_know : ''), null, $pStyle_8);
+        $table->addCell(13000)->addText(($staff->foreigner_friend_name ?? '') . ($staff->foreigner_friend_occupation ? '' . $staff->foreigner_friend_occupation : '') . ($staff->foreigner_friend_nationality?->name ? '' . $staff->foreigner_friend_nationality?->name : '') . ($staff->foreigner_friend_country?->name ? '' . $staff->foreigner_friend_country?->name : '')  . ($staff->foreigner_friend_how_to_know ? '' . $staff->foreigner_friend_how_to_know : ''), null, $pStyle_8);
 
         $table->addRow();
         $table->addCell(1300)->addText('၁၄။', null, $pStyle_5);
