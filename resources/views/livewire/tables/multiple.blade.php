@@ -1,4 +1,4 @@
-<div class="w-full overflow-x-auto">
+<div class="w-full overflow-x-auto max-h-40">
     <table class="w-full text-sm rounded-lg table-auto max-h-40">
         <thead class="text-xs font-semibold  text-gray-900 uppercase font-arial bg-gray-50">
             <tr>

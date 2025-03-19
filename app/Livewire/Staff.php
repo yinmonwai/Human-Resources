@@ -190,7 +190,7 @@ class Staff extends Component
         }
 
         // Paginate the results
-        $staffs = $staffQuery->paginate(10); // Use a fixed number for pagination
+        $staffs = $staffQuery->paginate(30); // Use a fixed number for pagination
 
         return view('livewire.staff', [
             'staffs' => $staffs,
