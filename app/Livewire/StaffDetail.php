@@ -1699,10 +1699,10 @@ class StaffDetail extends Component
     //     $this->add_model = null;
     // }
 
-    // public function close_master_modal()
-    // {
-    //     $this->add_model = null;
-    // }
+    public function close_master_modal()
+    {
+        $this->add_model = null;
+    }
 
     public $results;
     public $selectedValue;
@@ -2720,7 +2720,7 @@ class StaffDetail extends Component
             $this->educations_education = $oldData->id;
             $this->educations_education_type = $oldData->particular;
             $this->educations_education_group = $eduG->id;
-            $this->educations_country_id = $eduT->id;
+            $this->educations_country_id = $oldData->country_id;
             // $this->educations_degree_certificate = $oldData->training_success_fail;
             $this->educations_degree_certificate = $oldData->degree_certificate;
 

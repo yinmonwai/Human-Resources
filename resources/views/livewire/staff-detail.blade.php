@@ -1,7 +1,5 @@
 <div class="w-[80%]">
 
-
-
     @if ($displayAlertBox)
     @include('livewire.alert')
     @endif

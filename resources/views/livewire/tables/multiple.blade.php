@@ -1,4 +1,4 @@
-<div class="w-full overflow-x-auto max-h-40">
+<div class="w-full overflow-x-auto max-h-[20rem]">
     <table class="w-full text-sm rounded-lg table-auto max-h-40">
         <thead class="text-xs font-semibold  text-gray-900 uppercase font-arial bg-gray-50">
             <tr>
@@ -13,6 +13,7 @@
                 <th scope="col" class="px-4 py-2 min-w-[80px] text-gray-700">လုပ်ဆောင်ချက်</th>
             </tr>
         </thead>
+        <div class="">
         <tbody class="">
             @if($column_vals)
             {{-- @dd($abroads) --}}
@@ -114,6 +115,7 @@
             @endforeach
             @endif
 </tbody>
+        </div>
     </table>
 </div>
 @script

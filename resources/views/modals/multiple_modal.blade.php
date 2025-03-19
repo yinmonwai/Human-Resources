@@ -19,11 +19,11 @@
                   @if (
                   !is_string($data['column_types'][$index]['select_values']))
                   <x-select
-                      wire:model="{{$data['column_types'][$index]['wire_array_name']}}_{{$data['column_types'][$index]['wire_array_key']}}"
-                      id="{{$data['column_types'][$index]['wire_array_key']}}"
-                      name="{{$data['column_types'][$index]['wire_array_key']}}"
-                      class="block w-full p-2 text-sm border rounded"
-                      :values="$data['column_types'][$index]['select_values']" placeholder="Select..." />
+                  wire:model="{{$data['column_types'][$index]['wire_array_name']}}_{{$data['column_types'][$index]['wire_array_key']}}"
+                  id="{{$data['column_types'][$index]['wire_array_key']}}"
+                  name="{{$data['column_types'][$index]['wire_array_key']}}"
+                  class="block w-full p-2 text-sm border rounded"
+                  :values="$data['column_types'][$index]['select_values']" placeholder="Select..." />
                      
                   @endif
               </div>

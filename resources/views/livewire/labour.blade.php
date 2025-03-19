@@ -1,11 +1,10 @@
 
-
 <div class="flex justify-center w-full h-[83vh] overflow-y-auto">
     <div class="w-full mx-auto px-3 py-4">
         @include('table', [
             'data_values' => $staffs,
             'modal' => '',
-     
+            'status_id'=> 2,
             'id' => $staff_id,
             'title' => 'နေ့စား',
             'is_labour' => true ,
