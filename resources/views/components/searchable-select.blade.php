@@ -149,6 +149,7 @@
         this.selectedId = (option === '') ? option : option.id;
         this.open = false;
         $wire.handleCustomColumnUpdateEducation(this.selectedId);
+        $wire.departmentHandle(this.selectedId);
     },
     setDropdownPosition(button) {
         const rect = button.getBoundingClientRect();

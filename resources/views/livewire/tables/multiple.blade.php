@@ -26,7 +26,7 @@
                             <td class="px-4 py-4 ">{{$column_val['education_group']}}</td>
                             <td class="px-4 py-4 ">{{$column_val['country_id']}}</td>
                             <td class="px-4 py-4 ">
-                                @if($column_val['degree_certificate'] !== null)
+                                @if($column_val['degree_certificate'] !== null && file_exists(storage_path('app/public/upload/' . $column_val['degree_certificate'])))
                                 <a href="{{ asset('storage/upload/'.$column_val['degree_certificate']) }}" target="_blank" class="text-blue-600 hover:text-blue-800">
                                     <i class="fa-solid fa-file size-[2rem] "></i>
                                 </a>

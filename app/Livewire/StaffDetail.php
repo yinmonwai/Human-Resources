@@ -719,7 +719,7 @@ class StaffDetail extends Component
                         'country' => $abroad->countries,
                         'particular' => $abroad->particular,
                         // 'training_success_fail' => false,
-                        'training_success_fail' => $abroad->training_success_fail == 1 ? 'အောင်' : 'မအောင်',
+                        'training_success_fail' => $abroad->training_success_fail,
                         'training_success_count' => $abroad->training_success_count,
                         'sponser' => $abroad->sponser,
                         'meet_with' => $abroad->meet_with,
@@ -1875,7 +1875,13 @@ class StaffDetail extends Component
     public $staff_rewards_type, $staff_rewards_year, $staff_rewards_remark, $staff_rewards_name;
     public $method = 'create', $editId, $editIndex, $del_method;
     public $data, $alert_messages;
+    public function departmentHandle($value){
+        $dept = Department::where('ministry_id', $value)->get(); 
+       
+        $this->departments = $dept;
+        $this->data = ChPostings::datas($this->ranks, $this->ministrys, $this->departments);
 
+    }   
     public function add_postings_modal($type, $index = null)
     {
 
@@ -1887,12 +1893,14 @@ class StaffDetail extends Component
             // -----------------start လုပ်ကိုင်ခဲ့ဖူးသည့်အလုပ်အကိုင်--------------------
 
             $id = $this->postings[$index]['id'];
+            $this->editId = $id;
 
             $oldData = Posting::findOrFail($id);
             $this->postings_rank = $oldData->rank_id;
             $this->postings_from_date = $oldData->from_date;
             $this->postings_to_date = $oldData->to_date;
             $this->postings_ministry = $oldData->ministry_id;
+            // $dept = Department::where('ministry_id', $this->postings_ministry)->get(); 
             $this->postings_department = $oldData->department_id;
             $this->postings_sub_department = $oldData->sub_department;
             $this->postings_location = $oldData->location;
@@ -3208,7 +3216,7 @@ class StaffDetail extends Component
                 'id' => $abroad->id,
                 'country' => $abroad->countries,
                 'particular' => $abroad->particular,
-                'training_success_fail' => $abroad->training_success_fail == 1 ? 'အောင်' : 'မအောင်',
+                'training_success_fail' => $abroad->training_success_fail,
                 'training_success_count' => $abroad->training_success_count,
                 'sponser' => $abroad->sponser,
                 'meet_with' => $abroad->meet_with,

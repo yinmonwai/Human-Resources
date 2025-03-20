@@ -72,7 +72,7 @@ class Abroads extends Component
 
 
                 [
-                    'type' => 'checkbox',
+                    'type' => 'text',
                     'wire_array_name' => 'abroads',
                     'wire_array_key' => 'training_success_fail',
                     'require' => false

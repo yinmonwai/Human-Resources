@@ -17,7 +17,7 @@ class Postings extends Component
             'column_names' => ['ရာထူး/အဆင့်', 'မှ', 'ထိ', 'ဝန်ကြီးဌာန', 'ဦးစီးဌာန', 'ဌာနခွဲ', 'နေရာ', 'မှတ်ချက်'],
             'column_types' => [
                 [
-                    'type' => 'search_select',
+                    'type' => 'search',
                     'wire_array_name' => 'postings',
                     'wire_array_key' => 'rank',
                     'select_values' => $ranks,
@@ -38,7 +38,7 @@ class Postings extends Component
 
                 ],
                 [
-                    'type' => 'select',
+                    'type' => 'search_select',
                     'wire_array_name' => 'postings',
                     'wire_array_key' => 'ministry',
                     'select_values' => $ministrys,
