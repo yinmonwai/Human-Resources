@@ -68,7 +68,7 @@
                             <th rowspan="2" class="border border-black p-2 text-center">အသက်
                                 
                             </th>
-                            <th colspan="2" class="border border-black p-2 text-center">အသက် {{ en2mm($age ?? '') }}
+                            <th colspan="2" class="border border-black p-2 text-center">အသက် {{ en2mm($age ?? '') }}နှင့်{{en2mm($ageTwo ?? '')}}
                                 @switch($signID)
                                     @case('all') အားလုံး @break
                                     @case('between') နှစ်ကြား @break

@@ -79,7 +79,7 @@ class AgeFilter extends Component
         'all' => 'အားလုံး',
         'between' => 'နှစ်ကြား',
         '>' => 'နှစ်အထက်',
-        '=' => 'နှစ်',
+        '=' => 'ညီမျှသော',
         '<' => 'နှစ်အောက်',
         default => '',
     };
@@ -166,7 +166,8 @@ class AgeFilter extends Component
         $selectedRankName = Rank::find($this->selectedRankId)?->name ?? '';
     $signID = $this->getSignName($this->signID);
     $ageText = en2mm($this->age ?? '');
-    $fullText = "{$selectedRankName} ရာထူးတွင် အသက်{$ageText} {$signID} အသက်အုပ်စုစာရင်း";
+    $age=en2mm($this->ageTwo ?? '');
+    $fullText = "{$selectedRankName} ရာထူးတွင် အသက်{$ageText} နှင့်{$age} {$signID}အသက်အုပ်စုစာရင်း";
      $section->addTitle($fullText, 1);
         
 
@@ -179,7 +180,7 @@ class AgeFilter extends Component
         $table->addCell(4500,['vMerge' => 'restart'])->addText('ရာထူး',['font'=>'Pyidaungsu','size'=>11],['alignment'=>'center','spaceBefore'=>600]);
         $table->addCell(3000,['vMerge' => 'restart'])->addText('မွေးသက္ကရာဇ်',['font'=>'Pyidaungsu','size'=>11],['alignment'=>'center','spaceBefore'=>600]);
         $table->addCell(3000,['vMerge' => 'restart'])->addText('အသက်',['font'=>'Pyidaungsu','size'=>11],['alignment'=>'center','spaceBefore'=>600]);
-        $table->addCell(2000, ['gridSpan' => 2, 'valign' => 'center'])->addText('အသက်'.$ageText.$signID,['font'=>'Pyidaungsu','size'=>11],['alignment'=>'center','spaceBefore'=>200]);
+        $table->addCell(2000, ['gridSpan' => 2, 'valign' => 'center'])->addText('အသက်'.$ageText.'နှင့်'.$age.$signID,['font'=>'Pyidaungsu','size'=>11],['alignment'=>'center','spaceBefore'=>200]);
         $table->addCell(2000,['vMerge' => 'restart'])->addText('မှတ်ချက်',['font'=>'Pyidaungsu','size'=>11],['alignment'=>'center','spaceBefore'=>600]);
 
         $table->addRow();
@@ -266,8 +267,6 @@ class AgeFilter extends Component
         if($this->selectedRankId){
             $query->where('current_rank_id', $this->selectedRankId);
         }
-
-        // Eager load relationships like `currentRank` and `gender`
         $this->staffs = $query->with('currentRank', 'gender')->get();
 
         return view('livewire.age-filter');
