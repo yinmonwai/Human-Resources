@@ -73,7 +73,19 @@ class AgeFilter extends Component
             echo $pdf->output();
         }, 'age_filter.pdf');
     }
-    public function go_word()
+    private function getSignName($signID)
+{
+    return match ($signID) {
+        'all' => 'အားလုံး',
+        'between' => 'နှစ်ကြား',
+        '>' => 'နှစ်အထက်',
+        '=' => 'နှစ်',
+        '<' => 'နှစ်အောက်',
+        default => '',
+    };
+}
+
+    public function go_word($ageText = null, $ageTwo = null, $signID = null, $selectedRankId = null, $selectedRankName = null)
     {
 
         $now = Carbon::now();
@@ -143,8 +155,21 @@ class AgeFilter extends Component
         $phpWord->addTitleStyle(1, ['bold' => true, 'size' => 13], ['alignment' => 'center','spaceBefore' => 200,'lineHeight' => 1]);
         $phpWord->addTitleStyle(2, ['bold' => true, 'size' => 13], ['alignment' => 'center','lineHeight' => 1]);
         // $phpWord->addTitleStyle(2, ['bold' => true, 'size' => 10], ['alignment' => 'center']);
+        $section->addTitle('ရင်းနှီးမြှုပ်နှံမှုနှင့်နိုင်ငံခြားစီးပွားဆက်သွယ်ရေးဝန်ကြီးဌာန', 1);
         $section->addTitle('ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန', 1);
         // $section->addTitle(mmDateFormat($this->year, $this->month). 'အတွင်း တာဝန်ပျက်ကွက်သူဝန်ထမ်းများအား အရေးယူဆောင်ရွက်ပြီးစီးမှုနှင့် ဆောင်ရွက်ဆဲစာရင်း', 2);
+        // $selectedRankName = Rank::find($this->selectedRankId)?->name ?? '';
+        // $signID = $this->getSignName($this->signID);
+        // $ageText = en2mm($this->age ?? '');
+        // $fullText = " {$selectedRankName} ရာထူးတွင် အသက်{$ageText} {$signID} အသက်အုပ်စုစာရင်း";
+       
+        $selectedRankName = Rank::find($this->selectedRankId)?->name ?? '';
+    $signID = $this->getSignName($this->signID);
+    $ageText = en2mm($this->age ?? '');
+    $fullText = "{$selectedRankName} ရာထူးတွင် အသက်{$ageText} {$signID} အသက်အုပ်စုစာရင်း";
+     $section->addTitle($fullText, 1);
+        
+
        
        
         $table = $section->addTable(['borderSize' => 6, 'cellMargin' => 80]);
@@ -154,7 +179,7 @@ class AgeFilter extends Component
         $table->addCell(4500,['vMerge' => 'restart'])->addText('ရာထူး',['font'=>'Pyidaungsu','size'=>11],['alignment'=>'center','spaceBefore'=>600]);
         $table->addCell(3000,['vMerge' => 'restart'])->addText('မွေးသက္ကရာဇ်',['font'=>'Pyidaungsu','size'=>11],['alignment'=>'center','spaceBefore'=>600]);
         $table->addCell(3000,['vMerge' => 'restart'])->addText('အသက်',['font'=>'Pyidaungsu','size'=>11],['alignment'=>'center','spaceBefore'=>600]);
-        $table->addCell(2000, ['gridSpan' => 2, 'valign' => 'center'])->addText('အသက်',['font'=>'Pyidaungsu','size'=>11],['alignment'=>'center','spaceBefore'=>200]);
+        $table->addCell(2000, ['gridSpan' => 2, 'valign' => 'center'])->addText('အသက်'.$ageText.$signID,['font'=>'Pyidaungsu','size'=>11],['alignment'=>'center','spaceBefore'=>200]);
         $table->addCell(2000,['vMerge' => 'restart'])->addText('မှတ်ချက်',['font'=>'Pyidaungsu','size'=>11],['alignment'=>'center','spaceBefore'=>600]);
 
         $table->addRow();
@@ -173,7 +198,7 @@ class AgeFilter extends Component
                 $table->addCell(1000,['vMerge' => 'restart'])->addText(en2mm($index + 1),['font'=>'Pyidaungsu','size'=>11],['alignment'=>'center',]);
                 $table->addCell(4000,['vMerge' => 'restart'])->addText($staff->name,['font'=>'Pyidaungsu','size'=>11]);
                 $table->addCell(4500,['vMerge' => 'restart'])->addText($staff->currentRank?->name,['font'=>'Pyidaungsu','size'=>11]);
-                $table->addCell(3000,['vMerge' => 'restart'])->addText(en2mm($staff->dob),['font'=>'Pyidaungsu','size'=>11]);
+                $table->addCell(3000,['vMerge' => 'restart'])->addText(formatDMYmm($staff->dob),['font'=>'Pyidaungsu','size'=>11]);
                 $table->addCell(3000,['vMerge' => 'restart'])->addText($staff->howOldAmI(),['font'=>'Pyidaungsu','size'=>11]);
                 if($staff->gender_id==1){
                     $table->addCell(1000,['vMerge' => 'restart'])->addText("\u{2714}",null,['alignment'=>'center',]);
@@ -191,6 +216,7 @@ class AgeFilter extends Component
         $writer->save($tempFile);
         return response()->download($tempFile, $fileName)->deleteFileAfterSend(true);
     }
+   
     public function mount()
     {
         // Initial values for divisions and genders
