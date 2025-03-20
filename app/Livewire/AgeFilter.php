@@ -77,10 +77,10 @@ class AgeFilter extends Component
 {
     return match ($signID) {
         'all' => 'အားလုံး',
-        'between' => 'နှစ်ကြား',
-        '>' => 'နှစ်အထက်',
+        'between' => 'ကြား',
+        '>' => 'အထက်',
         '=' => 'ညီမျှသော',
-        '<' => 'နှစ်အောက်',
+        '<' => 'အောက်',
         default => '',
     };
 }

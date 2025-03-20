@@ -32,12 +32,12 @@
                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg p-2.5">
 
                         <option value="all">အားလုံး</option>
-                        <option value="between">နှစ်ကြား</option>
+                        <option value="between">ကြား</option>
 
-                        <option value=">">နှစ်အထက်</option>
+                        <option value=">">အထက်</option>
                         <option value="=">ညီမျှသော</option>
 
-                        <option value="<">နှစ်အောက်</option>
+                        <option value="<">အောက်</option>
                     </select>
                 </div>
 
@@ -71,10 +71,10 @@
                             <th colspan="2" class="border border-black p-2 text-center">အသက် {{ en2mm($age ?? '') }}နှင့်{{en2mm($ageTwo ?? '')}}
                                 @switch($signID)
                                     @case('all') အားလုံး @break
-                                    @case('between') နှစ်ကြား @break
-                                    @case('>') နှစ်အထက် @break
-                                    @case('=') နှစ် @break
-                                    @case('<') နှစ်အောက် @break
+                                    @case('between') ကြား @break
+                                    @case('>') အထက် @break
+                                    @case('=')  ညီမျှသော @break
+                                    @case('<') အောက် @break
                                     @default 
                                 @endswitch</th>                       
                             <th rowspan="2" class="border border-black p-2 text-center">မှတ်ချက်</th>
