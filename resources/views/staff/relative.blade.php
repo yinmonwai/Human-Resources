@@ -3,7 +3,6 @@
         <x-input-label :value="__('အဘ(အမည်, လူမျိုး, ဘာသာ, အလုပ်အကိုင်)')" />
         <div class="flex flex-row justify-center gap-4">
             <div class="w-full">
-              
                 <x-input-label value="အမည်"/>
                 <x-text-input wire:model="father_name" placeholder="အမည်" id="father_name" name="father_name" type="text" class="mt-1 block w-full" required />
                 <x-input-error class="mt-2" :messages="$errors->get('father_name')" />
