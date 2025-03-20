@@ -97,7 +97,7 @@ class LocalTrainingReport extends Component
         'marginBottom' => Converter::inchToTwip(1),   // 1 inch
     ]);
     $phpWord->setDefaultFontSize(12);
-    $pStyle_7=array('align' => 'center', 'spaceAfter' => 0, 'spaceBefore' => 350);
+    $pStyle_7=array('align' => 'center', 'spaceAfter' => 0, 'spaceBefore' => 0);
 
     // Title styles
     $phpWord->addTitleStyle(1, ['bold' => true, 'size' => 12], ['alignment' => 'center', 'spaceBefore' => 200]);
@@ -115,8 +115,8 @@ class LocalTrainingReport extends Component
     $table->addCell(5000)->addText("အမည်", ['bold' => true],$pStyle_7);
     $table->addCell(4000)->addText('ရာထူး', ['bold' => true],$pStyle_7);
     $table->addCell(4000)->addText('သင်တန်းအမည်', ['bold' => true],$pStyle_7);
-    $table->addCell(2500)->addText("သင်တန်း\nကာလ(မှ)", ['bold' => true],$pStyle_7);
-    $table->addCell(2500)->addText("သင်တန်း\nကာလ(အထိ)", ['bold' => true],$pStyle_7);
+    $table->addCell(3000)->addText("သင်တန်း\nကာလ(မှ)", ['bold' => true],$pStyle_7);
+    $table->addCell(3000)->addText("သင်တန်း\nကာလ(အထိ)", ['bold' => true],$pStyle_7);
     $table->addCell(3000)->addText('သင်တန်းနေရာ/ဒေသ', ['bold' => true],$pStyle_7);
     $table->addCell(3000)->addText('သင်တန်းအမျိုးအစား', ['bold' => true],$pStyle_7);
     foreach ($this->staffs as $index => $staff) {
