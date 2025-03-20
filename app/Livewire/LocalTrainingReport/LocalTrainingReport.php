@@ -113,7 +113,7 @@ class LocalTrainingReport extends Component
     $table->addRow(50,array('tblHeader' => true));
     $table->addCell(700)->addText('စဉ်', ['bold' => true],$pStyle_7);
     $table->addCell(5000)->addText("အမည်", ['bold' => true],$pStyle_7);
-    $table->addCell(4000)->addText('ရာထူး', ['bold' => true],$pStyle_7);
+    $table->addCell(4500)->addText('ရာထူး', ['bold' => true],$pStyle_7);
     $table->addCell(4000)->addText('သင်တန်းအမည်', ['bold' => true],$pStyle_7);
     $table->addCell(3000)->addText("သင်တန်း\nကာလ(မှ)", ['bold' => true],$pStyle_7);
     $table->addCell(3000)->addText("သင်တန်း\nကာလ(အထိ)", ['bold' => true],$pStyle_7);
