@@ -1,4 +1,4 @@
-<div class="grid grid-cols-4 gap-4 py-5">
+<div class="grid grid-cols-4 gap-x-6 gap-y-4 py-5 px-10">
     <div>
         <x-input-label for="ကာယကံရှင် မွေးဖွားချိန်၌ မိဘနှစ်ပါးသည် နိုင်ငံသား ဟုတ်/မဟုတ်" :value="__('ကာယကံရှင် မွေးဖွားချိန်၌ မိဘနှစ်ပါးသည် နိုင်ငံသား ဟုတ်/မဟုတ်')" />
         <x-radio-input id1="parent_citizen_1" id2="parent_citizen_2" wire="is_parents_citizen_when_staff_born" required/>

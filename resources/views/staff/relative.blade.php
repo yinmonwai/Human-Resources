@@ -1,4 +1,4 @@
-<div class="grid grid-cols-4 gap-4 py-5">
+<div class="grid grid-cols-4 gap-x-6 gap-y-4 py-5 px-10">
     <div class="col-span-4">
         <x-input-label :value="__('အဘ(အမည်, လူမျိုး, ဘာသာ, အလုပ်အကိုင်)')" />
         <div class="flex flex-row justify-center gap-4">

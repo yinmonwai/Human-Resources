@@ -18,9 +18,6 @@
     'add_modal' => 'add_edu_modal', 
     'del_method' => 'removeEdu',
     ])
-
-
-    
 </div>
 
 <div class="w-full h-auto py-5   ">

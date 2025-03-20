@@ -282,8 +282,7 @@
             });
            
         });
-
-
+        
         // New listener for validation errors
         Livewire.on('showErrors', (data) => {
             console.log(data[0].errors)
