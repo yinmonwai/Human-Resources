@@ -34,7 +34,7 @@ class Postings extends Component
                     'type' => 'date',
                     'wire_array_name' => 'postings',
                     'wire_array_key' => 'to_date',
-                    'require' => true,
+                    'require' => false,
 
                 ],
                 [
@@ -51,7 +51,7 @@ class Postings extends Component
                     'wire_array_name' => 'postings',
                     'wire_array_key' => 'department',
                     'select_values' => $departments,
-                    'require' => true,
+                    'require' => false,
 
 
                 ],
@@ -87,7 +87,6 @@ class Postings extends Component
         return [
             'postings_rank' => 'required',
             'postings_from_date' => 'required',
-            'postings_to_date' => 'required',
             'postings_ministry' => 'required',
             'postings_department' => 'required',
 
@@ -99,7 +98,6 @@ class Postings extends Component
         return [
             'postings_rank.required' => 'rank eield is required.',
             'postings_from_date.required' => 'from date is required.',
-            'postings_to_date.required' => 'to date field is required.',
             'postings_ministry.required' => 'ministry field is required.',
             'postings_department.required' => 'department field is required.',
         ];
