@@ -397,7 +397,7 @@ if ($imagePath && file_exists($imagePath) && exif_imagetype($imagePath)) {
         $table->addCell(1300)->addText('၇။', null,  $pStyle_5);
         $table->addCell(13000)->addText('လက်ရှိအလုပ်အကိုင်', null,$pStyle_8);
         $table->addCell(700)->addText('-', null,  $pStyle_5);
-        $table->addCell(13000)->addText($staff->current_rank?->name, null,$pStyle_8);
+        $table->addCell(13000)->addText($staff->current_rank->name, null,$pStyle_8);
 
         $table->addRow(50);
         $table->addCell(1300)->addText('၈။', null,  $pStyle_5);

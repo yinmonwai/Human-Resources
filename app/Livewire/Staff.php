@@ -16,26 +16,27 @@ use Livewire\WithPagination;
 class Staff extends Component
 {
     use WithPagination;
-        public $status;
-        public $confirm_delete = false;
-        public $confirm_edit = false;
-        public $confirm_add = false;
-        public $open_staff_report = false;
-        public $message = null;
-        public $staff_search, $staff_name, $staff_id = 0;
-        public $selectedRank,$selectedDivision,$selectedRetireType;
-        // public $retire_type_filter = null;
-        public $retire_type_filter = false;
+    public $status;
+    public $confirm_delete = false;
+    public $confirm_edit = false;
+    public $confirm_add = false;
+    public $open_staff_report = false;
+    public $message = null;
+    public $staff_search, $staff_name, $staff_id = 0;
+    public $selectedRank, $selectedDivision, $selectedRetireType;
+    // public $retire_type_filter = null;
+    public $retire_type_filter = false;
 
-        public $retire_type;
-        public $modal_title;
-        public $selectedComment = null;
-        public function mount($status){
+    public $retire_type;
+    public $modal_title;
+    public $selectedComment = null;
+    public function mount($status)
+    {
         $this->status = $status;
         $this->retire_type = RetireType::pluck('name', 'id');
 
     }
-   
+
     //add new
     public function add_new()
     {
@@ -124,53 +125,45 @@ class Staff extends Component
     // }
     public function render()
     {
-       
-        $saveDraftCount = ModelsStaff::where('status_id', 1)->count();
-        $submitCount = ModelsStaff::where('status_id', operator: 2)->count();
-        $rejectCount = ModelsStaff::where('status_id', 3)->count();
-        $resubmitCount = ModelsStaff::where('status_id', 4)->count();
-        $approveCount = ModelsStaff::where('status_id', 5)->count();
-
-       
-
-        if(Auth::user()->role_id != 1){
-
-            $staffQuery = ModelsStaff::with(['currentRank', 'current_department', 'current_division'])
-    ->where('status_id', $this->status)
-    ->when(Auth::user()->role_id != 2 && Auth::user()->role_id != 3, function ($q) {
-        if (Auth::user()->division_id !== 1) {
-            return $q->where('current_division_id', Auth::user()->division_id);
+        if (Auth::user()->role_id != 2 && Auth::user()->role_id != 3) {
+            $saveDraftCount = ModelsStaff::where('status_id', 1)
+                ->where('current_division_id', Auth::user()->division_id)
+                ->count();
+            $submitCount = ModelsStaff::where('status_id', operator: 2)
+                ->where('current_division_id', Auth::user()->division_id)
+                ->count();
+            $rejectCount = ModelsStaff::where('status_id', 3)
+                ->where('current_division_id', Auth::user()->division_id)->
+                count();
+            $resubmitCount = ModelsStaff::where('status_id', 4)->
+                where('current_division_id', Auth::user()->division_id)
+                ->count();
+            $approveCount = ModelsStaff::where('status_id', 5)->
+                where('current_division_id', Auth::user()->division_id)->
+                count();
         } else {
-            return $q->where('current_section_id', Auth::user()->section_id);
+            $saveDraftCount = ModelsStaff::where('status_id', 1)->count();
+            $submitCount = ModelsStaff::where('status_id', operator: 2)->count();
+            $rejectCount = ModelsStaff::where('status_id', 3)->count();
+            $resubmitCount = ModelsStaff::where('status_id', 4)->count();
+            $approveCount = ModelsStaff::where('status_id', 5)->count();
         }
-    })
-    ->where('current_department_id', Auth::user()->department_id); // Filter by the logged-in user's department
-        } else {
-            $staffQuery = ModelsStaff::with(['currentRank', 'current_department', 'current_division'])
+        $staffQuery = ModelsStaff::with(['currentRank', 'current_department', 'current_division'])
             ->where('status_id', $this->status)
             ->when(Auth::user()->role_id != 2 && Auth::user()->role_id != 3, function ($q) {
-                if( Auth::user()->division_id !== 1){
+                if (Auth::user()->division_id !== 1) {
                     return $q->where('current_division_id', Auth::user()->division_id);
-                }else{
-                      return $q->where('current_section_id', Auth::user()->section_id);
+                } else {
+                    return $q->where('current_section_id', Auth::user()->section_id);
                 }
             });
-        }
-        // dd($staffQuery->count());
 
-        
-            
-        
-
-
-
-
-    // $staffQuery = ModelsStaff::with(['currentRank', 'current_department', 'current_division'])
-    // ->where('status_id', $this->status)
-    // ->where('created_by', Auth::id())
-    // ->when(Auth::user()->role_id != 2, function ($q) {
-    //     return $q->where('current_division_id', Auth::user()->division_id);
-    // });
+        // $staffQuery = ModelsStaff::with(['currentRank', 'current_department', 'current_division'])
+        // ->where('status_id', $this->status)
+        // ->where('created_by', Auth::id())
+        // ->when(Auth::user()->role_id != 2, function ($q) {
+        //     return $q->where('current_division_id', Auth::user()->division_id);
+        // });
         $staffSearch = '%' . $this->staff_search . '%';
         $this->modal_title = 'Choose Report Type';
 
@@ -181,7 +174,7 @@ class Staff extends Component
                 return $q->where('current_division_id', Auth::user()->division_id);
             });
 
-            
+
         if ($this->selectedDivision) {
             $staffQuery->where('current_division_id', $this->selectedDivision);
         }
@@ -204,29 +197,29 @@ class Staff extends Component
             $this->resetPage(); // Reset pagination when searching
             $staffQuery->where(function ($q) use ($staffSearch) {
                 $q->where('name', 'LIKE', $staffSearch)
-                  ->orWhere('staff_no', 'LIKE', $staffSearch);
+                    ->orWhere('staff_no', 'LIKE', $staffSearch);
             });
         }
 
         // Paginate the results
         $staffs = $staffQuery->paginate(30); // Use a fixed number for pagination
-
         return view('livewire.staff', [
             'staffs' => $staffs,
-            'ranks' => Rank::where('is_dica',1)->get(),
+            'ranks' => Rank::where('is_dica', 1)->get(),
             'divisions' => Division::all(),
             'retire_type' => RetireType::all(),
-'retire_type_filter' => ModelsStaff::whereNotNull('retire_type_id')->get(),
-'saveDraftCount'=>$saveDraftCount,
-'submitCount'=>$submitCount,
-'rejectCount' => $rejectCount,
-'resubmitCount' => $resubmitCount,
-'approveCount'=>$approveCount,
+            'retire_type_filter' => ModelsStaff::whereNotNull('retire_type_id')->get(),
+            'saveDraftCount' => $saveDraftCount,
+            'submitCount' => $submitCount,
+            'rejectCount' => $rejectCount,
+            'resubmitCount' => $resubmitCount,
+            'approveCount' => $approveCount,
         ]);
     }
 
-    public function check($id){
-        return Promotion::where('staff_id', $id)->get()->isEmpty()  ;
+    public function check($id)
+    {
+        return Promotion::where('staff_id', $id)->get()->isEmpty();
     }
 
     public function showComment($comment = null)
@@ -239,7 +232,8 @@ class Staff extends Component
         $this->selectedComment = null;
     }
 
-    public function request_approve($staff_id){
+    public function request_approve($staff_id)
+    {
         ModelsStaff::where('id', $staff_id)->update([
             'status_id' => 4, //sent back to user resubmit status
         ]);
