@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Models\Staff;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Livewire\Component;
 use Mccarlosen\LaravelMpdf\Facades\LaravelMpdf as PDF;
 use PhpOffice\PhpWord\IOFactory;
@@ -81,17 +82,29 @@ class PdfStaffReport53 extends Component
 
     //     $textBox->addImage($defaultImagePath, ['width' =>62, 'height' => 65, 'align' => 'center', 'padding'=>0 ]);
     //    }
-    $imagePath = $staff->staff_photo ? storage_path('app/upload/staffs/' . $staff->staff_photo) : null;
+//     $imagePath = $staff->staff_photo ? storage_path('app/upload/staffs/' . $staff->staff_photo) : null;
+
+// if ($imagePath && file_exists($imagePath) && exif_imagetype($imagePath)) {
+//     $textBox = $section->addTextBox($textBoxStyle);
+//     $textBox->addImage($imagePath, ['width' => 62, 'height' => 69, 'align' => 'right']);
+// } else {
+//     $defaultImagePath = public_path('img/user.png');
+
+//     $textBox = $section->addTextBox($textBoxStyle);
+//     $textBox->addImage($defaultImagePath, ['width' => 62, 'height' => 65, 'align' => 'center', 'padding' => 0]);
+// }
+
+$imagePath = $staff->staff_photo ? Storage::disk('upload')->path($staff->staff_photo) : null;
 
 if ($imagePath && file_exists($imagePath) && exif_imagetype($imagePath)) {
     $textBox = $section->addTextBox($textBoxStyle);
     $textBox->addImage($imagePath, ['width' => 62, 'height' => 69, 'align' => 'right']);
 } else {
     $defaultImagePath = public_path('img/user.png');
-
     $textBox = $section->addTextBox($textBoxStyle);
     $textBox->addImage($defaultImagePath, ['width' => 62, 'height' => 65, 'align' => 'center', 'padding' => 0]);
 }
+
 
        $header_page_1 = $section->addHeader();
        $header_page_1->firstPage();
@@ -912,7 +925,7 @@ if ($staff->schools->isNotEmpty()) {
         $textRun->addText("သော မိတ်ဆွေများ ရှိ/မရှိ");
         $table->addCell(700)->addText('-', null, $pStyle_5);
         $table->addCell(5000)->addText($staff->has_military_friend ? $staff->has_military_friend_text :'မရှိပါ', null, $pStyle_8);
-
+        $section->addText('');
         $section->addText('၁၀။' . 'နိုင်ငံခြားသို့သွားရောက်ခဲ့ဖူးလျှင်', null,array('spaceBefore' => 200));
         $table = $section->addTable(['borderSize' => 6, 'cellMargin' => 4]);
         $table->addRow(50,array('tblHeader' => true));
@@ -920,23 +933,27 @@ if ($staff->schools->isNotEmpty()) {
         $table->addCell(1800)->addText("သွားရောက်ခဲ့\nသည့်နိုင်ငံ", ['bold' => true],$pStyle_2);
         $table->addCell(4000)->addText('သွားရောက်ခဲ့သည့်အကြောင်း', ['bold' => true],$pStyle_7);
         $table->addCell(1800)->addText("တွေ့ဆုံခဲ့သည့်\nကုမ္ပဏီ\nလူပုဂ္ဂိုလ်\nဌာန", ['bold' => true],$pStyle_2);
-        $table->addCell(2500)->addText('ကာလ'."\n".'(မှ-ထိ)', ['bold' => true],$pStyle_2);// <' '>it m2eans many space
+        $table->addCell(2500)->addText('ကာလ'."\n".'(မှ-ထိ)', ['bold' => true],$pStyle_2);
+
         if($staff->abroads->isNotEmpty()){
             foreach ($staff->abroads as $index => $abroad) {
-                    $table->addRow(50);
-                    $table->addCell(700)->addText(en2mm($index+1),null,$pStyle_6);
-                    $table->addCell(1800)->addText($abroad->countries->pluck('name')->unique()->join('၊ ')."\n".$abroad->towns,null,$pStyle_3);
-                    $table->addCell(4000)->addText($abroad->particular,null,$pStyle_6);
-                    $table->addCell(1800)->addText($abroad->meet_with,null,$pStyle_6);
-                    $table->addCell(2500)->addText(formatDMYmm($abroad->from_date) ."\n".formatDMYmm($abroad->to_date),null,array('align' => 'left', 'spaceAfter' => 0, 'spaceBefore' => 0 ,'indentation' => ['left' => 100]));
-                }
-                    $table->addRow(50);
+                $table->addRow(50);
+                $table->addCell(700)->addText(en2mm($index+1),null,$pStyle_6);
+                $table->addCell(1800)->addText($abroad->countries->pluck('name')->unique()->join('၊ ')."\n".$abroad->towns,null, $pStyle_3);
+                $table->addCell(4000)->addText($abroad->particular,null, $pStyle_6);
+                $table->addCell(1800)->addText($abroad->meet_with,null, $pStyle_6);
+                $table->addCell(2500)->addText(formatDMYmm($abroad->from_date) ."\n".formatDMYmm($abroad->to_date),null,array('align' => 'left', 'spaceAfter' => 0, 'spaceBefore' => 0 ,'indentation' => ['left' => 100]),null, $pStyle_3);
+                
+            }
+        }else{
+                $table->addRow(50);
                 $cell = $table->addCell(10800, ['gridSpan' => 5]); 
                 $cell->addText(
                     'မရှိပါ',
                    null,
+                    ['alignment' => 'center']
                 );
-                }
+            }
         
         $section->addText('');
         $table = $section->addTable();

@@ -3,6 +3,8 @@
 namespace App\Livewire;
 use App\Models\Ministry;
 use App\Models\Staff;
+use Illuminate\Container\Attributes\Storage;
+use Illuminate\Support\Facades\Storage as FacadesStorage;
 use Livewire\Component;
 use Mccarlosen\LaravelMpdf\Facades\LaravelMpdf as PDF;
 use PhpOffice\PhpWord\IOFactory;
@@ -64,23 +66,26 @@ class PdfStaffReport68 extends Component
             'posHorizontalRel' => 'margin', // Relative to margin (inline context)
             'marginLeft' => 0, // Small spacing from the left
         ];
-        // $imagePath = $staff->staff_photo ? storage_path('app/upload/' . $staff->staff_photo) : null;
-        // if ($imagePath && file_exists($imagePath)) {
-        //     $textBox = $section->addTextBox($textBoxStyle);
-        //     $textBox->addImage($imagePath, ['width' => 62, 'height' => 69, 'align' => 'right']);
-        // } else {
-        //     $defaultImagePath = public_path('img/user.png');
-        //     $textBox = $section->addTextBox($textBoxStyle);
-        //     $textBox->addImage($defaultImagePath, ['width' => 62, 'height' => 65, 'align' => 'center', 'padding' => 0]);
-        // }
-        $imagePath = $staff->staff_photo ? storage_path('app/upload/staffs/' . $staff->staff_photo) : null;
+      
+//         $imagePath = $staff->staff_photo ? storage_path('app/upload/staffs/' . $staff->staff_photo) : null;
+
+// if ($imagePath && file_exists($imagePath) && exif_imagetype($imagePath)) {
+//     $textBox = $section->addTextBox($textBoxStyle);
+//     $textBox->addImage($imagePath, ['width' => 62, 'height' => 69, 'align' => 'right']);
+// } else {
+//     $defaultImagePath = public_path('img/user.png');
+
+//     $textBox = $section->addTextBox($textBoxStyle);
+//     $textBox->addImage($defaultImagePath, ['width' => 62, 'height' => 65, 'align' => 'center', 'padding' => 0]);
+// }
+
+$imagePath = $staff->staff_photo ? FacadesStorage::disk('upload')->path($staff->staff_photo) : null;
 
 if ($imagePath && file_exists($imagePath) && exif_imagetype($imagePath)) {
     $textBox = $section->addTextBox($textBoxStyle);
     $textBox->addImage($imagePath, ['width' => 62, 'height' => 69, 'align' => 'right']);
 } else {
     $defaultImagePath = public_path('img/user.png');
-
     $textBox = $section->addTextBox($textBoxStyle);
     $textBox->addImage($defaultImagePath, ['width' => 62, 'height' => 65, 'align' => 'center', 'padding' => 0]);
 }
