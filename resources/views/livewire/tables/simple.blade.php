@@ -23,8 +23,8 @@
             <tr
                 class="border-b font-arial dark:bg-gray-800 dark:border-gray-700  dark:hover:bg-gray-600 {{$index % 2 ? 'bg-white hover:bg-gray-50' : 'bg-gray-200 hover:bg-white'}}">
 
-                <td class="px-4 py-4 min-w-[200px] text-gray-500 dark:text-gray-300">{{$name['recommend_by']}}</td>
-                <td class="px-4 py-2 min-w-[80px]">
+                <td class="px-4 py-4 text-gray-500 dark:text-gray-300">{{$name['recommend_by']}}</td>
+                <td class="px-4 py-2 flex justify-center items-center space-x-2">
 
                     <button type="button"
                         wire:click='edit_recommendation_modal("recommendations_modal",{{$index}})'
