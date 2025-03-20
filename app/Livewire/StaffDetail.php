@@ -547,7 +547,7 @@ class StaffDetail extends Component
                         'from_date' => Carbon::parse($post->from_date)->format('d/m/Y'),
                         'to_date' => Carbon::parse($post->to_date)->format('d/m/Y'),
 
-                        'post' => $post->post_id,
+                        // 'post' => $post->post_id,
                         'ministry' => $post->ministry->name,
                         'department' => $post->department?->name,
                         // 'departments' => Department::where('ministry_id', $post->ministry_id)->get(),
@@ -694,7 +694,7 @@ class StaffDetail extends Component
                         'location' => $tra->location,
                         'country' => $tra->country_id ? $tra->country->name : 'Unknown',
                         // prepare
-                        'training_location' => $tra->training_location_id? $tra->training_location->name: 'Unknow',
+                        'training_location' => $tra->training_location_id ? $tra->training_location->name : 'Unknow',
                         'remark' => $tra->remark,
                     ];
                 }
@@ -1875,22 +1875,18 @@ class StaffDetail extends Component
     public $staff_rewards_type, $staff_rewards_year, $staff_rewards_remark, $staff_rewards_name;
     public $method = 'create', $editId, $editIndex, $del_method;
     public $data, $alert_messages;
-    public function departmentHandle($value){
-        $dept = Department::where('ministry_id', $value)->get(); 
-       
+    public function departmentHandle($value)
+    {
+        $dept = Department::where('ministry_id', $value)->get();
         $this->departments = $dept;
         $this->data = ChPostings::datas($this->ranks, $this->ministrys, $this->departments);
 
-    }   
+    }
     public function add_postings_modal($type, $index = null)
     {
-
-
         if ($index !== null) {
             $this->method = 'edit';
             $this->editIndex = $index;
-
-            // -----------------start လုပ်ကိုင်ခဲ့ဖူးသည့်အလုပ်အကိုင်--------------------
 
             $id = $this->postings[$index]['id'];
             $this->editId = $id;
@@ -1900,16 +1896,11 @@ class StaffDetail extends Component
             $this->postings_from_date = $oldData->from_date;
             $this->postings_to_date = $oldData->to_date;
             $this->postings_ministry = $oldData->ministry_id;
-            // $dept = Department::where('ministry_id', $this->postings_ministry)->get(); 
             $this->postings_department = $oldData->department_id;
             $this->postings_sub_department = $oldData->sub_department;
             $this->postings_location = $oldData->location;
             $this->postings_remark = $oldData->remark;
             // -----------------end လုပ်ကိုင်ခဲ့ဖူးသည့်အလုပ်အကိုင်--------------------
-
-
-
-
         } else {
             // -----------------လုပ်ကိုင်ခဲ့ဖူးသည့်အလုပ်အကိုင်--------------------
             $this->postings_rank = null;
@@ -2816,10 +2807,6 @@ class StaffDetail extends Component
 
         $this->add_model = null;
     }
-    // ----------end educations------------
-
-
-    // ----------start schools------------
     public function add_schools_modal($type, $index = null)
     {
         if ($index !== null) {
@@ -3333,22 +3320,7 @@ class StaffDetail extends Component
 
         $this->add_model = null;
     }
-    // ----------end punishments------------
-
-
-
-    // ---------------------------------end detail personal info-----------------------------
-
-
-
-
-
-
-
-    //-----------------end မတန်း --------------------
-
-
-
+    
     public function add_socials_modal($type, $index = null)
     {
         if ($index !== null) {
@@ -3625,81 +3597,150 @@ class StaffDetail extends Component
         $this->add_model = null;
     }
 
+    // public function save_postings_modal()
+    // {
+
+    //     try {
+
+    //         $this->validate(
+    //             ChPostings::rules(),
+    //             ChPostings::messages()
+    //         );
+    //     } catch (ValidationException $e) {
+    //         $errors = $e->validator->errors()->all();
+    //         $this->dispatch('validation', [
+    //             'type' => 'Validation Error',
+    //             'message' => $errors[0],
+    //         ]);
+
+
+    //         return;
+    //     }
+
+    //     $chpostings = new ChPostings;
+
+    //     if ($this->method == 'create') {
+
+
+    //         $post = $chpostings->setCreate($this->staff->id, $this->postings_rank, $this->postings_from_date, $this->postings_to_date, $this->postings_department, $this->postings_sub_department, $this->postings_location, $this->postings_remark, $this->postings_ministry);
+
+    //         if ($post) {
+
+    //             $this->postings[] = [
+    //                 'id' => $post->id,
+    //                 'rank' => $post->rank->name,
+    //                 'from_date' => Carbon::parse($post->from_date)->format('d/m/Y'),
+    //                 'to_date' => Carbon::parse($post->to_date)->format('d/m/Y'),
+
+    //                 'post' => $post->post_id,
+    //                 'ministry' => $post->ministry->name,
+    //                 'department' => $post?->department?->name ?? '',
+    //                 'sub_department' => $post->sub_department,
+    //                 'location' => $post->location,
+    //                 'remark' => $post->remark,
+    //             ];
+    //         }
+
+
+    //         $this->dispatch('alert', ['type' => 'success', 'message' => 'Created successfully!']);
+    //     } else if ('edit') {
+
+    //         if (array_key_exists($this->editIndex, $this->postings)) {
+    //             $id = $this->postings[$this->editIndex]['id'];
+
+    //             $post = $chpostings->setEditData($id, $this->staff->id, $this->postings_rank, $this->postings_from_date, $this->postings_to_date, $this->postings_department, $this->postings_sub_department, $this->postings_location, $this->postings_remark, $this->postings_ministry);
+
+    //             $this->postings[$this->editId] = [
+    //                 'id' => $post->id,
+    //                 'rank' => $post->rank->name,
+    //                 'from_date' => Carbon::parse($post->from_date)->format('d/m/Y'),
+    //                 'to_date' => Carbon::parse($post->to_date)->format('d/m/Y'),
+    //                 'post' => $post->post_id,
+    //                 'ministry' => $post->ministry->name,
+    //                 'department' => $post?->department?->name ?? '',
+    //                 'sub_department' => $post->sub_department,
+    //                 'location' => $post->location,
+    //                 'remark' => $post->remark,
+    //             ];
+    //         }
+
+
+    //         $this->dispatch('alert', ['type' => 'success', 'message' => 'Updated successfully!']);
+    //     }
+
+    //     $this->add_model = null;
+    // }
+
     public function save_postings_modal()
-    {
-
-        try {
-
-            $this->validate(
-                ChPostings::rules(),
-                ChPostings::messages()
-            );
-        } catch (ValidationException $e) {
-            $errors = $e->validator->errors()->all();
-            $this->dispatch('validation', [
-                'type' => 'Validation Error',
-                'message' => $errors[0],
-            ]);
-
-
-            return;
-        }
-
-        $chpostings = new ChPostings;
-
-        if ($this->method == 'create') {
-
-
-            $post = $chpostings->setCreate($this->staff->id, $this->postings_rank, $this->postings_from_date, $this->postings_to_date, $this->postings_department, $this->postings_sub_department, $this->postings_location, $this->postings_remark, $this->postings_ministry);
-
-            if ($post) {
-
-                $this->postings[] = [
-                    'id' => $post->id,
-                    'rank' => $post->rank->name,
-                    'from_date' => Carbon::parse($post->from_date)->format('d/m/Y'),
-                    'to_date' => Carbon::parse($post->to_date)->format('d/m/Y'),
-
-                    'post' => $post->post_id,
-                    'ministry' => $post->ministry->name,
-                    'department' => $post->department->name,
-                    'sub_department' => $post->sub_department,
-
-                    'location' => $post->location,
-                    'remark' => $post->remark,
-                ];
-            }
-
-
-            $this->dispatch('alert', ['type' => 'success', 'message' => 'Created successfully!']);
-        } else if ('edit') {
-
-            if (array_key_exists($this->editIndex, $this->postings)) {
-                $id = $this->postings[$this->editIndex]['id'];
-
-                $post = $chpostings->setEditData($id, $this->staff->id, $this->postings_rank, $this->postings_from_date, $this->postings_to_date, $this->postings_department, $this->postings_sub_department, $this->postings_location, $this->postings_remark, $this->postings_ministry);
-
-                $this->postings[$this->editId] = [
-                    'id' => $post->id,
-                    'rank' => $post->rank->name,
-                    'from_date' => Carbon::parse($post->from_date)->format('d/m/Y'),
-                    'to_date' => Carbon::parse($post->to_date)->format('d/m/Y'),
-                    'post' => $post->post_id,
-                    'ministry' => $post->ministry->name,
-                    'department' => $post->department->name,
-                    'sub_department' => $post->sub_department,
-                    'location' => $post->location,
-                    'remark' => $post->remark,
-                ];
-            }
-
-
-            $this->dispatch('alert', ['type' => 'success', 'message' => 'Updated successfully!']);
-        }
-
-        $this->add_model = null;
+{
+    try {
+        $this->validate(
+            ChPostings::rules(),
+            ChPostings::messages()
+        );
+    } catch (ValidationException $e) {
+        $errors = $e->validator->errors()->all();
+        $this->dispatch('validation', [
+            'type' => 'Validation Error',
+            'message' => $errors[0],
+        ]);
+        return;
     }
 
+    $chpostings = new ChPostings;
+
+    if ($this->editIndex === null) {
+        $this->editId = null;
+    }
+
+    $posting = $chpostings->postingsCreate(
+        $this->editId,
+        $this->staff->id,
+        $this->postings_rank,
+        $this->postings_from_date,
+        $this->postings_to_date,
+        $this->postings_department,
+        $this->postings_sub_department,
+        $this->postings_location,
+        $this->postings_remark,
+        $this->postings_ministry
+    );
+
+    if ($posting) {
+        $display = [
+            // 'id' => $posting->id,
+            // 'rank' => $posting->rank ?? null,
+            // 'from_date' => Carbon::parse($posting->from_date)->format('d/m/Y'),
+            // 'to_date' => Carbon::parse($posting->to_date)->format('d/m/Y'),
+            // 'department' => $posting->department ?? null,
+            // 'sub_department' => $posting->sub_department ?? null,
+            // 'location' => $posting->location ?? null,
+            // 'remark' => $posting->remark ?? null,
+            // 'ministry' => $posting->ministry ?? null,
+                    'id' => $posting->id,
+                        'rank' => $posting->rank->name,
+                        'from_date' => Carbon::parse($posting->from_date)->format('d/m/Y'),
+                        'to_date' => Carbon::parse($posting->to_date)->format('d/m/Y'),
+                        'ministry' => $posting->ministry->name,
+                        'department' => $posting->department?->name,
+                        'sub_department' => $posting->sub_department,
+                        'location' => $posting->location,
+                        'remark' => $posting->remark,
+        ];
+
+        if ($this->editIndex === null) {
+            $this->postings[] = $display;
+            $this->alert_messages = 'Created Successfully!';
+        } else {
+            $this->postings[$this->editIndex] = $display;
+            $this->alert_messages = 'Updated successfully!';
+        }
+    }
+
+    $this->dispatch('alert', ['type' => 'success', 'message' => $this->alert_messages]);
+
+    $this->add_model = null;
+}
 
     // ----------------- end save -----------------
 

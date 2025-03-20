@@ -88,7 +88,6 @@ class Postings extends Component
             'postings_rank' => 'required',
             'postings_from_date' => 'required',
             'postings_ministry' => 'required',
-            'postings_department' => 'required',
 
         ];
     }
@@ -99,30 +98,15 @@ class Postings extends Component
             'postings_rank.required' => 'rank eield is required.',
             'postings_from_date.required' => 'from date is required.',
             'postings_ministry.required' => 'ministry field is required.',
-            'postings_department.required' => 'department field is required.',
         ];
     }
 
-    public function setEditData($editId,$staffId,$postings_rank,$postings_from_date,$postings_to_date,$postings_department,$postings_sub_department,$postings_location,$postings_remark,$postings_ministry){
-        $post = Posting::findOrFail($editId);
-                $post->staff_id = $staffId;
-                $post->rank_id = $postings_rank == '' ? null : $postings_rank;
-                $post->from_date = $postings_from_date == '' ? null : $postings_from_date;
-                $post->to_date = $postings_to_date == '' ? null : $postings_to_date;
-                $post->department_id = $postings_department == '' ? null : $postings_department;
-                $post->sub_department = $postings_sub_department == '' ? null : $postings_sub_department;
-                $post->location = $postings_location == '' ? null : $postings_location;
-                $post->remark = $postings_remark == '' ? null : $postings_remark;
-                $post->ministry_id = $postings_ministry == '' ? null : $postings_ministry;
-
-                $post->save();
-        return $post;
-
-    }
-
-    public function setCreate($staffId,$postings_rank,$postings_from_date,$postings_to_date,$postings_department,$postings_sub_department,$postings_location,$postings_remark,$postings_ministry){
-      $posting=   Posting::updateOrCreate([
-            'staff_id' => $staffId,
+    public function postingsCreate($id,$staffId,$postings_rank,$postings_from_date,$postings_to_date,$postings_department,$postings_sub_department,$postings_location,$postings_remark,$postings_ministry){
+        $posting = Posting::updateOrCreate([
+            'id'=>$id
+        ],
+            [
+        'staff_id' => $staffId,
             'rank_id' => $postings_rank == '' ? null : $postings_rank,
             'from_date' => $postings_from_date == '' ? null : $postings_from_date,
             'to_date' => $postings_to_date == '' ? null : $postings_to_date,
@@ -131,10 +115,9 @@ class Postings extends Component
             'location' => $postings_location == '' ? null : $postings_location,
             'remark' => $postings_remark == '' ? null : $postings_remark,
             'ministry_id' => $postings_ministry == '' ? null : $postings_ministry,
-        ]);
+          ]);
+  
+          return $posting;
+      }
 
-        return $posting;
-    }
-
-    
 }
