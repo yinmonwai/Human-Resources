@@ -21,17 +21,17 @@
 
             @if($column_vals === $educations)
                 <tr>
-                            <td class="px-4 py-4 text-gray-500 dark:text-gray-300">{{$column_val['education']}}</td>
-                            <td class="px-4 py-4 text-gray-500 dark:text-gray-300">{{$column_val['education_type']}}</td>
-                            <td class="px-4 py-4 text-gray-500 dark:text-gray-300">{{$column_val['education_group']}}</td>
-                            <td class="px-4 py-4 text-gray-500 dark:text-gray-300">{{$column_val['country_id']}}</td>
-                            <td class="px-4 py-4 text-gray-500 dark:text-gray-300">
-                                @if($column_val['degree_certificate'] !== null && file_exists(storage_path('app/public/upload/' . $column_val['degree_certificate'])))
+                            <td class="px-4 py-4 ">{{$column_val['education']}}</td>
+                            <td class="px-4 py-4 ">{{$column_val['education_type']}}</td>
+                            <td class="px-4 py-4 ">{{$column_val['education_group']}}</td>
+                            <td class="px-4 py-4 ">{{$column_val['country_id']}}</td>
+                            <td class="px-4 py-4 ">
+                                @if($column_val['degree_certificate'] !== null)
                                 <a href="{{ asset('storage/upload/'.$column_val['degree_certificate']) }}" target="_blank" class="text-blue-600 hover:text-blue-800">
-                                    <i class="fa-solid fa-file size-[2rem] text-gray-500 dark:text-gray-300"></i>
+                                    <i class="fa-solid fa-file size-[2rem] "></i>
                                 </a>
                                 @else
-                                <h1 class="text-gray-500 dark:text-gray-300 text-2xl">-</h1>
+                                <h1 class=" text-2xl">-</h1>
                                 @endif
                             </td>
 
@@ -60,7 +60,7 @@
                                 </button>
                             </td>
                 </tr>
-                @else
+            @else
 
             <tr
                 class="border-b font-arial dark:bg-gray-800 dark:border-gray-700  dark:hover:bg-gray-600 {{$index % 2 ? 'bg-white hover:bg-gray-50' : 'bg-gray-200 hover:bg-white'}}">
@@ -68,7 +68,7 @@
 
                 {{-- @dd($add_modal) --}}
                 @if($value == 'country' && $add_modal === 'add_abroads_modal')
-                <td class="px-4 py-4 text-gray-500 dark:text-gray-300">
+                <td class="px-4 py-4 ">
 
                     @foreach($column_val[$value] as $country)
                     <div class="bg-blue-600 rounded-md text-white m-2 p-1">{{$country->name}}</div>
@@ -79,7 +79,7 @@
                 
                 @else
 
-                <td class="px-4 py-4 text-gray-500 dark:text-gray-300">{{$column_val[$value]}}</td>
+                <td class="px-4 py-4 ">{{$column_val[$value]}}</td>
 
                 @endif
 
