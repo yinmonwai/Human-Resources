@@ -43,7 +43,7 @@
         <x-input-label :value="__('အဘ (ဇာတိ, ပြည်နယ်/တိုင်းဒေသကြီး, ခရိုင်, မြို့/မြို့နယ်, လမ်း, ရပ်ကွက်,အိမ်နံပါတ်)')" />
         <div class="flex flex-row justify-center gap-4">
             <div class="w-full">
-                <x-textarea-input wire:model="father_place_of_birth" placeholder="ဇာတိ" id="father_place_of_birth" name="father_place_of_birth" class="mt-1 block w-full" />
+                <x-text-input wire:model="father_place_of_birth" placeholder="ဇာတိ" id="father_place_of_birth" name="father_place_of_birth" class="mt-1 block w-full" />
                 <x-input-error class="mt-2" :messages="$errors->get('father_place_of_birth')" />
             </div>
             <div class="w-full">
@@ -113,7 +113,7 @@
         <x-input-label :value="__('အမိ (ဇာတိ, ပြည်နယ်/တိုင်းဒေသကြီး, ခရိုင်, မြို့/မြို့နယ်, လမ်း, ရပ်ကွက်,အိမ်နံပါတ်)')" />
         <div class="flex flex-row justify-center gap-4">
             <div class="w-full">
-                <x-textarea-input wire:model="mother_place_of_birth" placeholder="ဇာတိ" id="mother_place_of_birth" name="mother_place_of_birth" class="mt-1 block w-full" />
+                <x-text-input wire:model="mother_place_of_birth" placeholder="ဇာတိ" id="mother_place_of_birth" name="mother_place_of_birth" class="mt-1 block w-full" />
                 <x-input-error class="mt-2" :messages="$errors->get('mother_place_of_birth')" />
             </div>
             <div class="w-full">
