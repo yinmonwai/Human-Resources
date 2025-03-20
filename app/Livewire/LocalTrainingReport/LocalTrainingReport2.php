@@ -56,7 +56,8 @@ class LocalTrainingReport2 extends Component
         $section->addTitle('ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန', 1);
         $section->addTitle($this->trainingLocation==1? 'ပြည်တွင်းသင်တန်းများတတ်ရောက်မှု' : 'ပြည်ပသင်တန်းများတတ်ရောက်မှု', 2);
         $table = $section->addTable(['borderSize' => 6, 'cellMargin' => 4]);
-        $table->addRow();
+        // $table->addRow();
+        $table->addRow(50,array('tblHeader' => true));
         $table->addCell(1000, ['vMerge' => 'restart'])->addText('စဥ်',['bold'=>true],['alignment'=>'center','spaceBefore'=>600]);
         $table->addCell(5000, ['vMerge' => 'restart'])->addText('အမည်/ရာထူး',['bold'=>true],['alignment'=>'center','spaceBefore'=>600]);
         $table->addCell(4000, ['vMerge' => 'restart'])->addText('ပညာအရည်အချင်း',['bold'=>true],['alignment'=>'center','spaceBefore'=>600]);
@@ -64,15 +65,13 @@ class LocalTrainingReport2 extends Component
         $table->addCell(2500, ['vMerge' => 'restart'])->addText('သင်တန်းကာလ(မှ)',['bold'=>true],['alignment'=>'center','spaceBefore'=>600]);
         $table->addCell(2500, ['vMerge' => 'restart'])->addText('သင်တန်းကာလ(ထိ)',['bold'=>true],['alignment'=>'center','spaceBefore'=>600]);
         $table->addCell(3000, ['vMerge' => 'restart'])->addText('သင်တန်းနေရာ/ဒေသ',['bold'=>true],['alignment'=>'center','spaceBefore'=>600]);
-        $table->addCell(2000, ['vMerge' => 'restart'])->addText('ရရှိခဲ့သည့်အဆင့်',['bold'=>true],['alignment'=>'center','spaceBefore'=>150]);
+        $table->addCell(2000, ['vMerge' => 'restart'])->addText("ရရှိခဲ့သည့်\nအဆင့်",['bold'=>true],['alignment'=>'center','spaceBefore'=>600]);
 
         foreach ($staffs as $index => $staff) {
             $isFirstTraining = true; // Flag to check the first training
 
             foreach ($staff->trainings as $trainingIndex => $training) {
-                $table->addRow();
-
-                // Show these cells only for the first training of the staff
+                $table->addRow(50);
                 if ($isFirstTraining) {
                     $table->addCell(700, ['vMerge' => 'restart'])->addText(en2mm($index + 1), null, ['indentation' => ['left' => 100]]);
                     $textRun = $table->addCell(3500, ['vMerge' => 'restart'])->addTextRun(['indentation' => ['left' => 100]]);
