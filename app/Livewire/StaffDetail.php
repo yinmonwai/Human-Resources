@@ -2256,8 +2256,8 @@ class StaffDetail extends Component
         try {
 
             $this->validate(
-                \App\Livewire\StaffDetail\spouse::rules(),
-                \App\Livewire\StaffDetail\spouse::messages()
+                \App\Livewire\StaffDetail\Spouse::rules(),
+                \App\Livewire\StaffDetail\Spouse::messages()
             );
         } catch (ValidationException $e) {
             $errors = $e->validator->errors()->all();
@@ -2268,7 +2268,7 @@ class StaffDetail extends Component
             return;
         }
 
-        $spouses = new \App\Livewire\StaffDetail\spouse;
+        $spouses = new \App\Livewire\StaffDetail\Spouse;
 
         if ($this->editIndex === null) {
             $this->editId = null;
