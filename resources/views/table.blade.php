@@ -169,10 +169,13 @@
                                     
                                     <button type="button" wire:click='edit_modal({{ $value->id }})'
                                         class=" font-medium text-green-600 dark:text-green-500 hover:underline">Edit</button>
-                                    @if (!($disabledMode ?? false) == 'toggle')
+                                    
+                                    @if(!(request()->is('staff*')))
+                                        @if (!($disabledMode ?? false) == 'toggle')
                                         |
                                         <button type="button" wire:click="delete_confirm({{ $value->id }})"
                                             class="font-medium text-red-600 dark:text-red-500 hover:underline">Remove</button>
+                                        @endif
                                     @endif
                                     @if ($is_labour ?? false)
                                         <a class="font-arial text-green-600 dark:text-green-500 hover:underline"
