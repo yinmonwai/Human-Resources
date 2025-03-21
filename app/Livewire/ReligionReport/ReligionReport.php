@@ -56,16 +56,16 @@ class ReligionReport extends Component
             'borderSize' => 6,
             'cellMargin' => 8,
         ];
-        $pStyle_1 = ['align' => 'center', 'spaceAfter' => 350, 'spaceBefore' => 350];
-        $pStyle_2 = ['align' => 'center', 'spaceAfter' => 300, 'spaceBefore' => 300];
-        $pStyle_3 = ['align' => 'center', 'spaceAfter' => 100, 'spaceBefore' => 100];
+        $pStyle_1 = ['align' => 'center', 'spaceAfter' => 0, 'spaceBefore' => 0];
+        $pStyle_2 = ['align' => 'center', 'spaceAfter' => 0, 'spaceBefore' => 0];
+        $pStyle_3 = ['align' => 'center', 'spaceAfter' => 0, 'spaceBefore' => 0];
         $phpWord->addTableStyle('Staff Table', $tableStyle);
         $table = $section->addTable('Staff Table');
         // $table->addRow();
         $table->addRow(50, ['tblHeader' => true]);
         $table->addCell(1500, ['vMerge' => 'restart'])->addText('စဥ်',['bold' => true], $pStyle_1);
         $table->addCell(5000, ['vMerge' => 'restart'])->addText('အမည်',['bold' => true], $pStyle_1);
-        $table->addCell(5000, ['vMerge' => 'restart'])->addText('ရာထူး',['bold' => true], $pStyle_1);
+        $table->addCell(5500, ['vMerge' => 'restart'])->addText('ရာထူး',['bold' => true], $pStyle_1);
         $table->addCell(4000, ['gridSpan' => 2])->addText('ဗုဒ္ဓဘာသာ',['bold'=>true],$pStyle_2);
         $table->addCell(4000, ['gridSpan' => 2])->addText("ခရစ်ယာန်\nဘာသာ",['bold'=>true],$pStyle_2);
         $table->addCell(4000, ['gridSpan' => 2])->addText("ဟိန္ဒူ\nဘာသာ",['bold'=>true],$pStyle_2);

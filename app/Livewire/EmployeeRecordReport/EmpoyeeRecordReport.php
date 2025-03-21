@@ -54,7 +54,9 @@ class EmpoyeeRecordReport extends Component
             'marginRight'  => \PhpOffice\PhpWord\Shared\Converter::inchToTwip(1),
         ]);
         
-        $pStyle_1=array('align' => 'center', 'spaceAfter' => 0, 'spaceBefore' => 0);
+        $pStyle_1 = ['align' => 'center', 'valign' => 'center', 'spaceAfter' => 0, 'spaceBefore' => 0];
+
+        // $pStyle_1=array('align' => 'center', 'spaceAfter' => 0, 'spaceBefore' => 0);
         $phpWord->addTitleStyle(1, ['bold' => true, 'size' => 13], ['alignment' => 'center']);
         $section->addTitle('ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန', 1);
         $section->addTitle(formatDMYmm($this->startDateListen) . ' မှ ' . formatDMYmm($this->endDateListen) . ' အထိ နုတ်ထွက်သွားသော ဝန်ထမ်းစာရင်း', 1);

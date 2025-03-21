@@ -52,18 +52,18 @@ class FinancePensionAge62 extends Component
         $section->addText(
             "ရင်းနှီးမြှပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန",
             ['bold' => true, 'size' => 14],
-            ['align' => 'center', 'spaceAfter' => 240]
+            ['align' => 'center', 'spaceAfter' => 0]
         );
         $section->addText(
-            en2mm(Carbon::parse($startDate)->year) . '-' . en2mm(Carbon::parse($endDate)->year) .
+            en2mm(Carbon::parse($startDate)->year) . '-' . en2mm(Carbon::parse($this->endDate)->year) .
             " ဘဏ္ဍာရေးနှစ်တွင် အသက် (၆၂) ပြည့်ပင်စင်ခံစားမည့် ဝန်ထမ်းများစာရင်း",
             ['bold' => true, 'size' => 14],
             ['align' => 'center', 'spaceAfter' => 240]
         );
-        $pStyle_1=array('align' => 'right', 'spaceAfter' => 300, 'spaceBefore' => 0);
-        $pStyle_2=array('align' => 'center', 'spaceAfter' => 0, 'spaceBefore' => 200);
-        $pStyle_3=array('align' => 'left', 'spaceAfter' => 0, 'spaceBefore' => 300, 'indentation' => ['left' => 100]);
-        $pStyle_6=array('align' => 'center', 'spaceAfter' => 30, 'spaceBefore' => 70);
+        $pStyle_1=array('align' => 'right', 'spaceAfter' => 0, 'spaceBefore' => 0,'right'=> -0.75,);
+        $pStyle_2=array('align' => 'center', 'spaceAfter' => 0, 'spaceBefore' => 0);
+        $pStyle_3=array('align' => 'left', 'spaceAfter' => 0, 'spaceBefore' => 0, 'indentation' => ['left' => 100]);
+        $pStyle_6=array('align' => 'center', 'spaceAfter' => 0, 'spaceBefore' => 0);
         $pStyle_right = ['align' => 'right'];
         $tableStyle = [
             'alignment' => Jc::END,
@@ -79,7 +79,7 @@ class FinancePensionAge62 extends Component
         ]);
         $table->addRow();
         $table->addCell(2000)->addText('စဥ်', ['bold' => true],$pStyle_3);
-        $table->addCell(4000)->addText('အမည်/ရာထူး', ['bold' => true],$pStyle_3);
+        $table->addCell(5000)->addText('အမည်/ရာထူး', ['bold' => true],$pStyle_3);
         $table->addCell(4000)->addText('မွေးသက္ကရာဇ်', ['bold' => true],$pStyle_3);
         $table->addCell(4000)->addText("အလုပ်စတင်\nဝင်ရောက်သည့်\nနေ့စွဲ", ['bold' => true],$pStyle_2);
         $table->addCell(4000)->addText("ကြိုတင်\nပြင်ဆင်ခွင့်", ['bold' => true],$pStyle_2);
