@@ -1,3 +1,4 @@
+<div class="flex justify-center w-full h-[83vh] overflow-y-auto">
 <div class="w-full min-h-screen p-6 bg-gray-100">
      {{-- <x-primary-button type="button" wire:click="go_pdf()">PDF</x-primary-button> --}}
     {{-- <x-primary-button type="button" wire:click="go_word()">WORD</x-primary-button>  --}}
@@ -110,4 +111,5 @@
             </tbody>
         </table>
     </div>
+</div>
 </div>
