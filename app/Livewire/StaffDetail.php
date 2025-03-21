@@ -2245,7 +2245,7 @@ class StaffDetail extends Component
             $this->method = 'create';
         }
 
-        $this->data = StaffDetail\spouse::datas($this->religions, $this->ethnics, $this->genders, $this->relations);
+        $this->data = StaffDetail\Spouse::datas($this->religions, $this->ethnics, $this->genders, $this->relations);
 
         $this->add_model = $type;
         $this->submit_form = "save_spouses_modal";
