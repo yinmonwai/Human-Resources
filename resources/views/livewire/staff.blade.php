@@ -22,26 +22,17 @@
          
         <a href="{{ route('staff', ['status' => 2]) }}" wire:navigate wire:ignore
             class="{{ request()->path() == 'staff/2' ? 'bg-yellow-400' : 'bg-green-500' }} text-white hover:bg-yellow-400 font-semibold py-2 px-4 rounded-md shadow-lg transition duration-300 ease-in-out">
-            တင်ပြထားသည့်စာရင်း {{-- {{submit}} --}}
-            <span class="inline-flex items-center justify-center px-2 py-1 text-white bg-blue-600 rounded-full">
-                {{ $submitCount }}
-            </span>
+            တင်ပြထားသည့်စာရင်း{{-- Submit --}}
         </a>
 
         <a href="{{ route('staff', ['status' => 3]) }}" wire:navigate wire:ignore
             class="{{ request()->path() == 'staff/3' ? 'bg-yellow-400' : 'bg-green-500' }} text-white hover:bg-yellow-400 font-semibold py-2 px-4 rounded-md shadow-lg transition duration-300 ease-in-out">
-            တောင်းဆိုသည့်စာရင်း {{-- {{reject}} --}}
-            <span class="inline-flex items-center justify-center px-2 py-1 text-white bg-blue-600 rounded-full">
-                {{ $rejectCount }}
-            </span>
+            ငြင်းပယ်စာရင်း{{-- Reject --}}
         </a>
 
         <a href="{{ route('staff', ['status' => 4]) }}" wire:navigate wire:ignore
             class="{{ request()->path() == 'staff/4' ? 'bg-yellow-400' : 'bg-green-500' }} text-white hover:bg-yellow-400 font-semibold py-2 px-4 rounded-md shadow-lg transition duration-300 ease-in-out">
-            ပြန်လည်ပေးပို့သည့်စာရင်း {{-- {{resubmit}} --}}
-            <span class="inline-flex items-center justify-center px-2 py-1 text-white bg-blue-600 rounded-full">
-                {{ $resubmitCount }}
-            </span>
+            ပြန်လည်တင်ပြစာရင်း{{-- Resubmit --}}
         </a>
 
         <a href="{{ route('staff', ['status' => 5]) }}" wire:navigate wire:ignore
@@ -107,6 +98,7 @@
                     'retire_type_filter' => $retire_type_filter,
                     'selectedDivision'=> 'selectedDivision',
                     'selectedRetireType'=> 'selectedRetireType',
+                    'selectedPensionType'=> 'selectedPensionType',
                     'ranks_id'=> 'ranks',
                     'divisions_id'=> 'divisions',
                     'columns' => array_filter([
@@ -128,14 +120,20 @@
                 if ($status == 5) {
                     $tableData['ranks'] = \App\Models\Rank::where('is_dica', 1)->get();
                     $tableData['divisions'] = \App\Models\Division::all();
+                    
                 }
                 if ($status == 5 && $retire_type_filter) {
                     $tableData['retire_type']= \App\Models\RetireType::all();
+                    $tableData['selectedRetireType']= $selectedRetireType;
+                }
+                if ($status ==5 && $retire_type_filter && $selectedRetireType == 5){
+                    $tableData['pension_type']= \App\Models\PensionType::all();
                 }
             @endphp
             
+
             @include('table', $tableData)
-           
+
             @if ($open_staff_report)
                 @include('modals/staff_report_choice_modal')
             @endif
