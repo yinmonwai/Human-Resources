@@ -1,13 +1,27 @@
 <div class="w-full {{ isset($header) ? 'h-[83vh]' : 'h-[90vh]' }} overflow-y-auto">
     <div class="flex justify-left items-center space-x-1 px-3 mt-10">
-          <a href="{{ route('staff', ['status' => 1]) }}" wire:navigate wire:ignore
+         
+
+         <!-- hide button when auth user role_id is 1,2 -->
+        
+         @if (!(Auth::user()->role_id == 1 || Auth::user()->role_id == 2))      
+           <a href="{{ route('staff', ['status' => 1]) }}" wire:navigate wire:ignore
             class="{{ request()->path() == 'staff/1' ? 'bg-yellow-400' : 'bg-green-500' }} text-white hover:bg-yellow-400 font-semibold py-2 px-4 rounded-md shadow-lg transition duration-300 ease-in-out">
             အချက်အလက်အကြမ်းစာရင်း  {{-- {{saveDraft}} --}}
             <span class="inline-flex items-center justify-center px-2 py-1 text-white bg-blue-700 rounded-full">
                 {{ $saveDraftCount }}
             </span>
-        </a>  
-        
+        </a> 
+        @else 
+       
+        @endif
+        <!-- <a href="{{ route('staff', ['status' => 1]) }}" wire:navigate wire:ignore
+            class="{{ request()->path() == 'staff/1' ? 'bg-yellow-400' : 'bg-green-500' }} text-white hover:bg-yellow-400 font-semibold py-2 px-4 rounded-md shadow-lg transition duration-300 ease-in-out">
+            အချက်အလက်အကြမ်းစာရင်း  {{-- {{saveDraft}} --}}
+            <span class="inline-flex items-center justify-center px-2 py-1 text-white bg-blue-700 rounded-full">
+                {{ $saveDraftCount }}
+            </span>
+        </a>  -->
          
         <a href="{{ route('staff', ['status' => 2]) }}" wire:navigate wire:ignore
             class="{{ request()->path() == 'staff/2' ? 'bg-yellow-400' : 'bg-green-500' }} text-white hover:bg-yellow-400 font-semibold py-2 px-4 rounded-md shadow-lg transition duration-300 ease-in-out">
@@ -107,7 +121,10 @@
                         'ဌာန',
                         'ဌာနခွဲ',
                         'လုပ်ဆောင်ချက်',
-                        $status == 5 ? 'ဆောင်ရွက်ချက်' : ($status == 3 || $status == 4 ? 'Comment' : null),
+                        ((Auth::user()->role_id != 1 && Auth::user()->role_id != 2) ? 
+            ($status == 5 ? 'ဆောင်ရွက်ချက်' : (in_array($status, [3, 4]) ? 'Comment' : null)) 
+            : null),
+                        
                         $status == 5 || $status == 2 ? 'မှတ်ချက်' : null,
                     ]),
                     'column_vals' => ['name', 'currentRank', 'current_department', 'current_division'],
@@ -122,8 +139,9 @@
                 }
             @endphp
 
+            
             @include('table', $tableData)
-
+           
             @if ($open_staff_report)
                 @include('modals/staff_report_choice_modal')
             @endif

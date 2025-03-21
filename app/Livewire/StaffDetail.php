@@ -793,7 +793,7 @@ class StaffDetail extends Component
 
     private function fillPersonalInfo($staff)
     {
-        $this->staff_photo = $staff->staff_photo;
+        $this->staff_photo = $staff->staff_photo  ;
         $this->name = $staff->name;
         $this->nick_name = $staff->nick_name;
         $this->other_name = $staff->other_name;

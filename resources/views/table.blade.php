@@ -1,3 +1,4 @@
+@if (!(Auth::user()->role_id == 1 && Auth::user()->role_id == 2) && ($status != 1 || (Auth::user()->role_id == 3 || Auth::user()->role_id == 4)))
 <div class="relative overflow-x-auto shadow-md sm:rounded-lg mb-5">
     @if ($message)
         <div id="alert-border-1"
@@ -178,18 +179,22 @@
                             @endif
                         </td>
                         @if ($title == 'ဝန်ထမ်း')
+                            
+                            @if (Auth::user()->role_id != 1 && Auth::user()->role_id != 2)
                             <td>
                                 <a class="font-arial text-green-600 dark:text-green-500 hover:underline"
-                                    href={{ route('staff_leave', [$value->id]) }} wire:navigate>ခွင့်</a> |
+                                    href="{{ route('staff_leave', [$value->id]) }}" wire:navigate>ခွင့်</a> |
                                 <a class="font-arial text-green-600 dark:text-green-500 hover:underline"
-                                    href={{ route('staff_increment', [$value->id]) }} wire:navigate>နှစ်တိုး</a> |
+                                    href="{{ route('staff_increment', [$value->id]) }}" wire:navigate>နှစ်တိုး</a> |
                                 <a class="font-arial text-green-600 dark:text-green-500 hover:underline"
-                                    href={{ route('staff_promotion', [$value->id]) }} wire:navigate>ရာထူးတိုး</a> |
+                                    href="{{ route('staff_promotion', [$value->id]) }}" wire:navigate>ရာထူးတိုး</a> |
                                 <a class="font-arial text-green-600 dark:text-green-500 hover:underline"
-                                    href={{ route('staff_depromotion', [$value->id]) }} wire:navigate>ရာထူးလျော့</a> |
+                                    href="{{ route('staff_depromotion', [$value->id]) }}" wire:navigate>ရာထူးလျော့</a> |
                                 <a class="font-arial text-green-600 dark:text-green-500 hover:underline"
-                                    href={{ route('staff_retirement', [$value->id]) }} wire:navigate>ပြုန်းတီး</a>
-                            </td>
+                                    href="{{ route('staff_retirement', [$value->id]) }}" wire:navigate>ပြုန်းတီး</a>
+                                    </td>
+    @endif
+                            
                         @endif
                         @if (
                             $value['comment'] != null &&
@@ -263,3 +268,4 @@
         @include($modal)
     @endif
 </div>
+@endif
