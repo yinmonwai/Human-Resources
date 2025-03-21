@@ -58,13 +58,13 @@ class LocalTrainingReport2 extends Component
         $table = $section->addTable(['borderSize' => 6, 'cellMargin' => 4]);
         // $table->addRow();
         $table->addRow(50,array('tblHeader' => true));
-        $table->addCell(1000, ['vMerge' => 'restart'])->addText('စဥ်',['bold'=>true],['alignment'=>'center','spaceBefore'=>600]);
-        $table->addCell(5000, ['vMerge' => 'restart'])->addText('အမည်/ရာထူး',['bold'=>true],['alignment'=>'center','spaceBefore'=>600]);
+        $table->addCell(700, ['vMerge' => 'restart'])->addText('စဥ်',['bold'=>true],['alignment'=>'center','spaceBefore'=>600]);
+        $table->addCell(5500, ['vMerge' => 'restart'])->addText('အမည်/ရာထူး',['bold'=>true],['alignment'=>'center','spaceBefore'=>600]);
         $table->addCell(4000, ['vMerge' => 'restart'])->addText('ပညာအရည်အချင်း',['bold'=>true],['alignment'=>'center','spaceBefore'=>600]);
         $table->addCell(5000, ['vMerge' => 'restart'])->addText('သင်တန်းအမည်',['bold'=>true],['alignment'=>'center','spaceBefore'=>600]);
         $table->addCell(2500, ['vMerge' => 'restart'])->addText('သင်တန်းကာလ(မှ)',['bold'=>true],['alignment'=>'center','spaceBefore'=>600]);
         $table->addCell(2500, ['vMerge' => 'restart'])->addText('သင်တန်းကာလ(ထိ)',['bold'=>true],['alignment'=>'center','spaceBefore'=>600]);
-        $table->addCell(3000, ['vMerge' => 'restart'])->addText('သင်တန်းနေရာ/ဒေသ',['bold'=>true],['alignment'=>'center','spaceBefore'=>600]);
+        $table->addCell(3000, ['vMerge' => 'restart'])->addText("သင်တန်း\nနေရာ/ဒေသ",['bold'=>true],['alignment'=>'center','spaceBefore'=>600]);
         $table->addCell(2000, ['vMerge' => 'restart'])->addText("ရရှိခဲ့သည့်\nအဆင့်",['bold'=>true],['alignment'=>'center','spaceBefore'=>600]);
 
         foreach ($staffs as $index => $staff) {
@@ -78,26 +78,33 @@ class LocalTrainingReport2 extends Component
                     $textRun->addText($staff->name);
                     $textRun->addTextBreak();
                     $textRun->addText($staff->current_rank->name);
-                    $cell = $table->addCell(3500, ['vMerge' => 'restart']);
+                    $cell = $table->addCell(5500, ['vMerge' => 'restart']);
                     $textRun = $cell->addTextRun(['indentation' => ['left' => 100]]);
 
-                    foreach ($staff->staff_educations as $edu) {
-                        $textRun->addText($edu->education?->name ?? '');
-                        $textRun->addTextBreak();
-                    }
+                    // foreach ($staff->staff_educations as $edu) {
+                    //     $textRun->addText($edu->education?->name ?? '');
+                    //     $textRun->addTextBreak();
+                    // }
+                    $educations = collect($staff->staff_educations)
+                ->map(fn($edu) => $edu->education?->name ?? '')
+                ->filter()
+                ->implode(', ');
+
+                  $textRun->addText($educations);
+
                     $isFirstTraining = false; // Set the flag to false after the first iteration
                 } else {
                     // Add merged cells for subsequent rows to align properly
                     $table->addCell(700, ['vMerge' => 'continue']);
-                    $table->addCell(3500, ['vMerge' => 'continue']);
-                    $table->addCell(3500, ['vMerge' => 'continue']);
+                    $table->addCell(5500, ['vMerge' => 'continue']);
+                    $table->addCell(4000, ['vMerge' => 'continue']);
                 }
                 // Add the training-specific cells
-                $table->addCell(4000)->addText($training->training_type->name == 'အခြား' ? $training->diploma_name : $training->training_type->name , null, ['indentation' => ['left' => 100]]);
+                $table->addCell(5000)->addText($training->training_type->name == 'အခြား' ? $training->diploma_name : $training->training_type->name , null, ['indentation' => ['left' => 100]]);
                 $table->addCell(2500)->addText(formatDMYmm($training->from_date), null, ['indentation' => ['left' => 100]]);
                 $table->addCell(2500)->addText(formatDMYmm($training->to_date), null, ['indentation' => ['left' => 100]]);
                 $table->addCell(3000)->addText($training->location, null, ['indentation' => ['left' => 100]]);
-                $table->addCell(2000)->addText($training->remark, null, ['indentation' => ['left' => 100]]);
+                $table->addCell(1500)->addText($training->remark, null, ['indentation' => ['left' => 100]]);
 
                 }
 
