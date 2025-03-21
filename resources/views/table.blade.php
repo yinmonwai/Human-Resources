@@ -159,11 +159,11 @@
 
                                 <!-- staff/{id} will show reports button -->
 
-                                    @if (Auth::user()->role_id == 1 || Auth::user()->role_id == 2)
+                                   
                         
                                     <button type="button" wire:click='open_report({{ $value->id }})'
                                                 class="font-medium text-yellow-600 dark:text-yellow-500 hover:underline">Reports</button> |
-                                    @endif
+                            
 
                                                                     
                                     
