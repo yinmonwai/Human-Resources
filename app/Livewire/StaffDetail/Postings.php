@@ -38,7 +38,7 @@ class Postings extends Component
 
                 ],
                 [
-                    'type' => 'search_select',
+                    'type' => 'm_select',
                     'wire_array_name' => 'postings',
                     'wire_array_key' => 'ministry',
                     'select_values' => $ministrys,

@@ -139,7 +139,7 @@
             ? this.options.filter(option => option.name.toLowerCase().includes(this.search.toLowerCase()))
             : this.options;
 
-        return this.selectedId ? filtered.slice(0, 10) : filtered; // Limit to 10 in edit mode
+        return this.selectedId ? filtered : filtered; // Limit to 10 in edit mode
     },
     get selectedOption() {
         if (!this.selectedId) return null;

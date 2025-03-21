@@ -139,18 +139,17 @@
             ? this.options.filter(option => option.name.toLowerCase().includes(this.search.toLowerCase()))
             : this.options;
 
-        return this.selectedId ? filtered.slice(0, 10) : filtered; // Limit to 10 in edit mode
+        return this.selectedId ? filtered : filtered; 
     },
     get selectedOption() {
         if (!this.selectedId) return null;
         return this.options.find(option => option.id === this.selectedId);
     },
     selectOption(option) {
-        this.selectedId = (option === '') ? option : option.id;
-        this.open = false;
-        $wire.handleCustomColumnUpdateEducation(this.selectedId);
-        $wire.departmentHandle(this.selectedId);
-    },
+    this.selectedId = (option === '') ? option : option.id;
+    this.open = false;
+    $wire.handleCustomColumnUpdateEducation(this.selectedId);
+},
     setDropdownPosition(button) {
         const rect = button.getBoundingClientRect();
         this.dropdownStyles = `top: ${rect.bottom}px; left: ${rect.left}px; width: ${rect.width}px;`;

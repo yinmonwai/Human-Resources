@@ -15,6 +15,7 @@ class Educations extends Component
     public static function datas($educations, $_educations, $education_types, $education_groups, $_countries, )
     {
         return  [
+            'modal_title' => 'ပညာအရည်အချင်း',
             'column_names' => [
                 'ပညာအရည်အချင်း',
                 'ပညာအရည်အချင်း အုပ်စု',
