@@ -55,7 +55,7 @@ class MotherSibling extends Component
                     'type' => 'text',
                     'wire_array_name' => 'motherSibling',
                     'wire_array_key' => 'occupation',
-                    'require' => false,
+                    'require' => true,
                 ],
                 [
                     'type' => 'text',
@@ -85,6 +85,7 @@ class MotherSibling extends Component
             'motherSibling_religion' => 'required',
             'motherSibling_gender' => 'required',
             'motherSibling_place_of_birth' => 'required',
+            'motherSibling_occupation' => 'required',
             'motherSibling_address' => 'required',
             'motherSibling_relation' => 'required',
 
@@ -99,6 +100,7 @@ class MotherSibling extends Component
             'motherSibling_religion.required' => 'religion is required',
             'motherSibling_gender.required' => 'gender is required',
             'motherSibling_place_of_birth.required' => 'place of birth is required',
+            'motherSibling_occupation.required' => 'occupation is required',
             'motherSibling_address.required' => 'address is required',
             'motherSibling_relation.required' => 'relation is required',
         ];

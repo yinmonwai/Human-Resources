@@ -55,7 +55,7 @@ class SpouseSibling extends Component
                     'type' => 'text',
                     'wire_array_name' => 'spouseSibling',
                     'wire_array_key' => 'occupation',
-                    'require' => false,
+                    'require' => true,
                 ],
                 [
                     'type' => 'text',
@@ -85,6 +85,7 @@ class SpouseSibling extends Component
             'spouseSibling_religion' => 'required',
             'spouseSibling_gender' => 'required',
             'spouseSibling_place_of_birth' => 'required',
+            'spouseSibling_occupation' => 'required',
             'spouseSibling_address' => 'required',
             'spouseSibling_relation' => 'required',
 
@@ -99,6 +100,7 @@ class SpouseSibling extends Component
             'spouseSibling_religion.required' => 'religion is required',
             'spouseSibling_gender.required' => 'gender is required',
             'spouseSibling_place_of_birth.required' => 'place of birth is required',
+            'spouseSibling_occupation.required' => 'occupation is required',
             'spouseSibling_address.required' => 'address is required',
             'spouseSibling_relation.required' => 'relation is required',
         ];

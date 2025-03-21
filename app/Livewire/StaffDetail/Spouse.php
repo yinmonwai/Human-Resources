@@ -55,7 +55,7 @@ class Spouse extends Component
                     'type' => 'text',
                     'wire_array_name' => 'spouse',
                     'wire_array_key' => 'occupation',
-                    'require' => false,
+                    'require' => true,
                 ],
                 [
                     'type' => 'text',
@@ -80,11 +80,12 @@ class Spouse extends Component
     public static function rules(): array
     {
         return [
-            'spouse_name' => 'required',
+            'spouses_name' => 'required',
             'spouse_ethnic' => 'required',
             'spouse_religion' => 'required',
             'spouse_gender' => 'required',
             'spouse_place_of_birth' => 'required',
+            'spouse_occupation' => 'required',
             'spouse_address' => 'required',
             'spouse_relation' => 'required',
 
@@ -94,11 +95,12 @@ class Spouse extends Component
     public static function messages(): array
     {
         return [
-            'spouse_name.required' => 'name is required',
+            'spouses_name.required' => 'name is required',
             'spouse_ethnic.required' => 'ethnic is required',
             'spouse_religion.required' => 'religion is required',
             'spouse_gender.required' => 'gender is required',
             'spouse_place_of_birth.required' => 'place of birth is required',
+            'spouse_occupation.required' => 'occupation is required',
             'spouse_address.required' => 'address is required',
             'spouse_relation.required' => 'relation is required',
         ];

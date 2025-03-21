@@ -55,7 +55,7 @@ class FatherSibling extends Component
                     'type' => 'text',
                     'wire_array_name' => 'fatherSibling',
                     'wire_array_key' => 'occupation',
-                    'require' => false,
+                    'require' => true,
                 ],
                 [
                     'type' => 'text',
@@ -85,6 +85,7 @@ class FatherSibling extends Component
             'fatherSibling_religion' => 'required',
             'fatherSibling_gender' => 'required',
             'fatherSibling_place_of_birth' => 'required',
+            'fatherSibling_occupation' => 'required',
             'fatherSibling_address' => 'required',
             'fatherSibling_relation' => 'required',
 
@@ -99,6 +100,7 @@ class FatherSibling extends Component
             'fatherSibling_religion.required' => 'religion is required',
             'fatherSibling_gender.required' => 'gender is required',
             'fatherSibling_place_of_birth.required' => 'place of birth is required',
+            'fatherSibling_occupation.required' => 'occupation is required',
             'fatherSibling_address.required' => 'address is required',
             'fatherSibling_relation.required' => 'relation is required',
         ];
