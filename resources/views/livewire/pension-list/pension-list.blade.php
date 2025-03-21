@@ -6,10 +6,18 @@
             <br><br>
 
             <div>
+               
+                <h2 class="font-semibold text-center">ရင်းနှီးမြှုပ်နှံမှုကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန</h2>
+                <h2 class="font-semibold text-center">ပင်စင်ခံစားခဲ့သူများစာရင်း</h2>
                 
-                <label for="search" class="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">Search</label>
-    <x-text-input wire:model.live='nameSearch' class=" w-52"/>
-</div>
+                {{-- <label for="search" class="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">Search</label>
+                <x-text-input wire:model.live='nameSearch' class=" w-5/6"/>
+                </div> --}}
+                <div   class=" w-44">
+                    <x-text-input 
+                        wire:model.live='searchName'
+                    />
+                </div>
 
             <div class="overflow-x-auto mt-5">
                 <table class="min-w-full border border-black border-collapse table-auto">

@@ -47,7 +47,7 @@ if (! function_exists('en2mm')) {
 if (! function_exists('formatPeriodMM')) {
     function formatPeriodMM($year = 0, $month = 0, $day = 0)
     {
-        $units = ['နှစ်', 'လ', 'ရက်'];
+        $units = ['နှစ်၊', 'လ', 'ရက်'];
 
         return collect([$year, $month, $day])->map(fn($c, $i) => ($c ? en2mm($c) . ' ' . $units[$i] : ''))->join(' ');
     }

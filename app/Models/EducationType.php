@@ -12,6 +12,6 @@ class EducationType extends Model
     {
         return $this->hasMany(Education::class);
     }
-
+    
 
 }

@@ -4,12 +4,8 @@
             {{-- <x-primary-button type="button" wire:click="go_pdf()">PDF</x-primary-button> --}}
             <x-primary-button type="button" wire:click="go_word()">WORD</x-primary-button>
             <br><br>
-            <h1 class="font-bold text-center text-base mb-2">ရင်းနှီးမြှပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန
+            <h1 class="font-bold text-center text-base mb-2">ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန
             </h1>
-
-        <input type="text"  wire:model.live='startDate'>
-        <input type="text"  wire:model.live='endDate'>
-        
             <h2 class="font-bold text-center text-base mb-2">
                 {{en2mm($startDate)}}
                 
@@ -19,6 +15,11 @@
 
                  ဘဏ္ဍာရေးနှစ်တွင် အသက် (၆၂)ပြည့်
                 ပင်စင်ခံစားမည့်စာရင်း</h2>
+            
+
+        <input type="text"  wire:model.live='startDate'>
+        <input type="text"  wire:model.live='endDate'><br><br>
+        
 
             <table class="md:w-full">
                 <thead>

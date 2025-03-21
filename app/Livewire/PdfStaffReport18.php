@@ -193,12 +193,6 @@ class PdfStaffReport18 extends Component
         ? implode('၊ ', $staff->children->pluck('name')->toArray()) :($staff->children->first()?->name ?? 'မရှိပါ');
         $table->addCell(13000)->addText($childrenNames, null, $pStyle_4);
 
-
-        // $table->addRow(50);
-        // $table->addCell(1300)->addText('၁၀။', null, $pStyle_5);
-        // $table->addCell(13000)->addText('လိပ်စာ ',null ,$pStyle_4);
-        // $table->addCell(700)->addText('-', null, $pStyle_5);
-        // $table->addCell(13000)->addText($staff->current_address_house_no.$staff->current_address_street.$staff->current_address_ward.$staff->current_address_township_or_town->name.'မြို့နယ်၊'.$staff->current_address_region->name.'ဒေသကြီး။',null ,$pStyle_8);
         $table->addRow(50);
         $table->addCell(1300)->addText('၁၀။', null, $pStyle_5);
         $table->addCell(13000)->addText('လိပ်စာ', null, $pStyle_8);
@@ -234,7 +228,7 @@ class PdfStaffReport18 extends Component
         $textRun = $cell->addTextRun($pStyle_8);
         $textRun->addText($staff->current_rank?->name ?? '');
         $textRun->addTextBreak();
-        $textRun->addText($staff->payscale?->name ?? '');
+        $textRun->addText($staff->payscale?->name.'၊');
         $textRun->addTextBreak();
         $textRun->addText('ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန');
         $table->addRow(50);

@@ -42,7 +42,7 @@ class PensionList extends Component
             'marginRight'  => Converter::inchToTwip(0.6),
         ]);
         $phpWord->setDefaultFontSize(11); 
-        $section->addText('ရင်းနှီးမြှပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန', ['bold' => true, 'size' => 11], ['align' => 'center']);
+        $section->addText('ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန', ['bold' => true, 'size' => 11], ['align' => 'center']);
         $section->addText('ပင်စင်ခံစားခဲ့သူများစာရင်း', ['bold' => true, 'size' => 11], ['align' => 'center']);
         $table = $section->addTable(['borderSize' => 6, 'cellMargin' => 4]);
         $pStyle_1 = ['align' => 'center', 'spaceAfter' => 350, 'spaceBefore' => 350];

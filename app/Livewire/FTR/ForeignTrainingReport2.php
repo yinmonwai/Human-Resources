@@ -51,7 +51,7 @@ class ForeignTrainingReport2 extends Component
         $table->addCell(2500, ['vMerge' => 'restart'])->addText('ပြည်ပသို့သွားရောက်ခဲ့သောအကြောင်းအရာ', ['bold' => true],['alignment'=>'center','spaceBefore'=>1250]);
         $table->addCell(1500, ['vMerge' => 'restart'])->addText('သွား ရောက် ခဲ့သည့် အကြိမ် အရေ အတွက်', ['bold' => true],['alignment'=>'center','spaceBefore'=>50]);
         $table->addCell(2000, ['vMerge' => 'restart'])->addText('ထောက်ပံ့သည့်အဖွဲ့အစည်း', ['bold' => true],['alignment'=>'center','spaceBefore'=>1250]);
-        $table->addCell(1500, ['vMerge' => 'restart'])->addText('မှတ်  ချက်', ['bold' => true],['alignment'=>'center','spaceBefore'=>1250]);
+        $table->addCell(1500, ['vMerge' => 'restart'])->addText('မှတ်ချက်', ['bold' => true],['alignment'=>'center','spaceBefore'=>1250]);
 
         $table->addRow();
         $table->addCell(1000, ['vMerge' => 'continue']);

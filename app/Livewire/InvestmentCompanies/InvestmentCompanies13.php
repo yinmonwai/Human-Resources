@@ -120,30 +120,8 @@ class InvestmentCompanies13 extends Component
         $table->addCell(2000)->addText($staff->staff_educations->isNotEmpty()
         ? $staff->staff_educations->pluck('country.name')->filter()->implode('၊ ')
         : null );
-
-        // Add Year
-        // $table->addCell(1500)->addText(
-        //     en2mm($school?->year),
-        //     null,
-
-        // );
-
-        // Add Remark
         $table->addCell(1500)->addText('');
     }
-
-
-
-    //   $table->addRow();
-    //         $table->addCell(500)->addText((en2mm($index + 1)), null, $cellStyle);
-
-
-    //         $table->addCell(2000)->addText($staff?->name . ' / ' . $staff->current_rank?->name . ' / ' . $staff->side_department?->name, null, $cellStyle);
-    //         $table->addCell(2000)->addText($school?->education?->name . '၊ ' . $school?->major, null, $cellStyle);
-    //         $table->addCell(2000)->addText($school?->name, null, $cellStyle);
-    //         $table->addCell(1500)->addText($school?->country?->name, null, $cellStyle);
-    //         $table->addCell(1500)->addText(en2mm($school?->year), null, $cellStyle);
-    //         $table->addCell(1500)->addText($school?->remark, null, $cellStyle);
     $writer = IOFactory::createWriter($phpWord, 'Word2007');
     return response()->streamDownload(function() use ($writer) {
         $writer->save('php://output');
@@ -185,10 +163,11 @@ class InvestmentCompanies13 extends Component
 
         }]);
     }])->distinct()->paginate(20);
+    //  $staffs = Staff::get();
     $currentPage = $staffs->currentPage();
     $perPage = $staffs->perPage();
     $startIndex = ($currentPage - 1) * $perPage + 1;
-    return view('livewire.reports.education-report',[
+    return view('livewire.investment-companies.investment-companies13',[
         'staffs' => $staffs,
         'startIndex'=>$startIndex,
     ]);

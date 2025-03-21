@@ -50,7 +50,7 @@ class FinancePensionAge62 extends Component
         ]);
         
         $section->addText(
-            "ရင်းနှီးမြှပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန",
+            "ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန",
             ['bold' => true, 'size' => 14],
             ['align' => 'center', 'spaceAfter' => 0]
         );

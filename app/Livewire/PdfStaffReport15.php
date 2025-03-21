@@ -190,7 +190,7 @@ class PdfStaffReport15 extends Component
         $table->addCell(1300)->addText('၆။', null, $pStyle_5);
         $table->addCell(13000)->addText('အမှုထမ်းသက်၊ဝင်ရောက်သည့်ရက်စွဲ', null, $pStyle_8);
         $table->addCell(700)->addText('-', null, $pStyle_5);
-        $table->addCell(13000)->addText(formatPeriodMM($joinDateDuration->y.'၊',         $joinDateDuration->m) . '၊ ' . formatDMYmm($joinDate), null, $pStyle_8);
+        $table->addCell(13000)->addText(formatPeriodMM($joinDateDuration->y.'',         $joinDateDuration->m) . '၊ ' . formatDMYmm($joinDate), null, $pStyle_8);
 
         // $table->addRow();
         // $table->addCell(1300)->addText('၇။', null,$pStyle_5);

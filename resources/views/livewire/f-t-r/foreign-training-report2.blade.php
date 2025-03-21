@@ -4,7 +4,7 @@
             {{-- <x-primary-button type="button" wire:click="go_pdf()">PDF</x-primary-button> --}}
             <x-primary-button type="button" wire:click="go_word()">WORD</x-primary-button>
             <br><br>
-            <h1 class="text-center text-sm font-bold mb-2">Foreign Training Report2</h1>
+            <h1 class="text-center text-sm font-bold mb-2">ပြည်ပသင်တန်းများတတ်ရောက်မှု</h1>
             <div class=" w-52">
                 <x-text-input wire:model.live='nameSearch' />
             </div>
