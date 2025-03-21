@@ -64,6 +64,13 @@
                 </div>
             @endif
 
+            @if ($retire_type_filter && $selectedRetireType == 5)
+            <div class="relative">
+                <x-select wire:model.live="selectedPensionType" :values="$pension_type"
+                    id="selectedPensionType" placeholder='ပင်စင်ရွေးပါ' />
+            </div>
+        @endif
+        
             @endif
             <div class="relative">
                 <div

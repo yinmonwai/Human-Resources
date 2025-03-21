@@ -7,7 +7,6 @@ use Livewire\Component;
 class SideNav extends Component
 {
     public $collapsed = true;
-    // protected $listeners = ['toggleNav'];
     public function render()
     {
         return view('livewire.side-nav');
