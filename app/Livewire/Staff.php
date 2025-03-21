@@ -32,7 +32,7 @@ class Staff extends Component
     public $selectedComment = null;
     public function mount($status)
     {
-        $this->status = $status;
+        $this->status = $status>5? 1: $status;
         $this->retire_type = RetireType::pluck('name', 'id');
 
     }

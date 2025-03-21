@@ -150,8 +150,8 @@
 
                                 <!-- staff/{id} will show reports button -->
 
-                                    @if (preg_match('/^staff\/\d+$/', \Request::path()))
-                                        
+                                    @if (Auth::user()->role_id == 1 || Auth::user()->role_id == 2)
+                        
                                     <button type="button" wire:click='open_report({{ $value->id }})'
                                                 class="font-medium text-yellow-600 dark:text-yellow-500 hover:underline">Reports</button> |
                                     @endif
@@ -180,7 +180,7 @@
                         </td>
                         @if ($title == 'ဝန်ထမ်း')
                             
-                            @if (Auth::user()->role_id != 1 && Auth::user()->role_id != 2)
+                            @if (Auth::user()->role_id == 1 || Auth::user()->role_id == 2)
                             <td>
                                 <a class="font-arial text-green-600 dark:text-green-500 hover:underline"
                                     href="{{ route('staff_leave', [$value->id]) }}" wire:navigate>ခွင့်</a> |
@@ -268,4 +268,9 @@
         @include($modal)
     @endif
 </div>
+
+@else 
+@php
+redirect(route('staff','2'))
+@endphp
 @endif
