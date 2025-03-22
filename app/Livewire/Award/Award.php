@@ -15,6 +15,7 @@ class Award extends Component
     public $confirm_edit = false;
     public $confirm_add = false;
     public $message = null;
+    public $status;
     public $award_search, $award_name, $award_type_name, $award_id;
     public $modal_title, $submit_button_text, $cancel_action, $submit_form;
 

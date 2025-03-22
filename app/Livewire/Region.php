@@ -10,6 +10,8 @@ use App\Models\Region as ModelsRegion;
 class Region extends Component
 {
     use WithPagination;
+
+    public $status;
     public $confirm_delete = false;
     public $confirm_edit = false;
     public $confirm_add = false;

@@ -15,6 +15,7 @@ class Payscale extends Component
     public $confirm_edit = false;
     public $confirm_add = false;
     public $message = null;
+    public $status;
     public $payscale_search, $payscale_name, $payscale_min_salary, $payscale_increment,$supply, $payscale_max_salary, $staff_type_name, $payscale_id,$allowed_qty;
     public $modal_title, $submit_button_text, $cancel_action, $submit_form;
 

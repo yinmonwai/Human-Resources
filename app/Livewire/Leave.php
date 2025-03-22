@@ -16,6 +16,7 @@ class Leave extends Component
     public $confirm_edit = false;
     public $confirm_add = false;
     public $message = null;
+    public $status;
     public $leave_search, $leave_name, $leave_type_name, $leave_id, $staff_name, $current_division_name, $from_date, $to_date, $qty, $order_no, $remark;
     public $modal_title, $submit_button_text, $cancel_action, $submit_form;
     public $staff_id, $staff;

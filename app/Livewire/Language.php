@@ -14,6 +14,7 @@ class Language extends Component
     public $confirm_edit = false;
     public $confirm_add = false;
     public $message = null;
+    public $status;
     public $language_type_search, $language_type_name, $language_type_id;
     public $modal_title, $submit_button_text, $cancel_action, $submit_form;
 

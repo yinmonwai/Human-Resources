@@ -15,6 +15,7 @@ class District extends Component
     public $confirm_edit = false;
     public $confirm_add = false;
     public $message = null;
+    public $status;
     public $district_search, $district_name, $region_name, $district_id;
     public $modal_title, $submit_button_text, $cancel_action, $submit_form;
 

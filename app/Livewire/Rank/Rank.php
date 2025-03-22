@@ -16,6 +16,7 @@ class Rank extends Component
     public $confirm_edit = false;
     public $confirm_add = false;
     public $message = null;
+    public $status;
     public $rank_search, $rank_name, $payscale_name, $staff_type_name,$sort_no, $rank_id,$allowed_qty;
     public $modal_title, $submit_button_text, $cancel_action, $submit_form;
 

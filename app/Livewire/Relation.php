@@ -17,6 +17,7 @@ class Relation extends Component
     public $confirm_edit = false;
     public $confirm_add = false;
     public $message = null;
+    public $status;
     public $relation_search, $relation_name, $relation_id;
     public $modal_title, $submit_button_text, $cancel_action, $submit_form;
 

@@ -14,6 +14,7 @@ class TrainingType extends Component
     public $confirm_edit = false;
     public $confirm_add = false;
     public $message = null;
+    public $status;
     public $training_type_search, $training_type_name, $training_type_id;
     public $modal_title, $submit_button_text, $cancel_action, $submit_form;
 

@@ -16,6 +16,7 @@ class Salary extends Component
     public $confirm_edit = false;
     public $confirm_add = false;
     public $message = null;
+    public $status;
     public $salary_search, $staff_name, $rank_name, $salary_id, $salary_month, $current_salary, $current_salary_day, $previous_salary_before_increment, $previous_salary_before_increment_day,$previous_salary_before_promotion,$previous_salary_before_promotion_day, $addition, $addition_education, $addition_ration, $deduction, $deduction_insurance, $deduction_tax, $actual_salary;
     public $modal_title, $submit_button_text, $cancel_action, $submit_form;
 

@@ -14,6 +14,7 @@ class Gender extends Component
     public $confirm_edit = false;
     public $confirm_add = false;
     public $message = null;
+    public $status;
     public $gender_type_search, $gender_type_name, $gender_type_id;
     public $modal_title, $submit_button_text, $cancel_action, $submit_form;
 

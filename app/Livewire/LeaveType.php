@@ -16,6 +16,7 @@ class LeaveType extends Component
     public $confirm_edit = false;
     public $confirm_add = false;
     public $message = null;
+    public $status;
     public $leave_type_search, $leave_type_name, $day_or_month_name,$allowed,$sort_no,$is_yearly, $leave_type_id;
     public $modal_title, $submit_button_text, $cancel_action, $submit_form;
 

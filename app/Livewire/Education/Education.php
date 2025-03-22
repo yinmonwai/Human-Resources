@@ -13,6 +13,7 @@ class Education extends Component
 {
     use WithPagination;
     public $confirm_delete = false;
+    public $status;
     public $confirm_edit = false;
     public $confirm_add = false;
     public $message = null;

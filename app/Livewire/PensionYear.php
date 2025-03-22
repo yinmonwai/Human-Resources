@@ -16,6 +16,7 @@ class PensionYear extends Component
     public $confirm_edit = false;
     public $confirm_add = false;
     public $message = null;
+    public $status;
     public $pension_year_search, $pension_year, $pension_year_id;
     public $modal_title, $submit_button_text, $cancel_action, $submit_form;
 

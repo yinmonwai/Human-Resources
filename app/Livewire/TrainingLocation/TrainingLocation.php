@@ -12,6 +12,7 @@ class TrainingLocation extends Component
     use WithPagination;
     public $confirm_delete = false;
     public $confirm_edit = false;
+    public $status;
     public $confirm_add = false;
     public $message = null;
     public $training_location_search, $training_location_name, $training_location_id;

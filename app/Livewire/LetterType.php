@@ -16,6 +16,7 @@ class LetterType extends Component
     public $confirm_edit = false;
     public $confirm_add = false;
     public $message = null;
+    public $status;
     public $letter_type_search, $letter_type_name, $letter_type_id;
     public $modal_title, $submit_button_text, $cancel_action, $submit_form;
 

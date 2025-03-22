@@ -17,6 +17,7 @@ class RelationShipType extends Component
     public $confirm_edit = false;
     public $confirm_add = false;
     public $message = null;
+    public $status;
     public $relation_ship_type_search, $relation_ship_type_name, $relation_ship_type_id;
     public $modal_title, $submit_button_text, $cancel_action, $submit_form;
 
