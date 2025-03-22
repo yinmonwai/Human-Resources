@@ -1,9 +1,11 @@
 <div class="w-full">
     <div class="flex justify-center w-full h-[83vh] overflow-y-auto">
         <div class="w-full mx-auto px-3 py-4">
-            <x-primary-button type="button" wire:click="go_pdf()">PDF</x-primary-button>
+            {{-- <x-primary-button type="button" wire:click="go_pdf()">PDF</x-primary-button>
             <x-primary-button type="button" wire:click="go_word()">WORD</x-primary-button>
-            <br><br>
+            <br><br> --}}
+            <x-primary-button type="button" wire:click="go_excel()">Excel</x-primary-button>
+            <br><br> 
 
             <h1 class="text-center text-sm mb-2">နိုင်ငံတော်စီမံအုပ်ချုပ်ရေးကောင်စီလက်ထက်<br>ရင်းနှီးမြှပ်နှံမှုနှင့်
                 နိုင်ငံခြားစီးပွားဆက်သွယ်‌ရေးဝန်ကြီးဌာန၊ ရင်းနှီးမြှပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန၏</h1>
@@ -11,7 +13,6 @@
                 အခြားချီးမြှင့်ငွေ/စရိတ်များ ရရှိသည့်<br>ဝန်ထမ်းဦးရေနှင့် စုစုပေါင်း လစာစရိတ်စာရင်းချုပ်
                 (၃၁-၅-၂၀၂၄)
             </h2>
-{{-- <input type="date" wire:model.live='selectedDate'> --}}
 
              Date
             <x-date-select wire:model.live='filterRange' />
@@ -60,7 +61,7 @@
                     @foreach ($high_staffs as $staff)
                         <tr>
                             <td class="border border-black p-2">{{ en2mm($loop->index + 1) }}</td>
-                            <td class="border border-black p-2">{{ $staff->payscale->name }}</td>
+                            <td class="border border-black p-2">{{ $staff->payscale?->name }}</td>
                             <td class="border border-black p-2">{{ $staff->name }}</td>
                             <td class="border border-black p-2">{{ en2mm($staff->staffs->filter(fn($staff) => $staff->staff_educations->where('education_group_id', 7)->isNotEmpty())->count()) }}</td>
                             <td class="border border-black p-2">{{ en2mm($staff->staffs->filter(fn($staff) => $staff->staff_educations->where('education_group_id', 7)->isNotEmpty())->sum(fn($staff) => $staff->salaries->sum('addition_education'))) }}</td>
@@ -92,7 +93,7 @@
                     @foreach ($low_staffs as $staff)
                         <tr>
                             <td class="border border-black p-2">{{ en2mm($loop->index + 1) }}</td>
-                            <td class="border border-black p-2">{{ $staff->payscale->name }}</td>
+                            <td class="border border-black p-2">{{ $staff->payscale?->name }}</td>
                             <td class="border border-black p-2">{{ $staff->name }}</td>
                             <td class="border border-black p-2">{{ en2mm($staff->staffs->filter(fn($staff) => $staff->staff_educations->where('education_group_id', 7)->isNotEmpty())->count()) }}</td>
                             <td class="border border-black p-2">{{ en2mm($staff->staffs->filter(fn($staff) => $staff->staff_educations->where('education_group_id', 7)->isNotEmpty())->sum(fn($staff) => $staff->salaries->sum('addition_education'))) }}</td>

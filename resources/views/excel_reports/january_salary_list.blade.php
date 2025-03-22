@@ -4,24 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>March Salary List</title>
+    <title>January Salary List</title>
     <style type="text/css">
-        page{
-            background: white;
-        }
-
-        page[size="A4"] {
-            width: 210mm;
-            height: 297mm;
-        }
-
-        @media print {
-            body, page {
-                margin: 0;
-                box-shadow: 0;
-            }
-        }
-
+        
         body {
            font-family: 'pyidaungsu', sans-serif !important;
             font-size: 13px;
@@ -65,8 +50,15 @@
     </style>
 </head>
 <body>
-    <page size="A4">
-        <h1>၂၀၂၄ ခုနှစ်၊ ဇန်နဝါရီ လ အတွက် ရင်းနှီးမြှပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာနမှ<br>ဒုတိယဦးစီးမှူး၊ ဌာနခွဲစာရေး နှင့် စာရင်းကိုင်(၁/၂/၃)၊ အကြီးတန်းစာရေး, ယာဉ်မောင်း(၄),<br>အငယ်တန်းစာရေးနှင့်ယာဉ်မောင်း(၅)များ၏ လစာစာရင်း</h1>
+   
+        {{-- <h1>၂၀၂၄ ခုနှစ်၊ ဇန်နဝါရီ လ အတွက် ရင်းနှီးမြှပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာနမှ<br>ဒုတိယဦးစီးမှူး၊ ဌာနခွဲစာရေး နှင့် စာရင်းကိုင်(၁/၂/၃)၊ အကြီးတန်းစာရေး, ယာဉ်မောင်း(၄),<br>အငယ်တန်းစာရေးနှင့်ယာဉ်မောင်း(၅)များ၏ လစာစာရင်း</h1> --}}
+        <table class="">
+            <tr>
+                <th colspan="22" style="font-weight:bold;">
+                    ၂၀၂၄ ခုနှစ်၊ ဇန်နဝါရီ လ အတွက် ရင်းနှီးမြှပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာနမှ<br>ဒုတိယဦးစီးမှူး၊ ဌာနခွဲစာရေး နှင့် စာရင်းကိုင်(၁/၂/၃)၊ အကြီးတန်းစာရေး, ယာဉ်မောင်း(၄),<br>အငယ်တန်းစာရေးနှင့်ယာဉ်မောင်း(၅)များ၏ လစာစာရင်း
+                </th> 
+            </tr>
+        </table>
 
     <table>
         <thead>
@@ -265,7 +257,6 @@
             </tr>
         </tbody>
     </table>
-    </page>
 </body>
 </html>
 

@@ -103,6 +103,7 @@ use App\Livewire\LabourStaff as LivewireLabourStaff;
 use App\Livewire\Language as LivewireLanguage;
 use App\Livewire\Leave;
 use App\Livewire\AllRetire;
+use App\Livewire\AwardWinnerList;
 use App\Livewire\CalculationSystem;
 use App\Livewire\DivisionRank;
 use App\Livewire\GraduateList;
@@ -368,6 +369,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/language_report', LanguageReport::class)->name('language_report');
     Route::get('/social_report', SocialReport::class)->name('social_report');
     Route::get('/award_report', AwardReport::class)->name('award_report');
+    Route::get('/award-winner-list',AwardWinnerList::class)->name('award-winner-list');
     Route::get('/foreign_report', ForeignReport::class)->name('foreign_report');
     Route::get('/education_report', EducationReport::class)->name('education_report');
     Route::get('/other_qualification_report', OtherQualificationReport::class)->name('other_qualification_report');

@@ -22,6 +22,7 @@ class EmployeeInformation extends Component
             ['id' => 8, 'name' => 'ပြစ်ဒဏ်'],
             ['id' => 9, 'name' => 'ရရှိသောဒီပလိုမာ/ဘွဲ့'],
             ['id' => 10, 'name' => 'ဘွဲ့ရရှိခဲ့သူများစာရင်း'],
+            ['id' => 11, 'name' => 'ထူးချွန်ဆုရရှိသူများစာရင်း'],
            
         ];
     }
@@ -39,6 +40,7 @@ class EmployeeInformation extends Component
             8=>route('punishment_report'),
             9=>route('staff-graduate'),
             10=>route('graduate-list'),
+            11=>route('award-winner-list'),
             
         ];
         if (array_key_exists($id, $routes)) {

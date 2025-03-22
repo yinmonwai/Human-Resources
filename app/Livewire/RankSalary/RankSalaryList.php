@@ -2,9 +2,11 @@
 
 namespace App\Livewire\RankSalary;
 
+use App\Exports\F05;
 use App\Models\Staff;
 use Livewire\Component;
 use Livewire\WithPagination;
+use Maatwebsite\Excel\Facades\Excel;
 use Mccarlosen\LaravelMpdf\Facades\LaravelMpdf as PDF;
 use PhpOffice\PhpWord\IOFactory;
 use PhpOffice\PhpWord\PhpWord;
@@ -21,6 +23,11 @@ class RankSalaryList extends Component
         return response()->streamDownload(function() use ($pdf) {
             echo $pdf->output();
         }, 'rank_salary_list_report_pdf.pdf');
+    }
+    public function go_excel() 
+    {
+        return Excel::download(new F05(
+    ), 'F05.xlsx');
     }
     public function go_word()
 {

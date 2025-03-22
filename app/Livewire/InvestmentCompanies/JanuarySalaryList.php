@@ -2,9 +2,11 @@
 
 namespace App\Livewire\InvestmentCompanies;
 
+use App\Exports\F08;
 use App\Models\Leave;
 use App\Models\Staff;
 use Livewire\Component;
+use Maatwebsite\Excel\Facades\Excel;
 use Mccarlosen\LaravelMpdf\Facades\LaravelMpdf as PDF;
 use PhpOffice\PhpWord\PhpWord;
 
@@ -21,6 +23,11 @@ class JanuarySalaryList extends Component
         return response()->streamDownload(function() use ($pdf) {
             echo $pdf->output();
         }, 'january_salary_list_report_pdf.pdf');
+    }
+    public function go_excel() 
+    {
+        return Excel::download(new F08(
+    ), 'F08.xlsx');
     }
     public function go_word()
     {

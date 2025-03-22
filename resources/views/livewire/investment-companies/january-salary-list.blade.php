@@ -1,8 +1,10 @@
 
     <div class="overflow-x-auto p-4">
-        <x-primary-button type="button" wire:click="go_pdf()">PDF</x-primary-button>
+        {{-- <x-primary-button type="button" wire:click="go_pdf()">PDF</x-primary-button>
             <x-primary-button type="button" wire:click="go_word()">WORD</x-primary-button>
-            <br><br>
+            <br><br> --}}
+            <x-primary-button type="button" wire:click="go_excel()">Excel</x-primary-button>
+            <br><br> 
          <h1 class="text-center text-black font-semibold text-base">၂၀၂၄ ခုနှစ်၊ဇန်နဝါရီ လ အတွက် ရင်းနှီးမြှပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာနမှ<br>ဒုတိယဦးစီးမှူး၊ဌာနခွဲစာရေး နှင့် စာရင်းကိုင်(၁/၂/၃)၊အကြီးတန်းစာရေး,ယာဉ်မောင်း(၄),<br>အငယ်တန်းစာရေးနှင့်ယာဉ်မောင်း(၅)များ၏လစာစာရင်း</h1> <br>
         <table class="table-auto w-full border-collapse border border-black">
             <thead>

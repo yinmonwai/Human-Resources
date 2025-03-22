@@ -2,9 +2,11 @@
 
 namespace App\Livewire\InvestmentCompanies;
 
+use App\Exports\F04;
 use App\Models\Rank;
 use App\Models\Staff;
 use Livewire\Component;
+use Maatwebsite\Excel\Facades\Excel;
 use Mccarlosen\LaravelMpdf\Facades\LaravelMpdf as PDF;
 use PhpOffice\PhpWord\PhpWord;
 
@@ -25,7 +27,11 @@ class StaffSalaryList4 extends Component
             echo $pdf->output();
         }, 'staff_salary_list_report_pdf_4.pdf');
     }
-
+    public function go_excel() 
+    {
+        return Excel::download(new F04(
+    ), 'F04.xlsx');
+    }
     public function go_word()
     {
         $high_staffs = Rank::where('staff_type_id', 1)->get();
@@ -200,9 +206,17 @@ class StaffSalaryList4 extends Component
 
     public function render()
     {
-        $high_staffs = Rank::where('staff_type_id', 1)->get();
-        $low_staffs = Rank::whereIn('staff_type_id', [2, 3])->get();
-        $staffs = Rank::whereIn('staff_type_id', [1, 2, 3])->get();
+        $high_staffs = Rank::where('staff_type_id', 1)
+    ->where('is_dica', 1)
+    ->get();
+
+$low_staffs = Rank::whereIn('staff_type_id', [2, 3])
+    ->where('is_dica', 1)
+    ->get();
+
+$staffs = Rank::whereIn('staff_type_id', [1, 2, 3])
+    ->where('is_dica', 1)
+    ->get();
         return view('livewire.investment-companies.staff-salary-list4', [
             'staffs' => $staffs,
             'high_staffs' => $high_staffs,

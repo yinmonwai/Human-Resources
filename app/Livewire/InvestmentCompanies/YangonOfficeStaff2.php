@@ -26,8 +26,4 @@ class YangonOfficeStaff2 extends Component
         'staffs' => $staffs,
     ]);
     }
-    // public function render()
-    // {
-    //     return view('livewire.investment-companies.yangon-office-staff2');
-    // }
 }

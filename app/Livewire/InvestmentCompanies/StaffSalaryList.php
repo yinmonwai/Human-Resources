@@ -2,11 +2,13 @@
 
 namespace App\Livewire\InvestmentCompanies;
 
+use App\Exports\F01;
 use App\Models\Payscale;
 use App\Models\Rank;
 use App\Models\Salary;
 use App\Models\Staff;
 use Livewire\Component;
+use Maatwebsite\Excel\Facades\Excel;
 use Mccarlosen\LaravelMpdf\Facades\LaravelMpdf as PDF;
 use PhpOffice\PhpWord\PhpWord;
 
@@ -34,6 +36,11 @@ class StaffSalaryList extends Component
         return response()->streamDownload(function () use ($pdf) {
             echo $pdf->output();
         }, 'staff_salary_list_report_pdf.pdf');
+    }
+    public function go_excel() 
+    {
+        return Excel::download(new F01(
+    ), 'F01.xlsx');
     }
     public function go_word()
     {

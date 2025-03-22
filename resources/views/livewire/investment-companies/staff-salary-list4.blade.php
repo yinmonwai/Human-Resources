@@ -1,12 +1,14 @@
 <div class="w-full">
     <div class="flex justify-center w-full h-[83vh] overflow-y-auto">
         <div class="w-full mx-auto px-3 py-4">
-            <x-primary-button type="button" wire:click="go_pdf()">PDF</x-primary-button>
+            {{-- <x-primary-button type="button" wire:click="go_pdf()">PDF</x-primary-button>
             <x-primary-button type="button" wire:click="go_word()">WORD</x-primary-button>
+            <br><br> --}}
+            <x-primary-button type="button" wire:click="go_excel()">Excel</x-primary-button>
             <br><br>
             <h1 class="font-bold text-center text-sm mb-2">
-                နိုင်ငံတော်စီမံအုပ်ချုပ်ရေးကောင်စီလက်ထက်<br>ရင်းနှီးမြှပ်နှံမှုနှင့်
-                နိုင်ငံခြားစီးပွားဆက်သွယ်‌ရေးဝန်ကြီးဌာန၊ ရင်းနှီးမြှပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန၏</h1>
+                နိုင်ငံတော်စီမံအုပ်ချုပ်ရေးကောင်စီလက်ထက်<br>ရင်းနှီးမြှုပ်နှံမှုနှင့်
+                နိုင်ငံခြားစီးပွားဆက်သွယ်‌ရေးဝန်ကြီးဌာန၊ ရင်းနှီးမြှုပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန၏</h1>
             <h2 class="font-bold text-center text-sm mb-2">လစာ၊ ဘွဲ့အလိုက် ချီးမြှင့်ငွေနှင့်
                 အခြားချီးမြှင့်ငွေ/စရိတ်များ ရရှိသည့်<br>ဝန်ထမ်းဦးရေနှင့် စုစုပေါင်း လစာစရိတ်စာရင်းချုပ်(၃၁-၅-၂၀၂၄)
             </h2>
@@ -76,7 +78,7 @@
                         @endphp
                         <tr>
                             <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
-                            <td class="border border-black text-center p-2">{{ $staff->payscale->name }}</td>
+                            <td class="border border-black text-center p-2">{{ $staff->payscale?->name }}</td>
                             <td class="border border-black text-center p-2">{{ $staff->name }}</td>
                             <td class="border border-black text-center p-2">{{ en2mm($additionEducationCount) }}</td>
                             <td class="border border-black text-center p-2">{{ en2mm($additionEducationSum) }}</td>
@@ -160,7 +162,7 @@
                         @endphp
                         <tr>
                             <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
-                            <td class="border border-black text-center p-2">{{ $staff->payscale->name }}</td>
+                            <td class="border border-black text-center p-2">{{ $staff->payscale?->name }}</td>
                             <td class="border border-black text-center p-2">{{ $staff->name }}</td>
                             <td class="border border-black text-center p-2">{{ en2mm($additionEducationCount) }}</td>
                             <td class="border border-black text-center p-2">{{ en2mm($additionEducationSum) }}</td>
