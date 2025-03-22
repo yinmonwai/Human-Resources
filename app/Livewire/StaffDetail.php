@@ -3539,7 +3539,7 @@ class StaffDetail extends Component
         }
 
         // ----------------- Rewards -----------------
-        $this->data = ChStaffRewards::datas($this->name, $this->type, $this->year);
+        $this->data = ChStaffRewards::datas($this->name, $this->type, $this->year, $this->remark);
 
         $this->add_model = $type;
         $this->submit_form = "save_staff_rewards_modal";

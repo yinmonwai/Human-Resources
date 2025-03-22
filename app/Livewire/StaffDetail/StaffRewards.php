@@ -7,7 +7,7 @@ use Livewire\Component;
 
 class StaffRewards extends Component
 {
-    public static function datas($name,$type,$year){
+    public static function datas($name,$type,$year,$remark){
         return [
             'modal_title' => 'ဆုတံဆိပ်များ',
             'column_names' => ['အမျိုးအစား', 'ပြည်တွင်း/နိုင်းငံခြား', 'ခုနှစ်','မှတ်ချက်'],
@@ -34,7 +34,7 @@ class StaffRewards extends Component
                     'type' => 'text',
                     'wire_array_name' => 'staff_rewards',
                     'wire_array_key' => 'remark',
-                    'require'   => false,
+                    'require'   => true,
                     ],
             ]
         ];
@@ -47,6 +47,7 @@ class StaffRewards extends Component
             'staff_rewards_name' => 'required',
             'staff_rewards_type' => 'required',
             'staff_rewards_year' => 'required',
+            'staff_rewards_remark' => 'required',
         ];
     }
 
@@ -56,6 +57,7 @@ class StaffRewards extends Component
             'staff_rewards_name.required' => 'name Field is required.',
             'staff_rewards_type.required' => 'Type Field is required.',
             'staff_rewards_year.required' => 'Year Field is required.',
+            'staff_rewards_remark.required' => 'Remark Field is required.',
         ];
     }
     public function rewardCeate($id,$staffId,$name, $type,$year, $remark){
