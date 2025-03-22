@@ -18,12 +18,12 @@
             <div  class="flex items-end justify-around my-5 " >
                 <div class="w-40 ">
                     <label class="block mb-2 text-sm font-medium text-gray-700">Start Date</label>
-                    <x-date-picker wire:model="startDateListen" class="border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500" />
+                    <x-date-select wire:model="startDateListen" class="border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500" />
                 </div>
 
                 <div class="w-40">
                     <label class="block mb-2 text-sm font-medium text-gray-700">End Date</label>
-                    <x-date-picker wire:model="endDateListen" class="border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500" />
+                    <x-date-select wire:model="endDateListen" class="border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500" />
                 </div>
                 <div class="w-40">
                     <x-select wire:model="selectedRetireType_id_listen" :values="$retireTypes" placeholder="ပြုန်းတီးမှုအမျိုးအစားအားလုံး"

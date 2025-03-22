@@ -33,7 +33,7 @@
             </div>
             <div class="mb-4">
                 <label for="salary_month" class="block mb-1 text-gray-600 dark:text-green-500 font-arial">လအမည်</label>
-                <x-date-picker wire:model="salary_month" id="salary_month"  class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5"/>
+                <x-date-select wire:model="salary_month" id="salary_month"  class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5"/>
 
                 
            
@@ -49,7 +49,7 @@
                
 
 
-                <x-date-picker wire:model="current_salary_day" id="current_salary_day"  class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5"/>
+                <x-date-select wire:model="current_salary_day" id="current_salary_day"  class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5"/>
 
 
                 @error('current_salary_day') <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span> @enderror
@@ -62,7 +62,7 @@
             <div class="mb-4">
                 <label for="previous_salary_before_increment_day" class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ရက်ပေါင်း</label>
 
-                <x-date-picker wire:model="previous_salary_before_increment_day" id="previous_salary_before_increment_day"  class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5"/>
+                <x-date-select wire:model="previous_salary_before_increment_day" id="previous_salary_before_increment_day"  class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5"/>
 
 
 
@@ -76,7 +76,7 @@
             <div class="mb-4">
                 <label for="previous_salary_before_promotion_day" class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ရက်ပေါင်း</label>
 
-                <x-date-picker wire:model="previous_salary_before_promotion_day" id="previous_salary_before_promotion_day"  class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5"/>
+                <x-date-select wire:model="previous_salary_before_promotion_day" id="previous_salary_before_promotion_day"  class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5"/>
 
 
 

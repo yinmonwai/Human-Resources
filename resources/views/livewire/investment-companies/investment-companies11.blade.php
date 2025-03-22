@@ -8,12 +8,12 @@
             <div class="flex items-center space-x-4">
                 <div class="flex items-center space-x-2">
                     <label for="startDate" class="font-semibold">Start Date</label>
-                    <x-date-picker id="startDate" wire:model.live="filterRange" />
+                    <x-date-select id="startDate" wire:model.live="filterRange" />
                 </div>
             
                 <div class="flex items-center space-x-2">
                     <label for="endDate" class="font-semibold">End Date</label>
-                    <x-date-picker id="endDate" wire:model.live="filterRangeTo" />
+                    <x-date-select id="endDate" wire:model.live="filterRangeTo" />
                 </div>
             </div><br>
             

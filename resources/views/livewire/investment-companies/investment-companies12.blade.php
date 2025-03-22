@@ -10,7 +10,7 @@
             </h1></h1>
             {{-- <input type="date" wire:model.live='filterRange'> --}}
             Date
-            <x-date-picker wire:model.live='filterRange' />
+            <x-date-select wire:model.live='filterRange' />
             <br><br>
             @php
 

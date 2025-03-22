@@ -28,6 +28,10 @@
                     this.value = `${year}-${('0' + (month + 1)).slice(-2)}-${('0' + day).slice(-2)}`;
                 }
             }
+        },
+        clearInput(){
+        this.formattedValue = '';
+        this.value = '';
         }
     }"
     x-init="
@@ -62,5 +66,6 @@
         type="text"
         maxlength="10"
         @input="parseAndFormatInput"
+        @keyup.backspace="if ($event.target.value === '') clearInput()"
     />
 </div>

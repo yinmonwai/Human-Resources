@@ -7,12 +7,12 @@
     <div  class="flex items-end gap-x-5" >
         <div class="w-40 ">
             <label class="block mb-2 text-sm font-medium text-gray-700">Start Date</label>
-            <x-date-picker wire:model.live="startDate" class="border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500" />
+            <x-date-select wire:model.live="startDate" class="border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500" />
         </div>
 
         <div class="w-40">
             <label class="block mb-2 text-sm font-medium text-gray-700">End Date</label>
-            <x-date-picker wire:model.live="endDate" class="border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500" />
+            <x-date-select wire:model.live="endDate" class="border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500" />
         </div>
        <div>
     <x-primary-button type="button" wire:click="search()">Search</x-primary-button>

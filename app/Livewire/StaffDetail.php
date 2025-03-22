@@ -1277,7 +1277,7 @@ class StaffDetail extends Component
             'current_section_id' => $this->current_section_id == '' ? null : $this->current_section_id,
             'current_salary' => $this->current_salary == '' ? null : $this->current_salary,
             'current_increment_time' => $this->current_increment_time == '' ? null : $this->current_increment_time,
-            'last_increment_date' => $this->last_increment_date === '' ? null : $this->last_increment_date,
+            'last_increment_date' => $this->last_increment_date == '' ? null : $this->last_increment_date,
         ];
 
         $relative = [
@@ -1353,8 +1353,10 @@ class StaffDetail extends Component
             ['id' => $this->staff_id],
             array_merge($staff_create, [
                 'created_by' => Auth::user()->id,
-                'updated_by' => Auth::user()->id
+                'updated_by' => Auth::user()->id,
+                // dd($this->current_division_join_date)
             ])
+            
         );
         $this->staff_id = $staff->id;
         $this->staff_photo = $staff->staff_photo;

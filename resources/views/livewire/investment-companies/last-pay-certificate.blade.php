@@ -334,7 +334,7 @@
 
 
                 <label for="ordered_date" class="block text-sm font-medium text-gray-700">Ordered Date</label>
-                <x-date-picker id="ordered_date" name="ordered_date" wire:model.live="ordered_date" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" 
+                <x-date-select id="ordered_date" name="ordered_date" wire:model.live="ordered_date" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" 
                 />
             </div>
         
@@ -347,7 +347,7 @@
 
             <div>
                 <label for="transfer_date" class="block text-sm font-medium text-gray-700">transfer date</label>
-                <x-date-picker id="transfer_date" name="transfer_date" wire:model.live="transfer_date" 
+                <x-date-select id="transfer_date" name="transfer_date" wire:model.live="transfer_date" 
                 class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" 
                 />
                 
@@ -359,7 +359,7 @@
         
             <div>
                 <label for="paid_up_to_date" class="block text-sm font-medium text-gray-700">Paid Up To Date</label>
-                <x-date-picker id="paid_up_to_date" name="paid_up_to_date" wire:model.live="paid_up_to_date" 
+                <x-date-select id="paid_up_to_date" name="paid_up_to_date" wire:model.live="paid_up_to_date" 
                 class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" 
                 />
                 

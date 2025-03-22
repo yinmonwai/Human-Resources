@@ -14,7 +14,7 @@
 {{-- <input type="date" wire:model.live='selectedDate'> --}}
 
              Date
-            <x-date-picker wire:model.live='filterRange' />
+            <x-date-select wire:model.live='filterRange' />
             <br>
             <table class="md:w-full font-bold text-center text-sm">
                 <thead>

@@ -10,7 +10,7 @@
     <div class="mt-4">
         <x-input-label for="မွေးသက္ကရာဇ်" :value="__('မွေးသက္ကရာဇ်')" />
        
-            <x-date-picker id="dob" name="dob" wire:model.live="dob" class="mt-2 block w-full" />
+            <x-date-select id="dob" name="dob" wire:model.live="dob" class="mt-2 block w-full" />
        
         
         <x-input-error class="mt-2" :messages="$errors->get('dob')" />

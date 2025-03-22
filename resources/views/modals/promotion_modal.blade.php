@@ -37,7 +37,7 @@
 
             <div class="mb-4">
                 <label for="promotion_date" class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ရာထူးတိုးသည့်နေ့ (ရက် ၊ လ ၊ နှစ်)</label>
-                <x-date-picker wire:model="promotion_date" id="promotion_date" name="promotion_date" class="mt-1 block w-full"/>
+                <x-date-select wire:model="promotion_date" id="promotion_date" name="promotion_date" class="mt-1 block w-full"/>
 
                 @error('promotion_date') <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span> @enderror
             </div>

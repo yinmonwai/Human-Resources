@@ -20,7 +20,7 @@
             Date
             {{-- <input type="date" wire:model.live="dateRange"> --}}
           
-            <x-date-picker wire:model.live='filterRange' />
+            <x-date-select wire:model.live='filterRange' />
         </div>
         <table class="md:w-full mx-8 my-2">
             <thead>
