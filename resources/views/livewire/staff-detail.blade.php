@@ -86,6 +86,8 @@
                     <div class="spinner"></div>
                 </div>
 
+                {{-- @dd($staff) --}}
+
 
 
 
@@ -287,7 +289,7 @@
         Livewire.on('showErrors', (data) => {
             console.log(data[0].errors)
             let errors = data[0].errors;
-            errors.forEach(error => {
+                errors.forEach(error => {
                 Swal.fire({
                     icon: 'error',
                     title: 'Validation Error',

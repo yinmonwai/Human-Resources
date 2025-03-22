@@ -128,45 +128,20 @@ class Staff extends Component
     {
        
        
-        if (Auth::user()->role_id != 2 && Auth::user()->role_id != 3) {
-            $saveDraftCount = ModelsStaff::where('status_id', 1)
-                ->where('current_division_id', Auth::user()->division_id)
-                ->count();
-            $submitCount = ModelsStaff::where('status_id', operator: 2)
-                ->where('current_division_id', Auth::user()->division_id)
-                ->count();
-            $rejectCount = ModelsStaff::where('status_id', 3)
-                ->where('current_division_id', Auth::user()->division_id)->
-                count();
-            $resubmitCount = ModelsStaff::where('status_id', 4)->
-                where('current_division_id', Auth::user()->division_id)
-                ->count();
-            $approveCount = ModelsStaff::where('status_id', 5)->
-                where('current_division_id', Auth::user()->division_id)->
-                count();
-        } else {
-            $saveDraftCount = ModelsStaff::where('status_id', 1)->count();
-            $submitCount = ModelsStaff::where('status_id', operator: 2)->count();
-            $rejectCount = ModelsStaff::where('status_id', 3)->count();
-            $resubmitCount = ModelsStaff::where('status_id', 4)->count();
-            $approveCount = ModelsStaff::where('status_id', 5)->count();
-        }
+       
 
         $staffQuery = ModelsStaff::with(['currentRank', 'current_department', 'current_division'])
             ->where('status_id', $this->status)
             ->when(Auth::user()->role_id != 2 && Auth::user()->role_id != 3, function ($q) {
+                // dd(Auth::user());
                 if (Auth::user()->division_id !== 1) {
+                   
                     return $q->where('current_division_id', Auth::user()->division_id);
                 } else {
                     return $q->where('current_section_id', Auth::user()->section_id);
                 }
             });
-    // $staffQuery = ModelsStaff::with(['currentRank', 'current_department', 'current_division'])
-    // ->where('status_id', $this->status)
-    // ->where('created_by', Auth::id())
-    // ->when(Auth::user()->role_id != 2, function ($q) {
-    //     return $q->where('current_division_id', Auth::user()->division_id);
-    // });
+    
         $staffSearch = '%' . $this->staff_search . '%';
         $this->modal_title = 'Choose Report Type';
 
@@ -174,8 +149,40 @@ class Staff extends Component
         $staffQuery = ModelsStaff::with(['currentRank', 'current_department', 'current_division'])
             ->where('status_id', $this->status)
             ->when(Auth::user()->role_id != 2, function ($q) {
-                return $q->where('current_division_id', Auth::user()->division_id);
+                // return $q->where('current_division_id', Auth::user()->division_id);
+                if (Auth::user()->division_id !== 1) {
+                   
+                    return $q->where('current_division_id', Auth::user()->division_id);
+                } else {
+                    return $q->where('current_section_id', Auth::user()->section_id);
+                }
             });
+
+
+
+             if (Auth::user()->role_id != 2 && Auth::user()->role_id != 3) {
+            $saveDraftCount = ModelsStaff::where('status_id', 1)
+                ->where('current_section_id', Auth::user()->section_id)
+                ->count();
+            $submitCount = ModelsStaff::where('status_id', operator: 2)
+                ->where('current_section_id', Auth::user()->section_id)
+                ->count();
+            $rejectCount = ModelsStaff::where('status_id', 3)
+                ->where('current_section_id', Auth::user()->section_id)->
+                count();
+            $resubmitCount = ModelsStaff::where('status_id', 4)->
+                where('current_section_id', Auth::user()->section_id)
+                ->count();
+            $approveCount = ModelsStaff::where('status_id', 5)->
+                where('current_section_id', Auth::user()->section_id)->
+                count();
+        } else {
+            $saveDraftCount = ModelsStaff::where('status_id', 1)->where('current_division_id', Auth::user()->division_id)->count();
+            $submitCount = ModelsStaff::where('status_id', operator: 2)->where('current_division_id', Auth::user()->division_id)->count();
+            $rejectCount = ModelsStaff::where('status_id', 3)->where('current_division_id', Auth::user()->division_id)->count();
+            $resubmitCount = ModelsStaff::where('status_id', 4)->where('current_division_id', Auth::user()->division_id)->count();
+            $approveCount = ModelsStaff::where('status_id', 5)->where('current_division_id', Auth::user()->division_id)->count();
+        }
 
             
         if ($this->selectedDivision) {
