@@ -177,11 +177,11 @@ class Staff extends Component
                 where('current_section_id', Auth::user()->section_id)->
                 count();
         } else {
-            $saveDraftCount = ModelsStaff::where('status_id', 1)->where('current_division_id', Auth::user()->division_id)->count();
-            $submitCount = ModelsStaff::where('status_id', operator: 2)->where('current_division_id', Auth::user()->division_id)->count();
-            $rejectCount = ModelsStaff::where('status_id', 3)->where('current_division_id', Auth::user()->division_id)->count();
-            $resubmitCount = ModelsStaff::where('status_id', 4)->where('current_division_id', Auth::user()->division_id)->count();
-            $approveCount = ModelsStaff::where('status_id', 5)->where('current_division_id', Auth::user()->division_id)->count();
+            $saveDraftCount = ModelsStaff::where('status_id', 1)->count();
+            $submitCount = ModelsStaff::where('status_id', operator: 2)->count();
+            $rejectCount = ModelsStaff::where('status_id', 3)->count();
+            $resubmitCount = ModelsStaff::where('status_id', 4)->count();
+            $approveCount = ModelsStaff::where('status_id', 5)->count();
         }
 
             

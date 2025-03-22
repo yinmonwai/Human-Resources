@@ -138,9 +138,43 @@ class AboutToIncrement extends Component
 
     public function search(){
 
+    
+       
+        
+       
 
+// $staffs  =  DB::table(function ($query) {
+//     $query->select([
+//         's.id',
+//         's.name as staff_name',
+//         'r.name as rank_name',
+//         'd.name as division_name',
+//         DB::raw('CASE WHEN l.leave_days IS NULL THEN 0 ELSE l.leave_days END as leave_days'),
+//         DB::raw('CASE WHEN inc.increment_time IS NOT NULL THEN inc.increment_time
+//                   WHEN s.current_increment_time > 0 AND s.current_increment_time < 5 THEN s.current_increment_time ELSE 0 END as increment_time'),
+//         DB::raw('CASE WHEN inc.increment_time IS NOT NULL THEN inc.increment_date
+//                   WHEN s.current_increment_time > 0 AND s.current_increment_time < 5 THEN s.last_increment_date ELSE s.current_rank_date END as last_increment_date')
+//     ])
+//     ->from('staff as s')
+//     ->where('current_rank_id' , '!=' , 23 )
+//     ->where('current_rank_id' , '!=' , 1 )
+//     ->leftJoin('ranks as r', 's.current_rank_id', '=', 'r.id')
+//     ->leftJoin('divisions as d', 's.current_division_id', '=', 'd.id')
+//     ->leftJoin(DB::raw('(SELECT * FROM increments WHERE id IN (SELECT MAX(i.id) FROM increments i WHERE increment_time < 5 GROUP BY i.staff_id)) as inc'), 's.id', '=', 'inc.staff_id')
+//     ->leftJoin(DB::raw('(SELECT staff_id, SUM(qty) as leave_days FROM leaves WHERE leave_type_id = 5 GROUP BY staff_id) as l'), 's.id', '=', 'l.staff_id');
+// }, 'x')
+// ->select([
+//     'x.id',
+//     'x.staff_name',
+//     'x.rank_name',
+//     'x.division_name',
+//     'x.increment_time',
+//     'x.last_increment_date',
+//     'x.leave_days',
+//     DB::raw('DATE_ADD(DATE_ADD(x.last_increment_date, INTERVAL x.leave_days DAY), INTERVAL 2 YEAR) as coming_increment_date')
+// ])->get();
 
-$staffs  =  DB::table(function ($query) {
+$staffs = DB::table(function ($query) {
     $query->select([
         's.id',
         's.name as staff_name',
@@ -153,12 +187,19 @@ $staffs  =  DB::table(function ($query) {
                   WHEN s.current_increment_time > 0 AND s.current_increment_time < 5 THEN s.last_increment_date ELSE s.current_rank_date END as last_increment_date')
     ])
     ->from('staff as s')
-    ->where('current_rank_id' , '!=' , 23 )
-    ->where('current_rank_id' , '!=' , 1 )
+    ->where('current_rank_id', '!=', 23)
+    ->where('current_rank_id', '!=', 1)
     ->leftJoin('ranks as r', 's.current_rank_id', '=', 'r.id')
     ->leftJoin('divisions as d', 's.current_division_id', '=', 'd.id')
     ->leftJoin(DB::raw('(SELECT * FROM increments WHERE id IN (SELECT MAX(i.id) FROM increments i WHERE increment_time < 5 GROUP BY i.staff_id)) as inc'), 's.id', '=', 'inc.staff_id')
-    ->leftJoin(DB::raw('(SELECT staff_id, SUM(qty) as leave_days FROM leaves WHERE leave_type_id = 5 GROUP BY staff_id) as l'), 's.id', '=', 'l.staff_id');
+    ->leftJoin(DB::raw('(
+        SELECT l.staff_id, SUM(l.qty) as leave_days 
+        FROM leaves l
+        INNER JOIN staff s ON l.staff_id = s.id
+        WHERE l.leave_type_id = 5 
+        AND l.from_date > s.last_increment_date
+        GROUP BY l.staff_id
+    ) as l'), 's.id', '=', 'l.staff_id');
 }, 'x')
 ->select([
     'x.id',
@@ -172,7 +213,10 @@ $staffs  =  DB::table(function ($query) {
 ])->get();
 
 
+
 $this->arr= $staffs->whereBetween('coming_increment_date' ,[$this->startDate->format('Y-m-d'),$this->endDate->format('Y-m-d')]) ;
+
+// dd($this->arr);
     }
 
 
