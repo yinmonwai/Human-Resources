@@ -80,7 +80,7 @@ private function getSignName($signID)
         'pageSizeH'   => \PhpOffice\PhpWord\Shared\Converter::inchToTwip(8.27),
         'marginTop'   => \PhpOffice\PhpWord\Shared\Converter::inchToTwip(0.5),
         'marginBottom'=> \PhpOffice\PhpWord\Shared\Converter::inchToTwip(0.5),
-        'marginLeft'  => \PhpOffice\PhpWord\Shared\Converter::inchToTwip(1),
+        'marginLeft'  => \PhpOffice\PhpWord\Shared\Converter::inchToTwip(0.5),
         'marginRight' => \PhpOffice\PhpWord\Shared\Converter::inchToTwip(0.5),
     ]);
 
@@ -88,29 +88,29 @@ private function getSignName($signID)
     $section->addText(
         "ရင်းနှီးမြှုပ်နှံမှုနှင့်နိုင်ငံခြားစီးပွားဆက်သွယ်ရေးဝန်ကြီးဌာန",
         ['bold' => true, 'size' => 11],
-        ['align' => 'center']
+        ['align' => 'center','spaceBefore'=>0,'spaceAfter'=>0]
     );
     $section->addText(
         "ရင်းနှီးမြှပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန",
         ['bold' => true, 'size' => 11],
-        ['align' => 'center']
+        ['align' => 'center','spaceBefore'=>0,'spaceAfter'=>0]
     );
 $selectedRankText = $selectedRankName ?? 'ရာထူးအားလုံး';
 $section->addText(
    $fullText,
     ['bold' => true, 'size' => 11],
-    ['align' => 'center']
+    ['align' => 'center','spaceBefore'=>0,'spaceAfter'=>0]
 );
     $section->addText(
         'ရက်စွဲ ' . mmDateFormatYearMonthDay(\Carbon\Carbon::now()->year, \Carbon\Carbon::now()->month, en2mm(\Carbon\Carbon::now()->day)),
         [],
-        ['alignment' => 'right']
+        ['alignment' => 'right','spaceBefore'=>0,'spaceAfter'=>0]
     );
 
     $table = $section->addTable(['borderSize' => 6, 'cellMargin' => 8]);
-        $pStyle_1 = ['align' => 'center', 'spaceAfter' => 350, 'spaceBefore' => 350];
-        $pStyle_2 = ['align' => 'center', 'spaceAfter' => 300, 'spaceBefore' => 300];
-        $pStyle_3 = ['align' => 'center', 'spaceAfter' => 100, 'spaceBefore' => 100];
+        $pStyle_1 = ['align' => 'center', 'spaceAfter' => 0, 'spaceBefore' => 0];
+        $pStyle_2 = ['align' => 'center', 'spaceAfter' => 0, 'spaceBefore' => 0];
+        $pStyle_3 = ['align' => 'center', 'spaceAfter' => 0, 'spaceBefore' => 0];
         $table->addRow(50, ['tblHeader' => true]);
         $table->addCell(1500)->addText("စဥ်", ['bold' => true],$pStyle_1);
         $table->addCell(4000)->addText("အမည်/ရာထူး", ['bold' => true],$pStyle_1);

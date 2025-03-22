@@ -133,7 +133,7 @@ class A04 implements FromView, WithStyles
     $sheet->getColumnDimension('E')->setWidth(18.42);
     $sheet->getColumnDimension('F')->setWidth(11.14);
     $sheet->getColumnDimension('G')->setWidth(16.57);
-    $sheet->getColumnDimension('H')->setWidth(25);
+    $sheet->getColumnDimension('H')->setWidth(24);
     $sheet->getColumnDimension('I')->setWidth(23.93);
     $sheet->getColumnDimension('J')->setWidth(9.14);
     $sheet->getColumnDimension('K')->setWidth(9.42);
@@ -155,7 +155,7 @@ class A04 implements FromView, WithStyles
         ],
         'alignment' => [
             'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
-            'vertical' =>\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+            'vertical' =>\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_TOP,
         ],
     ]);
     
@@ -166,7 +166,7 @@ class A04 implements FromView, WithStyles
         ],
         'alignment' => [
             'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT, // Right align for row 4
-            'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+            'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_TOP,
         ],
     ]);
     $sheet->getStyle('A5')->applyFromArray([
@@ -176,16 +176,16 @@ class A04 implements FromView, WithStyles
         ],
         'alignment' => [
             'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
-            'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+            'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_TOP,
         ],
         'borders' => [
             'outline' => [
-                'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_NONE, 
+                'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN, 
             ],
         ],
     ]);
    
-    $sheet->getStyle("A5:M6")->applyFromArray([
+    $sheet->getStyle("A6:M6")->applyFromArray([
         'font' => [
             'name' => 'Pyidaungsu',
             'bold'=> true,
@@ -193,11 +193,11 @@ class A04 implements FromView, WithStyles
         ],
         'alignment' => [
             'horizontal'=> \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_LEFT,
-            'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+            'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_TOP,
         ],
         'borders' => [
             'outline' => [
-                'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_NONE, 
+                'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN, 
             ],
         ],
     ]);
@@ -208,11 +208,11 @@ class A04 implements FromView, WithStyles
         ],
         'alignment' => [
             'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
-            'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+            'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_TOP,
         ],
         'borders' => [
             'outline' => [
-                'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_NONE, 
+                'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN, 
             ],
         ],
     ]);
@@ -231,7 +231,7 @@ class A04 implements FromView, WithStyles
         ],
         'alignment' => [
             'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER, // Custom alignment for A and B
-            'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+            'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_TOP,
         ],
         'borders' => [
             'allBorders' => [
@@ -247,12 +247,12 @@ class A04 implements FromView, WithStyles
         ],
         'alignment' => [
             'horizontal'=> \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_LEFT,
-            'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+            'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_TOP,
             'indent'=>1
         ],
         'borders' => [
             'outline' => [
-                'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_NONE, 
+                'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN, 
             ],
         ],
     ]);
