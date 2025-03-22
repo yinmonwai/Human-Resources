@@ -17,6 +17,7 @@ class Increment extends Component
     public $confirm_edit = false;
     public $confirm_add = false;
     public $message = null;
+    public $status;
     public $increment_search, $staff_name, $increment_id, $increment_rank_name, $min_salary, $increment, $max_salary, $increment_date, $increment_time, $order_no, $remark;
     public $modal_title, $submit_button_text, $cancel_action, $submit_form;
     public $staff;

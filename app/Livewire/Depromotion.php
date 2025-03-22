@@ -17,6 +17,7 @@ class Depromotion extends Component
     public $confirm_edit = false;
     public $confirm_add = false;
     public $message = null;
+    public $status;
     public $depromotion_search, $staff_name, $depromotion_id, $from_date, $to_date, $previous_rank_name, $depromoted_rank_name;
     public $modal_title, $submit_button_text, $cancel_action, $submit_form;
     public $staff_id, $staff;
