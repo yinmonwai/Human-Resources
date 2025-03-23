@@ -156,20 +156,17 @@
                                     </div>
                                 @else
         
-                                <!-- staff/{id} will show reports button -->
+                                <!-- still error here -->
 
                                 @if(request()->is('staff*'))
-                                    <button type="button" wire:click='open_report({{ $value->id }})'
-                                                class="font-medium text-yellow-600 dark:text-yellow-500 hover:underline">Reports</button> |
-
+                                <button type="button" wire:click='open_report({{ $value->id }})'
+                                 class="font-medium text-yellow-600 dark:text-yellow-500 hover:underline">Reports</button> |
                                 @endif
 
-                                                                    
-                                    
                                     <button type="button" wire:click='edit_modal({{ $value->id }})'
                                         class=" font-medium text-green-600 dark:text-green-500 hover:underline">Edit</button>
                                     
-                                    @if(!(request()->is('staff*')))
+                                    @if(!(request()->is(patterns: 'staff*')))
                                         @if (!($disabledMode ?? false) == 'toggle')
                                         |
                                         <button type="button" wire:click="delete_confirm({{ $value->id }})"

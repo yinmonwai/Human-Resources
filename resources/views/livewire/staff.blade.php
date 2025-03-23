@@ -140,8 +140,8 @@
                 }
             @endphp
             
-
-            @include('table', $tableData)
+            
+            @include('table_report', $tableData)
 
             @if ($open_staff_report)
                 @include('modals/staff_report_choice_modal')
