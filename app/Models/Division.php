@@ -75,6 +75,9 @@ class Division extends Model
         return $this->hasMany(DivisionRank::class);
     }
 
+    public function salaries(){
+        return $this->hasMany(Salary::class);
+    }
 
     
    

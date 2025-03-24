@@ -93,7 +93,7 @@ use Illuminate\Support\Facades\Log;
 class StaffDetail extends Component
 {
     use WithFileUploads;
-    public $educations_all;
+    public $educations_all, $diploma_name;
     public $saveDraftCheck;
     public $add_model, $submit_button_text;
 
@@ -1869,7 +1869,7 @@ class StaffDetail extends Component
     // -----------------လုပ်ကိုင်ခဲ့ဖူးသည့်အလုပ်အကိုင်--------------------
     public $postings_rank, $postings_from_date, $postings_to_date, $postings_ministry, $postings_department, $postings_sub_department, $postings_location, $postings_remark;
     public $schools_education_group, $schools_education_type, $schools_education, $schools_school_name, $schools_town, $schools_from_date, $schools_to_date, $schools_remark;
-    public $trainings_training_type, $trainings_from_date, $trainings_location, $trainings_country, $trainings_to_date, $trainings_training_location, $trainings_batch, $trainings_remark;
+    public $trainings_training_type,$trainings_diploma_name, $trainings_from_date, $trainings_location, $trainings_country, $trainings_to_date, $trainings_training_location, $trainings_batch, $trainings_remark;
     public $awards_award_type, $awards_award_id, $awards_order_no, $awards_remark;
     public $punishments_penalty_type, $punishments_reason, $punishments_from_date, $punishments_to_date;
     public $socials_particular, $socials_remark;
@@ -2873,6 +2873,7 @@ class StaffDetail extends Component
             $this->schools_education_type,
             $this->schools_education,
             $this->schools_school_name,
+
             $this->schools_town,
             $this->schools_from_date,
             $this->schools_to_date,
@@ -2934,6 +2935,7 @@ class StaffDetail extends Component
             $this->editId = $id;
             $oldData = Training::findOrFail($id);
             $this->trainings_training_type = $oldData->training_type_id;
+            $this->trainings_diploma_name = $oldData->diploma_name;
             $this->trainings_from_date = Carbon::parse($oldData->from_date)->format('Y-m-d');
             $this->trainings_to_date = Carbon::parse($oldData->to_date)->format('Y-m-d');
             $this->trainings_location = $oldData->location;
@@ -2946,6 +2948,7 @@ class StaffDetail extends Component
         } else {
             // -----------------သင်တန်းအချက်အလက်များ--------------------
             $this->trainings_training_type = null;
+            $this->trainings_diploma_name = null;
             $this->trainings_from_date = null;
             $this->trainings_to_date = null;
             $this->trainings_location = null;
@@ -2988,10 +2991,12 @@ class StaffDetail extends Component
             $this->editId,
             $this->staff->id,
             $this->trainings_training_type,
+            $this->trainings_diploma_name,
             $this->trainings_from_date,
             $this->trainings_to_date,
             $this->trainings_location,
             $this->trainings_country,
+            
             $this->trainings_training_location,
             $this->trainings_batch,
             $this->trainings_remark
@@ -3005,6 +3010,7 @@ class StaffDetail extends Component
 
                 'id' => $training->id,
                 'training_type' => $training->training_type->name,
+                'diploma_name' => $training->diploma_name,
                 'batch' => $training->batch,
                 'from_date' => Carbon::parse($training->from_date)->format('d/m/Y'),
                 'to_date' => Carbon::parse($training->to_date)->format('d/m/Y'),
@@ -3013,6 +3019,7 @@ class StaffDetail extends Component
                 'training_location' => $training->training_location->name,
                 'remark' => $training->remark,
             ];
+            // dd($this->trainings_diploma_name);
 
             if ($this->editIndex === null) {
                 $this->trainings[] = $display;

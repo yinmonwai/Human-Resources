@@ -227,6 +227,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/religion', Religion::class)->name('religion');
     Route::get('/gender', Gender::class)->name('gender');
     Route::get('/salary', Salary::class)->name('salary');
+    Route::get('/staff_salary/{staff_id}', Salary::class)->name('staff_salaries');
     Route::get('/promotion', LivewirePromotion::class)->name('promotion');
      //no longer use
      Route::get('/division_rank',DivisionRank::class)->name('division_rank');

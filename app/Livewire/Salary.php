@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Models\Division;
 use Livewire\Component;
 use Livewire\WithPagination;
 use App\Models\Salary as ModelsSalary;
@@ -17,19 +18,20 @@ class Salary extends Component
     public $confirm_add = false;
     public $message = null;
     public $status;
-    public $salary_search, $staff_name, $rank_name, $salary_id, $salary_month, $current_salary, $current_salary_day, $previous_salary_before_increment, $previous_salary_before_increment_day,$previous_salary_before_promotion,$previous_salary_before_promotion_day, $addition, $addition_education, $addition_ration, $deduction, $deduction_insurance, $deduction_tax, $actual_salary;
+    public $current_salary_from_date,$current_salary_to_date,$before_increment_from_date,$before_increment_to_date,$before_promotion_from_date,$before_promotion_to_date;
+    public $salary_search,$division_id, $staff_name, $rank_name, $salary_id, $salary_month, $current_salary, $current_salary_day, $previous_salary_before_increment, $previous_salary_before_increment_day,$previous_salary_before_promotion,$previous_salary_before_promotion_day, $addition, $addition_education, $addition_ration, $deduction, $deduction_insurance, $deduction_tax, $actual_salary;
     public $modal_title, $submit_button_text, $cancel_action, $submit_form;
 
     protected $rules = [
-        'staff_name' => 'required',
-        'rank_name' => 'required',
+        // 'staff_name' => 'required|exists:staffs,id',
+        'rank_name' => 'required|exists:ranks,id',
         'salary_month' => 'required|date',
         'current_salary' => 'required',
-        'current_salary_day' => 'required|date',
+        'current_salary_day' => 'required',
         'previous_salary_before_increment' => 'required',
-        'previous_salary_before_increment_day' => 'required|date',
+        'previous_salary_before_increment_day' => 'requiredte',
         'previous_salary_before_promotion' => 'required',
-        'previous_salary_before_promotion_day' => 'required|date',
+        'previous_salary_before_promotion_day' => 'required',
         'addition' => 'required',
         'addition_education' => 'required',
         'addition_ration' => 'required',
@@ -37,6 +39,13 @@ class Salary extends Component
         'deduction_insurance' => 'required',
         'deduction_tax' => 'required',
         'actual_salary' => 'required',
+        'division_id' => 'required',
+        'current_salary_from_date' => 'required|date',
+        'current_salary_to_date'    => 'required|date',
+        'before_increment_from_date' => 'required|date',
+        'before_increment_to_date'    => 'required|date',
+        'before_promotion_from_date' => 'required|date',
+        'before_promotion_to_date'    => 'required|date',
     ];
 
     public function add_new()
@@ -58,7 +67,14 @@ class Salary extends Component
             'deduction',
             'deduction_insurance',
             'deduction_tax',
-            'actual_salary'
+            'actual_salary',
+            'division_id',
+            'current_salary_from_date',
+            'current_salary_to_date'   ,
+            'before_increment_from_date',
+            'before_increment_to_date'   ,
+            'before_promotion_from_date',
+            'before_promotion_to_date'   
         ]);
         $this->confirm_add = true;
         $this->confirm_edit = false;
@@ -75,9 +91,10 @@ class Salary extends Component
 
     public function createSalary()
     {
+       
         $this->validate();
         ModelsSalary::create([
-            'staff_id' => $this->staff_name,
+            'staff_id' => $this->staff_id,
             'rank_id' => $this->rank_name,
             'salary_month' => $this->salary_month,
             'current_salary' => $this->current_salary,
@@ -93,6 +110,13 @@ class Salary extends Component
             'deduction_insurance' => $this->deduction_insurance,
             'deduction_tax' => $this->deduction_tax,
             'actual_salary' => $this->actual_salary,
+            'division_id' => $this->division_id ,
+            'current_salary_from_date' => $this->current_salary_from_date,
+            'current_salary_to_date'    => $this->current_salary_to_date,
+            'before_increment_from_date' => $this->before_increment_from_date,
+            'before_increment_to_date'    => $this->before_increment_to_date,
+            'before_promotion_from_date' => $this->before_promotion_from_date,
+            'before_promotion_to_date'    => $this->before_promotion_to_date,
         ]);
         $this->message = 'Created successfully.';
         $this->close_modal();
@@ -116,7 +140,14 @@ class Salary extends Component
             'deduction',
             'deduction_insurance',
             'deduction_tax',
-            'actual_salary'
+            'actual_salary',
+            'division_id',
+            'current_salary_from_date',
+            'current_salary_to_date'   ,
+            'before_increment_from_date',
+            'before_increment_to_date'   ,
+            'before_promotion_from_date',
+            'before_promotion_to_date'   
         ]);
         $this->confirm_edit = false;
         $this->confirm_add = false;
@@ -145,6 +176,13 @@ class Salary extends Component
         $this->deduction_insurance = $salary->deduction_insurance;
         $this->deduction_tax = $salary->deduction_tax;
         $this->actual_salary = $salary->actual_salary;
+        $this->division_id = $salary->division_id;
+       $this->current_salary_from_date = $salary->current_salary_from_date;
+        $this->current_salary_to_date = $salary->current_salary_to_date;
+        $this->before_increment_from_date = $salary->before_increment_from_date;
+        $this->before_increment_to_date = $salary->before_increment_to_date;
+        $this->before_promotion_from_date = $salary->before_promotion_from_date;
+        $this->before_promotion_to_date = $salary->before_promotion_to_date;
     }
 
     public function updateSalary()
@@ -168,6 +206,13 @@ class Salary extends Component
             'deduction_insurance' => $this->deduction_insurance,
             'deduction_tax' => $this->deduction_tax,
             'actual_salary' => $this->actual_salary,
+            'division_id' => $this->division_id,
+            'current_salary_from_date' => $this->current_salary_from_date,
+            'current_salary_to_date'    => $this->current_salary_to_date,
+            'before_increment_from_date' => $this->before_increment_from_date,
+            'before_increment_to_date'    => $this->before_increment_to_date,
+            'before_promotion_from_date' => $this->before_promotion_from_date,
+            'before_promotion_to_date'    => $this->before_promotion_to_date,
         ]);
         $this->message = 'Updated successfully.';
         $this->close_modal();
@@ -192,10 +237,22 @@ class Salary extends Component
         $this->render();
     }
    
+    public $staff_id;
+    public function mount($staff_id)
+{
+    $this->staff_id = $staff_id;
+}
     public function render()
 {
-    $staffs = Staff::all();
+    $staffId = $this->staff_id;
+    $staffs = Staff::where('id', $staffId)->get();
+    $staff = Staff::find($staffId);
     $ranks = Rank::all();
+
+    $currentRankId = $staff->current_rank_id;
+    $currentRankName = $staff->currentRank->name;
+
+    $divisions = Division::all();
     $this->modal_title = $this->confirm_add ? 'လစာသိမ်းရန်' : 'လစာပြင်ရန်';
     $this->submit_button_text = $this->confirm_add ? 'သိမ်းရန်' : 'သိမ်းရန်';
     $this->cancel_action = 'close_modal';
@@ -210,11 +267,16 @@ class Salary extends Component
             $query->where('name', 'LIKE', $salarySearch);
         });
     }
-    $salaries = $salaryQuery->paginate();
+    $salaries = $salaryQuery->where('staff_id', $staffId)->with('staff')->paginate();
     return view('livewire.salary', [
         'staffs' => $staffs,
         'ranks' => $ranks,
+         'currentRankId' => $currentRankId,
+        'currentRankName' => $currentRankName,
+        'staff' => $staff,
+        'divisions'=> $divisions,
         'salaries' => $salaries,
+        
     ]);
 }
 }

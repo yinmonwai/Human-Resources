@@ -8,6 +8,7 @@ use App\Models\Leave;
 use App\Models\Rank;
 use App\Models\Salary;
 use App\Models\Staff;
+use Carbon\Carbon;
 use Livewire\Component;
 use Maatwebsite\Excel\Facades\Excel;
 use Mccarlosen\LaravelMpdf\Facades\LaravelMpdf as PDF;
@@ -16,6 +17,47 @@ use PhpOffice\PhpWord\PhpWord;
 
 class AprilSalaryList extends Component
 {
+    public $selectedMonth;
+    public $monthName, $monthNumber;
+    public $year,$burmese;
+    public $budgetYear;
+
+    public function updatedSelectedMonth($value)
+{
+    if ($value) {
+        Carbon::setLocale('my');
+        $date = Carbon::createFromFormat('Y-m', $value);
+        $this->monthNumber= $date->format('m');
+        $this->monthName = $date->translatedFormat('F');
+        $this->year = $date->format('Y');
+        $this->burmeseyear = $this->convertToBurmeseNumbers($date->format('Y'));
+
+        $this->calculateBudgetYear();
+    } else {
+        $this->monthNumber = null;
+        $this->monthName = null;
+        $this->year = null;
+        $this->burmeseyear=null;
+        $this->budgetYear = null;
+    }
+}
+
+public function convertToBurmeseNumbers($number){
+    $burmeseNumerals = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
+    $arabicNumerals = range(0, 9);
+    
+    return str_replace($arabicNumerals, $burmeseNumerals, $number);
+}
+protected function calculateBudgetYear()
+{
+    if ($this->monthNumber > 3) {
+        $nextYear = (int)$this->year + 1;
+        $this->budgetYear = $this->burmeseyear . "-" . $this->convertToBurmeseNumbers($nextYear);
+    } else {
+        $previousYear = (int)$this->year - 1;
+        $this->budgetYear = $this->convertToBurmeseNumbers($previousYear) . "-" . $this->burmeseyear;
+    }
+}
     public function go_pdf()
     {
         $salaries = Salary::with('staff', 'rank')->get();
@@ -260,12 +302,24 @@ class AprilSalaryList extends Component
     public function render()
     {
         $leaves = Leave::where('leave_type_id', 5)->get();
-        $salaries = Salary::with('staff', 'rank')->get();
+        // $salaries = Salary::with('staff', 'rank')->get();
         $staffs = Rank::whereIn('staff_type_id', [1, 2, 3])->get();
         $high_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->get();
         $low_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 2))->get();
         $divisions = Division::find(23);
+        // $staffs = Staff::all();
+        $salaries = Salary::with('staff', 'rank')
+    ->whereYear('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->year)
+    ->whereMonth('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->month)
+    ->get();
 
+        // if (!empty($this->selectedMonth)) {
+        //     $selectedMonth = \Carbon\Carbon::parse($this->selectedMonth)->format('Y-m');
+        //     $salaries = $salaries->filter(function ($salary) use ($selectedMonth) {
+        //         return \Carbon\Carbon::parse($salary->salary_month)->format('Y-m') === $selectedMonth;
+        //     });
+        // }
+    
         return view('livewire.investment-companies.april-salary-list', [
             'staffs' => $staffs,
             'high_staffs' => $high_staffs,
@@ -273,6 +327,7 @@ class AprilSalaryList extends Component
             'salaries' => $salaries,
             'leaves' => $leaves,
             'divisions' => $divisions,
+            'selectedMonth'=> $this->selectedMonth,
         ]);
     }
 }

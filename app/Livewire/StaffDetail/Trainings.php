@@ -10,13 +10,19 @@ class Trainings extends Component
     public static function datas($training_types,$countries,$training_locations){
         return [
             'modal_title' => 'သင်တန်း',
-            'column_names' => ['သင်တန်းအမည်','သင်တန်းအမှတ်စဉ်' , 'မှ', 'ထိ', 'နေရာ', 'နိုင်ငံ', 'သင်တန်းအမျိုးအစား','အဆင့်အတန်း'],
+            'column_names' => ['သင်တန်းအမည်','အခြားသင်တန်းအမည်','သင်တန်းအမှတ်စဉ်' , 'မှ', 'ထိ', 'နေရာ', 'နိုင်ငံ', 'သင်တန်းအမျိုးအစား','အဆင့်အတန်း'],
             'column_types' => [
                 [
                     'type' => 'search_select',
                     'wire_array_name' => 'trainings',
                     'wire_array_key' => 'training_type',
                     'select_values' => $training_types,
+                    'require' => true,
+                ],
+                [
+                    'type' => 'other',
+                    'wire_array_name' => 'trainings',
+                    'wire_array_key' => 'diploma_name',
                     'require' => true,
                 ],
                
@@ -96,7 +102,7 @@ class Trainings extends Component
         ];
     }
 
-    public function setCreate($id,$staffId, $training_type, $from_date, $to_date, $location, $country, $training_location, $batch, $remark)
+    public function setCreate($id,$staffId, $training_type,$diploma_name, $from_date, $to_date, $location, $country, $training_location, $batch, $remark)
     {
         $training = Training::updateOrCreate([
             'id' => $id,
@@ -104,6 +110,7 @@ class Trainings extends Component
             [
                 'staff_id' => $staffId,
                 'training_type_id' => $training_type == '' ? null : $training_type,
+                'diploma_name' => $diploma_name == '' ? null : $diploma_name,
                 'batch' => $batch == '' ? null : $batch,
                 'from_date' => $from_date == '' ? null : $from_date,
                 'to_date' => $to_date == '' ? null : $to_date,
@@ -118,22 +125,22 @@ class Trainings extends Component
     }
     
      
-    public function setEditData($editId, $staffId, $training_type, $from_date, $to_date, $location, $country, $training_location, $batch, $remark)
-{
-    $training = Training::findOrFail($editId);
-    $training->staff_id = $staffId;
-    $training->batch = $batch == '' ? null : $batch;
-    $training->training_type_id = $training_type == '' ? null : $training_type;
-    $training->from_date = $from_date == '' ? null : $from_date;
-    $training->to_date = $to_date == '' ? null : $to_date;
-    $training->location = $location == '' ? null : $location;
-    $training->country_id = $country == '' ? null : $country;
-    $training->training_location_id  = $training_location == '' ? null : $training_location;
-    $training->remark = $remark == '' ? null : $remark;
+//     public function setEditData($editId, $staffId, $training_type, $from_date, $to_date, $location, $country, $training_location, $batch, $remark)
+// {
+//     $training = Training::findOrFail($editId);
+//     $training->staff_id = $staffId;
+//     $training->batch = $batch == '' ? null : $batch;
+//     $training->training_type_id = $training_type == '' ? null : $training_type;
+//     $training->from_date = $from_date == '' ? null : $from_date;
+//     $training->to_date = $to_date == '' ? null : $to_date;
+//     $training->location = $location == '' ? null : $location;
+//     $training->country_id = $country == '' ? null : $country;
+//     $training->training_location_id  = $training_location == '' ? null : $training_location;
+//     $training->remark = $remark == '' ? null : $remark;
 
-    $training->save();
+//     $training->save();
 
-    return $training;
-}
+//     return $training;
+// }
 
 }

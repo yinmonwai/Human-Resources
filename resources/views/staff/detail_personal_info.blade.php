@@ -118,9 +118,9 @@
     </div>
 
     @include('livewire/tables/multiple', [
-    'column_names' => ['သင်တန်းအမည်','သင်တန်းအမှတ်စဉ်' , 'မှ', 'ထိ', 'နေရာ', 'နိုင်ငံ',
+    'column_names' => ['သင်တန်းအမည်','အခြားသင်တန်းအမည်','သင်တန်းအမှတ်စဉ်' , 'မှ', 'ထိ', 'နေရာ', 'နိုင်ငံ',
     'သင်တန်းအမျိုးအစား','အဆင့်အတန်း'],
-    'columns'=>['training_type','batch','from_date','to_date','location','country','training_location','remark'],
+    'columns'=>['training_type','diploma_name','batch','from_date','to_date','location','country','training_location','remark'],
     'column_vals'=>$trainings,
     'add_modal' => 'add_trainings_modal',    
     'del_method' => 'removeTrainings',

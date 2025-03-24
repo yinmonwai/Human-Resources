@@ -7,9 +7,11 @@
             <x-primary-button type="button" wire:click="go_excel()">Excel</x-primary-button>
             <br><br> 
             <h1 class="font-bold text-center text-sm mb-2">
-                ရင်းနှီးမြှုပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>၂၀၂၃-၂၀၂၄ခုဘဏ္ဍာရေးနှစ်</h1>
-            <h2 class="font-bold text-center text-sm mb-2">ရန်ကုန်ရုံးချုပ်ရှိဝန်ထမ်းများ၏ဧပြီလစာရင်း
+                ရင်းနှီးမြှပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>{{$budgetYear?? ""}} ဘဏ္ဍာရေးနှစ်</h1>
+            <h2 class="font-bold text-center text-sm mb-2">ရန်ကုန်ရုံးချုပ်ရှိဝန်ထမ်းများ၏ {{$monthName}} လစာရင်း
+                {{-- {{ \Carbon\Carbon::parse($month)->translatedFormat('F')}} --}}
                 <br><br>
+                <input type="Month" wire:model.live='selectedMonth' :values="selectedMonth" class="mb-4">
                 <table class="md:w-full font-bold text-sm mb-4">
                     <thead>
                         <tr>

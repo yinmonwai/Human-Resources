@@ -192,7 +192,9 @@
                                 <a class="font-arial text-green-600 dark:text-green-500 hover:underline"
                                     href="{{ route('staff_depromotion', [$value->id]) }}" wire:navigate>ရာထူးလျော့</a> |
                                 <a class="font-arial text-green-600 dark:text-green-500 hover:underline"
-                                    href="{{ route('staff_retirement', [$value->id]) }}" wire:navigate>ပြုန်းတီး</a>
+                                    href="{{ route('staff_retirement', [$value->id]) }}" wire:navigate>ပြုန်းတီး</a> |
+                                <a class="font-arial text-green-600 dark:text-green-500 hover:underline"
+                                    href="{{ route('staff_salaries', [$value->id]) }}" wire:navigate>လစာ</a>
                                     </td>
     @endif
                             
