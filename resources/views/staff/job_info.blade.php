@@ -87,7 +87,7 @@
         <x-select
             wire:model.live="side_ministry_id"
             :values="$ministrys"
-            placeholder="မရှိပါ"
+            placeholder="မရှိပါ။"
             name="side_ministry_id"
             class="mt-1 block w-full"
         />
@@ -98,7 +98,7 @@
         <x-select
             wire:model="side_department_id"
             :values="$side_departments"
-            placeholder="မရှိပါ"
+            placeholder="မရှိပါ။"
             name="side_department_id"
             class="mt-1 block w-full"
         />
@@ -109,7 +109,7 @@
         <x-select
             wire:model="side_division_id"
             :values="$divisions"
-            placeholder="မရှိပါ"
+            placeholder="မရှိပါ။"
             name="side_division_id"
             class="mt-1 block w-full"
         />

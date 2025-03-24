@@ -148,13 +148,13 @@ if ($imagePath && file_exists($imagePath) && exif_imagetype($imagePath)) {
         $table->addCell(1300)->addText('၂။', null, $pStyle_5);
         $table->addCell(13000)->addText('ငယ်အမည်',null ,$pStyle_8);
         $table->addCell(700)->addText('-', ['align' => 'center'],$pStyle_5);
-        $table->addCell(13000)->addText($staff->nick_name ? $staff->nick_name :'မရှိပါ', ['align' => 'right'] ,$pStyle_8);
+        $table->addCell(13000)->addText($staff->nick_name ? $staff->nick_name :'မရှိပါ။', ['align' => 'right'] ,$pStyle_8);
 
         $table->addRow(50);
         $table->addCell(1300)->addText('၃။', null, $pStyle_5);
         $table->addCell(13000)->addText('အခြားအမည် ', null, $pStyle_8);
         $table->addCell(700)->addText('-', ['align' => 'center'],  $pStyle_5);
-        $table->addCell(13000)->addText($staff->other_name ? $staff->other_name :'မရှိပါ ', ['align' => 'right'],  $pStyle_8);
+        $table->addCell(13000)->addText($staff->other_name ? $staff->other_name :'မရှိပါ။ ', ['align' => 'right'],  $pStyle_8);
 
         $table->addRow(50);
         $table->addCell(1300)->addText('၄။', null, $pStyle_5);
@@ -276,7 +276,7 @@ if ($imagePath && file_exists($imagePath) && exif_imagetype($imagePath)) {
         $table->addCell(1300)->addText('၁၆။', null, $pStyle_5);
         $table->addCell(13000)->addText("ယခင်နေခဲ့ဖူးသော‌ဒေသနှင့်\nနေရပ်လိပ်စာအပြည့်အစုံ\n(တပ်မတော်သားဖြစ်ပါက\nတပ်လိပ်စာဖော်ပြရန်မလိုပါ)", null, $pStyle_8);
         $table->addCell(700)->addText('-', null, $pStyle_5);
-        $table->addCell(13000)->addText($staff->previous_addresses ? $staff->previous_addresses :'မရှိပါ', null, $pStyle_8);
+        $table->addCell(13000)->addText($staff->previous_addresses ? $staff->previous_addresses :'မရှိပါ။', null, $pStyle_8);
 
         $table->addRow(50);
         $table->addCell(1300)->addText('၁၇။', null, $pStyle_5);
@@ -288,7 +288,7 @@ if ($imagePath && file_exists($imagePath) && exif_imagetype($imagePath)) {
         $table->addCell(1300)->addText('', null, $pStyle_5);
         $table->addCell(13000)->addText('(က) ကိုယ်ပိုင်အမှတ်', null, $pStyle_8);
         $table->addCell(700)->addText('-', null, $pStyle_5);
-        $table->addCell(13000)->addText($staff->military_solider_no ? $staff->military_solider_no :'မရှိပါ', null, $pStyle_8);
+        $table->addCell(13000)->addText($staff->military_solider_no ? $staff->military_solider_no :'မရှိပါ။', null, $pStyle_8);
 
         $table->addRow(50);
         $table->addCell(1300)->addText('', null, $pStyle_5);
@@ -300,7 +300,7 @@ if ($imagePath && file_exists($imagePath) && exif_imagetype($imagePath)) {
         $table->addCell(1300)->addText('', null, $pStyle_5);
         $table->addCell(13000)->addText('(ဂ) ဗိုလ်လောင်းသင်တန်းအမှတ်စဥ်', null, $pStyle_8);
         $table->addCell(700)->addText('-', null, $pStyle_5);
-        $table->addCell(13000)->addText($staff->military_dsa_no ? $staff->military_dsa_no :'မရှိပါ', null, $pStyle_8);
+        $table->addCell(13000)->addText($staff->military_dsa_no ? $staff->military_dsa_no :'မရှိပါ။', null, $pStyle_8);
 
         $table->addRow(50);
         $table->addCell(1300)->addText('', null, $pStyle_5);
@@ -318,19 +318,19 @@ if ($imagePath && file_exists($imagePath) && exif_imagetype($imagePath)) {
         $table->addCell(1300)->addText('', null, $pStyle_5);
         $table->addCell(13000)->addText('(စ) ထွက်သည့်အကြောင်း', null, $pStyle_8);
         $table->addCell(700)->addText('-', null, $pStyle_5);
-        $table->addCell(13000)->addText($staff->military_leave_reason ? $staff->military_leave_reason : 'မရှိပါ', null, $pStyle_8);
+        $table->addCell(13000)->addText($staff->military_leave_reason ? $staff->military_leave_reason : 'မရှိပါ။', null, $pStyle_8);
 
         $table->addRow(50);
         $table->addCell(1300)->addText('', null, $pStyle_5);
         $table->addCell(13000)->addText('(ဆ) အမှုထမ်းဆောင်ခဲ့သောတပ်များ', null, $pStyle_8);
         $table->addCell(700)->addText('-', null, $pStyle_5);
-        $table->addCell(13000)->addText($staff->military_served_army ? $staff->military_served_army :'မရှိပါ',  null, $pStyle_8);
+        $table->addCell(13000)->addText($staff->military_served_army ? $staff->military_served_army :'မရှိပါ။',  null, $pStyle_8);
 
         $table->addRow(50);
         $table->addCell(1300)->addText('', null, $pStyle_5);
         $table->addCell(13000)->addText('(ဇ) တပ်တွင်းရာဇဝင်အကျဥ်း/ပြစ်မှု', null, $pStyle_8);
         $table->addCell(700)->addText('-', null, $pStyle_5);
-        $table->addCell(13000)->addText($staff->military_brief_history_or_penalty ? $staff->military_brief_history_or_penalty :'မရှိပါ', null, $pStyle_8);
+        $table->addCell(13000)->addText($staff->military_brief_history_or_penalty ? $staff->military_brief_history_or_penalty :'မရှိပါ။', null, $pStyle_8);
 
         $table->addRow(50);
         $table->addCell(1300)->addText('', null, $pStyle_5);
@@ -511,7 +511,7 @@ if ($imagePath && file_exists($imagePath) && exif_imagetype($imagePath)) {
                 $table->addRow(50);
                 $cell = $table->addCell(15000, ['gridSpan' => 6]); 
                 $cell->addText(
-                    'မရှိပါ',
+                    'မရှိပါ။',
                    null,
                     ['alignment' => 'center']
                 );
@@ -541,7 +541,7 @@ if ($imagePath && file_exists($imagePath) && exif_imagetype($imagePath)) {
                 $table->addRow(50);
                 $cell = $table->addCell(11600, ['gridSpan' => 7]); 
                 $cell->addText(
-                    'မရှိပါ',
+                    'မရှိပါ။',
                    null,
                     ['alignment' => 'center']
                 );
@@ -572,7 +572,7 @@ if ($imagePath && file_exists($imagePath) && exif_imagetype($imagePath)) {
                 $table->addRow(50);
                 $cell = $table->addCell(11600, ['gridSpan' => 7]); 
                 $cell->addText(
-                    'မရှိပါ',
+                    'မရှိပါ။',
                    null,
                     ['alignment' => 'center']
                 );
@@ -603,7 +603,7 @@ if ($imagePath && file_exists($imagePath) && exif_imagetype($imagePath)) {
                 $table->addRow(50);
                 $cell = $table->addCell(11600, ['gridSpan' => 7]); 
                 $cell->addText(
-                    'မရှိပါ',
+                    'မရှိပါ။',
                    null,
                     ['alignment' => 'center']
                 );
@@ -634,7 +634,7 @@ if ($imagePath && file_exists($imagePath) && exif_imagetype($imagePath)) {
                 $table->addRow(50);
                 $cell = $table->addCell(11600, ['gridSpan' => 7]); 
                 $cell->addText(
-                    'မရှိပါ',
+                    'မရှိပါ။',
                    null,
                     ['alignment' => 'center']
                 );
@@ -665,7 +665,7 @@ if ($imagePath && file_exists($imagePath) && exif_imagetype($imagePath)) {
                 $table->addRow(50);
                 $cell = $table->addCell(11400, ['gridSpan' => 7]); 
                 $cell->addText(
-                    'မရှိပါ',
+                    'မရှိပါ။',
                    null,
                     ['alignment' => 'center']
                 );
@@ -696,7 +696,7 @@ if ($imagePath && file_exists($imagePath) && exif_imagetype($imagePath)) {
                 $table->addRow(50);
                 $cell = $table->addCell(11400, ['gridSpan' => 7]); 
                 $cell->addText(
-                    'မရှိပါ',
+                    'မရှိပါ။',
                    null,
                     ['alignment' => 'center']
                 );
@@ -727,7 +727,7 @@ if ($imagePath && file_exists($imagePath) && exif_imagetype($imagePath)) {
                 $table->addRow(50);
                 $cell = $table->addCell(11400, ['gridSpan' => 7]); 
                 $cell->addText(
-                    'မရှိပါ',
+                    'မရှိပါ။',
                    null,
                     ['alignment' => 'center']
                 );
@@ -758,7 +758,7 @@ if ($imagePath && file_exists($imagePath) && exif_imagetype($imagePath)) {
                 $table->addRow(50);
                 $cell = $table->addCell(11400, ['gridSpan' => 7]); 
                 $cell->addText(
-                    'မရှိပါ',
+                    'မရှိပါ။',
                    null,
                     ['alignment' => 'center']
                 );
@@ -812,7 +812,7 @@ if ($staff->schools->isNotEmpty()) {
     );
 } else {
     // If no schools are available, show a placeholder
-    $table->addCell(13000)->addText('ကျောင်းမှတ်တမ်းမရှိပါ', null, $pStyle_8);
+    $table->addCell(13000)->addText('ကျောင်းမှတ်တမ်းမရှိပါ။', null, $pStyle_8);
 }
 
 
@@ -846,7 +846,7 @@ if ($staff->schools->isNotEmpty()) {
         $textRun->addTextBreak(); // Adds a line break
         $textRun->addText("အဆင့်အတန်း၊တာဝန်");
         $table->addCell(700)->addText('-', null, $pStyle_5);
-        $table->addCell(15000)->addText($staff->student_life_political_social ?$staff->student_life_political_social :'မရှိပါ' , null, $pStyle_8);
+        $table->addCell(15000)->addText($staff->student_life_political_social ?$staff->student_life_political_social :'မရှိပါ။' , null, $pStyle_8);
 
         $table->addRow(50);
         $table->addCell(1300)->addText('၄။', null, $pStyle_5);
@@ -860,7 +860,7 @@ if ($staff->schools->isNotEmpty()) {
         $textRun->addTextBreak(); // Adds a line break
         $textRun->addText("များ၊ပညာရေးစက်မှုလက်မှု");
         $table->addCell(700)->addText('-', null, $pStyle_5);
-        $table->addCell(15000)->addText($staff->habit ? $staff->habit:'မရှိပါ' , null, $pStyle_8);
+        $table->addCell(15000)->addText($staff->habit ? $staff->habit:'မရှိပါ။' , null, $pStyle_8);
       
 
         $table->addRow(50);
@@ -884,7 +884,7 @@ if ($staff->schools->isNotEmpty()) {
         $textRun->addTextBreak(); // Adds a line break
         $textRun->addText("ကိုဖော်ပြပါ");
         $table->addCell(700)->addText('-', null, $pStyle_5);
-        $table->addCell(5000)->addText($staff->revolution ? $staff->revolution:'မရှိပါ' , null, $pStyle_8);
+        $table->addCell(5000)->addText($staff->revolution ? $staff->revolution:'မရှိပါ။' , null, $pStyle_8);
 
         $table->addRow(50);
         $table->addCell(1300)->addText('၇။', null, $pStyle_5);
@@ -895,7 +895,7 @@ if ($staff->schools->isNotEmpty()) {
         $textRun->addTextBreak(); // Adds a line break
         $textRun->addText("အကြောင်းအကျိုးနှင့်လစာ");
         $table->addCell(700)->addText('-', null, $pStyle_5);
-        $table->addCell(5000)->addText($staff->transfer_reason_salary ? $staff->transfer_reason_salary:'မရှိပါ', null, $pStyle_8);
+        $table->addCell(5000)->addText($staff->transfer_reason_salary ? $staff->transfer_reason_salary:'မရှိပါ။', null, $pStyle_8);
 
         $table->addRow(50);
         $table->addCell(1300)->addText('၈။', null, $pStyle_5);
@@ -911,7 +911,7 @@ if ($staff->schools->isNotEmpty()) {
         $textRun->addTextBreak(); // Adds a line break
         $textRun->addText("အတန်းနှင့်တာဝန်");
         $table->addCell(700)->addText('-', null, $pStyle_5);
-        $table->addCell(5000)->addText($staff->during_work_political_social ? $staff->during_work_political_social :'မရှိပါ', null, $pStyle_8);
+        $table->addCell(5000)->addText($staff->during_work_political_social ? $staff->during_work_political_social :'မရှိပါ။', null, $pStyle_8);
 
         $table->addRow(50);
         $table->addCell(1300)->addText('၉။', null, $pStyle_5);
@@ -924,7 +924,7 @@ if ($staff->schools->isNotEmpty()) {
         $textRun->addTextBreak(); // Adds a line break
         $textRun->addText("သော မိတ်ဆွေများ ရှိ/မရှိ");
         $table->addCell(700)->addText('-', null, $pStyle_5);
-        $table->addCell(5000)->addText($staff->has_military_friend ? $staff->has_military_friend_text :'မရှိပါ', null, $pStyle_8);
+        $table->addCell(5000)->addText($staff->has_military_friend ? $staff->has_military_friend_text :'မရှိပါ။', null, $pStyle_8);
         $section->addText('');
         $section->addText('၁၀။' . 'နိုင်ငံခြားသို့သွားရောက်ခဲ့ဖူးလျှင်', null,array('spaceBefore' => 200));
         $table = $section->addTable(['borderSize' => 6, 'cellMargin' => 4]);
@@ -949,7 +949,7 @@ if ($staff->schools->isNotEmpty()) {
                 $table->addRow(50);
                 $cell = $table->addCell(10800, ['gridSpan' => 5]); 
                 $cell->addText(
-                    'မရှိပါ',
+                    'မရှိပါ။',
                    null,
                     ['alignment' => 'center']
                 );
@@ -985,7 +985,7 @@ if ($staff->schools->isNotEmpty()) {
         $textRun->addTextBreak(); // Adds a line break
         $textRun->addText("အရာရှိ/မြို့နယ်/ကျေးရွာ/ရပ်ကွက်အုပ်ချုပ်ရေးမှူး)");
         $table->addCell(700)->addText('-', null, $pStyle_5);
-        $table->addCell(5000)->addText($staff->recommended_by_military_person ? $staff->recommended_by_military_person :'မရှိပါ', null, $pStyle_8);
+        $table->addCell(5000)->addText($staff->recommended_by_military_person ? $staff->recommended_by_military_person :'မရှိပါ။', null, $pStyle_8);
 
         $table->addRow(50);
         $table->addCell(1300)->addText('၁၃။', null, $pStyle_5);

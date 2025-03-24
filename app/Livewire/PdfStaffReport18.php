@@ -178,19 +178,19 @@ class PdfStaffReport18 extends Component
         $table->addCell(1300)->addText('၈။', null, $pStyle_5);
         $table->addCell(13000)->addText('ဇနီး/ခင်ပွန်းအမည် ',null ,$pStyle_4);
         $table->addCell(700)->addText('-', null, $pStyle_5);
-        $table->addCell(13000)->addText($staff?->spouses->first()?->name ? $staff?->spouses->first()?->name :'မရှိပါ' ,null ,$pStyle_4);
+        $table->addCell(13000)->addText($staff?->spouses->first()?->name ? $staff?->spouses->first()?->name :'မရှိပါ။' ,null ,$pStyle_4);
 
         // $table->addRow(50);
         // $table->addCell(1300)->addText('၉။', null, $pStyle_5);
         // $table->addCell(13000)->addText('သား/သမီးအမည် ',null ,$pStyle_4);
         // $table->addCell(700)->addText('-', null, $pStyle_5);
-        // $table->addCell(13000)->addText($staff->children->first()?->name ? $staff->children->first()?->name :'မရှိပါ',null ,$pStyle_4);
+        // $table->addCell(13000)->addText($staff->children->first()?->name ? $staff->children->first()?->name :'မရှိပါ။',null ,$pStyle_4);
         $table->addRow(50);
         $table->addCell(1300)->addText('၉။', null, $pStyle_5);
         $table->addCell(13000)->addText('သား/သမီးအမည် ', null, $pStyle_4);
         $table->addCell(700)->addText('-', null, $pStyle_5);
         $childrenNames = $staff->children->count() > 1 
-        ? implode('၊ ', $staff->children->pluck('name')->toArray()) :($staff->children->first()?->name ?? 'မရှိပါ');
+        ? implode('၊ ', $staff->children->pluck('name')->toArray()) :($staff->children->first()?->name ?? 'မရှိပါ။');
         $table->addCell(13000)->addText($childrenNames, null, $pStyle_4);
 
         $table->addRow(50);
@@ -262,7 +262,7 @@ class PdfStaffReport18 extends Component
         }else{
                 $table->addRow(50);
                 $cell = $table->addCell(10700, ['gridSpan' => 5]);
-                $cell->addText('မရှိပါ',null,['alignment' => 'center']);
+                $cell->addText('မရှိပါ။',null,['alignment' => 'center']);
             }
     //    $section->addTextBreak();
        $section->addText('၁၅။ ' . ' ပြည်တွင်းသင်တန်းများ တက်ရောက်မှု', ['bold' => true],array('spaceBefore' => 200));
@@ -296,7 +296,7 @@ class PdfStaffReport18 extends Component
                 $table->addRow(50);
                 $cell = $table->addCell(10200, ['gridSpan' => 5]);
                 $cell->addText(
-                    'မရှိပါ',
+                    'မရှိပါ။',
                    null,
                     ['alignment' => 'center']
                 );
@@ -332,7 +332,7 @@ class PdfStaffReport18 extends Component
                 $table->addRow(50);
                 $cell = $table->addCell(10200, ['gridSpan' => 5]);
                 $cell->addText(
-                    'မရှိပါ',
+                    'မရှိပါ။',
                    null,
                     ['alignment' => 'center']
                 );
@@ -364,7 +364,7 @@ class PdfStaffReport18 extends Component
                 $table->addRow(50);
                 $cell = $table->addCell(10200, ['gridSpan' => 4]);
                 $cell->addText(
-                    'မရှိပါ',
+                    'မရှိပါ။',
                    null,
                     ['alignment' => 'center']
                 );
@@ -387,7 +387,7 @@ class PdfStaffReport18 extends Component
                 $table->addRow(50);
                 $cell = $table->addCell(00, ['gridSpan' => 3]);
                 $cell->addText(
-                    'မရှိပါ',
+                    'မရှိပါ။',
                    null,
                     ['alignment' => 'center']
                 );

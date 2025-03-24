@@ -64,7 +64,7 @@
                                 @endforeach
                             @else
                                 <tr>
-                                    <td colspan="8" class="text-center">မရှိပါ</td>
+                                    <td colspan="8" class="text-center">မရှိပါ။</td>
                                 </tr>
                             @endif
                         </tbody>

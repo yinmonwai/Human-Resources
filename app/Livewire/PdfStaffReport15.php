@@ -247,7 +247,7 @@ class PdfStaffReport15 extends Component
         $table->addCell(13000)->addText("နိုင်ငံခြားသွားရောက်ဖူးခြင်းရှိ/မရှိ\n(အကြိမ်အရေအတွက်)", null, $pStyle_8);
         $table->addCell(700)->addText('-', null, $pStyle_5);
         $table->addCell(13000)->addText(
-            $staff->abroads->count() > 0 ? en2mm($staff->abroads->count().'ကြိမ်') : 'မရှိပါ',
+            $staff->abroads->count() > 0 ? en2mm($staff->abroads->count().'ကြိမ်') : 'မရှိပါ။',
             null,
             $pStyle_8
         );
@@ -283,7 +283,7 @@ class PdfStaffReport15 extends Component
             $table->addRow();
             $cell = $table->addCell(13200, ['gridSpan' => 6]); 
             $cell->addText(
-                'မရှိပါ',
+                'မရှိပါ။',
                null,
                 ['alignment' => 'center']
             );
@@ -310,7 +310,7 @@ class PdfStaffReport15 extends Component
                 $table->addRow(50);
                 $cell = $table->addCell(10800, ['gridSpan' => 5]); 
                 $cell->addText(
-                    'မရှိပါ',
+                    'မရှိပါ။',
                    null,
                     ['alignment' => 'center']
                 );

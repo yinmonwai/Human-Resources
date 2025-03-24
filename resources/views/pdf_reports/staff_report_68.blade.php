@@ -523,7 +523,7 @@
                                             @endforeach
                                         @else
                                             <tr>
-                                                <td colspan="5" style="text-align: center;">မရှိပါ</td>
+                                                <td colspan="5" style="text-align: center;">မရှိပါ။</td>
                                             </tr>
                                         @endif
 
@@ -575,7 +575,7 @@
                                             @endforeach
                                         @else
                                             <tr>
-                                                <td colspan="5" style="text-align: center;">မရှိပါ</td>
+                                                <td colspan="5" style="text-align: center;">မရှိပါ။</td>
                                             </tr>
                                         @endif
 
@@ -727,7 +727,7 @@
                                             @endforeach
                                         @else
                                             <tr>
-                                                <td colspan="6" style="text-align: center;">မရှိပါ</td>
+                                                <td colspan="6" style="text-align: center;">မရှိပါ။</td>
                                             </tr>
                                         @endif
 
@@ -783,7 +783,7 @@
                                             @endforeach
                                         @else
                                             <tr>
-                                                <td colspan="6" style="text-align: center;">မရှိပါ</td>
+                                                <td colspan="6" style="text-align: center;">မရှိပါ။</td>
                                             </tr>
                                         @endif
 
@@ -839,7 +839,7 @@
                                             @endforeach
                                         @else
                                             <tr>
-                                                <td colspan="6" style="text-align: center;">မရှိပါ</td>
+                                                <td colspan="6" style="text-align: center;">မရှိပါ။</td>
                                             </tr>
                                         @endif
 
@@ -893,7 +893,7 @@
                                             @endforeach
                                         @else
                                             <tr>
-                                                <td colspan="6" style="text-align: center;">မရှိပါ</td>
+                                                <td colspan="6" style="text-align: center;">မရှိပါ။</td>
                                             </tr>
                                         @endif
 
@@ -946,7 +946,7 @@
                                             @endforeach
                                         @else
                                             <tr>
-                                                <td colspan="6" style="text-align: center;">မရှိပါ</td>
+                                                <td colspan="6" style="text-align: center;">မရှိပါ။</td>
                                             </tr>
                                         @endif
 
@@ -1001,7 +1001,7 @@
                                             @endforeach
                                         @else
                                             <tr>
-                                                <td colspan="6" style="text-align: center;">မရှိပါ</td>
+                                                <td colspan="6" style="text-align: center;">မရှိပါ။</td>
                                             </tr>
                                         @endif
 
@@ -1059,7 +1059,7 @@
                                             @endforeach
                                         @else
                                             <tr>
-                                                <td colspan="6" style="text-align: center;">မရှိပါ</td>
+                                                <td colspan="6" style="text-align: center;">မရှိပါ။</td>
                                             </tr>
                                         @endif
 
@@ -1115,7 +1115,7 @@
                                             @endforeach
                                         @else
                                             <tr>
-                                                <td colspan="6" style="text-align: center;">မရှိပါ</td>
+                                                <td colspan="6" style="text-align: center;">မရှိပါ။</td>
                                             </tr>
                                         @endif
 
@@ -1183,7 +1183,7 @@
                                             @endforeach
                                         @else
                                             <tr>
-                                                <td colspan="4" style="text-align: center;">မရှိပါ</td>
+                                                <td colspan="4" style="text-align: center;">မရှိပါ။</td>
                                             </tr>
                                         @endif
 
@@ -1230,7 +1230,7 @@
                                             @endforeach
                                         @else
                                             <tr>
-                                                <td colspan="4" style="text-align: center;">မရှိပါ</td>
+                                                <td colspan="4" style="text-align: center;">မရှိပါ။</td>
                                             </tr>
                                         @endif
 
@@ -1276,7 +1276,7 @@
                                             @endforeach
                                         @else
                                             <tr>
-                                                <td colspan="2" style="text-align: center;">မရှိပါ</td>
+                                                <td colspan="2" style="text-align: center;">မရှိပါ။</td>
                                             </tr>
                                         @endif
                                     </tbody>
@@ -1366,7 +1366,7 @@
                                             @endforeach
                                         @else
                                             <tr>
-                                                <td colspan="6" style="text-align: center;">မရှိပါ</td>
+                                                <td colspan="6" style="text-align: center;">မရှိပါ။</td>
                                             </tr>
                                         @endif
 
@@ -1458,7 +1458,7 @@
                                             @endforeach
                                         @else
                                             <tr>
-                                                <td colspan="6" style="text-align: center;">မရှိပါ</td>
+                                                <td colspan="6" style="text-align: center;">မရှိပါ။</td>
                                             </tr>
                                         @endif
 
@@ -1534,7 +1534,7 @@
                                             @endforeach
                                         @else
                                             <tr>
-                                                <td colspan="4" style="text-align: center;">မရှိပါ</td>
+                                                <td colspan="4" style="text-align: center;">မရှိပါ။</td>
                                             </tr>
                                         @endif
 

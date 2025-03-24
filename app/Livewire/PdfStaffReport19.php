@@ -261,7 +261,7 @@ if ($imagePath && file_exists($imagePath) && exif_imagetype($imagePath)) {
         if ($staff->schools->isEmpty() && $staff->trainings->isEmpty()) {
             $table->addRow(50);
             $cell = $table->addCell(10500, ['gridSpan' => 3]);
-            $cell->addText('မရှိပါ', null, ['alignment' => 'center']);
+            $cell->addText('မရှိပါ။', null, ['alignment' => 'center']);
         }
         $section->addText('');
         $section->addText('၁၄။ '.'ထမ်းဆောင်ခဲ့သောတာဝန်များ', null,array('spaceBefore' => 200));
@@ -285,7 +285,7 @@ if ($imagePath && file_exists($imagePath) && exif_imagetype($imagePath)) {
             $table->addRow(50);
             $cell = $table->addCell(10500, ['gridSpan' => 5]);
             $cell->addText(
-                'မရှိပါ',
+                'မရှိပါ။',
                 null,
                 ['alignment' => 'center']
             );
@@ -324,7 +324,7 @@ if ($imagePath && file_exists($imagePath) && exif_imagetype($imagePath)) {
                 $table->addRow(50);
                 $cell = $table->addCell(12000, ['gridSpan' => 4]);
                 $cell->addText(
-                    'မရှိပါ',
+                    'မရှိပါ။',
                    null,
                     ['alignment' => 'center']
                 );

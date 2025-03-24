@@ -1048,7 +1048,7 @@
                                         @foreach($staff->abroads as $index => $abroad)
                                         <tr>
                                             <td>{{ '('.$index + 1 .')'}}</td>
-                                            <td>{{ $abroad->country->name ?? 'မရှိပါ' }}</td>
+                                            <td>{{ $abroad->country->name ?? 'မရှိပါ။' }}</td>
                                             <td>{{ $abroad->particular }}</td>
                                             <td>{{ $abroad->meet_with }}</td>
                                             <td>{{ formatDMYmm($abroad->from_date) }} - {{ formatDMYmm($abroad->to_date) }}</td>

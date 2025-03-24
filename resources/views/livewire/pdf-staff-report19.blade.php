@@ -173,7 +173,7 @@
                 
                                 @if ($staff->schools->isEmpty() && $staff->trainings->isEmpty())
                                     <tr>
-                                        <td colspan="3" class="border border-black p-4 text-center">မရှိပါ</td>
+                                        <td colspan="3" class="border border-black p-4 text-center">မရှိပါ။</td>
                                     </tr>
                                 @endif
                             </tbody>

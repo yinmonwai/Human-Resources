@@ -20,7 +20,7 @@
                     <label for="name" class="md:w-1/3">ငယ်အမည်</label>
                     <label for="" class="md:w-5">-</label>
 
-                        <label for="name" class="md:w-3/5">{{ $staff->nick_name ??'မရှိပါ' }}</label>
+                        <label for="name" class="md:w-3/5">{{ $staff->nick_name ??'မရှိပါ။' }}</label>
                                     </div>
 
                 <div class="flex justify-between w-full mb-4">
@@ -28,7 +28,7 @@
                     <label for="name" class="md:w-1/3">အခြားအမည်</label>
                     <label for="" class="md:w-5">-</label>
 
-                        <label for="name" class="md:w-3/5">{{ $staff->other_name ??'မရှိပါ' }}</label>
+                        <label for="name" class="md:w-3/5">{{ $staff->other_name ??'မရှိပါ။' }}</label>
                                     </div>
 
                 <div class="flex justify-between w-full mb-4">

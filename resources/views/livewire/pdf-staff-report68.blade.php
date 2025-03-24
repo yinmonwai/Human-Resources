@@ -232,7 +232,7 @@
                             <label for="name" class="ml-4 md:w-96">ကိုယ်ပိုင်အမှတ်</label>
                             <label for="" class="ml-1 md:w-5">-</label>
 
-                            <label for="name" class="ml-4 md:w-3/5">{{ $staff->military_solider_no ? $staff->military_solider_no :'မရှိပါ'  }}</label>
+                            <label for="name" class="ml-4 md:w-3/5">{{ $staff->military_solider_no ? $staff->military_solider_no :'မရှိပါ။'  }}</label>
 
                         </div>
                         <div class="flex justify-start w-full mb-2">
@@ -247,7 +247,7 @@
                             <label for="" class="md:w-5">(ဂ) </label>
                             <label for="name" class="ml-4 md:w-96">ဗိုလ်လောင်းသင်တန်းအမှတ်စဥ်</label>
                             <label for="" class="ml-1 md:w-5">-</label>
-                            <label for="name" class="ml-4 md:w-3/5">{{ $staff->military_dsa_no ? $staff->military_dsa_no :'မရှိပါ'}}</label>
+                            <label for="name" class="ml-4 md:w-3/5">{{ $staff->military_dsa_no ? $staff->military_dsa_no :'မရှိပါ။'}}</label>
 
                         </div>
                         <div class="flex justify-start w-full mb-2">
@@ -270,7 +270,7 @@
                             <label for="" class="md:w-5">(စ) </label>
                             <label for="name" class="ml-4 md:w-96">ထွက်သည့်အကြောင်း</label>
                             <label for="" class="ml-1 md:w-5">-</label>
-                            <label for="name" class="ml-4 md:w-3/5">{{ $staff->military_leave_reason ? $staff->military_leave_reason :'မရှိပါ'  }}</label>
+                            <label for="name" class="ml-4 md:w-3/5">{{ $staff->military_leave_reason ? $staff->military_leave_reason :'မရှိပါ။'  }}</label>
 
                         </div>
                         <div class="flex justify-start w-full mb-2">
@@ -278,7 +278,7 @@
                             <label for="name" class="ml-4 md:w-96">အမှုထမ်းဆောင်ခဲ့သောတပ်များ</label>
                             <label for="" class="ml-1 md:w-5">-</label>
 
-                            <label for="name" class="ml-4 md:w-3/5">{{ $staff->military_served_army ? $staff->military_served_army :'မရှိပါ' }}</label>
+                            <label for="name" class="ml-4 md:w-3/5">{{ $staff->military_served_army ? $staff->military_served_army :'မရှိပါ။' }}</label>
 
                         </div>
                         <div class="flex justify-start w-full mb-2">
@@ -287,7 +287,7 @@
                             <label for="" class="ml-1 md:w-5">-</label>
 
                             <label for="name"
-                                class="ml-4 md:w-3/5">{{ $staff->military_brief_history_or_penalty ? $staff->military_brief_history_or_penalty :'မရှိပါ' }}</label>
+                                class="ml-4 md:w-3/5">{{ $staff->military_brief_history_or_penalty ? $staff->military_brief_history_or_penalty :'မရှိပါ။' }}</label>
 
                         </div>
                         <div class="flex justify-start w-full">
@@ -1052,7 +1052,7 @@
                         မိတ်ဆွေများရှိ/ မရှိ</label>
                     <label for="" class="md:w-5">-</label>
 
-                    <label for="name" class="md:w-3/5">{{ $staff->has_military_friend ? 'ရှိ':'မရှိပါ' }}</label>
+                    <label for="name" class="md:w-3/5">{{ $staff->has_military_friend ? 'ရှိ':'မရှိပါ။' }}</label>
 
                 </div>
 
