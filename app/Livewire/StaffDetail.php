@@ -1420,10 +1420,14 @@ class StaffDetail extends Component
 
     public function commentStaff($rq = false)
     {
+        // $this->displayAlertBox = true;
         if ($rq == true) {
-            $this->staff_status_id = 5;
+            $this->staff_status_id = 3;
+            $this->displayAlertBox = true;
+            // return redirect()->route('staff',3);
         }
-        $this->displayAlertBox = true;
+        
+        
     }
 
     public function submitCondition($status = null)
@@ -1456,6 +1460,7 @@ class StaffDetail extends Component
 
         $this->reset('request_attach');
         $this->displayAlertBox = false;
+        return $this->redirectRoute('staff', ['status' => 3], navigate: true);
     }
 
 

@@ -237,7 +237,7 @@
                                             <div class="flex flex-row items-center gap-2 justify-center">
                                                 <button wire:click="closeModal"
                                                     class="ms-auto bg-gray-300 text-gray-700 px-4 py-2 rounded-md">Cancel</button>
-                                                @if ($value['status_id'] == 5 && auth()->user()->role_id == 2)
+                                                @if ($value['status_id'] == 3 && auth()->user()->role_id == 2)
                                                     <button wire:click="request_approve({{ $value['id'] }})"
                                                         class="ms-auto bg-green-300 text-green-700 px-4 py-2 rounded-md">Request
                                                         Approve</button>

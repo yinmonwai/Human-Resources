@@ -246,12 +246,15 @@ class Staff extends Component
     }
 
     public function request_approve($staff_id){
+
         ModelsStaff::where('id', $staff_id)->update([
             'status_id' => 4, //sent back to user resubmit status
         ]);
 
         $this->selectedComment = null;
         $this->message = 'Request Approved Successfully!';
+        $this->displayAlertBox = true;
+        
     }
 
 }
