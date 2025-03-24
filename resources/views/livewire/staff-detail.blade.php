@@ -1,5 +1,5 @@
 <div class="w-full h-[90vh] overflow-y-auto">
-    
+
     @if ($displayAlertBox)
     @include('livewire.alert')
     @endif
@@ -108,29 +108,43 @@
                         @if ($staff)
                         @switch($staff->status_id)
                         @case(2)
+                        @if(auth()->user()->role_id != 2 && auth()->user()->role_id != 1)
                         <x-primary-button wire:click="setStaffStatus({{$staff->status_id}})"> Save
                         </x-primary-button>
+                        @endif
                         <x-primary-button wire:click="setStaffStatus(5)"> Approve </x-primary-button>
                         {{-- <x-primary-button wire:click="setStaffStatus(3)"> Reject </x-primary-button> --}}
                         <x-primary-button wire:click="setStaffStatus(4)"> Send Back </x-primary-button>
                         @break
                         @case(5)
+                        @if(auth()->user()->role_id != 2 && auth()->user()->role_id != 1)
+
                         <x-primary-button wire:click="setStaffStatus(null)"> Save </x-primary-button>
+                        @endif
                         @break
                         @endswitch
                         @else
+                        @if(auth()->user()->role_id != 2 && auth()->user()->role_id != 1)
+
                         <x-primary-button wire:click="setStaffStatus(2)"> Save </x-primary-button>
+                        @endif
                         @endif
                         @elseif (auth()->user()->role_id != 2)
                         @if ($staff)
                         @switch($staff->status_id)
                         @case(1)
+                        @if(auth()->user()->role_id != 2 && auth()->user()->role_id != 1)
+
                         <x-primary-button wire:click="setStaffStatus({{$staff->status_id}})"
                             wire:loading.attr="disabled"> Save </x-primary-button>
+                        @endif
                         <x-primary-button wire:click="setStaffStatus(2)"> Submit </x-primary-button>
                         @break
                         @case(4)
+                        @if(auth()->user()->role_id != 2 && auth()->user()->role_id != 1)
+
                         <x-primary-button wire:click="setStaffStatus(null)"> Save </x-primary-button>
+                        @endif
                         <x-primary-button wire:click="setStaffStatus(2)"> Submit </x-primary-button>
                         @break
                         @case(5)
