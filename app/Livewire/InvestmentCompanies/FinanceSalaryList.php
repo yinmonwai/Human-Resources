@@ -70,7 +70,7 @@ public function go_word()
             $table->addRow();
             $table->addCell(2000, ['vMerge' => 'continue'])->addText(en2mm(++$count));
             $table->addCell(2000, ['vMerge' => 'continue'])->addText(en2mm($month) . '/' . en2mm($year));
-            $table->addCell(2000, ['vMerge' => 'continue'])->addText(en2mm(_getSalary($month, $year)));
+            $table->addCell(2000, ['vMerge' => 'continue'])->addText('');
             $table->addCell(2000, ['vMerge' => 'continue'])->addText(en2mm(getAddition($month, $year)));
             $table->addCell(2000, ['vMerge' => 'continue'])->addText(en2mm(getDeductionInsurance($month, $year)));
             $table->addCell(2000)->addText(en2mm(getLeveTypeone($month, $year)), ['alignment' => 'center']);

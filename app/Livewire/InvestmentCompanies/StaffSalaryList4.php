@@ -12,6 +12,7 @@ use PhpOffice\PhpWord\PhpWord;
 
 class StaffSalaryList4 extends Component
 {
+    public $ranks;
     public function go_pdf()
     {
         $high_staffs = Rank::where('staff_type_id', 1)->get();
@@ -206,21 +207,11 @@ class StaffSalaryList4 extends Component
 
     public function render()
     {
-        $high_staffs = Rank::where('staff_type_id', 1)
-    ->where('is_dica', 1)
-    ->get();
-
-$low_staffs = Rank::whereIn('staff_type_id', [2, 3])
-    ->where('is_dica', 1)
-    ->get();
-
-$staffs = Rank::whereIn('staff_type_id', [1, 2, 3])
-    ->where('is_dica', 1)
-    ->get();
+        $first_ranks = Rank::where('staff_type_id', 1)->where('is_dica', 1)->get();
+        $second_ranks = Rank::where('staff_type_id', 2)->where('is_dica', 1)->get();
         return view('livewire.investment-companies.staff-salary-list4', [
-            'staffs' => $staffs,
-            'high_staffs' => $high_staffs,
-            'low_staffs' => $low_staffs,
+           'first_ranks' => $first_ranks,
+            'second_ranks' => $second_ranks
         ]);
     }
 }

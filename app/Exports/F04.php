@@ -14,19 +14,14 @@ class F04 implements FromView ,WithStyles
     /**
     * @return \Illuminate\Support\Collection
     */
-    // public function collection()
-    // {
-    //     return F04::all();
-    // }
+    public $ranks;
     public function view(): View
     {
-        $high_staffs = Rank::where('staff_type_id', 1)->get();
-        $low_staffs = Rank::whereIn('staff_type_id', [2, 3])->get();
-        $staffs = Rank::whereIn('staff_type_id', [1, 2, 3])->get();
+        $first_ranks = Rank::where('staff_type_id', 1)->where('is_dica', 1)->get();
+        $second_ranks = Rank::where('staff_type_id', 2)->where('is_dica', 1)->get();
         $data = [
-            'staffs' => $staffs,
-            'high_staffs' => $high_staffs,
-            'low_staffs' => $low_staffs,
+           'first_ranks' => $first_ranks,
+            'second_ranks' => $second_ranks
         ];
         return view('excel_reports.staff_salary_list4', $data);
     }

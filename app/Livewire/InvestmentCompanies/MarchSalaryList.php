@@ -2,11 +2,13 @@
 
 namespace App\Livewire\InvestmentCompanies;
 
+use App\Exports\S1;
 use App\Models\Leave;
 use App\Models\Staff;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Date;
 use Livewire\Component;
+use Maatwebsite\Excel\Facades\Excel;
 use Mccarlosen\LaravelMpdf\Facades\LaravelMpdf as PDF;
 use PhpOffice\PhpWord\PhpWord;
 
@@ -149,147 +151,11 @@ class MarchSalaryList extends Component
             echo $pdf->output();
         }, 'march_salary_list_report_pdf.pdf');
     }
-
-    public function go_word()
-{
-    // Retrieve staff data
-    $staffs = Staff::get();
-    $promotionDate = Carbon::parse(
-        $this->staff
-            ?->promotion()
-            ->whereMonth('created_at', $this->month)
-            ->whereYear('created_at', $this->year)
-            ->first()?->promotion_date
-    );
-
-    // Calculate salary details before and after promotion
-    $dayPaidSalaryBeforePromotions = Carbon::parse($this->monthsSelect)
-        ->startOfMonth()
-        ->diffInDays($promotionDate, false) + 1;
-
-    $specificDate = Carbon::parse($promotionDate);
-    $monthStart = $specificDate->copy()->startOfMonth();
-
-    // Calculate total leave days before specific date
-    $totalLeaveDaysBeforeSpecificDate = $this->calculateLeaveDays($this->staff?->id, $monthStart, $specificDate);
-
-    // Calculate leave days after specific date
-    $monthEnd = $specificDate->copy()->endOfMonth();
-    $totalLeaveDaysAfterSpecificDate = $this->calculateLeaveDays($this->staff?->id, $specificDate, $monthEnd, true);
-
-    // Salary calculation
-    $dayPaidSalaryAfterPromotions = $promotionDate
-        ->diffInDays(Carbon::parse($this->monthsSelect)->endOfMonth(), false);
-
-    $lastMonthDate = Carbon::create($this->year, $this->month, 1)->subMonth();
-    $lastActualSalary = $this->staff?->salaries()
-        ->whereMonth('created_at', $lastMonthDate->month)
-        ->whereYear('created_at', $lastMonthDate->year)
-        ->orderBy('created_at', 'desc')
-        ->first()?->current_salary;
-    $newSalaryAfterPromotion = $this->staff?->currentRank->payscale->min_salary;
-
-    $totalPaidBeforePromotons = ($lastActualSalary / Carbon::parse($this->monthsSelect)->daysInMonth()) * 
-        ($dayPaidSalaryBeforePromotions - $totalLeaveDaysBeforeSpecificDate);
-
-    $totalPaidAfterPromotion = ($newSalaryAfterPromotion / Carbon::parse($this->monthsSelect)->daysInMonth()) *
-        ($dayPaidSalaryAfterPromotions - $totalLeaveDaysAfterSpecificDate);
-
-    $totalPaid = $totalPaidBeforePromotons + $totalPaidAfterPromotion;
-
-    // Generate Word file
-    $phpWord = new PhpWord();
-    $section = $phpWord->addSection(['orientation' => 'landscape', 'margin' => 600]);
-    $section->addTitle('ရင်းနှီးမြှပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန ဒေါ် ( ) ၏', 1);
-    $section->addTitle('၂၀၂၄ အောက်တိုဘာ လစာစာရင်းညှိနှုင်းခြင်း။', 1);
-    $table = $section->addTable(['borderSize' => 6, 'cellMargin' => 80]);
-
-    // Add table header and data
-    $this->addTableHeader($table);
-    $this->addTableData($table, $lastActualSalary, $totalPaidBeforePromotons, $totalPaidAfterPromotion, $totalPaid);
-
-    // Save and download file
-    $fileName = 'staff_salary.docx';
-    $filePath = storage_path('app/' . $fileName);
-    $phpWord->save($filePath);
-
-    return response()->download($filePath)->deleteFileAfterSend(true);
-}
-
-private function calculateLeaveDays($staffId, $startDate, $endDate, $isAfter = false)
-{
-    $leaves = Leave::where('staff_id', $staffId)
-        ->where(function ($query) use ($startDate, $endDate, $isAfter) {
-            if ($isAfter) {
-                $query->where('from_date', '>=', $endDate)
-                    ->orWhere(function ($q) use ($startDate, $endDate) {
-                        $q->where('from_date', '<=', $startDate)
-                            ->where('to_date', '>=', $endDate);
-                    });
-            } else {
-                $query->where('from_date', '<=', $startDate)
-                    ->where('to_date', '>=', $endDate);
-            }
-        })
-        ->get();
-
-    $totalDays = 0;
-    foreach ($leaves as $leave) {
-        $fromDate = Carbon::parse($leave->from_date);
-        $toDate = Carbon::parse($leave->to_date);
-
-        $calcStartDate = $isAfter ? ($fromDate->greaterThan($startDate) ? $fromDate : $startDate->copy()->addDay()) : $startDate;
-        $calcEndDate = $isAfter ? ($toDate->lessThan($endDate) ? $toDate : $endDate) : $endDate;
-
-        if ($calcStartDate->lessThanOrEqualTo($calcEndDate)) {
-            $days = $calcStartDate->diffInDays($calcEndDate) + 1;
-            $totalDays += $days;
-        }
+    public function go_excel() 
+    {
+        return Excel::download(new S1(),'S1.xlsx');
     }
-    return $totalDays;
-}
-
-private function addTableHeader($table)
-{
-    $table->addRow();
-    $table->addCell(2000, ['vMerge' => 'restart'])->addText('စဥ်', ['bold' => true]);
-    $table->addCell(2000, ['vMerge' => 'restart'])->addText('လစာထုတ်ယူသည့် လ/နှစ်', ['bold' => true]);
-    $table->addCell(2000, ['vMerge' => 'restart'])->addText('ထုတ်ယူရမည့်လစာနှုန်း', ['bold' => true]);
-    $table->addCell(4000, ['gridSpan' => 2])->addText('ထုတ်ပေးရမည့်လစာနှုန်း', ['alignment' => 'center']);
-    $table->addCell(2000, ['vMerge' => 'restart'])->addText('ထုတ်ယူခဲ့ပြီးလစာ', ['alignment' => 'center']);
-    $table->addCell(4000, ['gridSpan' => 2])->addText('ထုတ်ယူပြီးလစာငွေ', ['alignment' => 'center']);
-    $table->addCell(4000, ['gridSpan' => 2])->addText('ခြားနားလစာငွေ', ['alignment' => 'center']);
-}
-
-private function addTableData($table, $lastSalary, $beforePromotion, $afterPromotion, $totalPaid)
-{
-    $integerPart = floor($totalPaid);
-    $decimalPart = $totalPaid - $integerPart;
-
-    $table->addRow();
-    $table->addCell(2000)->addText('1');
-    $table->addCell(2000)->addText('၁-'. en2mm($this->month) .'-'. en2mm($this->year));
-    $table->addCell(2000)->addText(en2mm(number_format($lastSalary, 2)));
-    $table->addCell(2000)->addText(en2mm(floor($beforePromotion)));
-    $table->addCell(2000)->addText(en2mm(number_format($beforePromotion - floor($beforePromotion), 2)));
-    $table->addCell(2000)->addText(en2mm(floor($afterPromotion)));
-    $table->addCell(2000)->addText(en2mm(number_format($afterPromotion - floor($afterPromotion), 2)));
-    $table->addCell(2000)->addText(en2mm(floor($totalPaid)));
-    $table->addCell(2000)->addText(en2mm(number_format($decimalPart, 2)));
-    $table->addCell(2000)->addText(en2mm(floor($totalPaid)));
-
-    $table->addRow();
-    $table->addCell(2000)->addText('2');
-    $table->addCell(2000)->addText();
-    $table->addCell(2000)->addText();
-    $table->addCell(2000)->addText(en2mm($this?->staff?->current_salary));
-    $table->addCell(2000)->addText();
-    $table->addCell(2000)->addText();
-    $table->addCell(2000)->addText();
-    $table->addCell(2000)->addText();
-    $table->addCell(2000)->addText();
-    $table->addCell(2000)->addText();
-}
+ 
 
 
 

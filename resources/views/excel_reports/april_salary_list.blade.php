@@ -7,24 +7,7 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title>Staff Salary List</title>
     <style type="text/css">
-        page {
-            background: white;
-        }
-
-        page[size="A4"] {
-            width: 210mm;
-            height: 297mm;
-        }
-
-        @media print {
-
-            body,
-            page {
-                margin: 0;
-                box-shadow: 0;
-            }
-        }
-
+      
         body {
            font-family: 'pyidaungsu', sans-serif !important;
             font-size: 13px;
@@ -66,9 +49,18 @@
 </head>
 
 <body>
-    <page size="A4">
-        <h1 class="title">ရင်းနှီးမြှပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>၂၀၂၃-၂၀၂၄ခုဘဏ္ဍာရေးနှစ်</h1>
-        <h2 class="title">ရန်ကုန်ရုံးချုပ်ရှိဝန်ထမ်းများ၏ဧပြီလစာရင်း</h2>
+        <table class="">
+            <tr>
+                <th colspan="15" style="font-weight:bold;">
+                    ရင်းနှီးမြှပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>၂၀၂၃-၂၀၂၄ခုဘဏ္ဍာရေးနှစ်
+                </th> 
+            </tr>
+            <tr>
+                <th colspan="15" style="font-weight:bold;">
+                    ရန်ကုန်ရုံးချုပ်ရှိဝန်ထမ်းများ၏ဧပြီလစာရင်း
+                </th> 
+            </tr>
+        </table>
 
         <table>
             <thead>
@@ -141,7 +133,7 @@
 
 
                             <tr>
-                                <td>{{ $loop->index + 1 }}</td>
+                                <td>{{ en2mm($loop->index + 1) }}</td>
                                 <td>{{ $staff->name }}</td>
                                 <td>{{ $staff->current_division->nick_name }}</td>
                                 <td>{{ $staff->current_rank->name }}</td>
@@ -241,7 +233,7 @@
 
 
                             <tr>
-                                <td>{{ $loop->index + 1 }}</td>
+                                <td>{{ en2mm($loop->index + 1) }}</td>
                                 <td>{{ $staff->name }}</td>
                                 <td>{{ $staff->current_division->nick_name }}</td>
                                 <td>{{ $staff->current_rank->name }}</td>
@@ -292,7 +284,7 @@
                         </tr>
             </tbody>
         </table>
-    </page>
+   
 </body>
 
 </html>

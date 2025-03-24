@@ -1,11 +1,13 @@
 <div class="w-full">
     <div class="flex justify-center w-full h-[83vh] overflow-y-auto">
         <div class="w-full mx-auto px-3 py-4">
-            <x-primary-button type="button" wire:click="go_pdf()">PDF</x-primary-button>
+            {{-- <x-primary-button type="button" wire:click="go_pdf()">PDF</x-primary-button>
             <x-primary-button type="button" wire:click="go_word()">WORD</x-primary-button>
-            <br><br>
+            <br><br> --}}
+            <x-primary-button type="button" wire:click="go_excel()">Excel</x-primary-button>
+            <br><br> 
             <h1 class="font-bold text-center text-sm mb-2">
-                ရင်းနှီးမြှပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>၂၀၂၃-၂၀၂၄ခုဘဏ္ဍာရေးနှစ်</h1>
+                ရင်းနှီးမြှုပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>၂၀၂၃-၂၀၂၄ခုဘဏ္ဍာရေးနှစ်</h1>
             <h2 class="font-bold text-center text-sm mb-2">ရန်ကုန်ရုံးချုပ်ရှိဝန်ထမ်းများ၏ဧပြီလစာရင်း
                 <br><br>
                 <table class="md:w-full font-bold text-sm mb-4">
@@ -82,7 +84,7 @@
 
 
                             <tr>
-                                <td class="border border-black p-2">{{ $loop->index + 1 }}</td>
+                                <td class="border border-black p-2">{{ en2mm($loop->index + 1) }}</td>
                                 <td class="border border-black p-2">{{ $staff->name }}</td>
                                 <td class="border border-black p-2">{{ $staff->current_division->nick_name }}</td>
                                 <td class="border border-black p-2">{{ $staff->current_rank->name }}</td>
@@ -182,7 +184,7 @@
 
 
                             <tr>
-                                <td class="border border-black p-2">{{ $loop->index + 1 }}</td>
+                                <td class="border border-black p-2">{{ en2mm($loop->index + 1) }}</td>
                                 <td class="border border-black p-2">{{ $staff->name }}</td>
                                 <td class="border border-black p-2">{{ $staff->current_division->nick_name }}</td>
                                 <td class="border border-black p-2">{{ $staff->current_rank->name }}</td>

@@ -1,13 +1,13 @@
 <div class="w-full">
     <div class="flex justify-center w-full h-[83vh] overflow-y-auto">
         <div class="w-full mx-auto px-3 py-4">
-            <x-primary-button type="button" wire:click="go_pdf()">PDF</x-primary-button>
-            <x-primary-button type="button" wire:click="go_word()">WORD</x-primary-button>
-            <br><br>
-{{-- @dd($staff) --}}
-             <h1 class="font-bold text-center text-sm mb-4">ရင်းနှီးမြှပ်နှံမှုနှင့်
+         {{-- <x-primary-button type="button" wire:click="go_pdf()">PDF</x-primary-button> --}}
+          
+            {{-- <br><br> --}}
+            <x-primary-button type="button" wire:click="go_excel()">Excel</x-primary-button>
+             <h1 class="font-bold text-center text-sm mb-4">ရင်းနှီးမြှုပ်နှံမှုနှင့်
                 ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>
-                 {{$staff?->gender_id ==  1 ? "ဦိး" : "ဒေါ်" }}   
+                 {{$staff?->gender_id ==  1 ? " " : " " }}   
                   {{$staff?->name}}
                   {{$staff?->currentRank?->name}}  ၏ 
                   {{mmDateFormat($year, $month)}}
@@ -18,13 +18,13 @@
 
 
             <div>
-                <select wire:model.live='staff_id'>
+                {{-- <select wire:model.live='staff_id'>
                     @foreach ($staffs as $staff)
                         <option value="{{$staff->id}}">
                             {{$staff->gender_id ==  1 ? "ဦိး" : "ဒေါ်" }} {{$staff->name}}
                         </option>
                     @endforeach
-                </select>
+                </select> --}}
                 <input type="month" wire:model.live='monthsSelect'> 
             </div><br>
 
@@ -51,10 +51,10 @@
                 </thead>
 
                 @php
-                // Calculate total values
+              
                 $totalPaid = $totalPaidBeforePromotons + $totalPaidAfterPromotion;
             
-                // Get the integer and decimal parts
+              
                 $integerPart = floor($totalPaid);
                 $decimalPart = $totalPaid - $integerPart;
             @endphp

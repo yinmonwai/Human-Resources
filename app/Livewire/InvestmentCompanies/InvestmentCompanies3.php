@@ -44,7 +44,7 @@ class InvestmentCompanies3 extends Component
     $second_ranks = Rank::where('staff_type_id', 2)->get();
     $phpWord = new PhpWord();
     $section = $phpWord->addSection();
-    $section->addText('ရင်းနှီးမြှပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန', ['bold' => true], ['align' => 'center']);
+    $section->addText('ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန', ['bold' => true], ['align' => 'center']);
     $tableStyle = ['borderSize' => 6, 'borderColor' => '000000', 'cellMargin' => 80];
     $phpWord->addTableStyle('RanksTable', $tableStyle);
     $table = $section->addTable('RanksTable');

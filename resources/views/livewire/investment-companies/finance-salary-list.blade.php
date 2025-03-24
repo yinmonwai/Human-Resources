@@ -52,7 +52,7 @@
 
 
 
-                                    {{ en2mm(_getSalary($month, $year)) }}
+                                    {{-- {{ en2mm(_getSalary($month, $year)) }} --}}
                                 </td>
 
                                 <td class="border border-black text-center p-2">

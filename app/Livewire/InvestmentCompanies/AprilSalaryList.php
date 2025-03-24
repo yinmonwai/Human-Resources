@@ -2,12 +2,14 @@
 
 namespace App\Livewire\InvestmentCompanies;
 
+use App\Exports\F09;
 use App\Models\Division;
 use App\Models\Leave;
 use App\Models\Rank;
 use App\Models\Salary;
 use App\Models\Staff;
 use Livewire\Component;
+use Maatwebsite\Excel\Facades\Excel;
 use Mccarlosen\LaravelMpdf\Facades\LaravelMpdf as PDF;
 use PhpOffice\PhpWord\IOFactory;
 use PhpOffice\PhpWord\PhpWord;
@@ -35,6 +37,11 @@ class AprilSalaryList extends Component
         return response()->streamDownload(function () use ($pdf) {
             echo $pdf->output();
         }, 'april_salary_list_report_pdf.pdf');
+    }
+    public function go_excel() 
+    {
+        return Excel::download(new F09(
+    ), 'F09.xlsx');
     }
 
     public function go_word()

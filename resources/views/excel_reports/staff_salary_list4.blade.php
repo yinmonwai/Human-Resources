@@ -103,207 +103,100 @@
                         <td>၁၁=၅+၇+၉</td>
                     </tr>
 
-                    @foreach ($high_staffs as $staff)
-                        @php
-                            $additionEducationCount = $staff->staffs->filter(fn($staff) => $staff->salaries->whereNotNull('addition_education')->isNotEmpty())->count();
-                            $additionEducationSum = $staff->staffs->sum(fn($staff) => $staff->salaries->sum('addition_education'));
-
-                            $additionCount = $staff->staffs->filter(fn($staff) => $staff->salaries->whereNotNull('addition')->isNotEmpty())->count();
-                            $additionSum = $staff->staffs->sum(fn($staff) => $staff->salaries->sum('addition'));
-
-                            $additionRationCount = $staff->staffs->filter(fn($staff) => $staff->salaries->whereNotNull('addition_ration')->isNotEmpty())->count();
-                            $additionRationSum = $staff->staffs->sum(fn($staff) => $staff->salaries->sum('addition_ration'));
-
-                            $totalCount = $staff->staffs->filter(fn($staff) => $staff->salaries->filter(fn($salary) =>
-                                $salary->addition_education !== null ||
-                                $salary->addition !== null ||
-                                $salary->addition_ration !== null
-                            )->isNotEmpty())->count();
-
-                            $totalSum = $staff->staffs->sum(fn($staff) =>
-                                $staff->salaries->sum(fn($salary) =>
-                                    ($salary->addition_education ?? 0) +
-                                    ($salary->addition ?? 0) +
-                                    ($salary->addition_ration ?? 0)
-                                )
-                            );
-                        @endphp
-                        <tr>
-                            <td>{{ en2mm($loop->index + 1) }}</td>
-                            <td>{{ $staff->payscale?->name }}</td>
-                            <td>{{ $staff->name }}</td>
-                            <td>{{ en2mm($additionEducationCount) }}</td>
-                            <td>{{ en2mm($additionEducationSum) }}</td>
-                            <td>{{ en2mm($additionCount) }}</td>
-                            <td>{{ en2mm($additionSum) }}</td>
-                            <td>{{ en2mm($additionRationCount) }}</td>
-                            <td>{{ en2mm($additionRationSum) }}</td>
-                            <td>{{ en2mm($totalCount) }}</td>
-                            <td>{{ en2mm($totalSum) }}</td>
-                        </tr>
+                    @foreach ($first_ranks as $index=> $rank)
+                    <tr>
+                        <td>{{en2mm($index+1)}}</td>
+                        <td>{{$rank->payscale?->name}}</td>
+                        <td>{{$rank->name}}</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
                     @endforeach
+                <tr>
+                    <td></td>
+                    <td>{{$first_ranks[0]->staff_type->name}}စုစုပေါင်း</td>
+                    <td></td>
+                    <td>
+                       
+                    </td>
+                    <td>
+                       
+                    </td>
+                    <td>
+                       
+                    </td>
+                    <td>
+                       
+                    </td>
+                    <td>
+                        
+                    </td>
+                    <td>
+                      
+                    </td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                @foreach ($second_ranks as $index=> $rank)
                     <tr>
+                        <td>{{en2mm($index+1)}}</td>
+                        <td>{{$rank->payscale?->name}}</td>
+                        <td>{{$rank->name}}</td>
                         <td></td>
-                        <td>အရာထမ်းပေါင်း</td>
-                        <td>-</td>
-                        <td>
-                            {{ en2mm($high_staffs->sum(fn($staff) => $staff->salaries ? $staff->salaries->whereNotNull('addition_education')->count() : 0)) }}
-                        </td>
-                        <td>
-                            {{ en2mm($high_staffs->sum(fn($staff) => $staff->salaries ? $staff->salaries->sum('addition_education') : 0)) }}
-                        </td>
-                        <td>
-                            {{ en2mm($high_staffs->sum(fn($staff) => $staff->salaries ? $staff->salaries->whereNotNull('addition')->count() : 0)) }}
-                        </td>
-                        <td>
-                            {{ en2mm($high_staffs->sum(fn($staff) => $staff->salaries ? $staff->salaries->sum('addition') : 0)) }}
-                        </td>
-                        <td>
-                            {{ en2mm($high_staffs->sum(fn($staff) => $staff->salaries ? $staff->salaries->whereNotNull('addition_ration')->count() : 0)) }}
-                        </td>
-                        <td>
-                            {{ en2mm($high_staffs->sum(fn($staff) => $staff->salaries ? $staff->salaries->sum('addition_ration') : 0)) }}
-                        </td>
-                        <td>{{ en2mm(
-                            $high_staffs->sum(fn($staff) =>
-                                $staff->staffs->sum(fn($staff) =>
-                                    $staff->salaries->filter(fn($salary) =>
-                                        $salary->addition_education !== null ||
-                                        $salary->addition !== null ||
-                                        $salary->addition_ration !== null
-                                    )->count()
-                                )
-                            )
-                        ) }}</td>
-                        <td>{{ en2mm(
-                            $high_staffs->sum(fn($staff) =>
-                                $staff->staffs->sum(fn($staff) =>
-                                    $staff->salaries->sum(fn($salary) =>
-                                        ($salary->addition_education ?? 0) +
-                                        ($salary->addition ?? 0) +
-                                        ($salary->addition_ration ?? 0)
-                                    )
-                                )
-                            )
-                        ) }}</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
                     </tr>
-                    @foreach ($low_staffs as $staff)
-                        @php
-                            $additionEducationCount = $staff->staffs->filter(fn($staff) => $staff->salaries->whereNotNull('addition_education')->isNotEmpty())->count();
-                            $additionEducationSum = $staff->staffs->sum(fn($staff) => $staff->salaries->sum('addition_education'));
-
-                            $additionCount = $staff->staffs->filter(fn($staff) => $staff->salaries->whereNotNull('addition')->isNotEmpty())->count();
-                            $additionSum = $staff->staffs->sum(fn($staff) => $staff->salaries->sum('addition'));
-
-                            $additionRationCount = $staff->staffs->filter(fn($staff) => $staff->salaries->whereNotNull('addition_ration')->isNotEmpty())->count();
-                            $additionRationSum = $staff->staffs->sum(fn($staff) => $staff->salaries->sum('addition_ration'));
-
-                            $totalCount = $staff->staffs->filter(fn($staff) => $staff->salaries->filter(fn($salary) =>
-                                $salary->addition_education !== null ||
-                                $salary->addition !== null ||
-                                $salary->addition_ration !== null
-                            )->isNotEmpty())->count();
-
-                            $totalSum = $staff->staffs->sum(fn($staff) =>
-                                $staff->salaries->sum(fn($salary) =>
-                                    ($salary->addition_education ?? 0) +
-                                    ($salary->addition ?? 0) +
-                                    ($salary->addition_ration ?? 0)
-                                )
-                            );
-                        @endphp
-                        <tr>
-                            <td>{{ en2mm($loop->index + 1) }}</td>
-                            <td>{{ $staff->payscale?->name }}</td>
-                            <td>{{ $staff->name }}</td>
-                            <td>{{ en2mm($additionEducationCount) }}</td>
-                            <td>{{ en2mm($additionEducationSum) }}</td>
-                            <td>{{ en2mm($additionCount) }}</td>
-                            <td>{{ en2mm($additionSum) }}</td>
-                            <td>{{ en2mm($additionRationCount) }}</td>
-                            <td>{{ en2mm($additionRationSum) }}</td>
-                            <td>{{ en2mm($totalCount) }}</td>
-                            <td>{{ en2mm($totalSum) }}</td>
-                        </tr>
                     @endforeach
-                    <tr>
-                        <td></td>
-                        <td>အမှုထမ်းပေါင်း</td>
-                        <td>-</td>4
-                        <td>
-                            {{ en2mm($low_staffs->sum(fn($staff) => $staff->salaries ? $staff->salaries->whereNotNull('addition_education')->count() : 0)) }}
-                        </td>
-                        <td>
-                            {{ en2mm($low_staffs->sum(fn($staff) => $staff->salaries ? $staff->salaries->sum('addition_education') : 0)) }}
-                        </td>
-                        <td>
-                            {{ en2mm($low_staffs->sum(fn($staff) => $staff->salaries ? $staff->salaries->whereNotNull('addition')->count() : 0)) }}
-                        </td>
-                        <td>
-                            {{ en2mm($low_staffs->sum(fn($staff) => $staff->salaries ? $staff->salaries->sum('addition') : 0)) }}
-                        </td>
-                        <td>
-                            {{ en2mm($low_staffs->sum(fn($staff) => $staff->salaries ? $staff->salaries->whereNotNull('addition_ration')->count() : 0)) }}
-                        </td>
-                        <td>
-                            {{ en2mm($low_staffs->sum(fn($staff) => $staff->salaries ? $staff->salaries->sum('addition_ration') : 0)) }}
-                        </td>
-                        <td>{{ en2mm(
-                            $low_staffs->sum(fn($staff) =>
-                                $staff->staffs->sum(fn($staff) =>
-                                    $staff->salaries->filter(fn($salary) =>
-                                        $salary->addition_education !== null ||
-                                        $salary->addition !== null ||
-                                        $salary->addition_ration !== null
-                                    )->count()
-                                )
-                            )
-                        ) }}</td>
-                        <td>{{ en2mm(
-                            $low_staffs->sum(fn($staff) =>
-                                $staff->staffs->sum(fn($staff) =>
-                                    $staff->salaries->sum(fn($salary) =>
-                                        ($salary->addition_education ?? 0) +
-                                        ($salary->addition ?? 0) +
-                                        ($salary->addition_ration ?? 0)
-                                    )
-                                )
-                            )
-                        ) }}</td>
-                    </tr>
-                    <tr>
-                        <td></td>
-                        <td>စုစုပေါင်း</td>
-                        <td>-</td>
-                        <td>{{ en2mm($staffs->sum(fn($staff) => $staff->salaries ? $staff->salaries->whereNotNull('addition_education')->count() : 0)) }}</td>
-                        <td>{{ en2mm($staffs->sum(fn($staff) => $staff->salaries ? $staff->salaries->sum('addition_education') : 0)) }}</td>
-                        <td>{{ en2mm($staffs->sum(fn($staff) => $staff->salaries ? $staff->salaries->whereNotNull('addition')->count() : 0)) }}</td>
-                        <td>{{ en2mm($staffs->sum(fn($staff) => $staff->salaries ? $staff->salaries->sum('addition') : 0)) }}</td>
-                        <td>{{ en2mm($staffs->sum(fn($staff) => $staff->salaries ? $staff->salaries->whereNotNull('addition_ration')->count() : 0)) }}</td>
-                        <td>{{ en2mm($staffs->sum(fn($staff) => $staff->salaries ? $staff->salaries->sum('addition_ration') : 0)) }}</td>
-                        <td>{{ en2mm(
-                            $staffs->sum(fn($staff) =>
-                                $staff->staffs->sum(fn($staff) =>
-                                    $staff->salaries->filter(fn($salary) =>
-                                        $salary->addition_education !== null ||
-                                        $salary->addition !== null ||
-                                        $salary->addition_ration !== null
-                                    )->count()
-                                )
-                            )
-                        ) }}</td>
-                        <td>{{ en2mm(
-                            $staffs->sum(fn($staff) =>
-                                $staff->staffs->sum(fn($staff) =>
-                                    $staff->salaries->sum(fn($salary) =>
-                                        ($salary->addition_education ?? 0) +
-                                        ($salary->addition ?? 0) +
-                                        ($salary->addition_ration ?? 0)
-                                    )
-                                )
-                            )
-                        ) }}</td>
-                    </tr>
+             
+                <tr>
+                    <td></td>
+                    <td>{{$second_ranks[0]->staff_type->name}}စုစုပေါင်း</td>
+                    <td></td>
+                    <td>
+                       
+                    </td>
+                    <td>
+                        
+                    </td>
+                    <td>
+                        
+                    </td>
+                    <td>
+                        
+                    </td>
+                    <td>
+                       
+                    </td>
+                    <td>
+                       
+                    </td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>စုစုပေါင်း</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
                 </tbody>
             </table>
         </div>
