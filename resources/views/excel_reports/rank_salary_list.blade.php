@@ -54,33 +54,42 @@
     <table>
         <thead>
             <tr>
-                <th>စဥ်</th>
-                <th>အမည်</th>
+               
+                <th>စဉ်</th>
                 <th>ရာထူးအမည်</th>
                 <th>လစာနှုန်း</th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td></td>
                 <td>၁</td>
                 <td>၂</td>
                 <td>၃</td>
             </tr>
-            @foreach($staffs as $index=> $staff)
-            <tr>
-                <td>{{ en2mm($index+1)}}</td>
-                <td>{{ $staff->name}}</td>
-                <td>{{ $staff->current_rank?->name}}</td>
-                <td>{{ en2mm($staff->payscale?->name)}}</td>
-            </tr>
-            @endforeach
-            <tr class="total-row">
-                <td></td>
-                <td></td>
-                <td>စုစုပေါင်း</td>
-                <td></td>
-            </tr>
+            @php
+                    $start=1;
+                    @endphp
+                     @foreach($first_payscales as $payscale)
+                    <tr>
+                        <td>{{en2mm($start++)}}</td>
+                      
+                        <td>{{ $payscale->ranks[0]->name }}</td>
+                        <td>{{ $payscale->name }}</td>
+                    </tr>
+                    @endforeach 
+
+                    @foreach($second_payscales as $payscale)
+                    <tr>
+                        <td>{{en2mm($start++)}}</td>
+                        <td>{{ $payscale->ranks[0]->name }}</td>
+                        <td>{{ $payscale->name }}</td>
+                    </tr>
+                    @endforeach 
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td>စုစုပေါင်း</td>
+                    </tr>
         </tbody>
     </table>
 

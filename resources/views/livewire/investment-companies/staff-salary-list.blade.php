@@ -11,11 +11,14 @@
                 နိုင်ငံတော်စီမံအုပ်ချုပ်ရေးကောင်စီလက်ထက်<br>ရင်းနှီးမြှုပ်နှံမှုနှင့်
                 နိုင်ငံခြားစီးပွားဆက်သွယ်‌ရေးဝန်ကြီးဌာန၊ ရင်းနှီးမြှုပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန၏</h1>
             <h2 class="font-bold text-center text-sm mb-4">လစာ၊ ဘွဲ့အလိုက် ချီးမြှင့်ငွေနှင့်
-                အခြားချီးမြှင့်ငွေ/စရိတ်များ ရရှိသည့်<br>ဝန်ထမ်းဦးရေနှင့် စုစုပေါင်း လစာစရိတ်စာရင်းချုပ်
-                    
-                
-                
+                အခြားချီးမြှင့်ငွေ/စရိတ်များ ရရှိသည့်<br>ဝန်ထမ်းဦးရေနှင့် စုစုပေါင်း လစာစရိတ်စာရင်းချုပ် ({{ formatDMYmm($startDate)}} )  
             </h2>
+            <div class="flex items-end justify-start gap-4 my-5">
+                <div class="w-40">
+                    <label class="block mb-2 text-sm font-medium text-gray-700">Date</label>
+                    <x-date-select wire:model.live="startDate" class="border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500" />
+                </div> 
+            </div>
             <table class="md:w-full font-bold text-sm">
                 <thead>
                     <tr>
@@ -82,7 +85,7 @@
                         <tr>
                             <td class="border border-black p-2">{{ en2mm($loop->index + 1) }}</td>
                             <td class="border border-black p-2">{{ $payscale->name }}</td>
-                            <td class="border border-black p-2">{{ $payscale->ranks[0]->name }} နှင့်အဆင့်တူ</td>
+                            <td class="border border-black p-2">{{ $payscale->ranks[0]->name }} </td>
                             <td class="border border-black p-2">{{ en2mm($payscale->allowed_qty) }}</td>
                             <td class="border border-black p-2">{{ en2mm($payscale->staff->count()) }}</td>
                             <td class="border border-black p-2">{{ en2mm($totalActualSalary) }}  </td>

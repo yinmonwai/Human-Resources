@@ -58,12 +58,11 @@
             <tr>
                 <th colspan="11" style="font-weight:bold;">
                     လစာ၊ ဘွဲ့အလိုက် ချီးမြှင့်ငွေနှင့် အခြားချီးမြှင့်ငွေ/စရိတ်များ ရရှိသည့်<br>
-            ဝန်ထမ်းဦးရေနှင့် စုစုပေါင်း လစာစရိတ်စာရင်းချုပ်(၃၁-၅-၂၀၂၄)
+            ဝန်ထမ်းဦးရေနှင့် စုစုပေါင်း လစာစရိတ်စာရင်းချုပ်({{ formatDMYmm($startDate)}} )
                 </th>
             </tr>
             
         </table>
-
         <div class="table-container">
             <table class="md:w-full font-bold text-sm mb-4">
                 <thead>
@@ -72,9 +71,9 @@
                         <th rowspan="2">လစာနှုန်း</th>
                         <th rowspan="2">ရာထူးအဆင့်</th>
                         <th colspan="2">
-                            အမြဲတမ်းအတွင်းဝန်<br>ချီးမြှင့်ငွေ</th>
-                        <th colspan="2">အခြားချီးမြှင့်ငွေ/စရိတ်</th>
-                        <th colspan="2">ရက္ခာစရိတ်</th>
+                            လူမှုရေးသင့်တင့်သော<br>ဒေသ</th>
+                        <th colspan="2">လူမှုရေးခက်ခဲသော<br>ဒေသ</th>
+                        <th colspan="2">လူမှုရေးခက်ခဲဆုံးဒေသ</th>
                         <th colspan="2">စုစုပေါင်း</th>
                     </tr>
                     <tr>
@@ -103,11 +102,11 @@
                         <td>၁၁=၅+၇+၉</td>
                     </tr>
 
-                    @foreach ($first_ranks as $index=> $rank)
+                    @foreach ($first_payscales as $payscale)
                     <tr>
-                        <td>{{en2mm($index+1)}}</td>
-                        <td>{{$rank->payscale?->name}}</td>
-                        <td>{{$rank->name}}</td>
+                        <td>{{ en2mm($loop->index + 1) }}</td>
+                        <td>{{ $payscale->name }}</td>
+                        <td>{{ $payscale->ranks[0]->name }}</td>
                         <td></td>
                         <td></td>
                         <td></td>
@@ -116,38 +115,29 @@
                         <td></td>
                         <td></td>
                         <td></td>
+                        
                     </tr>
-                    @endforeach
+                @endforeach
                 <tr>
                     <td></td>
-                    <td>{{$first_ranks[0]->staff_type->name}}စုစုပေါင်း</td>
-                    <td></td>
-                    <td>
-                       
-                    </td>
-                    <td>
-                       
-                    </td>
-                    <td>
-                       
-                    </td>
-                    <td>
-                       
-                    </td>
-                    <td>
-                        
-                    </td>
-                    <td>
-                      
-                    </td>
+                    <td>{{ $first_payscales[0]->staff_type->name }}
+                        စုစုပေါင်း</td>
                     <td></td>
                     <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    
                 </tr>
-                @foreach ($second_ranks as $index=> $rank)
+                @foreach ($second_payscales as $payscale)
                     <tr>
-                        <td>{{en2mm($index+1)}}</td>
-                        <td>{{$rank->payscale?->name}}</td>
-                        <td>{{$rank->name}}</td>
+                        <td>{{ en2mm($loop->index + 1) }}</td>
+                        <td>{{ $payscale->name}}</td>
+                        <td>{{ $payscale->ranks[0]->name }} နှင့်အဆင့်တူ</td>
                         <td></td>
                         <td></td>
                         <td></td>
@@ -157,32 +147,21 @@
                         <td></td>
                         <td></td>
                     </tr>
-                    @endforeach
-             
+                @endforeach
                 <tr>
                     <td></td>
-                    <td>{{$second_ranks[0]->staff_type->name}}စုစုပေါင်း</td>
-                    <td></td>
-                    <td>
-                       
-                    </td>
-                    <td>
-                        
-                    </td>
-                    <td>
-                        
-                    </td>
-                    <td>
-                        
-                    </td>
-                    <td>
-                       
-                    </td>
-                    <td>
-                       
-                    </td>
+                    <td>{{ $second_payscales[0]->staff_type->name }}
+                        စုစုပေါင်း</td>
                     <td></td>
                     <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                   
                 </tr>
                 <tr>
                     <td></td>
@@ -196,6 +175,7 @@
                     <td></td>
                     <td></td>
                     <td></td>
+                    
                 </tr>
                 </tbody>
             </table>
@@ -236,8 +216,6 @@
                 </tr>
             </table>
         </div> --}}
-
-  
 </body>
 </html>
 

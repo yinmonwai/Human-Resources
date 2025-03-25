@@ -4,17 +4,14 @@ namespace App\Livewire\StaffList;
 
 use App\Models\Promotion;
 use App\Models\Staff;
+use Carbon\Carbon;
 use Livewire\Component;
 use Mccarlosen\LaravelMpdf\Facades\LaravelMpdf as PDF;
 use PhpOffice\PhpWord\PhpWord;
 
 class StaffList2 extends Component
 {
-    public $staff_id;
-   
-    public function mount($staff_id = 0){
-        $this->staff_id = $staff_id;
-    }
+
 
     public function go_pdf(){
         $staffs = Staff::get();

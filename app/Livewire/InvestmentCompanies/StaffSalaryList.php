@@ -7,6 +7,7 @@ use App\Models\Payscale;
 use App\Models\Rank;
 use App\Models\Salary;
 use App\Models\Staff;
+use Carbon\Carbon;
 use Livewire\Component;
 use Maatwebsite\Excel\Facades\Excel;
 use Mccarlosen\LaravelMpdf\Facades\LaravelMpdf as PDF;
@@ -14,6 +15,22 @@ use PhpOffice\PhpWord\PhpWord;
 
 class StaffSalaryList extends Component
 {
+
+    public $filterRange;
+    public $startDate;
+
+    public function mount()
+    {
+        $this->startDate = Carbon::today()->toDateString();
+    }
+
+    public function updatedFilterRange($value)
+    {
+        if ($value) {
+            [$this->startDate] = explode(' - ', $value);
+        }
+    }
+
 
      public function go_pdf()
     {

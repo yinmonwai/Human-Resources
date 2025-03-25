@@ -53,7 +53,7 @@
                 <th colspan="11" style="font-weight:bold;">
                     လစာ၊ ဘွဲ့အလိုက် ချီးမြှင့်ငွေနှင့် အခြားချီးမြှင့်ငွေ/စရိတ်များ ရရှိသည့်<br>ဝန်ထမ်းဦးရေနှင့်
                     စုစုပေါင်း လစာစရိတ်စာရင်းချုပ်
-                    (၃၁-၅-၂၀၂၄)
+                    ({{ formatDMYmm($startDate)}} )
                 </th>
             </tr>
             
@@ -82,126 +82,81 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach ($payscales->where('staff_type_id', 1) as $payscale)
+                @foreach ($first_payscales as $payscale)
+                    <tr>
+                        <td>{{ en2mm($loop->index + 1) }}</td>
+                        <td>{{ $payscale->name }}</td>
+                        <td>{{ $payscale->ranks[0]->name }}</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        
+                    </tr>
+                @endforeach
                 <tr>
-                    <td>{{ en2mm($loop->index + 1) }} </td>
-                    <td>{{ en2mm($payscale->name ?? 0) }}</td>
-                    <td>{{en2mm($payscale->similiar_rank ?? 0) }}</td>
-                    <td>
-                        {{ en2mm($payscale->staff_count_addition_education ?? 0) }}</td>
-                    <td>{{ en2mm($payscale->addition_education ?? 0) }}
-                    </td>
-                    <td>{{ en2mm($payscale->staff_count_addition ?? 0) }}
-                    </td>
-                    <td>{{ en2mm($payscale->addition ?? 0) }}</td>
-                    <td>
-                        {{ en2mm($payscale->staff_count_addition_ration ?? 0) }}</td>
-                    <td>{{ en2mm($payscale->addition_ration ?? 0) }}</td>
-                    <td>
-                        {{ en2mm($payscale->staff_count_addition_education ?? (0 + $payscale->staff_count_addition ?? (0 + $payscale->staff_count_addition_ration ?? 0))) }}
-                    </td>
-                    <td>
-
-                        {{ en2mm($payscale->addition_education ?? (0 + $payscale->addition ?? (0 + $payscale->addition_ration ?? 0))) }}
-
-                    </td>
+                    <td></td>
+                    <td>{{ $first_payscales[0]->staff_type->name }}
+                        စုစုပေါင်း</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    
                 </tr>
-            @endforeach
-            <tr>
-                <td></td>
-                <td>အရာထမ်းပေါင်း</td>
-                <td>-</td>
-                <td>
-                    {{ en2mm($payscales->where('staff_type_id', 1)->sum(fn($q) => $q->staff_count_addition_education)) }}
-                </td>
-                <td>
-                    {{ en2mm($payscales->where('staff_type_id', 1)->sum(fn($q) => $q->addition_education)) }}
-                </td>
-                <td>
-                    {{ en2mm($payscales->where('staff_type_id', 1)->sum(fn($q) => $q->staff_count_addition)) }}
-
-                </td>
-                <td>
-                    {{ en2mm($payscales->where('staff_type_id', 1)->sum(fn($q) => $q->addition)) }}
-
-                </td>
-                <td>
-                    {{ en2mm($payscales->where('staff_type_id', 1)->sum(fn($q) => $q->staff_count_addition_ration)) }}
-
-                </td>
-                <td>
-                    {{ en2mm($payscales->where('staff_type_id', 1)->sum(fn($q) => $q->addition_ration)) }}
-
-                </td>
-                <td>
-                    {{ en2mm($payscales->where('staff_type_id', 1)->sum(fn($q) => $q->staff_count_addition_education) + $payscales->where('staff_type_id', 1)->sum(fn($q) => $q->staff_count_addition) + $payscales->where('staff_type_id', 1)->sum(fn($q) => $q->staff_count_addition_ration)) }}
-
-                </td>
-                <td>
-                    {{ en2mm($payscales->where('staff_type_id', 1)->sum(fn($q) => $q->addition_education) + $payscales->where('staff_type_id', 1)->sum(fn($q) => $q->addition) + $payscales->where('staff_type_id', 1)->sum(fn($q) => $q->addition_ration)) }}
-
-                </td>
-            </tr>
-            @foreach ($payscales->where('staff_type_id', 2) as $payscale)
+                @foreach ($second_payscales as $payscale)
+                    <tr>
+                        <td>{{ en2mm($loop->index + 1) }}</td>
+                        <td>{{ $payscale->name}}</td>
+                        <td>{{ $payscale->ranks[0]->name }} နှင့်အဆင့်တူ</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                @endforeach
                 <tr>
-                    <td>{{ en2mm($loop->index + 1) }} </td>
-                    <td>{{ en2mm($payscale->name ?? 0 )}}</td>
-                    <td>{{ en2mm($payscale->similiar_rank ?? 0) }}</td>
-                    <td>
-                        {{ en2mm($payscale->staff_count_addition_education ?? 0) }}</td>
-                    <td>{{ en2mm($payscale->addition_education ?? 0) }}
-                    </td>
-                    <td>{{ en2mm($payscale->staff_count_addition ?? 0) }}
-                    </td>
-                    <td>{{ en2mm($payscale->addition ?? 0) }}</td>
-                    <td>
-                        {{ en2mm($payscale->staff_count_addition_ration ?? 0) }}</td>
-                    <td>{{ en2mm($payscale->addition_ration ?? 0) }}</td>
-                    <td>
-                        {{ en2mm($payscale->staff_count_addition_education ?? (0 + $payscale->staff_count_addition ?? (0 + $payscale->staff_count_addition_ration ?? 0))) }}
-                    </td>
-                    <td>
-
-                        {{ en2mm($payscale->addition_education ?? (0 + $payscale->addition ?? (0 + $payscale->addition_ration ?? 0))) }}
-
-                    </td>
+                    <td></td>
+                    <td>{{ $second_payscales[0]->staff_type->name }}
+                        စုစုပေါင်း</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                   
                 </tr>
-            @endforeach
-            <tr>
-                <td></td>
-                <td>အမှုထမ်းပေါင်း</td>
-                <td>-</td>
-                <td>
-                    {{ en2mm($payscales->where('staff_type_id', 2)->sum(fn($q) => $q->staff_count_addition_education)) }}
-                </td>
-                <td>
-                    {{ en2mm($payscales->where('staff_type_id', 2)->sum(fn($q) => $q->addition_education)) }}
-                </td>
-                <td>
-                    {{ en2mm($payscales->where('staff_type_id', 2)->sum(fn($q) => $q->staff_count_addition)) }}
-
-                </td>
-                <td>
-                    {{ en2mm($payscales->where('staff_type_id', 2)->sum(fn($q) => $q->addition)) }}
-
-                </td>
-                <td>
-                    {{ en2mm($payscales->where('staff_type_id', 2)->sum(fn($q) => $q->staff_count_addition_ration)) }}
-
-                </td>
-                <td>
-                    {{ en2mm($payscales->where('staff_type_id', 2)->sum(fn($q) => $q->addition_ration)) }}
-
-                </td>
-                <td>
-                    {{ en2mm($payscales->where('staff_type_id', 2)->sum(fn($q) => $q->staff_count_addition_education) + $payscales->where('staff_type_id', 2)->sum(fn($q) => $q->staff_count_addition) + $payscales->where('staff_type_id', 2)->sum(fn($q) => $q->staff_count_addition_ration)) }}
-
-                </td>
-                <td>
-                    {{ en2mm($payscales->where('staff_type_id', 2)->sum(fn($q) => $q->addition_education) + $payscales->where('staff_type_id', 2)->sum(fn($q) => $q->addition) + $payscales->where('staff_type_id', 2)->sum(fn($q) => $q->addition_ration)) }}
-
-                </td>
-            </tr>
+                <tr>
+                    <td></td>
+                    <td>စုစုပေါင်း</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    
+                </tr>
             </tbody>
         </table>
     

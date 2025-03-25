@@ -20,15 +20,8 @@ class Finance extends Component
             ['id' => 7, 'name' => 'လစာစာရင်း(၂)'],
             ['id' => 8, 'name' => 'လစာစာရင်း(၃)'],
             ['id' => 9, 'name' => 'ရန်ကုန်ရုံးချုပ်ရှိဝန်ထမ်းများ၏ဧပြီလစာရင်း'],
-            ['id' => 10, 'name' => 'လစာအပေါ်ဝင်ငွေခွန်တွက်ချက်မှုပုံစံ'],
-            ['id' => 11, 'name' => 'ပျှမ်းမျှလစာတွက်ချက်မှုဇယား'],
-            ['id' => 12, 'name' => 'လစာမဲ့ ခွင့်လစာ တွက်ချက်မှုဇယား'],
-            ['id' => 13, 'name' => 'စတင်ခန့်ထားသည့်ဝန်ထမ်းများ၏လစာတွက်ချက်မှု'],
-            ['id' => 14, 'name' => 'ဘဏ္ဍာရေးနှစ်အတွက် လစာငွေထုတ်ယူမည့် စာရင်း'],
-            ['id' => 15, 'name' => 'ရန်ကုန် ရန်ကုန်ရုံးချုပ်ရှိဝန်ထမ်းများ၏ဧပြီလစာရင်း'],
-            ['id' => 16, 'name' => 'ဘဏ္ဍာရေးနှစ်လစာ'],
-            // ['id' => 17, 'name' => 'အဆင့်တူ ကျားမ အသက်အုပ်စု'],
-            ['id' => 17, 'name' => 'ဝန်ထမ်းများ၏ လစာငွေတောင်းခံလွှာ'],
+            ['id' => 10, 'name' => 'ရန်ကုန် ရန်ကုန်ရုံးချုပ်ရှိဝန်ထမ်းများ၏ဧပြီလစာရင်း'],
+            ['id' => 11, 'name' => 'ဘဏ္ဍာရေးနှစ်လစာ'],
 
         ];
     }
@@ -44,15 +37,9 @@ class Finance extends Component
             7 => route('yangon_office_staff2'),
             8 =>route('january_salary_list'),
             9 =>route('april_salary_list'),
-            10 =>route('payscale_list'),
-            11 =>route('salary_list'),
-            12 =>route('no_salary_leave'),
-            13 =>route('started_salary_list'),
-            14 =>route('finance_salary_list'),
-            15 =>route('yangon_staff_april_salary_list'),
-            16 =>route('finance_year_salary_list'),
-            // 17 =>route('information_list'),
-            17 =>route('detail_staff_salary'),
+            10 =>route('yangon_staff_april_salary_list'),
+            11 =>route('finance_year_salary_list'),
+        
         ];
         if (array_key_exists($id, $routes)) {
             return redirect()->to($routes[$id]);

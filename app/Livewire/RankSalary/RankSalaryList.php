@@ -3,6 +3,7 @@
 namespace App\Livewire\RankSalary;
 
 use App\Exports\F05;
+use App\Models\Payscale;
 use App\Models\Staff;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -74,13 +75,12 @@ class RankSalaryList extends Component
 
      public function render()
      {
-        $staffs = Staff::paginate(20);
-        $currentPage = $staffs->currentPage();
-        $perPage = $staffs->perPage();
-        $start = ($currentPage - 1) * $perPage + 1;
+        $first_payscales = Payscale::where('staff_type_id', 1)->get();
+        $second_payscales = Payscale::where('staff_type_id', 2)->get();
       return view('livewire.rank-salary.rank-salary-list',[ 
-        'staffs' => $staffs,
-        'start'=>$start,
+        'first_payscales' => $first_payscales,
+        'second_payscales' => $second_payscales,
+       
     ]);
     }
 }

@@ -6,22 +6,6 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title>October Salary List</title>
     <style type="text/css">
-        page{
-            background: white;
-        }
-
-        page[size="A4"] {
-            width: 210mm;
-            height: 297mm;
-        }
-
-        @media print {
-            body, page {
-                margin: 0;
-                box-shadow: 0;
-            }
-        }
-
         body {
            font-family: 'pyidaungsu', sans-serif !important;
             font-size: 13px;
@@ -76,7 +60,7 @@
     </style>
 </head>
 <body>
-    <page size="A4">
+   
         <h1 class="mb-4">ရင်းနှီးမြှပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>ဦးရဲမင်းသူ ( ဒုတိယဦးစီးမှူး ) ...၏...<br>......မတ်လ အတွက် လစာစာရင်းညှိနှုင်းခြင်း။ ...</h1>
 
     <table class="table-container">
@@ -142,7 +126,6 @@
             </tr>
         </tbody>
     </table>
-    </page>
 </body>
 </html>
 

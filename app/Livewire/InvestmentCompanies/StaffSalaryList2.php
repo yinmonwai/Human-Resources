@@ -6,6 +6,7 @@ use App\Exports\F02;
 use App\Models\Payscale;
 use App\Models\Rank;
 use App\Models\Staff;
+use Carbon\Carbon;
 use Livewire\Component;
 use Maatwebsite\Excel\Facades\Excel;
 use Mccarlosen\LaravelMpdf\Facades\LaravelMpdf as PDF;
@@ -13,6 +14,22 @@ use PhpOffice\PhpWord\PhpWord;
 
 class StaffSalaryList2 extends Component
 {
+   
+    public $filterRange; 
+    public $startDate;
+   
+    public function mount(){
+      
+        $this->startDate = Carbon::today()->toDateString();
+       
+    }
+    public function updatedFilterRange($value)
+    {
+        if ($value) {
+            [$this->startDate] = explode(' - ', $value);
+        }
+    }
+
     public function go_pdf()
     {
         $high_staffs = Rank::where('staff_type_id', 1)->get();
@@ -166,25 +183,11 @@ class StaffSalaryList2 extends Component
     }
     public function render()
     {
-        // $high_staffs = Rank::where('staff_type_id', 1)->get();
-        // $low_staffs = Rank::whereIn('staff_type_id', [2, 3])->get();
-        // $staffs = Rank::whereIn('staff_type_id', [1, 2, 3])->get();
-        $high_staffs = Rank::where('staff_type_id', 1)
-                    ->where('is_dica', 1)
-                    ->get();
-
-$low_staffs = Rank::whereIn('staff_type_id', [2, 3])
-                   ->where('is_dica', 1)
-                   ->get();
-
-$staffs = Rank::whereIn('staff_type_id', [1, 2, 3])
-              ->where('is_dica', 1)
-              ->get();
-
+        $first_payscales = Payscale::where('staff_type_id', 1)->get();
+        $second_payscales = Payscale::where('staff_type_id', 2)->get();
         return view('livewire.investment-companies.staff-salary-list2', [
-            'staffs' => $staffs,
-            'high_staffs' => $high_staffs,
-            'low_staffs' => $low_staffs,
+            'first_payscales' => $first_payscales,
+            'second_payscales' => $second_payscales,
         ]);
     }
 }
