@@ -2,13 +2,15 @@
     <div class="flex justify-center w-full h-[83vh] overflow-y-auto">
         <div class="w-full mx-auto px-3 py-4">
             <x-primary-button type="button" wire:click="go_pdf()">PDF</x-primary-button>
-            <x-primary-button type="button" wire:click="go_word()">WORD</x-primary-button>
-            <br><br>
+            {{-- <x-primary-button type="button" wire:click="go_word()">WORD</x-primary-button>
+            <br><br> --}}
 
-
-            <h1 class="font-bold text-center text-sm mb-2">ရင်းနှီးမြှပ်နှံမှုနှင့်
-                ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>၂၀၂၄-၂၀၂၅ ဘဏ္ဍာရေးနှစ်<br>ရန်ကုန်ရုံးချုပ်ရှိ ဝန်ထမ်းများ၏ မေလ
-                လစာစာရင်း</h1>
+                <h1 class="font-bold text-center text-sm mb-2">
+                    ရင်းနှီးမြှပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>{{$budgetYear?? ""}} ဘဏ္ဍာရေးနှစ်</h1>
+                <h2 class="font-bold text-center text-sm mb-2">ရန်ကုန်ရုံးချုပ်ရှိဝန်ထမ်းများ၏ {{$monthName}} လစာရင်း
+                    
+                    <br><br>
+                    <input type="Month" wire:model.live='selectedMonth' :values="selectedMonth" class="mb-4">
 
             <table class="md:w-full text-sm">
                 <thead>

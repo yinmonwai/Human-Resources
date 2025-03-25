@@ -5,6 +5,7 @@ namespace App\Exports;
 use App\Models\Payscale;
 use App\Models\Rank;
 use App\Models\Staff;
+use Carbon\Carbon;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 use Maatwebsite\Excel\Concerns\FromView;
@@ -20,29 +21,29 @@ class F03 implements FromView ,WithStyles
     // {
     //     return F03::all();
     // }
+    public $filterRange; 
+    public $startDate;
+   
+    public function mount(){
+      
+        $this->startDate = Carbon::today()->toDateString();
+       
+    }
+    public function updatedFilterRange($value)
+    {
+        if ($value) {
+            [$this->startDate] = explode(' - ', $value);
+        }
+    }
+  
     public function view(): View
     {
-        $staffs = Staff::get();
-        $payscales = Payscale::select('payscales.id', 'payscales.name', 'payscales.similiar_rank', 'payscales.staff_type_id')
-            ->selectRaw('SUM(CASE WHEN salaries.addition_education > 0 THEN 1 ELSE 0 END) AS staff_count_addition_education') // a twin won
-            ->selectRaw('SUM(CASE WHEN salaries.addition > 0 THEN 1 ELSE 0 END) AS staff_count_addition') // others
-            ->selectRaw('SUM(CASE WHEN salaries.addition_ration > 0 THEN 1 ELSE 0 END) AS staff_count_addition_ration') // yeik khar
-            ->selectRaw('SUM(salaries.addition_education) AS addition_education')
-            ->selectRaw('SUM(salaries.addition) AS addition')
-            ->selectRaw('SUM(salaries.addition_ration) AS addition_ration')
-            ->leftJoin('ranks', 'ranks.payscale_id', '=', 'payscales.id') // Join ranks to get payscale_id
-            ->leftJoin('salaries', 'salaries.rank_id', '=', 'ranks.id') // Join salaries with ranks using rank_id
-            ->leftJoin('staff', 'salaries.staff_id', '=', 'staff.id') // Join staff table
-            ->groupBy('payscales.id', 'payscales.name') // Group by payscale id and name
-            ->get();
-
-        $firstRanks = Rank::where('staff_type_id', 1)->get();
+        $first_payscales = Payscale::where('staff_type_id', 1)->get();
         $second_payscales = Payscale::where('staff_type_id', 2)->get();
         $data = [
-            'staffs' => $staffs,
-            'payscales' => $payscales,
-            'firstRanks' => $firstRanks,
-            'second_payscales' => $second_payscales,
+            'first_payscales'=>$first_payscales,
+            'second_payscales'=>$second_payscales,
+            'startDate'=>$this->startDate,
         ];
         return view('excel_reports.staff_salary_list3', $data);
     }

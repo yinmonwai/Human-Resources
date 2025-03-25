@@ -2,6 +2,7 @@
 
 namespace App\Exports;
 
+use App\Models\Payscale;
 use App\Models\Staff;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
@@ -17,9 +18,11 @@ class F05 implements FromView ,WithStyles
    
     public function view(): View
     {
-        $staffs = Staff::get();
+        $first_payscales = Payscale::where('staff_type_id', 1)->get();
+        $second_payscales = Payscale::where('staff_type_id', 2)->get();
         $data = [
-            'staffs' => $staffs,
+            'first_payscales' => $first_payscales,
+            'second_payscales' => $second_payscales,
         ];
         return view('excel_reports.rank_salary_list', $data);
     }
@@ -45,12 +48,9 @@ class F05 implements FromView ,WithStyles
     $highestColumn = $sheet->getHighestColumn(); // e.g. 'N'
 
     $sheet->getColumnDimension('A')->setWidth(7);
-    $sheet->getColumnDimension('B')->setWidth(20);
+    $sheet->getColumnDimension('B')->setWidth(30);
     $sheet->getColumnDimension('C')->setWidth(25);
-    $sheet->getColumnDimension('D')->setWidth(25);
-    $sheet->getColumnDimension('E')->setWidth(25);
-    $sheet->getColumnDimension('F')->setWidth(20);
-    $sheet->getColumnDimension('G')->setWidth(20);
+  
    
     
 

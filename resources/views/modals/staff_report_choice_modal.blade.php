@@ -1,11 +1,11 @@
-<div class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto text-left bg-gray-900 bg-opacity-20"
+<div class="fixed z-50 inset-0 overflow-y-auto bg-gray-900 bg-opacity-20 flex justify-center items-center text-left "
     wire:ignore.self>
     <!-- Modal Content -->
-    <div class="p-4 bg-white rounded-lg shadow-xl dark:bg-gray-800 w-96">
+    <div class="bg-white w-1/2 dark:bg-gray-800 rounded-lg shadow-xl p-4 h-auto overflow-y-auto">
         <!-- Modal Content -->
         <h2 class="mb-4 text-lg font-semibold text-gray-500 uppercase dark:text-white font-arial">{{ $modal_title }}
         </h2>
-        <div class="flex flex-col gap-2 mb-4">
+        <div class="grid grid-cols-2 gap-4 mb-4">
             <button type="button" class="w-full h-auto py-2 text-white bg-blue-500 rounded font-arial hover:bg-blue-600"
                 wire:click="go_report({{ $staff_id }}, 15)">ကိုယ်ရေးမှတ်တမ်း(၁၅)ချက်</button>
             <button type="button" class="w-full h-auto py-2 text-white bg-blue-500 rounded font-arial hover:bg-blue-600"
@@ -30,10 +30,28 @@
 
                 <button type="button"
                 class="w-full h-auto py-2 text-white bg-blue-500 rounded font-arial hover:bg-blue-600"
-                wire:click="go_report({{ $staff_id }}, '_leave_3')">Leave 3</button>
+                wire:click="go_report({{ $staff_id }}, '_leave_3')">ဝန်ထမ်းအမည်နှင့်ပတ်သက်သည့်ခွင့်အခြေပြုဇယား</button>
+                <button type="button"
+                class="w-full h-auto py-2 text-white bg-blue-500 rounded font-arial hover:bg-blue-600"
+                wire:click="go_report({{ $staff_id }}, '_payscale_list')">လစာအပေါ်ဝင်ငွေခွန်တွက်ချက်မှုပုံစံ</button>
+                <button type="button"
+                class="w-full h-auto py-2 text-white bg-blue-500 rounded font-arial hover:bg-blue-600"
+                wire:click="go_report({{ $staff_id }}, '_finance_salary_list')">ဘဏ္ဍာရေးနှစ်အတွက် လစာငွေထုတ်ယူမည့် စာရင်း</button>
+                <button type="button"
+                class="w-full h-auto py-2 text-white bg-blue-500 rounded font-arial hover:bg-blue-600"
+                wire:click="go_report({{ $staff_id }}, '_no_salary_leave')">လစာမဲ့ ခွင့်လစာ တွက်ချက်မှုဇယား</button>
+                <button type="button"
+                class="w-full h-auto py-2 text-white bg-blue-500 rounded font-arial hover:bg-blue-600"
+                wire:click="go_report({{ $staff_id }}, '_started_salary_list')">စတင်ခန့်ထားသည့်ဝန်ထမ်းများ၏လစာတွက်ချက်မှု</button>
+                <button type="button"
+                class="w-full h-auto py-2 text-white bg-blue-500 rounded font-arial hover:bg-blue-600"
+                wire:click="go_report({{ $staff_id }}, '_salary_list')">ပျှမ်းမျှလစာတွက်ချက်မှုဇယား</button>
             <button type="button"
                 class="w-full h-auto py-2 text-white bg-blue-500 rounded font-arial hover:bg-blue-600"
                 wire:click="go_report({{ $staff_id }}, '_last_pay_main')">Last Pay Certificate</button>
+                <button type="button"
+                class="w-full h-auto py-2 text-white bg-blue-500 rounded font-arial hover:bg-blue-600"
+                wire:click="go_report({{ $staff_id }}, '_detail_staff_salary')">ဝန်ထမ်းများ၏လစာငွေတောင်းခံလွှာ</button>
 
             <button type="button"
                 class="w-full h-auto py-2 text-white bg-blue-500 rounded font-arial hover:bg-blue-600"

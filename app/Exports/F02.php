@@ -2,7 +2,9 @@
 
 namespace App\Exports;
 
+use App\Models\Payscale;
 use App\Models\Rank;
+use Carbon\Carbon;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 use Maatwebsite\Excel\Concerns\FromView;
 use Illuminate\Contracts\View\View;
@@ -15,24 +17,29 @@ class F02 implements FromView ,WithStyles
     /**
     * @return \Illuminate\Support\Collection
     */
+     public $filterRange; 
+    public $startDate;
+   
+    public function mount(){
+      
+        $this->startDate = Carbon::today()->toDateString();
+       
+    }
+    public function updatedFilterRange($value)
+    {
+        if ($value) {
+            [$this->startDate] = explode(' - ', $value);
+        }
+    }
   
     public function view(): View
     {
-        $high_staffs = Rank::where('staff_type_id', 1)
-        ->where('is_dica', 1)
-        ->get();
-
-$low_staffs = Rank::whereIn('staff_type_id', [2, 3])
-       ->where('is_dica', 1)
-       ->get();
-
-$staffs = Rank::whereIn('staff_type_id', [1, 2, 3])
-  ->where('is_dica', 1)
-  ->get();
+        $first_payscales = Payscale::where('staff_type_id', 1)->get();
+        $second_payscales = Payscale::where('staff_type_id', 2)->get();
         $data = [
-            'staffs' => $staffs,
-            'high_staffs' => $high_staffs,
-            'low_staffs' => $low_staffs,
+            'first_payscales'=>$first_payscales,
+            'second_payscales'=>$second_payscales,
+            'startDate'=>$this->startDate,
         ];
         return view('excel_reports.staff_salary_list2', $data);
     }

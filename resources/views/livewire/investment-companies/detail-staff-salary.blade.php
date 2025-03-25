@@ -2,24 +2,13 @@
     <x-primary-button type="button" wire:click="go_pdf()">PDF</x-primary-button>
     <x-primary-button type="button" wire:click="go_word()">WORD</x-primary-button><br>
     <h1 class="text-center font-bold text-xl mb-4 ">ဝန်ထမ်းများ၏ လစာငွေတောင်းခံလွှာ</h1>
-
-    <div>
-        
-      
-        <select wire:model.live='staff_id'>
-            @foreach ($staffs as $staff)
-            <option value="{{$staff->id}}">{{$staff->name}}</option>
-
-            @endforeach
-        </select>
-    </div>
     <div class="mb-2">
-        <label class="block font-semibold">ဝန်ထမ်းအမည်   {{$staff->gender_id ==  1 ? "ဦိး" : "ဒေါ်" }} {{$staff->name}}<br>
+        <label class="block font-semibold">ဝန်ထမ်းအမည်  {{$staff->name}}<br>
             
         </label>
         
         <p class="text-justify">
-             <span> မြို့နယ် ရင်းနှီးမြှပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန </span> 
+             <span> မြို့နယ် {{$staff->current_department?->name}}</span> 
         </p>
          
     </div>

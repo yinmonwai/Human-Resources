@@ -10,8 +10,14 @@
                 နိုင်ငံတော်စီမံအုပ်ချုပ်ရေးကောင်စီလက်ထက်<br>ရင်းနှီးမြှပ်နှံမှုနှင့်
                 နိုင်ငံခြားစီးပွားဆက်သွယ်‌ရေးဝန်ကြီးဌာန၊ ရင်းနှီးမြှပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန၏</h1>
             <h2 class="font-bold text-center text-sm mb-2">လစာ၊ ဘွဲ့အလိုက် ချီးမြှင့်ငွေနှင့်
-                အခြားချီးမြှင့်ငွေ/စရိတ်များ ရရှိသည့်<br>ဝန်ထမ်းဦးရေနှင့် စုစုပေါင်း လစာစရိတ်စာရင်းချုပ်(၃၁-၅-၂၀၂၄)
+                အခြားချီးမြှင့်ငွေ/စရိတ်များ ရရှိသည့်<br>ဝန်ထမ်းဦးရေနှင့် စုစုပေါင်း လစာစရိတ်စာရင်းချုပ် ({{ formatDMYmm($startDate)}} )
             </h2>
+            <div class="flex items-end justify-start gap-4 my-5">
+                <div class="w-40">
+                    <label class="block mb-2 text-sm font-medium text-gray-700">Date</label>
+                    <x-date-select wire:model.live="startDate" class="border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500" />
+                </div> 
+            </div>
 
             <table class="md:w-full font-bold text-sm mb-4">
                 <thead>
@@ -37,126 +43,81 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($payscales->where('staff_type_id', 1) as $payscale)
-                        <tr>
-                            <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }} </td>
-                            <td class="border border-black text-center p-2">{{ en2mm($payscale->name ?? 0) }}</td>
-                            <td class="border border-black text-center p-2">{{en2mm($payscale->similiar_rank ?? 0) }}</td>
-                            <td class="border border-black text-center p-2">
-                                {{ en2mm($payscale->staff_count_addition_education ?? 0) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($payscale->addition_education ?? 0) }}
-                            </td>
-                            <td class="border border-black text-center p-2">{{ en2mm($payscale->staff_count_addition ?? 0) }}
-                            </td>
-                            <td class="border border-black text-center p-2">{{ en2mm($payscale->addition ?? 0) }}</td>
-                            <td class="border border-black text-center p-2">
-                                {{ en2mm($payscale->staff_count_addition_ration ?? 0) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($payscale->addition_ration ?? 0) }}</td>
-                            <td class="border border-black text-center p-2">
-                                {{ en2mm($payscale->staff_count_addition_education ?? (0 + $payscale->staff_count_addition ?? (0 + $payscale->staff_count_addition_ration ?? 0))) }}
-                            </td>
-                            <td class="border border-black text-center p-2">
-
-                                {{ en2mm($payscale->addition_education ?? (0 + $payscale->addition ?? (0 + $payscale->addition_ration ?? 0))) }}
-
-                            </td>
-                        </tr>
-                    @endforeach
+                    @foreach ($first_payscales as $payscale)
                     <tr>
-                        <td class="border border-black text-center p-2"></td>
-                        <td class="border border-black text-center p-2">အရာထမ်းပေါင်း</td>
-                        <td class="border border-black text-center p-2">-</td>
-                        <td class="border border-black text-center p-2">
-                            {{ en2mm($payscales->where('staff_type_id', 1)->sum(fn($q) => $q->staff_count_addition_education)) }}
-                        </td>
-                        <td class="border border-black text-center p-2">
-                            {{ en2mm($payscales->where('staff_type_id', 1)->sum(fn($q) => $q->addition_education)) }}
-                        </td>
-                        <td class="border border-black text-center p-2">
-                            {{ en2mm($payscales->where('staff_type_id', 1)->sum(fn($q) => $q->staff_count_addition)) }}
-
-                        </td>
-                        <td class="border border-black text-center p-2">
-                            {{ en2mm($payscales->where('staff_type_id', 1)->sum(fn($q) => $q->addition)) }}
-
-                        </td>
-                        <td class="border border-black text-center p-2">
-                            {{ en2mm($payscales->where('staff_type_id', 1)->sum(fn($q) => $q->staff_count_addition_ration)) }}
-
-                        </td>
-                        <td class="border border-black text-center p-2">
-                            {{ en2mm($payscales->where('staff_type_id', 1)->sum(fn($q) => $q->addition_ration)) }}
-
-                        </td>
-                        <td class="border border-black text-center p-2">
-                            {{ en2mm($payscales->where('staff_type_id', 1)->sum(fn($q) => $q->staff_count_addition_education) + $payscales->where('staff_type_id', 1)->sum(fn($q) => $q->staff_count_addition) + $payscales->where('staff_type_id', 1)->sum(fn($q) => $q->staff_count_addition_ration)) }}
-
-                        </td>
-                        <td class="border border-black text-center p-2">
-                            {{ en2mm($payscales->where('staff_type_id', 1)->sum(fn($q) => $q->addition_education) + $payscales->where('staff_type_id', 1)->sum(fn($q) => $q->addition) + $payscales->where('staff_type_id', 1)->sum(fn($q) => $q->addition_ration)) }}
-
-                        </td>
+                        <td class="border border-black p-2">{{ en2mm($loop->index + 1) }}</td>
+                        <td class="border border-black p-2">{{ $payscale->name }}</td>
+                        <td class="border border-black p-2">{{ $payscale->ranks[0]->name }}</td>
+                        <td class="border border-black p-2"></td>
+                        <td class="border border-black p-2"></td>
+                        <td class="border border-black p-2"></td>
+                        <td class="border border-black p-2"></td>
+                        <td class="border border-black p-2"></td>
+                        <td class="border border-black p-2"></td>
+                        <td class="border border-black p-2"></td>
+                        <td class="border border-black p-2"></td>
+                        
                     </tr>
-                    @foreach ($payscales->where('staff_type_id', 2) as $payscale)
-                        <tr>
-                            <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }} </td>
-                            <td class="border border-black text-center p-2">{{ en2mm($payscale->name ?? 0 )}}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($payscale->similiar_rank ?? 0) }}</td>
-                            <td class="border border-black text-center p-2">
-                                {{ en2mm($payscale->staff_count_addition_education ?? 0) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($payscale->addition_education ?? 0) }}
-                            </td>
-                            <td class="border border-black text-center p-2">{{ en2mm($payscale->staff_count_addition ?? 0) }}
-                            </td>
-                            <td class="border border-black text-center p-2">{{ en2mm($payscale->addition ?? 0) }}</td>
-                            <td class="border border-black text-center p-2">
-                                {{ en2mm($payscale->staff_count_addition_ration ?? 0) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($payscale->addition_ration ?? 0) }}</td>
-                            <td class="border border-black text-center p-2">
-                                {{ en2mm($payscale->staff_count_addition_education ?? (0 + $payscale->staff_count_addition ?? (0 + $payscale->staff_count_addition_ration ?? 0))) }}
-                            </td>
-                            <td class="border border-black text-center p-2">
-
-                                {{ en2mm($payscale->addition_education ?? (0 + $payscale->addition ?? (0 + $payscale->addition_ration ?? 0))) }}
-
-                            </td>
-                        </tr>
-                    @endforeach
+                @endforeach
+                <tr>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2">{{ $first_payscales[0]->staff_type->name }}
+                        စုစုပေါင်း</td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    
+                </tr>
+                @foreach ($second_payscales as $payscale)
                     <tr>
-                        <td class="border border-black text-center p-2"></td>
-                        <td class="border border-black text-center p-2">အမှုထမ်းပေါင်း</td>
-                        <td class="border border-black text-center p-2">-</td>
-                        <td class="border border-black text-center p-2">
-                            {{ en2mm($payscales->where('staff_type_id', 2)->sum(fn($q) => $q->staff_count_addition_education)) }}
-                        </td>
-                        <td class="border border-black text-center p-2">
-                            {{ en2mm($payscales->where('staff_type_id', 2)->sum(fn($q) => $q->addition_education)) }}
-                        </td>
-                        <td class="border border-black text-center p-2">
-                            {{ en2mm($payscales->where('staff_type_id', 2)->sum(fn($q) => $q->staff_count_addition)) }}
-
-                        </td>
-                        <td class="border border-black text-center p-2">
-                            {{ en2mm($payscales->where('staff_type_id', 2)->sum(fn($q) => $q->addition)) }}
-
-                        </td>
-                        <td class="border border-black text-center p-2">
-                            {{ en2mm($payscales->where('staff_type_id', 2)->sum(fn($q) => $q->staff_count_addition_ration)) }}
-
-                        </td>
-                        <td class="border border-black text-center p-2">
-                            {{ en2mm($payscales->where('staff_type_id', 2)->sum(fn($q) => $q->addition_ration)) }}
-
-                        </td>
-                        <td class="border border-black text-center p-2">
-                            {{ en2mm($payscales->where('staff_type_id', 2)->sum(fn($q) => $q->staff_count_addition_education) + $payscales->where('staff_type_id', 2)->sum(fn($q) => $q->staff_count_addition) + $payscales->where('staff_type_id', 2)->sum(fn($q) => $q->staff_count_addition_ration)) }}
-
-                        </td>
-                        <td class="border border-black text-center p-2">
-                            {{ en2mm($payscales->where('staff_type_id', 2)->sum(fn($q) => $q->addition_education) + $payscales->where('staff_type_id', 2)->sum(fn($q) => $q->addition) + $payscales->where('staff_type_id', 2)->sum(fn($q) => $q->addition_ration)) }}
-
-                        </td>
+                        <td class="border border-black p-2">{{ en2mm($loop->index + 1) }}</td>
+                        <td class="border border-black p-2">{{ $payscale->name}}</td>
+                        <td class="border border-black p-2">{{ $payscale->ranks[0]->name }} နှင့်အဆင့်တူ</td>
+                        <td class="border border-black p-2"></td>
+                        <td class="border border-black p-2"></td>
+                        <td class="border border-black p-2"></td>
+                        <td class="border border-black p-2"></td>
+                        <td class="border border-black p-2"></td>
+                        <td class="border border-black p-2"></td>
+                        <td class="border border-black p-2"></td>
+                        <td class="border border-black p-2"></td>
                     </tr>
+                @endforeach
+                <tr>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2">{{ $second_payscales[0]->staff_type->name }}
+                        စုစုပေါင်း</td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                   
+                </tr>
+                <tr>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2">စုစုပေါင်း</td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    
+                </tr>
                 </tbody>
             </table>
 

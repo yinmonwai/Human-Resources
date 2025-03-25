@@ -2,12 +2,14 @@
 
 namespace App\Livewire\InvestmentCompanies;
 
+use App\Exports\S2;
 use App\Livewire\Leave;
 use App\Models\Leave as ModelsLeave;
 
 use App\Models\Staff;
 use Carbon\Carbon;
 use Livewire\Component;
+use Maatwebsite\Excel\Facades\Excel;
 use Mccarlosen\LaravelMpdf\Facades\LaravelMpdf as PDF;
 use PhpOffice\PhpWord\PhpWord;
 
@@ -43,7 +45,7 @@ class OctoberSalaryList extends Component
         $daysCountAfterIncrement = 0;
         $startDateOfMonth = Carbon::parse($this->monthSelect)->startOfMonth()->toDateString();
         $endtDateOfMonth = Carbon::parse($this->monthSelect)->endOfMonth()->toDateString();
-        $incrementedDate = $this->staff->increments->first()->increment_date;
+        $incrementedDate = $this->staff->increments->first()?->increment_date;
         $diffDaysFromStart = Carbon::parse($startDateOfMonth)->diffInDays(Carbon::parse($incrementedDate));
         $lastMonthDate = Carbon::create($this->year, $this->month, 1)->subMonth();
 
@@ -133,6 +135,13 @@ class OctoberSalaryList extends Component
             echo $pdf->output();
         }, 'october_salary_list_report_pdf.pdf');
     }
+    public function go_excel() 
+    {
+        
+        return Excel::download(new S2(
+    ), 'S2.xlsx');
+    }
+  
 
     
     public function go_word()

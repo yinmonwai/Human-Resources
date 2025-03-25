@@ -272,6 +272,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/last_pay_certificate/{staff_id}/{cert_id?}', LastPayCertificate::class)->name('pdf_staff_report_last_pay_detail');
     Route::get('/last_pay_certificate-main/{staff_id}', LastPayCertificateMain::class)->name('pdf_staff_report_last_pay_main');
 
+  
 
     Route::get('/pdf_staff_report_leave_3/{staff_id?}', LeaveDate::class)->name('pdf_staff_report_leave_3');
     Route::get('/pdf_staff_report_staff_list_2/{staff_id?}', StaffList2::class)->name('pdf_staff_report_staff_list_2');
@@ -313,18 +314,30 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/payroll-2', YangonOfficeStaff2::class)->name('yangon_office_staff2');
     Route::get('/payroll-3', JanuarySalaryList::class)->name('january_salary_list');
     Route::get('/april-list-yangon-headquarters', AprilSalaryList::class)->name('april_salary_list');
-    Route::get('/income-tax-calculation-form-salary', PayscaleList::class)->name('payscale_list');
+    // Route::get('/income-tax-calculation-form-salary', PayscaleList::class)->name('payscale_list');
     Route::get('/staffing-payroll-status', StaffSalary::class)->name('staff_salary');
-    Route::get('/average-salary-calculation', SalaryList::class)->name('salary_list');
-    Route::get('/unpaid-leave-calculation', NoSalaryLeave::class)->name('no_salary_leave');
-    Route::get('/employee-commencement-calculation', StartedSalaryList::class)->name('started_salary_list');
-    Route::get('/payroll-for-financial-year', FinanceSalaryList::class)->name('finance_salary_list');
+    // Route::get('/average-salary-calculation', SalaryList::class)->name('salary_list');
+    // Route::get('/unpaid-leave-calculation', NoSalaryLeave::class)->name('no_salary_leave');
+    // Route::get('/employee-commencement-calculation', StartedSalaryList::class)->name('started_salary_list');
+    // Route::get('/payroll-for-financial-year', FinanceSalaryList::class)->name('finance_salary_list');
     Route::get('/april-headquarters-yangon', YangonStaffAprilSalaryList::class)->name('yangon_staff_april_salary_list');
     Route::get('/fiscal-year-salary', FinanceYearSalaryList::class)->name('finance_year_salary_list');
     Route::get('/same-rank-gender-agegroup', InformationList::class)->name('information_list');
 
 
-    Route::get('/employee-salary-bill', DetailStaffSalary::class)->name('detail_staff_salary');
+       // Route::get('/average-salary-calculation', SalaryList::class)->name('salary_list');
+
+       // Route::get('/unpaid-leave-calculation', NoSalaryLeave::class)->name('no_salary_leave');
+       Route::get('/no_salary_leave/{staff_id}', NoSalaryLeave::class)->name('pdf_staff_report_no_salary_leave');
+       Route::get('/salary_list/{staff_id}', SalaryList::class)->name('pdf_staff_report_salary_list');
+       Route::get('/payscale_list/{staff_id}', PayscaleList::class)->name('pdf_staff_report_payscale_list');
+
+       // Route::get('/payroll-for-financial-year', FinanceSalaryList::class)->name('finance_salary_list');
+       Route::get('/finance_salary_list/{staff_id}', FinanceSalaryList::class)->name('pdf_staff_report_finance_salary_list');
+
+       Route::get('/started_salary_list/{staff_id}', StartedSalaryList::class)->name('pdf_staff_report_started_salary_list');
+          // Route::get('/employee-commencement-calculation', StartedSalaryList::class)->name('started_salary_list');
+    Route::get('/detail_staff_salary/{staff_id}', DetailStaffSalary::class)->name('pdf_staff_report_detail_staff_salary');
     Route::get('/permanent_staff', PermanentStaff::class)->name('permanent_staff');
     Route::get('/staff-list-region-state', StaffList1::class)->name('staff_list1');
     Route::get('/general-staff-statistics', StaffList3::class)->name('staff_list3');

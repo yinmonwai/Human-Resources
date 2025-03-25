@@ -21,6 +21,7 @@ class AprilSalaryList extends Component
     public $monthName, $monthNumber;
     public $year,$burmese;
     public $budgetYear;
+    public $burmeseyear;
 
     public function updatedSelectedMonth($value)
 {
