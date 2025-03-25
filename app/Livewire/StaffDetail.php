@@ -3597,10 +3597,10 @@ class StaffDetail extends Component
             ];
 
             if ($this->editIndex === null) {
-                $this->rewards[] = $display;
+                $this->staff_rewards[] = $display;
                 $this->alert_messages = 'Created Successfully!';
             } else {
-                $this->rewards[$this->editIndex] = $display;
+                $this->staff_rewards[$this->editIndex] = $display;
                 $this->alert_messages = 'Updated successfully!';
             }
         }
