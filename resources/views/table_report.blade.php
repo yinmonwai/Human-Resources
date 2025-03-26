@@ -112,10 +112,18 @@
         @else
             <thead
                 class="font-arial text-xs text-center text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-300">
-                <tr>
-                    @foreach ($columns as $col)
-                        <th scope="col" class="px-6 py-3">{{ $col }}</th>
-                    @endforeach
+                    <tr>
+                        @if ($data_values === $salaries)
+                            @foreach (array_slice($columns, 0, 5) as $col)
+                                <th scope="col" class="px-6 py-3">{{ $col }}</th>
+                            @endforeach
+                            <th scope="col" class="px-6 py-3">လုပ်ဆောင်ချက်</th>
+                        @else
+                            @foreach ($columns as $col)
+                                <th scope="col" class="px-6 py-3">{{ $col }}</th>
+                            @endforeach
+                        @endif
+                    </tr>
                 </tr>
             </thead>
             <tbody class="text-center">
@@ -127,7 +135,10 @@
                     <tr
                         class="font-arial bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
                         <td class="px-6 py-4 text-gray-500 dark:text-gray-300">{{ $index }}</td>
+     
+                        @if($data_values !== $salaries)
                         @foreach ($column_vals as $val)
+                        
                             <td class="px-6 py-4 text-gray-500 dark:text-gray-300">
                                 @if ($val == 'status')
                                     {{ $value->$val == 1 ? 'Active' : 'Inactive' }}
@@ -143,7 +154,16 @@
                                     @endif
                                 @endif
                             </td>
+                            
                         @endforeach
+                        
+                        @else  
+                             {{-- @dd( $value->division_id)                      --}}
+                                <td class="px-6 py-4 text-gray-500 dark:text-gray-300">{{ $value->staff->name ? $value->staff->name : '-' }}</td>
+                                <td class="px-6 py-4 text-gray-500 dark:text-gray-300">{{ $value->rank->name ?? '-' }}</td>
+                                <td class="px-6 py-4 text-gray-500 dark:text-gray-300"> {{ $value->division_id ? $divisions->firstWhere('id', $value->division_id)->name : '-' }}</td>
+                                <td class="px-6 py-4 text-gray-500 dark:text-gray-300">{{ $value->salary_month ?? '-' }}</td>
+                        @endif
                         <td class="px-6 py-4">
                             @if (!(isset($is_crud_modal) && $is_crud_modal == false))
                                 @if ($confirm_delete == true && $id === $value->id)
@@ -157,12 +177,17 @@
                                 @else
         
         
-
+                                @if ($data_values === $salaries)
+                                {{-- <a class="font-medium text-blue-600 dark:text-blue-500 hover:underline"
+                                    href="">View</a> --}}
+                                    <button type="button" wire:click='views_modal({{ $value->id }})'
+                                        class=" font-medium text-green-600 dark:text-green-500 hover:underline">View</button>  |
+                            @endif
                                 <button type="button" wire:click='open_report({{ $value->id }})'
                                  class="font-medium text-yellow-600 dark:text-yellow-500 hover:underline">Reports</button> |
 
                                     <button type="button" wire:click='edit_modal({{ $value->id }})'
-                                        class=" font-medium text-green-600 dark:text-green-500 hover:underline">Edit</button>
+                                        class=" font-medium text-green-600 dark:text-green-500 hover:underline">Edit</button> 
                                     
                                     <!-- deleted remove button here -->
                                    
@@ -269,6 +294,9 @@
     </div>
     @if ($confirm_edit || $confirm_add)
         @include($modal)
+    @endif
+    @if($view_modal)
+        @include('modals/view_modal')
     @endif
 </div>
 

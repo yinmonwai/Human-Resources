@@ -18,7 +18,7 @@
                     <div class="mb-4">
                         <label for="rank" class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ရာထူး</label>
                         <div class="relative">
-                            <select wire:model="currentRankId" id="currentRankId" required
+                            <select wire:model="currentRankId" id="currentRankId"
                             class="text-sm font-arial block w-full mb-4 p-2.5 border border-gray-300 rounded-md shadow-sm focus:border-green-500 focus:ring focus:ring-green-500 focus:ring-opacity-50">
                             @foreach ($ranks as $rank)
                                 <option value="{{ $rank->id }}" {{ $rank->id == $currentRankId ? 'selected' : '' }}> {{ $rank->name }} </option>
@@ -56,7 +56,7 @@
                     <div class="mb-4">
                         <label for="previous_salary_before_promotion"
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ထုတ်ပေးရမည့်လစာ</label>
-                        <input required type="number" wire:model="actual_current_salary" readonly
+                        <input type="number" wire:model="actual_current_salary" readonly
                             id="actual_current_salary"
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                     </div>
@@ -64,7 +64,7 @@
                     <div class="mb-4">
                         <label for="addition" class="block mb-1 text-gray-600 dark:text-green-500 font-arial">အခြား
                             ချီးမြှင့်ငွေ</label>
-                        <input required type="number" wire:model.live="addition" id="addition" :value="{{$addition}}"
+                        <input type="number" wire:model.live="addition" id="addition" :value="{{$addition}}"
                         class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                     </div>
                 </div>
@@ -72,13 +72,13 @@
                     <div class="mb-4">
                         <label for="actual_salary"
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">စုစုပေါင်းလစာ</label>
-                        <input required type="text" wire:model.live="total_salary" id="total_salary" :value="{{$total_salary}}"
+                        <input type="text" wire:model.live="total_salary" id="total_salary" :value="{{$total_salary}}"
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                     </div>
                     <div class="mb-4">
                         <label for="actual_salary"
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">အမှန်တကယ်လစာ</label>
-                        <input required type="number" wire:model.live="actual_salary" id="actual_salary" :value="{{$actual_salary}}"
+                        <input type="number" wire:model.live="actual_salary" id="actual_salary" :value="{{$actual_salary}}"
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                         
                     </div>
@@ -97,7 +97,7 @@
 
             <div class="flex gap-5 mb-4">
                 <div class="mb-4">
-                    <div class="relative hidden">
+                    <div class="relative">
                         <label for="name" class="block mb-1 text-gray-600 dark:text-green-500 font-arial">အမည်</label>
                         <input type="text" wire:model="staff_name" value="{{ $staff->id }}"
                             placeholder="{{ $staff->name }}" hidden
@@ -107,7 +107,7 @@
                 <div class="mb-4">
                     <label for="rank" class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ရာထူး</label>
                     <div class="relative">
-                        <select wire:model="currentRankId" id="currentRankId" required
+                        <select wire:model="currentRankId" id="currentRankId"
                             class="text-sm font-arial block w-full mb-4 p-2.5 border border-gray-300 rounded-md shadow-sm focus:border-green-500 focus:ring focus:ring-green-500 focus:ring-opacity-50">
                             @foreach ($ranks as $rank)
                                 <option value="{{ $rank->id }}" {{ $rank->id == $currentRankId ? 'selected' : '' }}> {{ $rank->name }} </option>
@@ -175,7 +175,7 @@
                 <div class="mb-4">
                     <label for="previous_salary_before_promotion"
                         class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ထုတ်ပေးရမည့်လစာ</label>
-                    <input required type="number" wire:model="actual_before_increment_rate"
+                    <input type="number" wire:model="actual_before_increment_rate"
                         id="actual_before_increment_rate" readonly
                         class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                 </div>
@@ -218,7 +218,7 @@
                 <div class="mb-4">
                     <label for="previous_salary_before_promotion"
                         class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ထုတ်ပေးရမည့်လစာ</label>
-                    <input required type="number" wire:model="actual_promition_rate" readonly
+                    <input type="number" wire:model="actual_promition_rate" readonly
                         id="actual_promition_rate"
                         class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                 </div>
@@ -260,7 +260,7 @@
                 <div class="mb-4">
                     <label for="previous_salary_before_promotion"
                         class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ထုတ်ပေးရမည့်လစာ</label>
-                    <input required type="number" wire:model="actual_current_salary" readonly
+                    <input type="number" wire:model="actual_current_salary" readonly
                         id="actual_current_salary"
                         class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                 </div>
@@ -271,7 +271,7 @@
                 <div class="mb-4">
                     <label for="addition" class="block mb-1 text-gray-600 dark:text-green-500 font-arial">အခြား
                         ချီးမြှင့်ငွေ</label>
-                    <input required type="number" wire:model.live="addition" id="addition" :value="{{$addition}}"
+                    <input type="number" wire:model.live="addition" id="addition" :value="{{$addition}}"
                         class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                     @error('addition')
                         <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span>
@@ -281,7 +281,7 @@
                     <label for="addition_education"
                         class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ဘွဲ့အလိုက်
                         ချီးမြှင့်ငွေ</label>
-                    <input required type="number" wire:model.live="addition_education" id="addition_education" :value="{{$addition_education}}"
+                    <input type="number" wire:model.live="addition_education" id="addition_education" :value="{{$addition_education}}"
                         class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                     @error('addition_education')
                         <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span>
@@ -290,7 +290,7 @@
                 <div class="mb-4">
                     <label for="addition_ration"
                         class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ရိက္ခာစရိတ်</label>
-                    <input required type="number" wire:model.live="addition_ration" id="addition_ration" :value="{{$addition_ration}}"
+                    <input type="number" wire:model.live="addition_ration" id="addition_ration" :value="{{$addition_ration}}"
                         class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                     @error('addition_ration')
                         <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span>
@@ -303,7 +303,7 @@
                 <div class="mb-4">
                     <label for="deduction"
                         class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ဖြတ်တောက်ငွေ</label>
-                    <input required type="number" wire:model.live="deduction" id="deduction" :value="{{$deduction}}"
+                    <input type="number" wire:model.live="deduction" id="deduction" :value="{{$deduction}}"
                         class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                     @error('deduction')
                         <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span>
@@ -313,7 +313,7 @@
                     <label for="deduction_insurance"
                         class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ဖြတ်တောက်ငွေ
                         (အသက်အာမခံကြေး)</label>
-                    <input required type="number" wire:model.live="deduction_insurance" id="deduction_insurance" :value="{{$deduction_insurance}}"
+                    <input type="number" wire:model.live="deduction_insurance" id="deduction_insurance" :value="{{$deduction_insurance}}"
                         class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                     @error('deduction_insurance')
                         <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span>
@@ -323,7 +323,7 @@
                     <label for="deduction_tax"
                         class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ဖြတ်တောက်ငွေ
                         (၀င်ငွေခွန်)</label>
-                    <input required type="number" wire:model.live="deduction_tax" id="deduction_tax" :value="{{$deduction_tax}}"
+                    <input type="number" wire:model.live="deduction_tax" id="deduction_tax" :value="{{$deduction_tax}}"
                         class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                     @error('deduction_tax')
                         <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span>
@@ -336,7 +336,7 @@
                 <div class="mb-4">
                     <label for="actual_salary"
                         class="block mb-1 text-gray-600 dark:text-green-500 font-arial">စုစုပေါင်းလစာ</label>
-                    <input required type="text" wire:model.live="total_salary" id="total_salary" :value="{{$total_salary}}"
+                    <input type="text" wire:model.live="total_salary" id="total_salary" :value="{{$total_salary}}"
                         class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                     @error('actual_salary')
                         <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span>
@@ -345,7 +345,7 @@
                 <div class="mb-4">
                     <label for="actual_salary"
                         class="block mb-1 text-gray-600 dark:text-green-500 font-arial">အမှန်တကယ်လစာ</label>
-                    <input required type="number" wire:model.live="actual_salary" id="actual_salary" :value="{{$actual_salary}}"
+                    <input type="number" required wire:model.live="actual_salary" id="actual_salary" :value="{{$actual_salary}}"
                         class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                     @error('actual_salary')
                         <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span>

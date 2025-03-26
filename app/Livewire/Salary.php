@@ -18,6 +18,7 @@ class Salary extends Component
     public $confirm_delete = false;
     public $confirm_edit = false;
     public $confirm_add = false;
+    public $view_modal = false;
     public $actual_current_salary = 0;
     public $actual_promition_rate = 0;
     public $actual_before_increment_rate = 0;
@@ -29,7 +30,7 @@ class Salary extends Component
     public $deduction = 0;
     public $total_salary = 0;
     public $message = null;
-    public $status,$rank, $difference;
+    public $status,$rank, $difference,$salary;
     public $staffId;
     public $currentRankId, $ranks,$currentDivisionId,$divisions;
     public $current_salary_from_date,$current_salary_to_date,$before_increment_from_date,$before_increment_to_date,$before_promotion_from_date,$before_promotion_to_date;
@@ -426,6 +427,7 @@ public function updateActualCurrentSalary(){
         ]);
         $this->confirm_edit = false;
         $this->confirm_add = false;
+        $this->view_modal = false;
     }
 
     public function edit_modal($id)
@@ -437,7 +439,7 @@ public function updateActualCurrentSalary(){
         $this->salary_id = $id;
         $salary = ModelsSalary::findOrFail($id);
         // dd($salary);
-        $this->staff_name = $salary->staff_id;
+        $this->staff_name = $salary->staff_name;
         $this->rank_name = $salary->currentRankId;
         $this->salary_month = $salary->salary_month;
         $this->current_salary = $salary->current_salary;
@@ -468,6 +470,44 @@ public function updateActualCurrentSalary(){
 
     }
 
+    public function views_modal($id)
+    {
+        
+        $this->resetValidation();
+        $this->confirm_add = false;
+        $this->confirm_edit = true;
+        $this->salary_id = $id;
+        $salary = ModelsSalary::findOrFail($id);
+        $this->staff_name = $salary->staff_name;
+        $this->rank_name = $salary->currentRankId;
+        $this->salary_month = $salary->salary_month;
+        $this->current_salary = $salary->current_salary;
+        $this->current_salary_day = $salary->current_salary_day;
+        $this->previous_salary_before_increment = $salary->previous_salary_before_increment;
+        $this->previous_salary_before_increment_day = $salary->previous_salary_before_increment_day;
+        $this->previous_salary_before_promotion = $salary->previous_salary_before_promotion;
+        $this->previous_salary_before_promotion_day = $salary->previous_salary_before_promotion_day;
+        $this->addition = $salary->addition;
+        $this->addition_education = $salary->addition_education;
+        $this->addition_ration = $salary->addition_ration;
+        $this->deduction = $salary->deduction;
+        $this->deduction_insurance = $salary->deduction_insurance;
+        $this->deduction_tax = $salary->deduction_tax;
+        $this->actual_salary = $salary->actual_salary;
+        $this->division_id = $salary->currentDivisionId;
+        $this->current_salary_from_date = $salary->current_salary_from_date;
+        $this->current_salary_to_date = $salary->current_salary_to_date;
+        $this->before_increment_from_date = $salary->before_increment_from_date;
+        $this->before_increment_to_date = $salary->before_increment_to_date;
+        $this->before_promotion_from_date = $salary->before_promotion_from_date;
+        $this->before_promotion_to_date = $salary->before_promotion_to_date;
+        $this->total_salary = $salary->total_salary;
+        $this->difference = $salary->total_salary - $salary->actual_salary;
+        $this->actual_current_salary = $this->currentSalaryRate();
+        $this->actual_promition_rate = $this->beforePromotionRate();
+        $this->actual_before_increment_rate = $this->beforeIncrementRate();
+        $this->view_modal = true;
+    }
     public function updateSalary()
     {
         $this->validate();
