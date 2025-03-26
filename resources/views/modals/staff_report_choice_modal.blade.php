@@ -30,45 +30,50 @@
 
                 <button type="button"
                 class="w-full h-auto py-2 text-white bg-blue-500 rounded font-arial hover:bg-blue-600"
-                wire:click="go_report({{ $staff_id }}, '_leave_3')">ဝန်ထမ်းအမည်နှင့်ပတ်သက်သည့်ခွင့်အခြေပြုဇယား</button>
+                wire:click="go_report({{ $staff_id }}, '_leave_3')">L04 ဝန်ထမ်းအမည်နှင့်ပတ်သက်သည့်ခွင့်အခြေပြုဇယား</button>
                 <button type="button"
                 class="w-full h-auto py-2 text-white bg-blue-500 rounded font-arial hover:bg-blue-600"
-                wire:click="go_report({{ $staff_id }}, '_payscale_list')">လစာအပေါ်ဝင်ငွေခွန်တွက်ချက်မှုပုံစံ</button>
+                wire:click="go_report({{ $staff_id }}, '_staff_list_2')">ဝန်ထမ်းလုပ်သက်အတွက်အမှတ်ပေးခြင်း</button>
                 <button type="button"
                 class="w-full h-auto py-2 text-white bg-blue-500 rounded font-arial hover:bg-blue-600"
-                wire:click="go_report({{ $staff_id }}, '_finance_salary_list')">ဘဏ္ဍာရေးနှစ်အတွက် လစာငွေထုတ်ယူမည့် စာရင်း</button>
+                wire:click="go_report({{ $staff_id }}, '_calculation_system')">လုပ်သက်မှတ်တွက်ချက်မှုစနစ်သစ်</button>
                 <button type="button"
                 class="w-full h-auto py-2 text-white bg-blue-500 rounded font-arial hover:bg-blue-600"
-                wire:click="go_report({{ $staff_id }}, '_no_salary_leave')">လစာမဲ့ ခွင့်လစာ တွက်ချက်မှုဇယား</button>
+                wire:click="go_report({{ $staff_id }}, '_payscale_list')"> F11 လစာအပေါ်ဝင်ငွေခွန်တွက်ချက်မှုပုံစံ</button>
                 <button type="button"
                 class="w-full h-auto py-2 text-white bg-blue-500 rounded font-arial hover:bg-blue-600"
-                wire:click="go_report({{ $staff_id }}, '_started_salary_list')">စတင်ခန့်ထားသည့်ဝန်ထမ်းများ၏လစာတွက်ချက်မှု</button>
+                wire:click="go_report({{ $staff_id }}, '_salary_list')"> F12 ပျှမ်းမျှလစာတွက်ချက်မှုဇယား</button>
                 <button type="button"
                 class="w-full h-auto py-2 text-white bg-blue-500 rounded font-arial hover:bg-blue-600"
-                wire:click="go_report({{ $staff_id }}, '_salary_list')">ပျှမ်းမျှလစာတွက်ချက်မှုဇယား</button>
+                wire:click="go_report({{ $staff_id }}, '_no_salary_leave')">F13 လစာမဲ့ ခွင့်လစာ တွက်ချက်မှုဇယား</button>
+                <button type="button"
+                class="w-full h-auto py-2 text-white bg-blue-500 rounded font-arial hover:bg-blue-600"
+                wire:click="go_report({{ $staff_id }}, '_started_salary_list')">F14 စတင်ခန့်ထားသည့်ဝန်ထမ်းများ၏လစာတွက်ချက်မှု</button>
+                <button type="button"
+                class="w-full h-auto py-2 text-white bg-blue-500 rounded font-arial hover:bg-blue-600"
+                wire:click="go_report({{ $staff_id }}, '_finance_salary_list')">F15 ဘဏ္ဍာရေးနှစ်အတွက် လစာငွေထုတ်ယူမည့် စာရင်း</button>
+                <button type="button"
+                class="w-full h-auto py-2 text-white bg-blue-500 rounded font-arial hover:bg-blue-600"
+                wire:click="go_report({{ $staff_id }}, '_detail_staff_salary')">F17 ဝန်ထမ်းများ၏လစာငွေတောင်းခံလွှာ</button>
+                
+               
+               
             <button type="button"
                 class="w-full h-auto py-2 text-white bg-blue-500 rounded font-arial hover:bg-blue-600"
-                wire:click="go_report({{ $staff_id }}, '_last_pay_main')">Last Pay Certificate</button>
-                <button type="button"
-                class="w-full h-auto py-2 text-white bg-blue-500 rounded font-arial hover:bg-blue-600"
-                wire:click="go_report({{ $staff_id }}, '_detail_staff_salary')">ဝန်ထမ်းများ၏လစာငွေတောင်းခံလွှာ</button>
+                wire:click="go_report({{ $staff_id }}, '_last_pay_main')">F18 Last Pay Certificate</button>
+                
 
             <button type="button"
                 class="w-full h-auto py-2 text-white bg-blue-500 rounded font-arial hover:bg-blue-600"
                 wire:click="go_report({{ $staff_id }}, '_salary-negotiation-promotion')">
-                လစာညှိနှိုင်း(ရာထူးတိုး)
+                F19 လစာညှိနှိုင်း(ရာထူးတိုး)
             </button>
             <button type="button"
                 class="w-full h-auto py-2 text-white bg-blue-500 rounded font-arial hover:bg-blue-600"
                 wire:click="go_report({{ $staff_id }}, '_salary-adjustment-annual-increase')">
-                လစာညှိနှိုင်း(နှစ်တိုး)
+                F20 လစာညှိနှိုင်း(နှစ်တိုး)
             </button>
-                <button type="button"
-                    class="w-full h-auto py-2 text-white bg-blue-500 rounded font-arial hover:bg-blue-600"
-                    wire:click="go_report({{ $staff_id }}, '_staff_list_2')">ဝန်ထမ်းလုပ်သက်အတွက်အမှတ်ပေးခြင်း</button>
-                    <button type="button"
-                    class="w-full h-auto py-2 text-white bg-blue-500 rounded font-arial hover:bg-blue-600"
-                    wire:click="go_report({{ $staff_id }}, '_calculation_system')">လုပ်သက်မှတ်တွက်ချက်မှုစနစ်သစ်</button>
+               
                    @endif
         </div>
         <button type="button" wire:click="$set('open_staff_report', false)"

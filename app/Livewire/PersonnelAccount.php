@@ -15,6 +15,7 @@ class PersonnelAccount extends Component
             ['id' => 1, 'name' => 'ဝန်ထမ်းအင်အား နှင့် လစာထုတ်ပေးမှုအခြေအနေ'],
             ['id' => 2, 'name' => 'အမြဲတမ်းဝန်ထမ်းအင်အားစာရင်း'],
             ['id' => 3, 'name' => 'အမြဲတမ်းဝန်ထမ်းအင်အားစာရင်း'],
+            ['id' => 4, 'name' => 'လစာစာရင်း(၁)'],
             
 
         ];
@@ -25,6 +26,7 @@ class PersonnelAccount extends Component
             1 => route('staff_salary'),
             2 => route('permanent_staff'),
             3 => route('staff_salary_list'),
+            4 => route('yangon_office_staff'),
            
         ];
         if (array_key_exists($id, $routes)) {

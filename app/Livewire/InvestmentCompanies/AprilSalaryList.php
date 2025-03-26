@@ -22,7 +22,8 @@ class AprilSalaryList extends Component
     public $year,$burmese;
     public $budgetYear;
     public $burmeseyear;
-
+    public $staff;
+    public  $divisionId;
     public function updatedSelectedMonth($value)
 {
     if ($value) {
@@ -59,6 +60,7 @@ protected function calculateBudgetYear()
         $this->budgetYear = $this->convertToBurmeseNumbers($previousYear) . "-" . $this->burmeseyear;
     }
 }
+
     public function go_pdf()
     {
         $salaries = Salary::with('staff', 'rank')->get();
@@ -302,32 +304,18 @@ protected function calculateBudgetYear()
     }
     public function render()
     {
-        $leaves = Leave::where('leave_type_id', 5)->get();
-        // $salaries = Salary::with('staff', 'rank')->get();
-        $staffs = Rank::whereIn('staff_type_id', [1, 2, 3])->get();
-        $high_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->get();
-        $low_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 2))->get();
-        $divisions = Division::find(23);
-        // $staffs = Staff::all();
+        $staffQuery = Salary::query();
+        if ($this->divisionId) {
+            $staffQuery->where('current_division_id', $this->divisionId);
+        }
         $salaries = Salary::with('staff', 'rank')
     ->whereYear('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->year)
     ->whereMonth('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->month)
     ->get();
-
-        // if (!empty($this->selectedMonth)) {
-        //     $selectedMonth = \Carbon\Carbon::parse($this->selectedMonth)->format('Y-m');
-        //     $salaries = $salaries->filter(function ($salary) use ($selectedMonth) {
-        //         return \Carbon\Carbon::parse($salary->salary_month)->format('Y-m') === $selectedMonth;
-        //     });
-        // }
-    
         return view('livewire.investment-companies.april-salary-list', [
-            'staffs' => $staffs,
-            'high_staffs' => $high_staffs,
-            'low_staffs' => $low_staffs,
             'salaries' => $salaries,
-            'leaves' => $leaves,
-            'divisions' => $divisions,
+            // 'divisions' => $divisions,
+            'divisions' => Division::all(),
             'selectedMonth'=> $this->selectedMonth,
         ]);
     }
