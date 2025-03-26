@@ -14,6 +14,7 @@ class PersonnelAccount extends Component
         $this->reports = [
             ['id' => 1, 'name' => 'ဝန်ထမ်းအင်အား နှင့် လစာထုတ်ပေးမှုအခြေအနေ'],
             ['id' => 2, 'name' => 'အမြဲတမ်းဝန်ထမ်းအင်အားစာရင်း'],
+            ['id' => 3, 'name' => 'အမြဲတမ်းဝန်ထမ်းအင်အားစာရင်း'],
             
 
         ];
@@ -23,6 +24,7 @@ class PersonnelAccount extends Component
         $routes = [
             1 => route('staff_salary'),
             2 => route('permanent_staff'),
+            3 => route('staff_salary_list'),
            
         ];
         if (array_key_exists($id, $routes)) {

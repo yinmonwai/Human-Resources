@@ -11,7 +11,7 @@ class Finance extends Component
     public function mount()
     {
         $this->reports = [
-            ['id' => 1, 'name' => 'လစာစရိတ်စာရင်းချုပ်(၁)'],
+            // ['id' => 1, 'name' => 'လစာစရိတ်စာရင်းချုပ်(၁)'],
             ['id' => 2, 'name' => 'လစာစရိတ်စာရင်းချုပ်(၂)'],
             ['id' => 3, 'name' => 'လစာစရိတ်စာရင်းချုပ်(၃)'],
             ['id' => 4, 'name' => 'လစာစရိတ်စာရင်းချုပ်(၄)'],
@@ -28,7 +28,7 @@ class Finance extends Component
     public function showReport($id)
     {
         $routes = [
-            1 => route('staff_salary_list'),
+            // 1 => route('staff_salary_list'),
             2 => route('staff_salary_list2'),
             3 => route('staff_salary_list3'),
             4 => route('staff_salary_list4'),

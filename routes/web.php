@@ -157,6 +157,7 @@ use App\Livewire\MaritalStatus;
 use App\Livewire\Pension;
 use App\Livewire\NptBySamePayScale;
 use App\Livewire\NPTThreee;
+use App\Livewire\Office as LivewireOffice;
 use App\Livewire\PdfStaffReport20;
 use App\Livewire\PersonnelAccount;
 use App\Livewire\Promotion as LivewirePromotion;
@@ -177,6 +178,7 @@ use App\Livewire\TravelAbroad;
 use App\Livewire\User;
 use App\Livewire\VacancyOverByDivision;
 use App\Models\Ministry;
+use App\Models\Office;
 use App\Models\Promotion;
 use App\Models\Staff as ModelsStaff;
 use Illuminate\Support\Facades\File;
@@ -209,6 +211,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('marital_status',MaritalStatus::class)->name('marital_status');
     Route::get('/post', Post::class)->name('post');
     Route::get('/section', Section::class)->name('section');
+    Route::get('/office',LivewireOffice::class)->name('office');
     Route::get('/leave', Leave::class)->name('leave'); //no longer use
     Route::get('/leave/{staff_id}', Leave::class)->name('staff_leave');
     Route::get('/leave_type', LeaveType::class)->name('leave_type');
