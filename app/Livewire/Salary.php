@@ -18,23 +18,35 @@ class Salary extends Component
     public $confirm_delete = false;
     public $confirm_edit = false;
     public $confirm_add = false;
+    public $actual_current_salary = 0;
+    public $actual_promition_rate = 0;
+    public $actual_before_increment_rate = 0;
+    public $addition_education = 0;
+    public $addition_ration = 0;
+    public $addition = 0;
+    public $deduction_tax = 0;
+    public $deduction_insurance = 0;
+    public $deduction = 0;
+    public $total_salary = 0;
     public $message = null;
-    public $status,$rank;
-    public $current_salary_from_date,$current_salary_to_date,$before_increment_from_date,$before_increment_to_date,$before_promotion_from_date,$before_promotion_to_date, $total_salary;
-    public $salary_search,$division_id, $staff_name, $rank_name, $salary_id, $salary_month, $current_salary, $current_salary_day, $previous_salary_before_increment, $previous_salary_before_increment_day,$previous_salary_before_promotion,$previous_salary_before_promotion_day, $addition, $addition_education, $addition_ration, $deduction, $deduction_insurance, $deduction_tax, $actual_salary;
+    public $status,$rank, $difference;
+    public $staffId;
+    public $currentRankId, $ranks,$currentDivisionId,$divisions;
+    public $current_salary_from_date,$current_salary_to_date,$before_increment_from_date,$before_increment_to_date,$before_promotion_from_date,$before_promotion_to_date;
+    public $salary_search,$division_id, $staff_name, $rank_name, $salary_id, $salary_month, $current_salary, $current_salary_day, $previous_salary_before_increment, $previous_salary_before_increment_day,$previous_salary_before_promotion,$previous_salary_before_promotion_day,  $actual_salary;
     public $modal_title, $submit_button_text, $cancel_action, $submit_form;
 
     protected $rules = [
         // 'staff_name' => 'required|exists:staffs,id',
-        'rank_name' => 'required|exists:ranks,id',
+        // 'rank_name' => 'required|exists:ranks,id',
         // 'salary_month' => 'required|date',
-        'current_salary' => 'required',
+        // 'current_salary' => 'required',
         // 'current_salary_day' => 'required',
         // 'previous_salary_before_increment' => 'required',
         // 'previous_salary_before_increment_day' => 'required',
         // 'previous_salary_before_promotion' => 'required',
         // 'previous_salary_before_promotion_day' => 'required',
-        'addition' => 'required',
+        // 'addition' => 'required',
         // 'addition_education' => 'required',
         // 'addition_ration' => 'required',
         // 'deduction' => 'required',
@@ -52,13 +64,14 @@ class Salary extends Component
     ];
 
 
+
     // current_salary_day start
     public function currentSalary()
     {
         if($this->current_salary_from_date && $this->current_salary_to_date){
             $from = Carbon::parse($this->current_salary_from_date);
             $to = Carbon::parse($this->current_salary_to_date);
-            $this->current_salary_day = $from->diffInDays($to);
+            $this->current_salary_day = $from->diffInDays($to) +1;
         }else {
             $this->current_salary_day = 0;
         }
@@ -67,11 +80,17 @@ class Salary extends Component
     public function updatedCurrentSalaryFromDate()
 {
     $this->currentSalary();
+    $this->currentSalaryRate();
+    $this->calculateTotalSalary();
+    $this->difference();
 }
 
 public function updatedCurrentSalaryToDate()
 {
     $this->currentSalary();
+    $this->currentSalaryRate();
+    $this->calculateTotalSalary();
+    $this->difference();
 }
 //current salary day end
 
@@ -80,7 +99,7 @@ public function beforeIncrement(){
     if($this->before_increment_from_date && $this->before_increment_to_date){
         $from = Carbon::parse($this->before_increment_from_date);
         $to = Carbon::parse($this->before_increment_to_date);
-        $this->previous_salary_before_increment_day = $from->diffInDays($to);
+        $this->previous_salary_before_increment_day = $from->diffInDays($to) +1;
     }else {
         $this->previous_salary_before_increment_day = 0;
     }
@@ -89,11 +108,17 @@ public function beforeIncrement(){
 public function updatedBeforeIncrementFromDate()
 {
     $this->beforeIncrement();
+    $this->beforeIncrementRate();
+    $this->calculateTotalSalary();
+    $this->difference();
 }
 
 public function updatedBeforeIncrementToDate()
 {
     $this->beforeIncrement();
+    $this->beforeIncrementRate();
+    $this->calculateTotalSalary();
+    $this->difference();
 }
 
 //before increment end
@@ -103,7 +128,7 @@ public function beforePromotion(){
     if($this->before_promotion_from_date && $this->before_promotion_to_date){
         $from = Carbon::parse($this->before_promotion_from_date);
         $to = Carbon::parse($this->before_promotion_to_date);
-        $this->previous_salary_before_promotion_day = $from->diffInDays($to);
+        $this->previous_salary_before_promotion_day = $from->diffInDays($to) +1;
     }else {
         $this->previous_salary_before_promotion_day = 0;
     }
@@ -112,33 +137,42 @@ public function beforePromotion(){
 public function updatedBeforePromotionFromDate()
 {
     $this->beforePromotion();
+    $this->beforePromotionRate();
+    $this->calculateTotalSalary();
+    $this->difference();
 }
 
 public function updatedBeforePromotionToDate()
 {
     $this->beforePromotion();
+    $this->beforePromotionRate();
+    $this->calculateTotalSalary();
+    $this->difference();
 }
 
 //before promotion end
-
-public $actual_current_salary,$actual_promition_rate,$actual_before_increment_rate;
 //current salary rate
 public function currentSalaryRate(){
     if($this->current_salary && $this->current_salary_day){
-        $this->actual_current_salary = $this->current_salary * $this->current_salary_day;
+        $daysInMonth = Carbon::parse($this->salary_month)->daysInMonth;
+       return $this->actual_current_salary = number_format(floatval(($this->current_salary_day * $this->current_salary) / $daysInMonth), 2, '.', '');
     }else{
-        $this->actual_current_salary = 0;
+        $this->actual_current_salary = null;
     }
 }
 
 public function updatedCurrentSalary()
 {
     $this->currentSalaryRate();
+    $this->calculateTotalSalary();
+    $this->difference();
 }
 
 public function updatedCurrentSalaryDay()
 {
     $this->currentSalaryRate();
+    $this->calculateTotalSalary();
+    $this->difference();
 }
 
 //current salary rate end
@@ -146,7 +180,8 @@ public function updatedCurrentSalaryDay()
 //before promition rate start
 public function beforePromotionRate(){
     if($this->previous_salary_before_promotion && $this->previous_salary_before_promotion_day){
-        $this->actual_promition_rate = $this->previous_salary_before_promotion * $this->previous_salary_before_promotion_day;
+        $daysInMonth = Carbon::parse($this->salary_month)->daysInMonth;
+        return $this->actual_promition_rate = number_format(floatval(($this->previous_salary_before_promotion * $this->previous_salary_before_promotion_day) / $daysInMonth), 2, '.', '');
     }else{
         $this->actual_promition_rate = 0;
     }
@@ -155,17 +190,22 @@ public function beforePromotionRate(){
 public function updatedPreviousSalaryBeforePromotion()
 {
     $this->beforePromotionRate();
+    $this->calculateTotalSalary();
+    $this->difference();
 }
 
 public function updatedPreviousSalaryBeforePromotionDay(){
     $this->beforePromotionRate();
+    $this->calculateTotalSalary();
+    $this->difference();
 }
 //before promition rate end
 
 //before increment rate start
 public function beforeIncrementRate(){
-    if($this->previous_salary_before_increment && $this->previous_salary_before_increment_day){
-        $this->actual_before_increment_rate = $this->previous_salary_before_increment * $this->previous_salary_before_increment_day;
+    if($this->previous_salary_before_increment && $this->previous_salary_before_increment_day || $this->salary_month){
+        $daysInMonth = Carbon::parse($this->salary_month)->daysInMonth;
+       return $this->actual_before_increment_rate = number_format(floatval(($this->previous_salary_before_increment * $this->previous_salary_before_increment_day) / $daysInMonth), 2, '.', '');
     }else{
         $this->actual_before_increment_rate = 0;
     }
@@ -173,12 +213,113 @@ public function beforeIncrementRate(){
 
 public function UpdatedPreviousSalaryBeforeIncrement(){
     $this->beforeIncrementRate();
+    $this->calculateTotalSalary();
+    $this->difference();
 }
 
+public function updatedSalaryMonth(){
+    $this->beforeIncrementRate();
+    $this->calculateTotalSalary();
+    $this->difference();
+    $this->beforePromotionRate();
+    $this->currentSalaryRate();
+}
 public function updatedPreviousSalaryBeforeIncrementDay(){
     $this->beforeIncrementRate();
+    $this->calculateTotalSalary();
+    $this->difference();
 }
 //before increment rate end
+
+// difference start
+public function difference(){
+    if($this->total_salary && $this->actual_salary){
+        $this->difference = number_format(floatval($this->total_salary - $this->actual_salary), 2, '.', '');
+    }
+}
+
+public function updatedTotalSalary(){
+    $this->difference();
+    $this->calculateTotalSalary();
+}
+
+public function updatedActualSalary(){
+    $this->difference();
+    $this->calculateTotalSalary();
+}
+
+// difference end
+
+//total salary start
+public function updatedActualCurrentSalary($value)
+{
+    $this->calculateTotalSalary();
+}
+
+public function updatedActualPromitionRate($value)
+{
+    $this->calculateTotalSalary();
+}
+
+public function updatedActualBeforeIncrementRate($value)
+{
+    $this->calculateTotalSalary();
+}
+
+public function updatedAdditionEducation($value)
+{
+    $this->calculateTotalSalary();
+}
+
+public function updatedAdditionRation($value)
+{
+    $this->calculateTotalSalary();
+}
+
+public function updatedAddition($value)
+{
+    $this->calculateTotalSalary();
+}
+
+public function updatedDeductionTax($value)
+{
+    $this->calculateTotalSalary();
+}
+
+public function updatedDeductionInsurance($value)
+{
+    $this->calculateTotalSalary();
+}
+
+public function updatedDeduction($value)
+{
+    $this->calculateTotalSalary();
+}
+
+public function calculateTotalSalary()
+{
+    if($this->actual_current_salary||$this->actual_promition_rate||$this->actual_before_increment_rate||$this->addition_education||$this->addition_ration||$this->addition||$this->deduction_tax|| $this->deduction_insurance||$this->deduction){
+        
+    
+    $totalAdditions = floatval($this->actual_current_salary ?? 0) 
+                   + floatval($this->actual_promition_rate ?? 0)
+                   + floatval($this->actual_before_increment_rate ?? 0)
+                   + floatval($this->addition_education ?? 0)
+                   + floatval($this->addition_ration ?? 0)
+                   + floatval($this->addition ?? 0);
+    
+    $totalDeductions = floatval($this->deduction_tax ?? 0)
+                    + floatval($this->deduction_insurance ?? 0)
+                    + floatval($this->deduction ?? 0);
+    
+    $this->total_salary = number_format($totalAdditions - $totalDeductions, 2, '.', '');
+}
+}
+public function updateActualCurrentSalary(){
+    $this->totalSalary();
+}
+
+
     public function add_new()
     {
         $this->resetValidation();
@@ -227,7 +368,7 @@ public function updatedPreviousSalaryBeforeIncrementDay(){
         $this->validate();
         ModelsSalary::create([
             'staff_id' => $this->staff_id,
-            'rank_id' => $this->rank_name,
+            'rank_id' => $this->currentRankId,
             'salary_month' => $this->salary_month,
             'current_salary' => $this->current_salary,
             'current_salary_day' => $this->current_salary_day,
@@ -242,7 +383,7 @@ public function updatedPreviousSalaryBeforeIncrementDay(){
             'deduction_insurance' => $this->deduction_insurance,
             'deduction_tax' => $this->deduction_tax,
             'actual_salary' => $this->actual_salary,
-            'division_id' => $this->division_id ,
+            'division_id' => $this->currentDivisionId ,
             'current_salary_from_date' => $this->current_salary_from_date,
             'current_salary_to_date'    => $this->current_salary_to_date,
             'before_increment_from_date' => $this->before_increment_from_date,
@@ -289,13 +430,15 @@ public function updatedPreviousSalaryBeforeIncrementDay(){
 
     public function edit_modal($id)
     {
+
         $this->resetValidation();
         $this->confirm_add = false;
         $this->confirm_edit = true;
         $this->salary_id = $id;
         $salary = ModelsSalary::findOrFail($id);
+        // dd($salary);
         $this->staff_name = $salary->staff_id;
-        $this->rank_name = $salary->rank_id;
+        $this->rank_name = $salary->currentRankId;
         $this->salary_month = $salary->salary_month;
         $this->current_salary = $salary->current_salary;
         $this->current_salary_day = $salary->current_salary_day;
@@ -310,7 +453,7 @@ public function updatedPreviousSalaryBeforeIncrementDay(){
         $this->deduction_insurance = $salary->deduction_insurance;
         $this->deduction_tax = $salary->deduction_tax;
         $this->actual_salary = $salary->actual_salary;
-        $this->division_id = $salary->division_id;
+        $this->division_id = $salary->currentDivisionId;
         $this->current_salary_from_date = $salary->current_salary_from_date;
         $this->current_salary_to_date = $salary->current_salary_to_date;
         $this->before_increment_from_date = $salary->before_increment_from_date;
@@ -318,6 +461,11 @@ public function updatedPreviousSalaryBeforeIncrementDay(){
         $this->before_promotion_from_date = $salary->before_promotion_from_date;
         $this->before_promotion_to_date = $salary->before_promotion_to_date;
         $this->total_salary = $salary->total_salary;
+        $this->difference = $salary->total_salary - $salary->actual_salary;
+        $this->actual_current_salary = $this->currentSalaryRate();
+        $this->actual_promition_rate = $this->beforePromotionRate();
+        $this->actual_before_increment_rate = $this->beforeIncrementRate();
+
     }
 
     public function updateSalary()
@@ -326,7 +474,7 @@ public function updatedPreviousSalaryBeforeIncrementDay(){
         $salary = ModelsSalary::findOrFail($this->salary_id);
         $salary->update([
             'staff_id' => $this->staff_name,
-            'rank_id' => $this->rank_name,
+            'rank_id' => $this->currentRankId,
             'salary_month' => $this->salary_month,
             'current_salary' => $this->current_salary,
             'current_salary_day' => $this->current_salary_day,
@@ -341,7 +489,7 @@ public function updatedPreviousSalaryBeforeIncrementDay(){
             'deduction_insurance' => $this->deduction_insurance,
             'deduction_tax' => $this->deduction_tax,
             'actual_salary' => $this->actual_salary,
-            'division_id' => $this->division_id,
+            'division_id' => $this->currentDivisionId,
             'current_salary_from_date' => $this->current_salary_from_date,
             'current_salary_to_date'    => $this->current_salary_to_date,
             'before_increment_from_date' => $this->before_increment_from_date,
@@ -377,6 +525,13 @@ public function updatedPreviousSalaryBeforeIncrementDay(){
     public function mount($staff_id)
 {
     $this->staff_id = $staff_id;
+    $this->staffId = $this->staff_id;
+    $staff = Staff::find($this->staffId);
+    $this->currentRankId = $staff->current_rank_id;
+    $this->ranks = Rank::all();
+    $this->currentDivisionId = $staff->current_division_id;
+    $this->divisions = Division::all();
+    
    
 }
     public function render()
@@ -386,7 +541,7 @@ public function updatedPreviousSalaryBeforeIncrementDay(){
     $staff = Staff::find($staffId);
     $ranks = Rank::all();
 
-    $currentRankId = $staff->current_rank_id;
+    // $currentRankId = $staff->current_rank_id;
     $currentRankName = $staff->currentRank->name;
 
     $divisions = Division::all();
@@ -407,14 +562,16 @@ public function updatedPreviousSalaryBeforeIncrementDay(){
     return view('livewire.salary', [
         'staffs' => $staffs,
         'ranks' => $ranks,
-         'currentRankId' => $currentRankId,
+        //  'currentRankId' => $currentRankId,
         'currentRankName' => $currentRankName,
         'staff' => $staff,
         'divisions'=> $divisions,
         'salaries' => $salaries,   
         'actual_current_salary' => $this->actual_current_salary  ,
         'actual_promition_rate' => $this->actual_promition_rate,
-        'actual_before_increment_rate' => $this->actual_before_increment_rate
+        'actual_before_increment_rate' => $this->actual_before_increment_rate,
+        'difference' => $this->difference,
+        'total_salary' => $this->total_salary
         
     ]);
 }
