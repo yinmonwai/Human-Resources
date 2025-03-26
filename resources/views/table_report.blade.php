@@ -181,13 +181,14 @@
                                 {{-- <a class="font-medium text-blue-600 dark:text-blue-500 hover:underline"
                                     href="">View</a> --}}
                                     <button type="button" wire:click='views_modal({{ $value->id }})'
-                                        class=" font-medium text-green-600 dark:text-green-500 hover:underline">View</button>  |
+                                        class=" font-medium text-indigo-600 dark:text-indigo-500 hover:text-gray-400 mx-2 text-md"><i class="fa-solid fa-eye"></i></button> 
                             @endif
+                            @if ($data_values !== $salaries)
                                 <button type="button" wire:click='open_report({{ $value->id }})'
                                  class="font-medium text-yellow-600 dark:text-yellow-500 hover:underline">Reports</button> |
-
+                            @endif
                                     <button type="button" wire:click='edit_modal({{ $value->id }})'
-                                        class=" font-medium text-green-600 dark:text-green-500 hover:underline">Edit</button> 
+                                        class=" font-medium text-green-600 dark:text-green-500 hover:text-gray-400 mx-2 text-md"><i class="fa-solid fa-pen-to-square"></i></button> 
                                     
                                     <!-- deleted remove button here -->
                                    

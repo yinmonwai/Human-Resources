@@ -63,7 +63,7 @@
             @endphp
             <tr>
                 <td class="border border-black p-2">{{ en2mm($loop->index + 1) }}</td>
-                <td class="border border-black p-2">{{ $salary->staff->name }}</td>
+                <td class="border border-black p-2">{{ $salary->staff->name?? '' }}</td>
                 <td class="border border-black p-2">{{ $salary->division?->name }}</td>
                 <td class="border border-black p-2">{{ $salary->rank->name }}</td>
                 <td class="border border-black p-2">{{ en2mm($salary->current_salary) }}</td>

@@ -439,7 +439,7 @@ public function updateActualCurrentSalary(){
         $this->salary_id = $id;
         $salary = ModelsSalary::findOrFail($id);
         // dd($salary);
-        $this->staff_name = $salary->staff_name;
+        $this->staff_name = $salary->staff_id;
         $this->rank_name = $salary->currentRankId;
         $this->salary_month = $salary->salary_month;
         $this->current_salary = $salary->current_salary;

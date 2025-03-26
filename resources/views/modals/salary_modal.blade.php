@@ -8,7 +8,7 @@
             @if($currentRankId == 23)
                 <div class="flex gap-5 mb-4">
                     <div class="mb-4 hidden">
-                        <div class="relative">
+                        <div class="relative hidden">
                             <label for="name" class="block mb-1 text-gray-600 dark:text-green-500 font-arial">အမည်</label>
                             <input type="text" wire:model="staff_name" value="{{ $staff->id }}"
                                 placeholder="{{ $staff->name }}" hidden
@@ -97,7 +97,7 @@
 
             <div class="flex gap-5 mb-4">
                 <div class="mb-4">
-                    <div class="relative">
+                    <div class="relative hidden">
                         <label for="name" class="block mb-1 text-gray-600 dark:text-green-500 font-arial">အမည်</label>
                         <input type="text" wire:model="staff_name" value="{{ $staff->id }}"
                             placeholder="{{ $staff->name }}" hidden
