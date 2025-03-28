@@ -85,6 +85,16 @@
                 </a>
             </li>
 
+            @if(isFinanceAdmin())
+            <li>
+                <livewire:side-nav-button label="လစာအချုပ်"
+                    icon='
+                        <i class="fa-solid fa-money-check-dollar size-2 text-yellow-300 group-hover:text-yellow-500"></i>
+                    '
+                    route_name="officesalary"
+                    count="" />
+            </li>
+            @endif
             <li>
                 <livewire:side-nav-button label="နေ့စား"
                     icon='
@@ -265,6 +275,17 @@
                     <!-- <span class="ml-3 flex-1 text-sm"> ဝန်ထမ်း</span> -->
                 </a>
             </li>
+
+            @if(isFinanceAdmin())
+            <li>
+                <livewire:side-nav-button label="လစာအချုပ်"
+                    icon='
+                        <i class="fa-solid fa-money-check-dollar size-2 text-yellow-300 group-hover:text-yellow-500"></i>
+                    '
+                    route_name="officesalary"
+                    count="" />
+            </li>
+            @endif
 
             <li>
                 <livewire:side-nav-button label=""

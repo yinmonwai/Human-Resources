@@ -102,7 +102,8 @@
         </div>
     </div>
     <table class="w-full text-sm text-gray-500 dark:text-gray-400">
-        @if ($data_values->isEmpty())
+        {{-- @if ($data_values->isEmpty()) --}}
+        @if(empty($data_values))
             <tbody>
                 <tr
                     class="font-arial bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
@@ -291,7 +292,11 @@
         @endif
     </table>
     <div class="px-6 py-3 bg-gray-100 dark:bg-gray-700">
+        @if ($data_values && $data_values->count())
         {{ $data_values->links('pagination') }}
+    @else
+        <p>No data available</p>
+    @endif
     </div>
     @if ($confirm_edit || $confirm_add)
         @include($modal)

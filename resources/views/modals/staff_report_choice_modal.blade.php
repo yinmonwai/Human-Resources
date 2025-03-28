@@ -1,7 +1,7 @@
 <div class="fixed z-50 inset-0 overflow-y-auto bg-gray-900 bg-opacity-20 flex justify-center items-center text-left "
     wire:ignore.self>
     <!-- Modal Content -->
-    <div class="bg-white w-1/2 dark:bg-gray-800 rounded-lg shadow-xl p-4 h-auto overflow-y-auto">
+    <div class="bg-white w-full dark:bg-gray-800 rounded-lg shadow-xl p-4 h-auto overflow-y-auto">
         <!-- Modal Content -->
         <h2 class="mb-4 text-lg font-semibold text-gray-500 uppercase dark:text-white font-arial">{{ $modal_title }}
         </h2>

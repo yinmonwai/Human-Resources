@@ -97,6 +97,7 @@ use App\Livewire\InvestmentCompanies\YangonOfficeStaff;
 use App\Livewire\InvestmentCompanies\YangonOfficeStaff2;
 use App\Livewire\InvestmentCompanies\YangonStaffAprilSalaryList;
 use App\Livewire\Labour;
+use App\Livewire\OfficeSalary;
 use App\Livewire\Labour\LabourStaff;
 use App\Livewire\LabourDetails;
 use App\Livewire\LabourStaff as LivewireLabourStaff;
@@ -397,6 +398,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
 Route::get('/labour',Labour::class)->name('labour');
+Route::get('/officesalary', OfficeSalary::class)->name('officesalary');
 Route::get('/labour_view/{id?}' , LabourDetails::class )->name('labourDetails');
 Route::get('/calender/{id}' , AppointmentsCalendar::class)->name('calender');
 Route::get('/leave-calender/{id}' , LeaveCalendar::class)->name('leaveCalendar');
