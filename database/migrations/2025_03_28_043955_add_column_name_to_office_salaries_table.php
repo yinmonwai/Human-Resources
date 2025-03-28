@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('office_salaries_attendances', function (Blueprint $table) {
+        Schema::table('office_salaries', function (Blueprint $table) {
             $table->float('yangon', 10,2)->nullable();
             $table->float('npt' ,10,2)->nullable();
             $table->float('mdy' ,10,2)->nullable();
@@ -27,7 +27,6 @@ return new class extends Migration
             $table->float('kachin' ,10,2)->nullable();
             $table->float('Rakhine' ,10,2)->nullable();
             $table->float('Chin' ,10,2)->nullable();
-            $table->float('totla', 10,2)->nullable();
         });
     }
 
@@ -36,7 +35,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('office_salaries_attendances', function (Blueprint $table) {
+        Schema::table('office_salaries', function (Blueprint $table) {
             //
         });
     }
