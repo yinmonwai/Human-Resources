@@ -66,9 +66,6 @@
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ထုတ်ယူရမည့်လစာနှုန်း</label>
                         <input type="number" wire:model.live="current_salary" id="current_salary"
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
-                        @error('current_salary')
-                            <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span>
-                        @enderror
                     </div>
                     <div class="mb-4">
                         <label for="previous_salary_before_promotion"
