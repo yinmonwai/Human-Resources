@@ -27,6 +27,7 @@ return new class extends Migration
             $table->float('kachin' ,10,2)->nullable();
             $table->float('Rakhine' ,10,2)->nullable();
             $table->float('Chin' ,10,2)->nullable();
+            $table->float('totla', 10,2)->nullable();
         });
     }
 

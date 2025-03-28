@@ -82,7 +82,7 @@
             x-ref="yearInput"
             type="text"
             maxlength="4"
-            class="w-9 text-center bg-gray-50 text-gray-900 text-sm rounded-lg border-none focus:ring-green-500 focus:border-green-500  p-2"
+            class="w-12 text-center bg-gray-50 text-gray-900 text-sm rounded-lg border-none focus:ring-green-500 focus:border-green-500  p-2"
             placeholder="YYYY"
             @keydown.left="moveToPrev($event, 'monthInput')"
             @change="updateFormattedValue()"
