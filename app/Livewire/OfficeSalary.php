@@ -17,15 +17,31 @@ class OfficeSalary extends Component
     public $confirm_add = false;
     public $open_staff_report = false;
     public $message = null;
-    public $selectedComment;    
+    public $selectedComment,$payscale_id, $salary_date;    
 
     public $office_salary_search,
     $office_salary_id;
 
+    public $total_salary=0;
     public $modal_title, $submit_button_text, $cancel_action, $submit_form;
     public $status, $payscales, $payscale,$salaries;
 
-    public $ho, $payscale_id, $salary_date, $salary, $yangon, $npt, $mdy, $shan, $mon, $aya, $sagaing, $tanintharyi, $kayin, $bago, $magway, $kayar, $kachin, $rakhine, $chin;
+    public $ho = 0;
+    public $yangon = 0;
+    public $npt = 0;
+    public $mdy = 0;
+    public $shan = 0;
+    public $mon = 0;
+    public $aya = 0;
+    public $sagaing = 0;
+    public $tanintharyi = 0;
+    public $kayin = 0;
+    public $bago = 0;
+    public $magway = 0;
+    public $kayar = 0;
+    public $kachin = 0;
+    public $rakhine = 0;
+    public $chin = 0;
 
     
     protected $rules = [
@@ -228,95 +244,77 @@ class OfficeSalary extends Component
         $this->view_modal = true;
     }
 
-//     public function calculateTotalSalary()
-// {
-//     if($this->ho||
-//     $this->yangon||
-//     $this->npt||
-//     $this->mdy||
-//     $this->mon||
-//     $this->shan||
-//     $this->aya||
-//     $this->sagaing||
-//     $this->tanintharyi||
-//     $this->kayin||
-//     $this->bago||
-//     $this->magway||
-//     $this->kachin||
-//     $this->kayar|| 
-//     $this->chin||
-//     $this->rakhine){
-        
-    
-//     $totalAdditions = floatval($this->yangon ?? 0) 
-//                    + floatval($this->npt ?? 0)
-//                    + floatval($this->mdy ?? 0)
-//                    + floatval($this->shan ?? 0)
-//                    + floatval($this->mon ?? 0)
-//                    + floatval($this->aya ?? 0)
-//                    + floatval($this->sagaing ?? 0)
-//                    + floatval($this->tanintharyi ?? 0)
-//                    + floatval($this->kayin ?? 0)
-//                    + floatval($this->bago ?? 0)
-//                    + floatval($this->magway ?? 0)
-//                    + floatval($this->kayar ?? 0)
-//                    + floatval($this->rakhine ?? 0)
-//                    + floatval($this->chin ?? 0)
-//                    + floatval($this->ho ?? 0);
+    public function calculateTotalSalary()
+{
+    $totalAdditions = floatval($this->yangon ?? 0) 
+                   + floatval($this->npt ?? 0)
+                   + floatval($this->mdy ?? 0)
+                   + floatval($this->shan ?? 0)
+                   + floatval($this->mon ?? 0)
+                   + floatval($this->aya ?? 0)
+                   + floatval($this->sagaing ?? 0)
+                   + floatval($this->tanintharyi ?? 0)
+                   + floatval($this->kayin ?? 0)
+                   + floatval($this->bago ?? 0)
+                   + floatval($this->magway ?? 0)
+                   + floatval($this->kayar ?? 0)
+                   + floatval($this->rakhine ?? 0)
+                   + floatval($this->chin ?? 0)
+                   + floatval($this->ho ?? 0);
 
-//     $this->total_salary = number_format($totalAdditions, 2, '.', '');
-// }
-// }
+    $this->total_salary = number_format($totalAdditions, 3, '.', '');
 
-// public function updateHo(){
-//     $this->calculateTotalSalary();
-// }
+}
 
-// public function updateYangon(){
-//     $this->calculateTotalSalary();
-// }
-// public function updateNpt(){
-//     $this->calculateTotalSalary();
-// }
-// public function updateMdy(){
-//     $this->calculateTotalSalary();
-// }
-// public function updateShan(){
-//     $this->calculateTotalSalary();
-// }
-// public function updateMon(){
-//     $this->calculateTotalSalary();
-// }
-// public function updateAya(){
-//     $this->calculateTotalSalary();
-// }
-// public function updateSagaing(){
-//     $this->calculateTotalSalary();
-// }
-// public function updateTanintharyi(){
-//     $this->calculateTotalSalary();
-// }
-// public function updateKayin(){
-//     $this->calculateTotalSalary();
-// }
-// public function updateBago(){
-//     $this->calculateTotalSalary();
-// }
-// public function updatemagway(){
-//     $this->calculateTotalSalary();
-// }
-// public function updatekayar(){
-//     $this->calculateTotalSalary();
-// }
-// public function updateKachin(){
-//     $this->calculateTotalSalary();
-// }
-// public function updateRakhine(){
-//     $this->calculateTotalSalary();
-// }
-// public function updateChin(){
-//     $this->calculateTotalSalary();
-// }
+public function updateHo($value){
+    $this->calculateTotalSalary();
+}
+
+public function updateYangon($value){
+    $this->calculateTotalSalary();
+}
+public function updateNpt($value){
+    $this->calculateTotalSalary();
+}
+public function updateMdy($value){
+    $this->calculateTotalSalary();
+}
+public function updateShan($value){
+    $this->calculateTotalSalary();
+}
+public function updateMon($value){
+    $this->calculateTotalSalary();
+}
+public function updateAya($value){
+    $this->calculateTotalSalary();
+}
+public function updateSagaing($value){
+    $this->calculateTotalSalary();
+}
+public function updateTanintharyi($value){
+    $this->calculateTotalSalary();
+}
+public function updateKayin($value){
+    $this->calculateTotalSalary();
+}
+public function updateBago($value){
+    $this->calculateTotalSalary();
+}
+public function updatemagway($value){
+    $this->calculateTotalSalary();
+}
+public function updatekayar($value){
+    $this->calculateTotalSalary();
+}
+public function updateKachin($value){
+    $this->calculateTotalSalary();
+}
+public function updateRakhine($value){
+    $this->calculateTotalSalary();
+}
+public function updateChin($value){
+    $this->calculateTotalSalary();
+}
 
     public function mount()
     {
@@ -341,6 +339,7 @@ class OfficeSalary extends Component
             return view('livewire.office-salary', [
                 'office_salary' => $office_salary, 
                 'payscale_id' => $this->payscales,
+                'total_salary' => $this->total_salary,
             ]);
         } 
     

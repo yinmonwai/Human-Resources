@@ -154,6 +154,9 @@
                                         <img src="{{ asset('storage/upload/'. $value->$val) }}" alt="Image"
                                             class="w-20 h-20 mx-auto rounded-full">
                                     @else
+                                    @if($value->$val == 'payscale_id')
+                                    {{$value->$val->name ?? "-"}}
+                                    @endif
                                         {{ $value->$val ? $value->$val : '-' }}
                                     @endif
                                 @endif
@@ -161,7 +164,7 @@
                         @endforeach
                         
                         @else  
-                             {{-- @dd( $value->division_id)                      --}}
+                             {{-- @dd( $value->division_id)--}}
                                 <td class="px-6 py-4 text-gray-500 dark:text-gray-300">{{ $value->staff->name ? $value->staff->name : '-' }}</td>
                                 <td class="px-6 py-4 text-gray-500 dark:text-gray-300">{{ $value->rank->name ?? '-' }}</td>
                                 <td class="px-6 py-4 text-gray-500 dark:text-gray-300"> {{ $value->division_id ? $divisions->firstWhere('id', $value->division_id)->name : '-' }}</td>
