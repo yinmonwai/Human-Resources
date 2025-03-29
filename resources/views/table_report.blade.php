@@ -101,9 +101,10 @@
 
         </div>
     </div>
+
     <table class="w-full text-sm text-gray-500 dark:text-gray-400">
-        {{-- @if ($data_values->isEmpty()) --}}
         @if(empty($data_values))
+       
             <tbody>
                 <tr
                     class="font-arial bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
@@ -114,6 +115,7 @@
             <thead
                 class="font-arial text-xs text-center text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-300">
                     <tr>
+                       
                         @if ($data_values === $salaries)
                             @foreach (array_slice($columns, 0, 5) as $col)
                                 <th scope="col" class="px-6 py-3">{{ $col }}</th>
@@ -122,6 +124,7 @@
                         @else
                             @foreach ($columns as $col)
                                 <th scope="col" class="px-6 py-3">{{ $col }}</th>
+                                
                             @endforeach
                         @endif
                     </tr>
@@ -155,7 +158,6 @@
                                     @endif
                                 @endif
                             </td>
-                            
                         @endforeach
                         
                         @else  
@@ -178,13 +180,11 @@
                                 @else
         
         
-                                @if ($data_values === $salaries)
-                                {{-- <a class="font-medium text-blue-600 dark:text-blue-500 hover:underline"
-                                    href="">View</a> --}}
+                                @if ($data_values === $salaries || $data_values === $office_salary)
                                     <button type="button" wire:click='views_modal({{ $value->id }})'
                                         class=" font-medium text-indigo-600 dark:text-indigo-500 hover:text-gray-400 mx-2 text-md"><i class="fa-solid fa-eye"></i></button> 
                             @endif
-                            @if ($data_values !== $salaries)
+                            @if ($data_values !== $salaries && $data_values !== $office_salary)
                                 <button type="button" wire:click='open_report({{ $value->id }})'
                                  class="font-medium text-yellow-600 dark:text-yellow-500 hover:underline">Reports</button> |
                             @endif
@@ -294,15 +294,16 @@
     <div class="px-6 py-3 bg-gray-100 dark:bg-gray-700">
         @if ($data_values && $data_values->count())
         {{ $data_values->links('pagination') }}
-    @else
-        <p>No data available</p>
+   
     @endif
     </div>
     @if ($confirm_edit || $confirm_add)
         @include($modal)
     @endif
-    @if($view_modal)
+    @if($view_modal && $salaries)
         @include('modals/view_modal')
+        @elseif ($view_modal && $office_salary)
+        @include('modals/officeSalary-view')
     @endif
 </div>
 

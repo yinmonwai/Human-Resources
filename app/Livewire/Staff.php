@@ -16,7 +16,7 @@ use Livewire\WithPagination;
 class Staff extends Component
 {
     use WithPagination;
-        public $status, $salaries;
+        public $status, $salaries,$office_salary;
         public $confirm_delete = false;
         public $confirm_edit = false;
         public $confirm_add = false;

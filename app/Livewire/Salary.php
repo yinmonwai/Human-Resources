@@ -602,8 +602,6 @@ public function updateActualCurrentSalary(){
     return view('livewire.salary', [
         'staffs' => $staffs,
         'ranks' => $ranks,
-        //  'currentRankId' => $currentRankId,
-        'currentRankName' => $currentRankName,
         'staff' => $staff,
         'divisions'=> $divisions,
         'salaries' => $salaries,   

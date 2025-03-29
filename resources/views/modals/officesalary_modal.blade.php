@@ -14,144 +14,145 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td class="px-4 py-2">YGN</td>
+                            <td class="px-4 py-2">ရုံးချုပ်</td>
                             <td class="px-4 py-2">
-                                <input type="number" step="0.01" name="ygn" wire:model="ygn"
-                                    class="w-full p-2 border rounded">
+                                <input type="number" step="0.0001" name="ygn" wire:model.live="ho"
+                                    class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                             </td>
                         </tr>
                         <tr>
-                            <td class="px-4 py-2">Payscale ID</td>
+                            <td class="px-4 py-2">လစာနှုန်း</td>
                             <td class="px-4 py-2">
-                                    <select wire:model="payscale_id"
-                                        class="text-sm font-arial block w-full mb-4 p-2.5 border border-gray-300 rounded-md shadow-sm focus:border-green-500 focus:ring focus:ring-green-500 focus:ring-opacity-50">
-                                        @foreach ($payscales as $payscale_item)
-                                            <option value="{{ $payscale_item->id }}">
-                                                {{ $payscale_item->name }}
-                                            </option>
-                                        @endforeach
-                                    </select>
+                                <select wire:model="payscale_id"
+                                class="text-sm font-arial block w-full mb-4 p-2.5 border border-gray-300 rounded-md shadow-sm focus:border-green-500 focus:ring focus:ring-green-500 focus:ring-opacity-50">
+                            <option value="" selected>Select Payscale</option>
+                            @foreach ($payscales as $payscale_item)
+                                <option value="{{ $payscale_item->id }}">
+                                    {{ $payscale_item->name }}
+                                </option>
+                            @endforeach
+                        </select>                        
                             </td>
                         </tr>
                         <tr>
-                            <td class="px-4 py-2">Salary Date</td>
+                            <td class="px-4 py-2">လ</td>
                             <td class="px-4 py-2">
-                                <input type="date" name="salary_date" wire:model="salary_date"
-                                    class="w-full p-2 border rounded">
+                                <x-date-select wire:model.live="salary_date" id="salary_date"
+                            class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5" />
                             </td>
                         </tr>
                         <tr>
-                            <td class="px-4 py-2">Salary</td>
+                            <td class="px-4 py-2">ရန်ကုန်တိုင်း</td>
                             <td class="px-4 py-2">
-                                <input type="number" step="0.01" name="salary" wire:model="salary"
-                                    class="w-full p-2 border rounded">
+                                <input type="number" step="0.0001" name="yangon" wire:model.live="yangon" id="yangon"
+                                    class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                             </td>
                         </tr>
                         <tr>
-                            <td class="px-4 py-2">Yangon</td>
+                            <td class="px-4 py-2">နေပြည်တော်</td>
                             <td class="px-4 py-2">
-                                <input type="number" step="0.01" name="yangon" wire:model="yangon"
-                                    class="w-full p-2 border rounded">
+                                <input type="number" step="0.0001" name="npt" wire:model.live="npt" id="npt"
+                                    class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                             </td>
                         </tr>
                         <tr>
-                            <td class="px-4 py-2">NPT</td>
+                            <td class="px-4 py-2">မန္တလေး</td>
                             <td class="px-4 py-2">
-                                <input type="number" step="0.01" name="npt" wire:model="npt"
-                                    class="w-full p-2 border rounded">
+                                <input type="number" step="0.0001" name="mdy" wire:model.live="mdy" id="mdy"
+                                    class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                             </td>
                         </tr>
                         <tr>
-                            <td class="px-4 py-2">MDY</td>
+                            <td class="px-4 py-2">ရှမ်း</td>
                             <td class="px-4 py-2">
-                                <input type="number" step="0.01" name="mdy" wire:model="mdy"
-                                    class="w-full p-2 border rounded">
+                                <input type="number" step="0.0001" name="shan" wire:model.live="shan" id="shan"
+                                    class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                             </td>
                         </tr>
                         <tr>
-                            <td class="px-4 py-2">Shan</td>
+                            <td class="px-4 py-2">မွန်</td>
                             <td class="px-4 py-2">
-                                <input type="number" step="0.01" name="shan" wire:model="shan"
-                                    class="w-full p-2 border rounded">
+                                <input type="number" step="0.0001" name="mon" wire:model.live="mon" id="mon"
+                                    class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                             </td>
                         </tr>
                         <tr>
-                            <td class="px-4 py-2">Mon</td>
+                            <td class="px-4 py-2">ဧရာဝတီ</td>
                             <td class="px-4 py-2">
-                                <input type="number" step="0.01" name="mon" wire:model="mon"
-                                    class="w-full p-2 border rounded">
+                                <input type="number" step="0.0001" name="aya" wire:model.live="aya" id="aya"
+                                    class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                             </td>
                         </tr>
                         <tr>
-                            <td class="px-4 py-2">AYA</td>
+                            <td class="px-4 py-2">စစ်ကိုင်း</td>
                             <td class="px-4 py-2">
-                                <input type="number" step="0.01" name="aya" wire:model="aya"
-                                    class="w-full p-2 border rounded">
+                                <input type="number" step="0.0001" name="sagaing" wire:model.live="sagaing" id="sagaing"
+                                    class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                             </td>
                         </tr>
                         <tr>
-                            <td class="px-4 py-2">Sagaing</td>
+                            <td class="px-4 py-2">တနင်္သာရီ</td>
                             <td class="px-4 py-2">
-                                <input type="number" step="0.01" name="sagaing" wire:model="sagaing"
-                                    class="w-full p-2 border rounded">
+                                <input type="number" step="0.0001" name="tanintharyi" wire:model.live="tanintharyi" id="tanintharyi"
+                                    class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                             </td>
                         </tr>
                         <tr>
-                            <td class="px-4 py-2">Tanintharyi</td>
+                            <td class="px-4 py-2">ကရင်</td>
                             <td class="px-4 py-2">
-                                <input type="number" step="0.01" name="tanintharyi" wire:model="tanintharyi"
-                                    class="w-full p-2 border rounded">
+                                <input type="number" step="0.0001" name="kayin" wire:model.live="kayin" id="kayin"
+                                    class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                             </td>
                         </tr>
                         <tr>
-                            <td class="px-4 py-2">Kayin</td>
+                            <td class="px-4 py-2">ပဲခူး</td>
                             <td class="px-4 py-2">
-                                <input type="number" step="0.01" name="kayin" wire:model="kayin"
-                                    class="w-full p-2 border rounded">
+                                <input type="number" step="0.0001" name="bago" wire:model.live="bago" id="bago"
+                                    class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                             </td>
                         </tr>
                         <tr>
-                            <td class="px-4 py-2">Bago</td>
+                            <td class="px-4 py-2">မကွေး</td>
                             <td class="px-4 py-2">
-                                <input type="number" step="0.01" name="bago" wire:model="bago"
-                                    class="w-full p-2 border rounded">
+                                <input type="number" step="0.0001" name="magway" wire:.live="magway" id="magway"
+                                    class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                             </td>
                         </tr>
                         <tr>
-                            <td class="px-4 py-2">Magway</td>
+                            <td class="px-4 py-2">ကယား</td>
                             <td class="px-4 py-2">
-                                <input type="number" step="0.01" name="magway" wire:model="magway"
-                                    class="w-full p-2 border rounded">
+                                <input type="number" step="0.0001" name="kayar" wire:model.live="kayar" id="kayar"
+                                    class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                             </td>
                         </tr>
                         <tr>
-                            <td class="px-4 py-2">Kayar</td>
+                            <td class="px-4 py-2">ကချင်</td>
                             <td class="px-4 py-2">
-                                <input type="number" step="0.01" name="kayar" wire:model="kayar"
-                                    class="w-full p-2 border rounded">
+                                <input type="number" step="0.0001" name="kachin" wire:model.live="kachin" id="kachin"
+                                    class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                             </td>
                         </tr>
                         <tr>
-                            <td class="px-4 py-2">Kachin</td>
+                            <td class="px-4 py-2">ရခိုင်</td>
                             <td class="px-4 py-2">
-                                <input type="number" step="0.01" name="kachin" wire:model="kachin"
-                                    class="w-full p-2 border rounded">
+                                <input type="number" step="0.0001" name="rakhine" wire:model.live="rakhine" id="rakhine"
+                                    class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                             </td>
                         </tr>
                         <tr>
-                            <td class="px-4 py-2">Rakhine</td>
+                            <td class="px-4 py-2">ချင်း</td>
                             <td class="px-4 py-2">
-                                <input type="number" step="0.01" name="rakhine" wire:model="rakhine"
-                                    class="w-full p-2 border rounded">
+                                <input type="number" step="0.0001" name="chin" wire:model.live="chin" id="chin"
+                                    class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                             </td>
                         </tr>
-                        <tr>
-                            <td class="px-4 py-2">Chin</td>
+                        {{-- <tr>
+                            <td class="px-4 py-2">စုစုပေါင်း</td>
                             <td class="px-4 py-2">
-                                <input type="number" step="0.01" name="chin" wire:model="chin"
-                                    class="w-full p-2 border rounded">
+                                <input type="number" step="0.0001" name="total" wire:model.live="total" id="total"
+                                    class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                             </td>
-                        </tr>
+                        </tr> --}}
                     </tbody>
                 </table>
             </div>
@@ -160,7 +161,8 @@
             <div class="flex gap-5 mb-4">
                 <button type="submit"
                     class="bg-green-700 hover:bg-green-800 text-white px-4 py-2 rounded font-arial">{{ $submit_button_text }}</button>
-                <button type="button" wire:click="{{ $cancel_action }}"
+                    {{-- @dd($cancel_action)  --}}
+                    <button type="button" wire:click= "test"
                     class="font-arial bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded">ထွက်ရန်</button>
             </div>
         </form>

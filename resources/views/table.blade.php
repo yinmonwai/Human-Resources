@@ -140,6 +140,7 @@
                                             class="w-20 h-20 mx-auto rounded-full">
                                     @else
                                         {{ $value->$val ? $value->$val : '-' }}
+
                                     @endif
                                 @endif
                             </td>

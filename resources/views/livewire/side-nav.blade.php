@@ -278,7 +278,7 @@
 
             @if(isFinanceAdmin())
             <li>
-                <livewire:side-nav-button label="လစာအချုပ်"
+                <livewire:side-nav-button label=""
                     icon='
                         <i class="fa-solid fa-money-check-dollar size-2 text-yellow-300 group-hover:text-yellow-500"></i>
                     '
