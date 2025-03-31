@@ -2,6 +2,8 @@
 
 namespace App\Exports;
 
+use App\Models\Division;
+use App\Models\Salary;
 use App\Models\Staff;
 use Carbon\Carbon;
 use Maatwebsite\Excel\Concerns\FromCollection;
@@ -15,60 +17,121 @@ class F07 implements FromView ,WithStyles
     /**
     * @return \Illuminate\Support\Collection
     */
-    public $selectedMonth;
-    public $monthName, $monthNumber;
-    public $year,$burmese;
-    public $budgetYear;
-    public $burmeseyear;
-    public $staffCount;
 
-    public function updatedSelectedMonth($value)
-{
-    if ($value) {
-        Carbon::setLocale('my');
-        $date = Carbon::createFromFormat('Y-m', $value);
-        $this->monthNumber= $date->format('m');
-        $this->monthName = $date->translatedFormat('F');
-        $this->year = $date->format('Y');
-        $this->burmeseyear = $this->convertToBurmeseNumbers($date->format('Y'));
+    // protected $selectedMonth, $divisionId;
 
-        $this->calculateBudgetYear();
-    } else {
-        $this->monthNumber = null;
-        $this->monthName = null;
-        $this->year = null;
-        $this->burmeseyear=null;
-        $this->budgetYear = null;
-    }
-}
+    // public function __construct($selectedMonth, $divisionId)
+    // {
+    //     $this->selectedMonth = $selectedMonth;
+    //     $this->divisionId = $divisionId;
+    // }
 
-public function convertToBurmeseNumbers($number){
-    $burmeseNumerals = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
-    $arabicNumerals = range(0, 9);
+   
+
     
-    return str_replace($arabicNumerals, $burmeseNumerals, $number);
-}
-protected function calculateBudgetYear()
-{
-    if ($this->monthNumber > 3) {
-        $nextYear = (int)$this->year + 1;
-        $this->budgetYear = $this->burmeseyear . "-" . $this->convertToBurmeseNumbers($nextYear);
-    } else {
-        $previousYear = (int)$this->year - 1;
-        $this->budgetYear = $this->convertToBurmeseNumbers($previousYear) . "-" . $this->burmeseyear;
+    // public function view(): View
+    // {
+    //     $query = Salary::with('staff', 'rank', 'division')
+    //     ->whereYear('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->year)
+    //     ->whereMonth('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->month)
+    //     ->whereHas('staff', function ($staffQuery) {
+    //         $staffQuery->where('current_rank_id', 23);
+    //     });
+
+    // if ($this->divisionId) {
+    //     $query->where(function ($q) {
+    //         $q->where('division_id', $this->divisionId)
+    //           ->orWhereHas('staff', function ($staffQuery) {
+    //               $staffQuery->where('division_id', $this->divisionId);
+    //           });
+    //     });
+    // }
+
+    // $salaries = $query->get();
+    // $staffCount = $salaries->pluck('staff_id')->unique()->count();
+
+        
+    //     $data = [
+    //         'salaries' => $salaries,
+    //         'divisions' => Division::all(),
+    //         'staffCount' => $staffCount,
+    //         'selectedMonth' => $this->selectedMonth,
+    //     ];
+    //     return view('excel_reports.yangon_office_staff2',$data);
+    // }
+    // protected $selectedMonth, $divisionId;
+
+    // public function __construct($selectedMonth, $divisionId)
+    // {
+    //     $this->selectedMonth = $selectedMonth;
+    //     $this->divisionId = $divisionId;
+    // }
+
+    // public function getSalariesQuery()
+    // {
+    //     $query = Salary::with('staff', 'rank', 'division')
+    //         ->whereYear('salary_month', Carbon::parse($this->selectedMonth)->year)
+    //         ->whereMonth('salary_month', Carbon::parse($this->selectedMonth)->month)
+    //         ->whereHas('staff', function ($staffQuery) {
+    //             $staffQuery->where('current_rank_id', 23);
+    //         });
+
+    //     if ($this->divisionId) {
+    //         $query->where(function ($q) {
+    //             $q->where('division_id', $this->divisionId)
+    //               ->orWhereHas('staff', function ($staffQuery) {
+    //                   $staffQuery->where('division_id', $this->divisionId);
+    //               });
+    //         });
+    //     }
+
+    //     return $query;
+    // }
+
+    public $selectedMonth, $monthName, $burmeseyear, $budgetYear, $divisionId;
+
+    public function __construct($selectedMonth, $monthName, $burmeseyear, $budgetYear, $divisionId)
+    {
+        $this->selectedMonth = $selectedMonth;
+        $this->monthName = $monthName;
+        $this->burmeseyear = $burmeseyear;
+        $this->budgetYear = $budgetYear;
+        $this->divisionId = $divisionId;
     }
-}
+
     public function view(): View
     {
-        $staffs = Staff::where('current_rank_id', 23)->get();
-        $staffCount = Staff::where('current_rank_id', 23)->count();
-        $data = [
-            'staffs' => $staffs,
-            'staffCount'=>$staffCount, 
-            'monthName' => $this->monthName,  
-        ];
-        return view('excel_reports.yangon_office_staff2', $data);
+        // $salaries = $this->getSalariesQuery()->get();
+        // $staffCount = $salaries->pluck('staff_id')->unique()->count();
+        $query = Salary::with('staff', 'rank', 'division')
+        ->whereYear('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->year)
+        ->whereMonth('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->month)
+        ->whereHas('staff', function ($staffQuery) {
+            $staffQuery->where('current_rank_id', 23);
+        });
+
+    if ($this->divisionId) {
+        $query->where(function ($q) {
+            $q->where('division_id', $this->divisionId)
+              ->orWhereHas('staff', function ($staffQuery) {
+                  $staffQuery->where('division_id', $this->divisionId);
+              });
+        });
     }
+
+    $salaries = $query->get();
+    $staffCount = $salaries->pluck('staff_id')->unique()->count();
+
+        return view('excel_reports.yangon_office_staff2', [
+            'salaries' => $salaries,
+            'selectedMonth' => $this->selectedMonth,
+            'monthName' => $this->monthName,
+            'burmeseyear' => $this->burmeseyear,
+            'budgetYear' => $this->budgetYear,
+            'staffCount' => $staffCount,
+        ]);
+    }
+
     public function styles(Worksheet $sheet)
     {
         // Set paper size and orientation

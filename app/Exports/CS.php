@@ -66,28 +66,6 @@ class CS implements FromView ,WithStyles
         $second_promotion = $first_promotion ? $this->promotion_stages($first_promotion->previous_rank_id) : null;
         $third_promotion = $second_promotion ? $this->promotion_stages($second_promotion->previous_rank_id) : null;
         $fourth_promotion = $third_promotion ? $this->promotion_stages($third_promotion->previous_rank_id) : null;
-
-
-
-        // $first_result = $this->calc_points(dateDiff($first_promotion?->promotion_date, $today));
-        // $first_promotion_points = $first_result['points'];
-        // $remaining_months = $first_result['remaining_months'];
-        // $remaining_days = $first_result['remaining_days'];
-        // $second_result = $second_promotion ? $this->calc_points(dateDiff($second_promotion->promotion_date, \Carbon\Carbon::parse($first_promotion->promotion_date)->subDay())) : ['points' => 0, 'remaining_months' => 0, 'remaining_days' => 0];
-        // $second_promotion_points = $second_result['points'] + floor($remaining_months / 6);
-        // $remaining_months = ($remaining_months % 6) + $second_result['remaining_months'];
-        // $remaining_days += $second_result['remaining_days'];
-        // $third_result = $third_promotion ? $this->calc_points(dateDiff        ($third_promotion->promotion_date, \Carbon\Carbon::parse($second_promotion->promotion_date)->subDay())) : ['points' => 0, 'remaining_months' => 0, 'remaining_days' => 0];
-        // $third_promotion_points = $third_result['points'] + floor($remaining_months / 6);
-        // $remaining_months = ($remaining_months % 6) + $third_result['remaining_months'];
-        // $remaining_days += $third_result['remaining_days'];
-
-        // $fourth_result = $fourth_promotion ? $this->calc_points(dateDiff           ($fourth_promotion->promotion_date, \Carbon\Carbon::parse($third_promotion->promotion_date)->subDay())) : ['points' => 0, 'remaining_months' => 0, 'remaining_days' => 0];
-        // $fourth_promotion_points = $fourth_result['points'] + floor($remaining_months / 6);
-        // $remaining_months = ($remaining_months % 6) + $fourth_result['remaining_months'];
-        // $remaining_days += $fourth_result['remaining_days'];
-        // $total_points = $first_promotion_points + $second_promotion_points +         $third_promotion_points + $fourth_promotion_points;
-
         $first_promotion_points = $this->calc_points(dateDiff($first_promotion?->promotion_date, $today));
         $second_promotion_points = $second_promotion ? $this->calc_points(dateDiff($second_promotion->promotion_date, \Carbon\Carbon::parse($first_promotion->promotion_date)->subDay())) : 0;
 

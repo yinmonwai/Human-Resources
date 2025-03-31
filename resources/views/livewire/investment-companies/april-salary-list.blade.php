@@ -1,17 +1,13 @@
 <div class="w-full">
     <div class="flex justify-center w-full h-[83vh] overflow-y-auto">
         <div class="w-full mx-auto px-3 py-4">
-            {{-- <x-primary-button type="button" wire:click="go_pdf()">PDF</x-primary-button>
-            <x-primary-button type="button" wire:click="go_word()">WORD</x-primary-button>
-            <br><br> --}}
+           
             <x-primary-button type="button" wire:click="go_excel()">Excel</x-primary-button>
             <br><br>
             <h1 class="font-bold text-center text-sm mb-2">
-                ရင်းနှီးမြှပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>{{ $budgetYear ?? '' }} ဘဏ္ဍာရေးနှစ်</h1>
-            <h2 class="font-bold text-center text-sm mb-2">ရန်ကုန်ရုံးချုပ်ရှိဝန်ထမ်းများ၏ {{ $monthName }} လစာရင်း
-                {{-- {{ \Carbon\Carbon::parse($month)->translatedFormat('F')}} --}}
+                ရင်းနှီးမြှုပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>{{ $budgetYear ?? '' }} ဘဏ္ဍာရေးနှစ်</h1>
+            <h2 class="font-bold text-center text-sm mb-2">ရန်ကုန်ရုံးချုပ်ရှိဝန်ထမ်းများ၏ {{ $monthName }} လစာရင်း   
                 <br><br>
-                <input type="Month" wire:model.live='selectedMonth' :values="selectedMonth" class="mb-4">
                 <table class="md:w-full font-bold text-sm mb-4">
                     <thead>
                         <tr>
@@ -36,17 +32,20 @@
 
                     </thead>
                     <tbody>
-
-                        <div class="w-48">
-                            <select wire:model.live="divisionId"
-                                class="w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-                                <option value="" style="color: grey;">ဌာနခွဲများအားလုံး</option>
-                                @foreach ($divisions as $division)
-                                    <option value="{{ $division->id }}">{{ $division->name }}</option>
-                                @endforeach
-                            </select>
+                        <div class="flex items-center gap-4">
+                            <div class="w-48">
+                                <select wire:model.live="divisionId"
+                                    class="w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                                    <option value="" style="color: grey;">ဌာနခွဲများအားလုံး</option>
+                                    @foreach ($divisions as $division)
+                                        <option value="{{ $division->id }}">{{ $division->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="w-48">
+                                <input type="month" wire:model.live='selectedMonth' class="w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                            </div>
                         </div>
-
         </div><br>
 
         @foreach ($salaries as $salary)
@@ -56,15 +55,13 @@
             @endphp
             @php
                 $baseSalary = $salary->current_salary - $salary->deduction;
-
-                //  dd($baseSalary);
                 $actualSalary = $baseSalary - $salary->deduction_tax - $salary->deduction_insurance;
                 //  dd($actualSalary);
             @endphp
             <tr>
                 <td class="border border-black p-2">{{ en2mm($loop->index + 1) }}</td>
-                <td class="border border-black p-2">{{ $salary->staff->name?? '' }}</td>
-                <td class="border border-black p-2">{{ $salary->division?->name }}</td>
+                <td class="border border-black p-2">{{ $salary->staff?->name }}</td>
+                <td class="border border-black p-2">{{ $salary->division?->name}}</td>
                 <td class="border border-black p-2">{{ $salary->rank->name }}</td>
                 <td class="border border-black p-2">{{ en2mm($salary->current_salary) }}</td>
                 <td class="border border-black p-2">{{ en2mm($salary->deduction) }}</td>

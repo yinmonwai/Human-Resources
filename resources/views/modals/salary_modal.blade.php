@@ -103,10 +103,8 @@
 
                     </div>
                 </div>
-
-                {{-- နေ့စား --}}
             @else
-                <!-- first row -->
+          
 
                 <div class="flex gap-5 mb-4">
                     <div class="mb-4">

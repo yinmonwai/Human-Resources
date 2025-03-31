@@ -14,7 +14,7 @@
                         <th class="border border-black text-center p-2">တစ်ဆင့်နိမ့်ရာထူး</th>
                         <th class="border border-black text-center p-2">တစ်ဆင့်နိမ့်ရာထူး</th>
                         <th class="border border-black text-center p-2">တစ်ဆင့်နိမ့်ရာထူး</th>
-                        <th class="border border-black text-center p-2">စူစုပေါင်း</th>
+                        <th class="border border-black text-center p-2">စုစုပေါင်း</th>
                     </tr>
                     <tr>
                         <th class="border border-black text-center p-2">၁</th>
@@ -42,7 +42,7 @@
                         <td class="border border-black text-center p-2">{{ $third_promotion ? en2mm(formatDMYmm($third_promotion->promotion_date)) .' မှ '. en2mm(formatDMYmm(\Carbon\Carbon::parse($second_promotion->promotion_date)->subDay())) .' ထိ ' : '' }}</td>
                           <td class="border border-black text-center p-2">
                            
-                            {{ formatDMYmm($staff->government_staff_started_date) .' မှ '.formatDMYmm(\Carbon\Carbon::parse($third_promotion?->promotion_date)->subDay()) .' ထိ ' }}
+                            {{ formatDMYmm($staff->government_staff_started_date) .' မှ '.formatDMYmm(\Carbon\Carbon::parse($fourth_promotion?->promotion_date)).' ထိ ' }}
                         </td>  
                         <td class="border border-black text-center p-2"></td>
                     </tr>

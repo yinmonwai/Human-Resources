@@ -5,7 +5,23 @@
             <br><br> --}}
             <x-primary-button type="button" wire:click="go_excel()">Excel</x-primary-button>
             <br><br> 
-         <h1 class="text-center text-black font-semibold text-base">၂၀၂၄ ခုနှစ်၊ဇန်နဝါရီ လ အတွက် ရင်းနှီးမြှပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာနမှ<br>ဒုတိယဦးစီးမှူး၊ဌာနခွဲစာရေး နှင့် စာရင်းကိုင်(၁/၂/၃)၊အကြီးတန်းစာရေး,ယာဉ်မောင်း(၄),<br>အငယ်တန်းစာရေးနှင့်ယာဉ်မောင်း(၅)များ၏လစာစာရင်း</h1> <br>
+         <h1 class="text-center text-black font-semibold text-base">{{ $budgetYear ?? '' }} {{ $monthName }} လ အတွက် ရင်းနှီးမြှပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာနမှ<br>ဒုတိယဦးစီးမှူး၊ဌာနခွဲစာရေး နှင့် စာရင်းကိုင်(၁/၂/၃)၊အကြီးတန်းစာရေး,ယာဉ်မောင်း(၄),<br>အငယ်တန်းစာရေးနှင့်ယာဉ်မောင်း(၅)များ၏လစာစာရင်း</h1> 
+       
+
+         <div class="flex items-center gap-4">
+            <div class="w-48">
+                <select wire:model.live="divisionId"
+                    class="w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                    <option value="" style="color: grey;">ဌာနခွဲများအားလုံး</option>
+                    @foreach ($divisions as $division)
+                        <option value="{{ $division->id }}">{{ $division->name }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="w-48">
+                <input type="month" wire:model.live='selectedMonth' class="w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+            </div>
+        </div><br><br>
         <table class="table-auto w-full border-collapse border border-black">
             <thead>
                     <tr>
@@ -50,159 +66,141 @@
                     </tr>
             </thead>
             <tbody>
+
+                {{-- @php
+
+                $totalMinSalary7 = 0;
+                $totalIncrement7 = 0;
+                $totalBaseSalary7 = 0;
+                $totalDeduction7 = 0;
+                $totalActualSalary7 = 0;
+                $totalDeductionTax7 = 0;
+                $totalDeductionInsurance7 = 0;
+                $totalFirstSalary7 = 0;
+                $totalAddition7 = 0;
+                $totalRealSalary7 = 0;
+                $totalsevenStaff = 0;
+            @endphp
+
+            @foreach ($seven_salaries as $salary)
                 @php
-                    $total_work_salary_kyat = 0;
-                    $total_work_salary_pyar = 0;
+                    $baseSalary7 = $salary->staff->payscale->min_salary + $salary->staff->payscale->increment;
+                    $actualSalary7 = $baseSalary7 - $salary->deduction;
+                    $totalSalary7 = $actualSalary7 - $salary->deduction_tax - $salary->deduction_insurance;
+                    $totalFinalSalary7 = $totalSalary7 + $salary->addition;
 
-                    $total_leave_salary_kyat = 0;
-                    $total_leave_salary_pyar = 0;
-
-                    $total_addition_kyat = 0;
-                    $total_addition_pyar = 0;
-
-                    $total_addition_ration_kyat = 0;
-                    $total_addition_ration_pyar = 0;
-
-                    $total_addition_education_kyat = 0;
-                    $total_addition_education_pyar = 0;
-
-                    $total_sum_kyat = 0;
-                    $total_sum_pyar = 0;
-
-                    $total_sum_deduction_kyat = 0;
-                    $total_sum_deduction_pyar = 0;
-
-                    $total_left_kyat = 0;
-                    $total_left_pyar = 0;
+                    // Summing up values for totals
+                    $totalMinSalary7 += $salary->staff->payscale->min_salary;
+                    $totalIncrement7 += $salary->staff->payscale->increment;
+                    $totalBaseSalary7 += $baseSalary7;
+                    $totalDeduction7 += $salary->deduction;
+                    $totalActualSalary7 += $actualSalary7;
+                    $totalDeductionTax7 += $salary->deduction_tax;
+                    $totalDeductionInsurance7 += $salary->deduction_insurance;
+                    $totalFirstSalary7 += $totalSalary7;
+                    $totalAddition7 += $salary->addition;
+                    $totalRealSalary7 += $totalFinalSalary7;
                 @endphp
-                @foreach ($staffs as $staff)
-                    @php
-                        $current_salary_record = $staff->salaries->where('rank_id', $staff->current_rank_id)->first();
-                        $current_salary = $current_salary_record ? $current_salary_record->actual_salary : 0;
-                        $per_day_salary = $current_salary / 31;
 
-                        $staff_leave_records = $leaves->where('staff_id', $staff->id);
-                        $january_start = \Carbon\Carbon::createFromDate(date('Y'), 1, 1);
-                        $january_end = \Carbon\Carbon::createFromDate(date('Y'), 1, 31);
-                        $staff_leave_days = 0;
-                        foreach ($staff_leave_records as $leave) {
-                            $from_date = \Carbon\Carbon::parse($leave->from_date);
-                            $to_date = \Carbon\Carbon::parse($leave->to_date);
-                            $leave_start = $from_date->greaterThan($january_start) ? $from_date : $january_start;
-                            $leave_end = $to_date->lessThan($january_end) ? $to_date : $january_end;
-                            if ($leave_start->lessThanOrEqualTo($leave_end)) {
-                                $staff_leave_days += $leave_start->diffInDays($leave_end) + 1;
-                            }
-                        }
+                <tr>
+                    <td class="border border-black p-2">{{ en2mm($loop->index + 1) }}</td>
+                    <td class="border border-black p-2">{{ $salary->staff->name }}</td>
+                    <td class="border border-black p-2">{{ $salary->rank->name }}</td>
+                    <td class="border border-black p-2">{{ en2mm($salary->staff->payscale->min_salary) }}
+                    </td>
+                    <td class="border border-black p-2">{{ en2mm($salary->staff->payscale->increment) }}</td>
+                    <td class="border border-black p-2">{{ en2mm($baseSalary7) }}</td>
+                    <td class="border border-black p-2">{{ en2mm($salary->deduction) }}</td>
+                    <td class="border border-black p-2">{{ en2mm($actualSalary7) }}</td>
+                    <td class="border border-black p-2">{{ en2mm($salary->deduction_tax) }}</td>
+                    <td class="border border-black p-2">{{ en2mm($salary->deduction_insurance) }}</td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2">{{ en2mm($totalSalary7) }}</td>
+                    <td class="border border-black p-2">{{ en2mm($salary->addition) }}</td>
+                    <td class="border border-black p-2">{{ en2mm($totalFinalSalary7) }}</td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                </tr>
+            @endforeach
 
-                        //work salary
-                        $work_salary = $per_day_salary * (31 - $staff_leave_days);
-                        $work_salary_kyat = floor($work_salary);
-                        $work_salary_pyar = round(($work_salary - $work_salary_kyat) * 100);
+            <tr>
+                <td class="border border-black p-2"></td>
+                <td class="border border-black p-2">စုစုပေါင်း</td>
+                <td class="border border-black p-2">{{ en2mm($totalsevenStaff) }}</td>
+                
+                <td class="border border-black p-2">{{ en2mm($totalMinSalary7) }}</td>
+                <td class="border border-black p-2">{{ en2mm($totalIncrement7) }}</td>
+                <td class="border border-black p-2">{{ en2mm($totalBaseSalary7) }}</td>
+                <td class="border border-black p-2">{{ en2mm($totalDeduction7) }}</td>
+                <td class="border border-black p-2">{{ en2mm($totalActualSalary7) }}</td>
+                <td class="border border-black p-2">{{ en2mm($totalDeductionTax7) }}</td>
+                <td class="border border-black p-2">{{ en2mm($totalDeductionInsurance7) }}</td>
+                <td class="border border-black p-2"></td>
+                <td class="border border-black p-2">{{ en2mm($totalFirstSalary7) }}</td>
+                <td class="border border-black p-2">{{ en2mm($totalAddition7) }}</td>
+                <td class="border border-black p-2">{{ en2mm($totalRealSalary7) }}</td>
+                <td class="border border-black p-2"></td>
+                <td class="border border-black p-2"></td>
+            </tr> --}}
 
-                        $total_work_salary_kyat += $work_salary_kyat;
-                        $total_work_salary_pyar += $work_salary_pyar;
 
-                        //leave salary
-                        $leave_salary = $per_day_salary * $staff_leave_days;
-                        $leave_salary_kyat = floor($leave_salary);
-                        $leave_salary_pyar = round(($leave_salary - $leave_salary_kyat) * 100);
 
-                        $total_leave_salary_kyat += $leave_salary_kyat;
-                        $total_leave_salary_pyar += $leave_salary_pyar;
-
-                        //addition
-                        $addition = $current_salary_record ? $current_salary_record->addition : 0;
-                        $addition_kyat = floor($addition);
-                        $addition_pyar = round(($addition - $addition_kyat) * 100);
-
-                        $total_addition_kyat += $addition_kyat;
-                        $total_addition_pyar += $addition_pyar;
-
-                        //addition_ration
-                        $addition_ration = $current_salary_record ? $current_salary_record->addition_ration : 0;
-                        $addition_ration_kyat = floor($addition_ration);
-                        $addition_ration_pyar = round(($addition_ration - $addition_ration_kyat) * 100);
-
-                        $total_addition_ration_kyat += $addition_ration_kyat;
-                        $total_addition_ration_pyar += $addition_ration_pyar;
-
-                        //addition_education
-                        $addition_education = $current_salary_record ? $current_salary_record->addition_education : 0;
-                        $addition_education_kyat = floor($addition_education);
-                        $addition_education_pyar = round(($addition_education - $addition_education_kyat) * 100);
-
-                        $total_addition_education_kyat += $addition_education_kyat;
-                        $total_addition_education_pyar += $addition_education_pyar;
-
-                        //total
-                        $total_kyat = $work_salary_kyat + $leave_salary_kyat + $addition_kyat + $addition_ration_kyat + $addition_education_kyat;
-                        $total_pyar = $work_salary_pyar + $leave_salary_pyar + $addition_pyar + $addition_ration_pyar + $addition_education_pyar;
-
-                        $total_sum_kyat += $total_kyat;
-                        $total_sum_pyar += $total_pyar;
-
-                        //total_deduction
-                        $total_deduction = ($current_salary_record ? $current_salary_record->deduction : 0) + ($current_salary_record ? $current_salary_record->deduction_insurance : 0) + ($current_salary_record ? $current_salary_record->deduction_tax : 0);
-                        $total_deduction_kyat = floor($total_deduction);
-                        $total_deduction_pyar = round(($total_deduction - $total_deduction_kyat) * 100);
-
-                        $total_sum_deduction_kyat += $total_deduction_kyat;
-                        $total_sum_deduction_pyar += $total_deduction_pyar;
-
-                        //left
-                        $left_kyat = $total_kyat - $total_deduction_kyat;
-                        $left_pyar = $total_pyar - $total_deduction_pyar;
-
-                        $total_left_kyat += $left_kyat;
-                        $total_left_pyar += $left_pyar;
-                    @endphp
+            
+            @php
+                $totalBaseSalary7 = 0;
+                $totalDeduction7 = 0;
+                $totalActualSalary7 = 0;
+                $totalAddition7 = 0;
+                $totalRealSalary7 = 0;
+                $totalsevenStaff = 0;
+            @endphp
+                
                     <tr>
-                        <td class="border border-black p-2 text-center">{{ $staff->name }}</td>
-                        <td class="border border-black p-2 text-center">{{ $staff->currentRank->name }}</td>
-                        <td class="border border-black p-2 text-center">{{ en2mm($work_salary_kyat) }}</td>
-                        <td class="border border-black p-2 text-center">{{ en2mm($work_salary_pyar) }}</td>
-                        <td class="border border-black p-2 text-center">{{ en2mm($leave_salary_kyat) }}</td>
-                        <td class="border border-black p-2 text-center">{{ en2mm($leave_salary_pyar) }}</td>
-                        <td class="border border-black p-2 text-center">{{ en2mm($addition_kyat) }}</td>
-                        <td class="border border-black p-2 text-center">{{ en2mm($addition_pyar) }}</td>
                         <td class="border border-black p-2 text-center"></td>
                         <td class="border border-black p-2 text-center"></td>
-                        <td class="border border-black p-2 text-center">{{ en2mm($addition_ration_kyat) }}</td>
-                        <td class="border border-black p-2 text-center">{{ en2mm($addition_ration_pyar) }}</td>
-                        <td class="border border-black p-2 text-center">{{ en2mm($addition_education_kyat) }}</td>
-                        <td class="border border-black p-2 text-center">{{ en2mm($addition_education_pyar) }}</td>
-                        <td class="border border-black p-2 text-center">{{ en2mm($total_kyat) }}</td>
-                        <td class="border border-black p-2 text-center">{{ en2mm($total_pyar) }}</td>
-                        <td class="border border-black p-2 text-center">{{ en2mm($total_deduction_kyat) }}</td>
-                        <td class="border border-black p-2 text-center">{{ en2mm($total_deduction_pyar) }}</td>
-                        <td class="border border-black p-2 text-center">{{ en2mm($left_kyat) }}</td>
-                        <td class="border border-black p-2 text-center">{{ en2mm($left_pyar) }}</td>
+                        <td class="border border-black p-2 text-center"></td>
+                        <td class="border border-black p-2 text-center"></td>
+                        <td class="border border-black p-2 text-center"></td>
+                        <td class="border border-black p-2 text-center"></td>
+                        <td class="border border-black p-2 text-center"></td>
+                        <td class="border border-black p-2 text-center"></td>
+                        <td class="border border-black p-2 text-center"></td>
+                        <td class="border border-black p-2 text-center"></td>
+                        <td class="border border-black p-2 text-center"></td>
+                        <td class="border border-black p-2 text-center"></td>
+                        <td class="border border-black p-2 text-center"></td>
+                        <td class="border border-black p-2 text-center"></td>
+                        <td class="border border-black p-2 text-center"></td>
+                        <td class="border border-black p-2 text-center"></td>
+                        <td class="border border-black p-2 text-center"></td>
+                        <td class="border border-black p-2 text-center"></td>
+                        <td class="border border-black p-2 text-center"></td>
+                        <td class="border border-black p-2 text-center"></td>
                         <td class="border border-black p-2 text-center"></td>
                         <td class="border border-black p-2 text-center"></td>
                     </tr>
-                @endforeach
+               
                 <tr>
-                    <td class="border border-black p-2 text-center">စုစုပေါင်း({{ en2mm($staffs->count()) }})ဦး</td>
+                    <td class="border border-black p-2 text-center"></td>
                     <td class="border border-black p-2"></td>
-                    <td class="border border-black p-2 text-center">{{ en2mm($total_work_salary_kyat) }}</td>
-                    <td class="border border-black p-2 text-center">{{ en2mm($total_work_salary_pyar) }}</td>
-                    <td class="border border-black p-2 text-center">{{ en2mm($total_leave_salary_kyat) }}</td>
-                    <td class="border border-black p-2 text-center">{{ en2mm($total_leave_salary_kyat) }}</td>
-                    <td class="border border-black p-2 text-center">{{ en2mm($total_addition_kyat) }}</td>
-                    <td class="border border-black p-2 text-center">{{ en2mm($total_addition_pyar) }}</td>
                     <td class="border border-black p-2 text-center"></td>
                     <td class="border border-black p-2 text-center"></td>
-                    <td class="border border-black p-2 text-center">{{ en2mm($total_addition_ration_kyat) }}</td>
-                    <td class="border border-black p-2 text-center">{{ en2mm($total_addition_ration_pyar) }}</td>
-                    <td class="border border-black p-2 text-center">{{ en2mm($total_addition_education_kyat) }}</td>
-                    <td class="border border-black p-2 text-center">{{ en2mm($total_addition_education_pyar) }}</td>
-                    <td class="border border-black p-2 text-center">{{ en2mm($total_sum_kyat) }}</td>
-                    <td class="border border-black p-2 text-center">{{ en2mm($total_sum_pyar) }}</td>
-                    <td class="border border-black p-2 text-center">{{ en2mm($total_sum_deduction_kyat) }}</td>
-                    <td class="border border-black p-2 text-center">{{ en2mm($total_sum_deduction_pyar) }}</td>
-                    <td class="border border-black p-2 text-center">{{ en2mm($total_left_kyat) }}</td>
-                    <td class="border border-black p-2 text-center">{{ en2mm($total_left_pyar) }}</td>
+                    <td class="border border-black p-2 text-center"></td>
+                    <td class="border border-black p-2 text-center"></td>
+                    <td class="border border-black p-2 text-center"></td>
+                    <td class="border border-black p-2 text-center"></td>
+                    <td class="border border-black p-2 text-center"></td>
+                    <td class="border border-black p-2 text-center"></td>
+                    <td class="border border-black p-2 text-center"></td>
+                    <td class="border border-black p-2 text-center"></td>
+                    <td class="border border-black p-2 text-center"></td>
+                    <td class="border border-black p-2 text-center"></td>
+                    <td class="border border-black p-2 text-center"></td>
+                    <td class="border border-black p-2 text-center"></td>
+                    <td class="border border-black p-2 text-center"></td>
+                    <td class="border border-black p-2 text-center"></td>
+                    <td class="border border-black p-2 text-center"></td>
+                    <td class="border border-black p-2 text-center"></td>
                     <td class="border border-black p-2 text-center"></td>
                     <td class="border border-black p-2 text-center"></td>
                 </tr>

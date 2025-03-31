@@ -2,6 +2,7 @@
 
 namespace App\Livewire\InvestmentCompanies;
 
+use App\Exports\F10;
 use App\Models\Leave;
 use App\Models\LeaveType;
 use App\Models\Rank;
@@ -9,299 +10,390 @@ use App\Models\Salary;
 use App\Models\Staff;
 use Carbon\Carbon;
 use Livewire\Component;
+use Maatwebsite\Excel\Facades\Excel;
 use Mccarlosen\LaravelMpdf\Facades\LaravelMpdf as PDF;
 class YangonStaffAprilSalaryList extends Component
 {
-    public function go_pdf()
-    {
-        $salaries = Salary::with('staff', 'rank')->get(); 
-        $staffs = Rank::whereIn('staff_type_id', [1, 2, 3])->get();
-        $leaves = Leave::where('leave_type_id', 5)->get();
-        $high_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->get();
-        $low_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 2))->get();
-        $data = [
-            'staffs' => $staffs,
-            'salaries' => $salaries,
-            'leaves' => $leaves, 
-            'high_staffs' => $high_staffs,
-            'low_staffs' => $low_staffs,
-        ];
-
-        $pdf = PDF::loadView('pdf_reports.yangon_staff_april_salary_list_report', $data);
-        return response()->streamDownload(function() use ($pdf) {
-            echo $pdf->output();
-        }, 'yangon_staff_april_salary_list_report_pdf.pdf');
-    }  
-
-    public function go_word()
+    public $selectedMonth;
+    public $monthName, $monthNumber;
+    public $year,$burmese;
+    public $budgetYear;
+    public $burmeseyear;
+    public $staff;
+    public  $divisionId;
+    public function updatedSelectedMonth($value)
 {
-    $salaries = Salary::with('staff', 'rank')->get(); 
-    $staffs = Rank::whereIn('staff_type_id', [1, 2, 3])->get();
-    $leaves = Leave::where('leave_type_id', 5)->get();
-    $high_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->get();
-    $low_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 2))->get();
-    $phpWord = new \PhpOffice\PhpWord\PhpWord();
-    $section = $phpWord->addSection(['orientation' => 'landscape', 'margin' => 600]);
-    
-    $tableStyle = [
-        'borderSize' => 6,
-        'borderColor' => '000000',
-        'cellMargin' => 50,
-    ];
-    $firstRowStyle = ['bgColor' => 'f2f2f2'];
-    
-    $phpWord->addTableStyle('TrainingTable', $tableStyle, $firstRowStyle);
-    $table = $section->addTable('TrainingTable');
-    
-   
-    $table->addRow();
-    $table->addCell(1000)->addText('စဥ်');
-    $table->addCell(2000)->addText('အမည်');
-    $table->addCell(2000)->addText('ရာထူး');
-    $table->addCell(2000)->addText('မူရင်းလစာ');
-    $table->addCell(2000)->addText('နှစ်တိုး');
-    $table->addCell(2000)->addText('လစာပေးငွေ');
-    $table->addCell(2000)->addText('ခွင့်လစာတောက်ဖြတ်ငွေ');
-    $table->addCell(2000)->addText('လစာပေးငွေ');
-    $table->addCell(2000)->addText('ဝင်ငွေခွန်');
-    $table->addCell(2000)->addText('အသက်အာမခံကြေး');
-    $table->addCell(2000)->addText('၂လစာချေးငွေဖြတ်တောက်ခြင်း');
-    $table->addCell(2000)->addText('လစာ‌ပေးငွေ');
-    $table->addCell(2000)->addText('အပိုထောက်ပံ့ငွေ');
-    $table->addCell(2000)->addText('ထောက်ပံ့ငွေ+လစာ');
-    $table->addCell(2000)->addText('လက်မှတ်');
-    $table->addCell(2000)->addText('မှတ်ချက်');
-    $totalBaseSalaryHigh = 0;
-    $totalIncrementHigh = 0;
-    $totalDeductionHigh = 0;
-    $totalFinalSalaryHigh = 0;
-    $deductionTaxHigh = 0;
-    $deductionInsuranceHigh = 0;
-    $deductionHigh = 0;
-    $totalSalaryHigh = 0;
-    $additionHigh = 0;
-    $totalSalaryAdditionHigh = 0;
+    if ($value) {
+        Carbon::setLocale('my');
+        $date = Carbon::createFromFormat('Y-m', $value);
+        $this->monthNumber= $date->format('m');
+        $this->monthName = $date->translatedFormat('F');
+        $this->year = $date->format('Y');
+        $this->burmeseyear = $this->convertToBurmeseNumbers($date->format('Y'));
 
-    
-    foreach ($high_staffs as $index => $staff) {
-        $baseSalary = $staff->currentRank->payscale->min_salary;
-        $increment = $staff->currentRank->payscale->increment * $staff->current_increment_time;
-        $currentSalary = $baseSalary + $increment;
-        $totalBaseSalaryHigh += $baseSalary;
-        $totalIncrementHigh += $increment;
-
-        // Calculate leave deductions
-        $leaveDeduction = 0;
-        $dateDifference = 0;
-        foreach ($staff->leaves as $leave) {
-            if ($leave->leave_type_id === 5) {
-                $fromDate = \Carbon\Carbon::parse($leave->from_date);
-                $toDate = \Carbon\Carbon::parse($leave->to_date);
-                $dateDifference = $fromDate->diffInDays($toDate) + 1;
-                $leaveDeduction += ($staff->current_salary / 30) * $dateDifference;
-            }
-        }
-        $totalDeductionHigh += $leaveDeduction;
-        $netSalary = $currentSalary - $leaveDeduction;
-        $staffSalaries = $salaries->where('staff_id', $staff->id);
-        $deductionTax = $staffSalaries->sum('deduction_tax');
-        $deductionInsurance = $staffSalaries->sum('deduction_insurance');
-        $deductionOther = $staffSalaries->sum('deduction');
-        $addition = $staffSalaries->sum('addition');
-
-        // Update totals
-        $deductionTaxHigh += $deductionTax;
-        $deductionInsuranceHigh += $deductionInsurance;
-        $deductionHigh += $deductionOther;
-        $additionHigh += $addition;
-
-        // Final salary calculations
-        $finalSalary = $netSalary - $deductionTax - $deductionInsurance - $deductionOther;
-        $totalWithAddition = $finalSalary + $addition;
-        $totalFinalSalaryHigh += $netSalary;
-        $totalSalaryHigh += $finalSalary;
-        $totalSalaryAdditionHigh += $totalWithAddition;
-
-        // Add row for each staff
-        $table->addRow();
-        $table->addCell(1000)->addText($index + 1);
-        $table->addCell(2000)->addText($staff->name);
-        $table->addCell(2000)->addText($staff->currentRank->name ?? '');
-        $table->addCell(2000)->addText(en2mm($baseSalary));
-        $table->addCell(2000)->addText(en2mm($increment));
-        $table->addCell(2000)->addText(en2mm($currentSalary));
-        $table->addCell(2000)->addText(en2mm($leaveDeduction));
-        $table->addCell(2000)->addText(en2mm($netSalary));
-        $table->addCell(2000)->addText(en2mm($deductionTax));
-        $table->addCell(2000)->addText(en2mm($deductionInsurance));
-        $table->addCell(2000)->addText(en2mm($deductionOther));
-        $table->addCell(2000)->addText(en2mm($finalSalary));
-        $table->addCell(2000)->addText(en2mm($addition));
-        $table->addCell(2000)->addText(en2mm($totalWithAddition));
-        $table->addCell(2000)->addText('');
-        $table->addCell(2000)->addText('');
+        $this->calculateBudgetYear();
+    } else {
+        $this->monthNumber = null;
+        $this->monthName = null;
+        $this->year = null;
+        $this->burmeseyear=null;
+        $this->budgetYear = null;
     }
-
-    // Add the totals row
-    $table->addRow();
-    $table->addCell(1000)->addText('');
-    $table->addCell(2000)->addText('အရာထမ်းစုစုပေါင်း');
-    $table->addCell(2000)->addText(en2mm($high_staffs->count()));
-    $table->addCell(2000)->addText(en2mm($totalBaseSalaryHigh));
-    $table->addCell(2000)->addText(en2mm($totalIncrementHigh));
-    $table->addCell(2000)->addText(en2mm($totalBaseSalaryHigh + $totalIncrementHigh));
-    $table->addCell(2000)->addText(en2mm($totalDeductionHigh));
-    $table->addCell(2000)->addText(en2mm($totalFinalSalaryHigh));
-    $table->addCell(2000)->addText(en2mm($deductionTaxHigh));
-    $table->addCell(2000)->addText(en2mm($deductionInsuranceHigh));
-    $table->addCell(2000)->addText(en2mm($deductionHigh));
-    $table->addCell(2000)->addText(en2mm($totalSalaryHigh));
-    $table->addCell(2000)->addText(en2mm($additionHigh));
-    $table->addCell(2000)->addText(en2mm($totalSalaryAdditionHigh));
-    $table->addCell(2000)->addText('');
-    $table->addCell(2000)->addText('');
-
-    $totalBaseSalaryLow = 0;
-    $totalIncrementLow = 0;
-    $totalDeductionLow = 0;
-    $totalFinalSalaryLow = 0;
-    $deductionTaxLow = 0;
-    $deductionInsuranceLow = 0;
-    $deductionLow = 0;
-    $totalSalaryLow = 0;
-    $additionLow = 0;
-    $totalSalaryAdditionLow = 0;
-
-    
-    foreach ($low_staffs as $index => $staff) {
-        $baseSalary = $staff->currentRank->payscale->min_salary;
-        $increment = $staff->currentRank->payscale->increment * $staff->current_increment_time;
-        $currentSalary = $baseSalary + $increment;
-        $totalBaseSalaryLow += $baseSalary;
-        $totalIncrementLow += $increment;
-
-        // Calculate leave deductions
-        $leaveDeduction = 0;
-        $dateDifference = 0;
-        foreach ($staff->leaves as $leave) {
-            if ($leave->leave_type_id === 5) {
-                $fromDate = \Carbon\Carbon::parse($leave->from_date);
-                $toDate = \Carbon\Carbon::parse($leave->to_date);
-                $dateDifference = $fromDate->diffInDays($toDate) + 1;
-                $leaveDeduction += ($staff->current_salary / 30) * $dateDifference;
-            }
-        }
-        $totalDeductionLow += $leaveDeduction;
-        $netSalary = $currentSalary - $leaveDeduction;
-        $staffSalaries = $salaries->where('staff_id', $staff->id);
-        $deductionTax = $staffSalaries->sum('deduction_tax');
-        $deductionInsurance = $staffSalaries->sum('deduction_insurance');
-        $deductionOther = $staffSalaries->sum('deduction');
-        $addition = $staffSalaries->sum('addition');
-
-        // Update totals
-        $deductionTaxLow += $deductionTax;
-        $deductionInsuranceLow += $deductionInsurance;
-        $deductionLow += $deductionOther;
-        $additionLow += $addition;
-
-        // Final salary calculations
-        $finalSalary = $netSalary - $deductionTax - $deductionInsurance - $deductionOther;
-        $totalWithAddition = $finalSalary + $addition;
-        $totalFinalSalaryLow += $netSalary;
-        $totalSalaryLow += $finalSalary;
-        $totalSalaryAdditionLow += $totalWithAddition;
-
-        // Add row for each staff
-        $table->addRow();
-        $table->addCell(1000)->addText($index + 1);
-        $table->addCell(2000)->addText($staff->name);
-        $table->addCell(2000)->addText($staff->currentRank->name ?? '');
-        $table->addCell(2000)->addText(en2mm($baseSalary));
-        $table->addCell(2000)->addText(en2mm($increment));
-        $table->addCell(2000)->addText(en2mm($currentSalary));
-        $table->addCell(2000)->addText(en2mm($leaveDeduction));
-        $table->addCell(2000)->addText(en2mm($netSalary));
-        $table->addCell(2000)->addText(en2mm($deductionTax));
-        $table->addCell(2000)->addText(en2mm($deductionInsurance));
-        $table->addCell(2000)->addText(en2mm($deductionOther));
-        $table->addCell(2000)->addText(en2mm($finalSalary));
-        $table->addCell(2000)->addText(en2mm($addition));
-        $table->addCell(2000)->addText(en2mm($totalWithAddition));
-        $table->addCell(2000)->addText('');
-        $table->addCell(2000)->addText('');
-    }
-
-    // Add the totals row
-    $table->addRow();
-    $table->addCell(1000)->addText('');
-    $table->addCell(2000)->addText('အမှုထမ်းစုစုပေါင်း');
-    $table->addCell(2000)->addText(en2mm($low_staffs->count()));
-    $table->addCell(2000)->addText(en2mm($totalBaseSalaryLow));
-    $table->addCell(2000)->addText(en2mm($totalIncrementLow));
-    $table->addCell(2000)->addText(en2mm($totalBaseSalaryLow + $totalIncrementLow));
-    $table->addCell(2000)->addText(en2mm($totalDeductionLow));
-    $table->addCell(2000)->addText(en2mm($totalFinalSalaryLow));
-    $table->addCell(2000)->addText(en2mm($deductionTaxLow));
-    $table->addCell(2000)->addText(en2mm($deductionInsuranceLow));
-    $table->addCell(2000)->addText(en2mm($deductionLow));
-    $table->addCell(2000)->addText(en2mm($totalSalaryLow));
-    $table->addCell(2000)->addText(en2mm($additionLow));
-    $table->addCell(2000)->addText(en2mm($totalSalaryAdditionLow));
-    $table->addCell(2000)->addText('');
-    $table->addCell(2000)->addText('');
-
-    $table->addRow();
-    $table->addCell(1000)->addText('');
-    $table->addCell(2000)->addText('စုစုပေါင်း(အမှုထမ်း+အရာထမ်း)');
-    $table->addCell(2000)->addText(en2mm($low_staffs->count()+$high_staffs->count()));
-    $table->addCell(2000)->addText(en2mm($totalBaseSalaryLow+$totalBaseSalaryHigh));
-    $table->addCell(2000)->addText(en2mm($totalIncrementLow+$totalIncrementHigh));
-    $table->addCell(2000)->addText(en2mm($totalBaseSalaryLow + $totalIncrementLow+$totalBaseSalaryHigh + $totalIncrementHigh));
-    $table->addCell(2000)->addText(en2mm($totalDeductionLow+$totalDeductionHigh));
-    $table->addCell(2000)->addText(en2mm($totalFinalSalaryLow+$totalFinalSalaryHigh));
-    $table->addCell(2000)->addText(en2mm($deductionTaxLow+$deductionTaxHigh));
-    $table->addCell(2000)->addText(en2mm($deductionInsuranceLow+$deductionInsuranceHigh));
-    $table->addCell(2000)->addText(en2mm($deductionLow+$deductionHigh));
-    $table->addCell(2000)->addText(en2mm($totalSalaryLow+$totalSalaryHigh));
-    $table->addCell(2000)->addText(en2mm($additionLow+$additionHigh));
-    $table->addCell(2000)->addText(en2mm($totalSalaryAdditionLow+$totalSalaryAdditionHigh));
-    $table->addCell(2000)->addText('');
-    $table->addCell(2000)->addText('');
-
-   
-
-
-
-    $fileName = 'yangon_staff_april_salary_list_report.docx';
-    $tempFile = tempnam(sys_get_temp_dir(), $fileName);
-    $writer = \PhpOffice\PhpWord\IOFactory::createWriter($phpWord, 'Word2007');
-    $writer->save($tempFile);
-    
-    return response()->download($tempFile, $fileName)->deleteFileAfterSend(true);
-        
-    $fileName = 'local_training_report.docx';
-    $tempFile = tempnam(sys_get_temp_dir(), $fileName);
-    $writer = \PhpOffice\PhpWord\IOFactory::createWriter($phpWord, 'Word2007');
-    $writer->save($tempFile);
-
-    return response()->download($tempFile, $fileName)->deleteFileAfterSend(true);
 }
 
+public function convertToBurmeseNumbers($number){
+    $burmeseNumerals = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
+    $arabicNumerals = range(0, 9);
+    
+    return str_replace($arabicNumerals, $burmeseNumerals, $number);
+}
+protected function calculateBudgetYear()
+{
+    if ($this->monthNumber > 3) {
+        $nextYear = (int)$this->year + 1;
+        $this->budgetYear = $this->burmeseyear . "-" . $this->convertToBurmeseNumbers($nextYear);
+    } else {
+        $previousYear = (int)$this->year - 1;
+        $this->budgetYear = $this->convertToBurmeseNumbers($previousYear) . "-" . $this->burmeseyear;
+    }
+}
+public function go_excel() 
+{
+    return Excel::download(new F10(
+        $this->selectedMonth,
+        $this->monthName,
+        $this->burmeseyear,
+        $this->budgetYear
+    ), 'F10.xlsx');
+}
     public function render()
     {
-        $leaves = Leave::where('leave_type_id', 5)->get();
-        $salaries = Salary::with('staff', 'rank')->get();
-        $staffs = Rank::whereIn('staff_type_id', [1, 2, 3])->get();
-        $high_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->get();
-        $low_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 2))->get();
+
+    $query = Salary::with('staff', 'rank')
+    ->whereYear('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->year)
+    ->whereMonth('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->month)
+    ->whereHas('staff', function ($staffQuery) {
+        $staffQuery->where('current_rank_id', 1)
+                   ->whereHas('currentRank', function ($q) {
+                       $q->where('staff_type_id', 1);
+                   });
+    });
+
+$first_salaries = $query->get();
+$totalfirstStaff = $first_salaries->unique('staff_id')->count();
+
+$query = Salary::with('staff', 'rank')
+    ->whereYear('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->year)
+    ->whereMonth('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->month)
+    ->whereHas('staff', function ($staffQuery) {
+        $staffQuery->where('current_rank_id', 2)
+                   ->whereHas('currentRank', function ($q) {
+                       $q->where('staff_type_id', 1);
+                   });
+    });
+
+  $second_salaries = $query->get();
+  $totalsecondStaff = $second_salaries->unique('staff_id')->count();
+//   dd($totalsecondStaff);
+
+
+  $query = Salary::with('staff', 'rank')
+    ->whereYear('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->year)
+    ->whereMonth('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->month)
+    ->whereHas('staff', function ($staffQuery) {
+        $staffQuery->where('current_rank_id', 3)
+                   ->whereHas('currentRank', function ($q) {
+                       $q->where('staff_type_id', 1);
+                   });
+    });
+
+  $third_salaries = $query->get();
+  $totalthirdStaff = $third_salaries->unique('staff_id')->count();
+
+  $query = Salary::with('staff', 'rank')
+  ->whereYear('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->year)
+  ->whereMonth('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->month)
+  ->whereHas('staff', function ($staffQuery) {
+      $staffQuery->where('current_rank_id', 4)
+                 ->whereHas('currentRank', function ($q) {
+                     $q->where('staff_type_id', 1);
+                 });
+  });
+
+$fourth_salaries = $query->get();
+$totalfourthStaff = $fourth_salaries->unique('staff_id')->count();
+// dd($totalfourthStaff);
+
+
+$query = Salary::with('staff', 'rank')
+  ->whereYear('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->year)
+  ->whereMonth('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->month)
+  ->whereHas('staff', function ($staffQuery) {
+      $staffQuery->where('current_rank_id', 5)
+                 ->whereHas('currentRank', function ($q) {
+                     $q->where('staff_type_id', 1);
+                 });
+  });
+$five_salaries = $query->get();
+$totalfiveStaff = $five_salaries->unique('staff_id')->count();
+// dd($totalfiveStaff);
+
+$query = Salary::with('staff', 'rank')
+  ->whereYear('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->year)
+  ->whereMonth('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->month)
+  ->whereHas('staff', function ($staffQuery) {
+      $staffQuery->where('current_rank_id', 6)
+                 ->whereHas('currentRank', function ($q) {
+                     $q->where('staff_type_id', 1);
+                 });
+  });
+$six_salaries = $query->get();
+$totalsixStaff = $six_salaries->unique('staff_id')->count();
+// dd($totalsixStaff);
+
+$query = Salary::with('staff', 'rank')
+  ->whereYear('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->year)
+  ->whereMonth('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->month)
+  ->whereHas('staff', function ($staffQuery) {
+      $staffQuery->where('current_rank_id', 7)
+                 ->whereHas('currentRank', function ($q) {
+                     $q->where('staff_type_id', 2);
+                 });
+  });
+$seven_salaries = $query->get();
+$totalsevenStaff = $seven_salaries->unique('staff_id')->count();
+// dd($totalsevenStaff);
+
+$query = Salary::with('staff', 'rank')
+  ->whereYear('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->year)
+  ->whereMonth('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->month)
+  ->whereHas('staff', function ($staffQuery) {
+      $staffQuery->where('current_rank_id', 8)
+                 ->whereHas('currentRank', function ($q) {
+                     $q->where('staff_type_id', 2);
+                 });
+  });
+$eight_salaries = $query->get();
+$totaleightStaff = $eight_salaries->unique('staff_id')->count();
+
+$query = Salary::with('staff', 'rank')
+  ->whereYear('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->year)
+  ->whereMonth('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->month)
+  ->whereHas('staff', function ($staffQuery) {
+      $staffQuery->where('current_rank_id', 9)
+                 ->whereHas('currentRank', function ($q) {
+                     $q->where('staff_type_id', 2);
+                 });
+  });
+$nine_salaries = $query->get();
+$totalnineStaff = $nine_salaries->unique('staff_id')->count();
+
+$query = Salary::with('staff', 'rank')
+  ->whereYear('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->year)
+  ->whereMonth('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->month)
+  ->whereHas('staff', function ($staffQuery) {
+      $staffQuery->where('current_rank_id', 10)
+                 ->whereHas('currentRank', function ($q) {
+                     $q->where('staff_type_id', 2);
+                 });
+  });
+$ten_salaries = $query->get();
+$totaltenStaff = $ten_salaries->unique('staff_id')->count();
+
+$query = Salary::with('staff', 'rank')
+  ->whereYear('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->year)
+  ->whereMonth('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->month)
+  ->whereHas('staff', function ($staffQuery) {
+      $staffQuery->where('current_rank_id', 11)
+                 ->whereHas('currentRank', function ($q) {
+                     $q->where('staff_type_id', 2);
+                 });
+  });
+$eleven_salaries = $query->get();
+$totalelevenStaff = $eleven_salaries->unique('staff_id')->count();
+
+$query = Salary::with('staff', 'rank')
+  ->whereYear('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->year)
+  ->whereMonth('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->month)
+  ->whereHas('staff', function ($staffQuery) {
+      $staffQuery->where('current_rank_id', 12)
+                 ->whereHas('currentRank', function ($q) {
+                     $q->where('staff_type_id', 2);
+                 });
+  });
+$twelve_salaries = $query->get();
+$totaltwelveStaff = $twelve_salaries->unique('staff_id')->count();
+
+$query = Salary::with('staff', 'rank')
+  ->whereYear('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->year)
+  ->whereMonth('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->month)
+  ->whereHas('staff', function ($staffQuery) {
+      $staffQuery->where('current_rank_id', 13)
+                 ->whereHas('currentRank', function ($q) {
+                     $q->where('staff_type_id', 2);
+                 });
+  });
+$thirteen_salaries = $query->get();
+$totalthirteenStaff = $thirteen_salaries->unique('staff_id')->count();
+
+$query = Salary::with('staff', 'rank')
+  ->whereYear('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->year)
+  ->whereMonth('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->month)
+  ->whereHas('staff', function ($staffQuery) {
+      $staffQuery->where('current_rank_id', 14)
+                 ->whereHas('currentRank', function ($q) {
+                     $q->where('staff_type_id', 2);
+                 });
+  });
+$fourthteen_salaries = $query->get();
+$totalfourthteenStaff = $fourthteen_salaries->unique('staff_id')->count();
+
+$query = Salary::with('staff', 'rank')
+  ->whereYear('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->year)
+  ->whereMonth('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->month)
+  ->whereHas('staff', function ($staffQuery) {
+      $staffQuery->where('current_rank_id', 15)
+                 ->whereHas('currentRank', function ($q) {
+                     $q->where('staff_type_id', 2);
+                 });
+  });
+$fifthteen_salaries = $query->get();
+$totalfifthteenStaff = $fifthteen_salaries->unique('staff_id')->count();
+
+
+$query = Salary::with('staff', 'rank')
+  ->whereYear('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->year)
+  ->whereMonth('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->month)
+  ->whereHas('staff', function ($staffQuery) {
+      $staffQuery->where('current_rank_id', 16)
+                 ->whereHas('currentRank', function ($q) {
+                     $q->where('staff_type_id', 2);
+                 });
+  });
+$sixteen_salaries = $query->get();
+$totalsixteenStaff = $sixteen_salaries->unique('staff_id')->count();
+
+$query = Salary::with('staff', 'rank')
+  ->whereYear('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->year)
+  ->whereMonth('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->month)
+  ->whereHas('staff', function ($staffQuery) {
+      $staffQuery->where('current_rank_id', 17)
+                 ->whereHas('currentRank', function ($q) {
+                     $q->where('staff_type_id', 2);
+                 });
+  });
+$seventeen_salaries = $query->get();
+$totalseventeenStaff = $seventeen_salaries->unique('staff_id')->count();
+
+$query = Salary::with('staff', 'rank')
+  ->whereYear('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->year)
+  ->whereMonth('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->month)
+  ->whereHas('staff', function ($staffQuery) {
+      $staffQuery->where('current_rank_id', 18)
+                 ->whereHas('currentRank', function ($q) {
+                     $q->where('staff_type_id', 2);
+                 });
+  });
+$eighteen_salaries = $query->get();
+$totaleighteenStaff = $eighteen_salaries->unique('staff_id')->count();
+
+$query = Salary::with('staff', 'rank')
+  ->whereYear('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->year)
+  ->whereMonth('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->month)
+  ->whereHas('staff', function ($staffQuery) {
+      $staffQuery->where('current_rank_id', 19)
+                 ->whereHas('currentRank', function ($q) {
+                     $q->where('staff_type_id', 2);
+                 });
+  });
+$nineteen_salaries = $query->get();
+$totalnineteenStaff = $nineteen_salaries->unique('staff_id')->count();
+
+$query = Salary::with('staff', 'rank')
+  ->whereYear('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->year)
+  ->whereMonth('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->month)
+  ->whereHas('staff', function ($staffQuery) {
+      $staffQuery->where('current_rank_id', 20)
+                 ->whereHas('currentRank', function ($q) {
+                     $q->where('staff_type_id', 2);
+                 });
+  });
+$twenty_salaries = $query->get();
+$totaltwentyStaff = $twenty_salaries->unique('staff_id')->count();
+
+$query = Salary::with('staff', 'rank')
+  ->whereYear('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->year)
+  ->whereMonth('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->month)
+  ->whereHas('staff', function ($staffQuery) {
+      $staffQuery->where('current_rank_id', 21)
+                 ->whereHas('currentRank', function ($q) {
+                     $q->where('staff_type_id', 2);
+                 });
+  });
+$twentyone_salaries = $query->get();
+$totaltwentyoneStaff = $twentyone_salaries->unique('staff_id')->count();
+
+$query = Salary::with('staff', 'rank')
+  ->whereYear('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->year)
+  ->whereMonth('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->month)
+  ->whereHas('staff', function ($staffQuery) {
+      $staffQuery->where('current_rank_id', 22)
+                 ->whereHas('currentRank', function ($q) {
+                     $q->where('staff_type_id', 2);
+                 });
+  });
+$twentytwo_salaries = $query->get();
+$totaltwentytwoStaff = $twentytwo_salaries->unique('staff_id')->count();
+
     
         return view('livewire.investment-companies.yangon-staff-april-salary-list',[ 
-            'high_staffs' => $high_staffs,
-            'low_staffs' => $low_staffs,
-            'salaries' => $salaries,
-            'leaves' =>$leaves,
-            'staffs'=>$staffs,
+            'first_salaries'=>$first_salaries,
+            'totalfirstStaff' =>$totalfirstStaff,
+         
+            'second_salaries' => $second_salaries,
+            'totalsecondStaff' => $totalsecondStaff,
+         
+            'third_salaries' => $third_salaries,
+            'totalthirdStaff' => $totalthirdStaff,
+            'fourth_salaries' => $fourth_salaries,
+            'totalfourthStaff' => $totalfourthStaff,
+            'five_salaries' => $five_salaries,
+            'totalfiveStaff' =>$totalfiveStaff,
+            'six_salaries' => $six_salaries,
+            'totalsixStaff' => $totalsixStaff,
+            'seven_salaries' => $seven_salaries,
+            'totalsevenStaff' => $totalsevenStaff,
+            'eight_salaries' => $eight_salaries,
+            'totaleightStaff' => $totaleightStaff,
+            'nine_salaries' => $nine_salaries,
+            'totalnineStaff' => $totalnineStaff,
+            'ten_salaries' => $ten_salaries,
+            'totaltenStaff' => $totaltenStaff,
+            'eleven_salaries' => $eleven_salaries,
+            'totalelevenStaff' => $totalelevenStaff,
+            'twelve_salaries' => $twelve_salaries,
+            'totaltwelveStaff' => $totaltwelveStaff,
+            'thirteen_salaries' => $thirteen_salaries,
+            'totalthirteenStaff' => $totalthirteenStaff,
+            'fourthteen_salaries' => $fourthteen_salaries,
+            'totalfourthteenStaff' => $totalfourthteenStaff,
+            'fifthteen_salaries' => $fifthteen_salaries,
+            'totalfifthteenStaff' => $totalfifthteenStaff,
+            'sixteen_salaries' => $sixteen_salaries,
+            'totalsixteenStaff' => $totalsixteenStaff,
+            'seventeen_salaries' => $seventeen_salaries,
+            'totalseventeenStaff' => $totalseventeenStaff,
+            'eighteen_salaries' => $eighteen_salaries,
+            'totaleighteenStaff' => $totaleighteenStaff,
+            'nineteen_salaries' => $nineteen_salaries,
+            'totalnineteenStaff' => $totalnineteenStaff,
+            'twenty_salaries' => $twenty_salaries,
+            'totaltwentyStaff' => $totaltwentyStaff,
+            'twentyone_salaries'=> $twentyone_salaries,
+            'totaltwentyoneStaff'=>$totaltwentyoneStaff,
+            'twentytwo_salaries'=>$twentytwo_salaries,
+            'totaltwentytwoStaff' => $totaltwentytwoStaff,
+            'selectedMonth'=> $this->selectedMonth,
         ]);
     }
 }

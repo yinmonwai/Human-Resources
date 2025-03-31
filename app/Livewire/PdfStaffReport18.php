@@ -284,7 +284,6 @@ class PdfStaffReport18 extends Component
             foreach ($staff->trainings->where('training_location_id', 1) as  $training) {
                 $table->addRow(50);
                 $table->addCell(700)->addText('('.myanmarAlphabet($index).')', null, $pStyle_6);
-                // $table->addCell(4000)->addText($training->diploma_name, null, $pStyle_3);
                 $trainingName = ($training->training_type_id == 32) ? $training->diploma_name : $training->training_type?->name;
                 $table->addCell(4000)->addText($trainingName, null, $pStyle_3);
                 $table->addCell(1750)->addText(formatDMYmm($training->from_date), null, $pStyle_6);

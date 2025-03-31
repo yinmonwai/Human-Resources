@@ -1,7 +1,6 @@
 <?php
 
 namespace App\Livewire\StaffList;
-
 use App\Models\Promotion;
 use App\Models\Staff;
 use Carbon\Carbon;
@@ -11,6 +10,12 @@ use PhpOffice\PhpWord\PhpWord;
 
 class StaffList2 extends Component
 {
+    public $staff_id;
+
+    public function mount($staff_id)
+    {
+        $this->staff_id = $staff_id;
+    }
 
 
     public function go_pdf(){
@@ -143,93 +148,151 @@ class StaffList2 extends Component
     }
     
 
-    private function promotion_stages($rank_id){
+    // private function promotion_stages($rank_id){
+    //     return Promotion::where('rank_id', $rank_id)->where('staff_id', $this->staff_id)->first();
+    // }
+
+    // private function calc_points($diff){
+    //     $points = 0;
+    //     $diff->y > 0 ? $points = $diff->y + $points : '';
+    //     $diff->m >= 6 ? $points++ : '';
+    //     return $points;
+    // }
+//     private function calc_points($diff) {
+//         $points = 0;
+//         if ($diff->y > 0) {
+//             $points += $diff->y;
+//         }
+//         if ($diff->m >= 6) {
+//             $points++;
+//         }
+//         return $points;
+//     }
+
+// public function render()
+// {
+//     $today = \Carbon\Carbon::now();
+//     $staff = Staff::where('id', $this->staff_id)->first();
+//     $promotions = Promotion::where('staff_id', $this->staff_id)->get();
+//     // Get the first promotion based on the current rank
+//     $first_promotion = $this->promotion_stages($staff->current_rank_id);
+//     $second_promotion = $first_promotion ? $this->promotion_stages($first_promotion->previous_rank_id) : null;
+//     $third_promotion = $second_promotion ? $this->promotion_stages($second_promotion->previous_rank_id) : null;
+//     $fourth_promotion = $third_promotion ? $this->promotion_stages($third_promotion->previous_rank_id) : null;
+//     // Convert promotion dates to Carbon instances
+//     $first_promotion_date = $first_promotion ? \Carbon\Carbon::parse($first_promotion->promotion_date) : null;
+//     $second_promotion_date = $second_promotion ? \Carbon\Carbon::parse($second_promotion->promotion_date) : null;
+//     $third_promotion_date = $third_promotion ? \Carbon\Carbon::parse($third_promotion->promotion_date) : null;
+//     // $fourth_promotion_date = $fourth_promotion ? \Carbon\Carbon::parse($fourth_promotion->promotion_date) : null;
+//     $fourth_promotion_date = $staff->government_staff_started_date ? \Carbon\Carbon::parse($staff->government_staff_started_date) : null;
+
+//     // Ensure promotions exist before accessing their properties
+//     $first_promotion_points = $first_promotion 
+//         ? $this->calc_points(dateDiff($first_promotion_date, $today)) 
+//         : 0;
+
+//     $second_promotion_points = ($second_promotion && $first_promotion)
+//         ? $this->calc_points(dateDiff(
+//             $second_promotion_date,
+//             $first_promotion_date->copy()->subDay()
+//         ))
+//         : 0;
+
+//     $third_promotion_points = ($third_promotion && $second_promotion)
+//         ? $this->calc_points(dateDiff(
+//             $third_promotion_date,
+//             $second_promotion_date->copy()->subDay()
+//         ))
+//         : 0;
+
+//     $fourth_promotion_points = ($fourth_promotion && $fourth_promotion_date)
+//         ? $this->calc_points(dateDiff(
+//             $fourth_promotion_date,
+//             $third_promotion_date->copy()->subDay()
+//         ))
+//         : 0;
+
+//     $total_points = $first_promotion_points + $second_promotion_points + $third_promotion_points + $fourth_promotion_points;
+
+//     return view('livewire.staff-list.staff-list2', [
+//         'staff' => $staff,
+//         'promotions' => $promotions,
+//         'today' => $today,
+//         'first_promotion' => $first_promotion,
+//         'second_promotion' => $second_promotion,
+//         'third_promotion' => $third_promotion,
+//         'fourth_promotion' => $fourth_promotion,
+//         'first_promotion_points' => $first_promotion_points,
+//         'second_promotion_points' => $second_promotion_points,
+//         'third_promotion_points' => $third_promotion_points,
+//         'fourth_promotion_points' => $fourth_promotion_points,
+//         'total_points' => $total_points,
+//     ]);
+// }
+
+private function promotion_stages($rank_id)
+    {
         return Promotion::where('rank_id', $rank_id)->where('staff_id', $this->staff_id)->first();
     }
 
-    private function calc_points($diff){
+    private function calc_points($diff)
+    {
         $points = 0;
-        $diff->y > 0 ? $points = $diff->y + $points : '';
-        $diff->m >= 6 ? $points++ : '';
+        if ($diff->y > 0) {
+            $points += $diff->y;
+        }
+        if ($diff->m >= 6) {
+            $points++;
+        }
         return $points;
     }
-    // private function calc_points($diff) {
-    //     $points = 0;
-    
-     
-    //     if ($diff->y > 0) {
-    //         $points += $diff->y;
-    //     }
-    //     if ($diff->m >= 6) {
-    //         $points++;
-    //     }
-    
-    //     return $points;
-    // }
 
-public function render()
-{
-    $today = \Carbon\Carbon::now();
-    $staff = Staff::where('id', $this->staff_id)->first();
-    $promotions = Promotion::where('staff_id', $this->staff_id)->get();
+    public function render()
+    {
+        $today = Carbon::now();
+        $staff = Staff::find($this->staff_id);
+        if (!$staff) {
+            abort(404, "Staff not found");
+        }
 
-    // Get the first promotion based on the current rank
-    $first_promotion = $this->promotion_stages($staff->current_rank_id);
-    $second_promotion = $first_promotion ? $this->promotion_stages($first_promotion->previous_rank_id) : null;
-    $third_promotion = $second_promotion ? $this->promotion_stages($second_promotion->previous_rank_id) : null;
-    $fourth_promotion = $third_promotion ? $this->promotion_stages($third_promotion->previous_rank_id) : null;
+        $promotions = Promotion::where('staff_id', $this->staff_id)->get();
+        $first_promotion = $this->promotion_stages($staff->current_rank_id);
+        $second_promotion = $first_promotion ? $this->promotion_stages($first_promotion->previous_rank_id) : null;
+        $third_promotion = $second_promotion ? $this->promotion_stages($second_promotion->previous_rank_id) : null;
+        $fourth_promotion = $third_promotion ? $this->promotion_stages($third_promotion->previous_rank_id) : null;
 
-    // Convert promotion dates to Carbon instances
-    $first_promotion_date = $first_promotion ? \Carbon\Carbon::parse($first_promotion->promotion_date) : null;
-    $second_promotion_date = $second_promotion ? \Carbon\Carbon::parse($second_promotion->promotion_date) : null;
-    $third_promotion_date = $third_promotion ? \Carbon\Carbon::parse($third_promotion->promotion_date) : null;
-    $fourth_promotion_date = $fourth_promotion ? \Carbon\Carbon::parse($fourth_promotion->promotion_date) : null;
-    $government_staff_started_date = $staff->government_staff_started_date ? \Carbon\Carbon::parse($staff->government_staff_started_date) : null;
+        $first_promotion_date = $first_promotion ? Carbon::parse($first_promotion->promotion_date) : null;
+        $second_promotion_date = $second_promotion ? Carbon::parse($second_promotion->promotion_date) : null;
+        $third_promotion_date = $third_promotion ? Carbon::parse($third_promotion->promotion_date) : null;
+        $fourth_promotion_date = $staff->government_staff_started_date ? Carbon::parse($staff->government_staff_started_date) : null;
 
-    // Ensure promotions exist before accessing their properties
-    $first_promotion_points = $first_promotion 
-        ? $this->calc_points(dateDiff($first_promotion_date, $today)) 
-        : 0;
+        $first_promotion_points = $first_promotion ? $this->calc_points(dateDiff($first_promotion_date, $today)) : 0;
+        $second_promotion_points = ($second_promotion && $first_promotion)
+            ? $this->calc_points(dateDiff($second_promotion_date, $first_promotion_date->copy()->subDay()))
+            : 0;
+        $third_promotion_points = ($third_promotion && $second_promotion)
+            ? $this->calc_points(dateDiff($third_promotion_date, $second_promotion_date->copy()->subDay()))
+            : 0;
+        $fourth_promotion_points = ($fourth_promotion && $fourth_promotion_date)
+            ? $this->calc_points(dateDiff($fourth_promotion_date, $third_promotion_date->copy()->subDay()))
+            : 0;
 
-    $second_promotion_points = ($second_promotion && $first_promotion)
-        ? $this->calc_points(dateDiff(
-            $second_promotion_date,
-            $first_promotion_date->copy()->subDay()
-        ))
-        : 0;
+        $total_points = $first_promotion_points + $second_promotion_points + $third_promotion_points + $fourth_promotion_points;
 
-    $third_promotion_points = ($third_promotion && $second_promotion)
-        ? $this->calc_points(dateDiff(
-            $third_promotion_date,
-            $second_promotion_date->copy()->subDay()
-        ))
-        : 0;
-
-    $fourth_promotion_points = ($fourth_promotion && $government_staff_started_date)
-        ? $this->calc_points(dateDiff(
-            $government_staff_started_date,
-            $third_promotion_date->copy()->subDay()
-        ))
-        : 0;
-
-    $total_points = $first_promotion_points + $second_promotion_points + $third_promotion_points + $fourth_promotion_points;
-
-    return view('livewire.staff-list.staff-list2', [
-        'staff' => $staff,
-        'promotions' => $promotions,
-        'today' => $today,
-        'first_promotion' => $first_promotion,
-        'second_promotion' => $second_promotion,
-        'third_promotion' => $third_promotion,
-        'fourth_promotion' => $fourth_promotion,
-        'first_promotion_points' => $first_promotion_points,
-        'second_promotion_points' => $second_promotion_points,
-        'third_promotion_points' => $third_promotion_points,
-        'fourth_promotion_points' => $fourth_promotion_points,
-        'total_points' => $total_points,
-    ]);
-}
-
-
+        return view('livewire.staff-list.staff-list2', [
+            'staff' => $staff,
+            'promotions' => $promotions,
+            'today' => $today,
+            'first_promotion' => $first_promotion,
+            'second_promotion' => $second_promotion,
+            'third_promotion' => $third_promotion,
+            'fourth_promotion' => $fourth_promotion,
+            'first_promotion_points' => $first_promotion_points,
+            'second_promotion_points' => $second_promotion_points,
+            'third_promotion_points' => $third_promotion_points,
+            'fourth_promotion_points' => $fourth_promotion_points,
+            'total_points' => $total_points,
+        ]);
+    }
 
 }

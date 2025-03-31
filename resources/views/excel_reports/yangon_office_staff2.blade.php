@@ -46,18 +46,15 @@
     </style>
 </head>
 <body>
-
-{{-- <h1>ရင်းနှီးမြှုပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>{{$budgetYear?? ""}} ဘဏ္ဍာရေးနှစ်</h1>
-<h2>ရန်ကုန်ရုံးချုပ်ရှိ နေ့စားဝန်ထမ်း ({{ $staffCount }}) ဦး၏ {{$monthName}} လစာရင်း</h2> --}}
 <table class="">
     <tr>
         <th colspan="9" style="font-weight:bold;">
-            ရင်းနှီးမြှုပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>{{$budgetYear?? ""}} ဘဏ္ဍာရေးနှစ်
+            ရင်းနှီးမြှုပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>{{ $budgetYear ?? '' }} ဘဏ္ဍာရေးနှစ်
         </th> 
     </tr>
     <tr>
         <th colspan="9" style="font-weight:bold;">
-            ရန်ကုန်ရုံးချုပ်ရှိ နေ့စားဝန်ထမ်း ({{ en2mm($staffCount) }}) ဦး၏ {{$monthName}} လစာရင်း
+            ရန်ကုန်ရုံးချုပ်ရှိ နေ့စားဝန်ထမ်း ({{ en2mm($staffCount) }}) ဦး၏  {{ $monthName }} လစာရင်း
         </th>
     </tr>
     
@@ -89,7 +86,7 @@
             <td>၈</td>
             <td>၉</td>
         </tr>
-        @php
+        {{-- @php
         $totalCurrentSalaryDay = 0;
         $totalActualCurrentSalary = 0;
         $totalAddition = 0;
@@ -154,7 +151,49 @@
             <td class="text-right">{{en2mm($totalAddition)}}</td>
             <td class="text-right">{{en2mm($totalSalary)}}</td>
             <td></td>
-        </tr>
+        </tr> --}}
+        @php
+        $totalCurrentSalaryDay = 0;
+        $totalActualCurrentSalary = 0;
+        $totalAddition = 0;
+        $totalSalary = 0;
+           @endphp
+          @foreach($salaries as $salary)
+          <tr>
+              <td>{{en2mm($loop->index+1)}}</td>
+              <td>{{$salary->staff->name}}</td>
+              <td>{{$salary->division?->name}}</td>
+              <td> {{en2mm($salary->current_salary_day)}}</td>
+              @php
+              $totalCurrentSalaryDay += $salary->current_salary_day;
+              @endphp
+              <td>{{en2mm($salary->current_salary)}}</td>
+              @php
+              $totalActualCurrentSalary += $salary->current_salary;
+               @endphp
+              <td>{{en2mm($salary->addition)}}</td>
+              @php
+              $totalAddition += $salary->addition;
+              @endphp
+              <td>  {{en2mm($salary->current_salary+$salary->addition)}}</td>
+              @php
+              $totalSalary += $salary->current_salary+$salary->addition;
+              @endphp
+              <td></td>
+              <td></td>
+          </tr>
+          @endforeach
+          <tr class="font-bold">
+              <td></td>
+              <td colspan="2">စုစုပေါင်း({{ en2mm($staffCount) }}) ဦး</td>
+              
+              <td>{{en2mm($totalCurrentSalaryDay)}}</td>
+              <td>{{en2mm($totalActualCurrentSalary)}}</td>
+              <td>{{en2mm($totalAddition)}}</td>
+              <td>{{en2mm($totalSalary)}}</td>
+              <td></td>
+              <td></td>
+          </tr>
     </tbody>
 </table>
 

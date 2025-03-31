@@ -823,7 +823,7 @@ if ($imagePath && file_exists($imagePath) && exif_imagetype($imagePath)) {
         $table->addCell(3000)->addText('သင်တန်းနေရာ/ဒေသ', ['bold' => true],$pStyle_2);
         if($staff->trainings->isNotEmpty()){
              $index=0;
-             foreach ($staff->trainings->where('training_location_id', 1) as  $training) {
+             foreach ($staff->trainings as  $training) {
                 $table->addRow(50);
                 $trainingName = ($training->training_type_id == 32) ?       $training->diploma_name : $training->training_type?->name;
 

@@ -12,10 +12,6 @@ use PhpOffice\PhpWord\PhpWord;
 
 class FinanceYearSalaryList extends Component
 {
-
-
-
-
     public $startYr, $endYr;
     public $divisionId;
     public $divisions;
