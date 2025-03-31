@@ -14,51 +14,6 @@ class F10 implements FromView ,WithStyles
     /**
     * @return \Illuminate\Support\Collection
     */
-    // public function collection()
-    // {
-    //     return F10::all();
-    // }
-
-
-    // public $selectedMonth, $monthName, $burmeseyear, $budgetYear, $divisionId;
-
-    // public function __construct($selectedMonth, $monthName, $burmeseyear, $budgetYear, $divisionId)
-    // {
-    //     $this->selectedMonth = $selectedMonth;
-    //     $this->monthName = $monthName;
-    //     $this->burmeseyear = $burmeseyear;
-    //     $this->budgetYear = $budgetYear;
-    //     $this->divisionId = $divisionId;
-    // }
-
-    // public function view(): View
-    // {
-    //     $query = Salary::with('staff', 'rank', 'division')
-    //         ->whereYear('salary_month', Carbon::parse($this->selectedMonth)->year)
-    //         ->whereMonth('salary_month', Carbon::parse($this->selectedMonth)->month);
-
-    //     if ($this->divisionId) {
-    //         $query->where(function ($q) {
-    //             $q->where('division_id', $this->divisionId)
-    //               ->orWhereHas('staff', function ($staffQuery) {
-    //                   $staffQuery->where('division_id', $this->divisionId);
-    //               });
-    //         });
-    //     }
-
-    //     $salaries = $query->get();
-
-    //     return view('excel_reports.april_salary_list', [
-    //         'salaries' => $salaries,
-    //         'selectedMonth' => $this->selectedMonth,
-    //         'monthName' => $this->monthName,
-    //         'burmeseyear' => $this->burmeseyear,
-    //         'budgetYear' => $this->budgetYear,
-    //     ]);
-    // }
-
-    
-
     public $selectedMonth, $monthName, $burmeseyear, $budgetYear;
 
     public function __construct($selectedMonth, $monthName, $burmeseyear, $budgetYear)

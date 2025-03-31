@@ -2,7 +2,9 @@
 
 namespace App\Exports;
 
+use App\Models\Division;
 use App\Models\Leave;
+use App\Models\Salary;
 use App\Models\Staff;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
@@ -15,14 +17,34 @@ class F08 implements FromView ,WithStyles
     /**
     * @return \Illuminate\Support\Collection
     */
+    public $selectedMonth, $monthName, $burmeseyear, $budgetYear, $divisionId;
+
+    public function __construct($selectedMonth, $monthName, $burmeseyear, $budgetYear, $divisionId)
+    {
+        $this->selectedMonth = $selectedMonth;
+        $this->monthName = $monthName;
+        $this->burmeseyear = $burmeseyear;
+        $this->budgetYear = $budgetYear;
+        $this->divisionId = $divisionId;
+    }
    
     public function view(): View
     {
-        $staffs = Staff::whereIn('current_rank_id', [8, 9, 10, 11, 12, 13, 14, 16, 19])->get();
-        $leaves = Leave::get();
+        $query = Salary::with(['staff.payscale', 'rank', 'division'])
+        ->whereYear('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->year)
+        ->whereMonth('salary_month', \Carbon\Carbon::parse($this->selectedMonth)->month)
+        ->whereHas('staff', function ($staffQuery) {
+            $staffQuery->whereHas('currentRank', function ($q) {
+                $q->where('staff_type_id', 2);
+            });
+        });
+    $low_salaries = $query->get();
+    $totalStaff = $low_salaries->unique('staff_id')->count();
         $data = [
-            'staffs' => $staffs,
-            'leaves' => $leaves,
+            'low_salaries' => $low_salaries,
+            'totalStaff' => $totalStaff,
+            'selectedMonth'=> $this->selectedMonth,
+            'divisions' => Division::all(),
         ];
         return view('excel_reports.january_salary_list', $data);
     }
@@ -73,14 +95,14 @@ class F08 implements FromView ,WithStyles
    
     
 
-    $sheet->getRowDimension(1)->setRowHeight(40);
+    $sheet->getRowDimension(1)->setRowHeight(70);
     // $sheet->getRowDimension(2)->setRowHeight(80);
-    $sheet->getRowDimension(3)->setRowHeight(30);
-    $sheet->getRowDimension(4)->setRowHeight(30);
-    $sheet->getRowDimension(5)->setRowHeight(30);
-    $sheet->getRowDimension(6)->setRowHeight(30);
-    $sheet->getRowDimension(7)->setRowHeight(30);
-    $sheet->getRowDimension(8)->setRowHeight(30);
+    $sheet->getRowDimension(3)->setRowHeight(50);
+    $sheet->getRowDimension(4)->setRowHeight(40);
+    $sheet->getRowDimension(5)->setRowHeight(40);
+    $sheet->getRowDimension(6)->setRowHeight(40);
+    $sheet->getRowDimension(7)->setRowHeight(40);
+    $sheet->getRowDimension(8)->setRowHeight(40);
    
 
 

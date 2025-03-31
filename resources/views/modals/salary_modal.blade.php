@@ -290,7 +290,7 @@
                     <div class="mb-4">
                         <label for="addition" class="block mb-1 text-gray-600 dark:text-green-500 font-arial">အခြား
                             ချီးမြှင့်ငွေ</label>
-                        <input type="number" wire:model.live="addition" id="addition"
+                        <input type="number" step="0.01" wire:model.live="addition" id="addition"
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                         @error('addition')
                             <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span>
@@ -300,7 +300,7 @@
                         <label for="addition_education"
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ဘွဲ့အလိုက်
                             ချီးမြှင့်ငွေ</label>
-                        <input type="number" wire:model.live="addition_education" id="addition_education"
+                        <input type="number" step="0.01" wire:model.live="addition_education" id="addition_education"
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                         @error('addition_education')
                             <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span>
@@ -309,7 +309,7 @@
                     <div class="mb-4">
                         <label for="addition_ration"
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ရိက္ခာစရိတ်</label>
-                        <input type="number" wire:model.live="addition_ration" id="addition_ration"
+                        <input type="number" step="0.01" wire:model.live="addition_ration" id="addition_ration"
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                         @error('addition_ration')
                             <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span>
@@ -322,7 +322,7 @@
                     <div class="mb-4">
                         <label for="deduction"
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ဖြတ်တောက်ငွေ</label>
-                        <input type="number" wire:model.live="deduction" id="deduction"
+                        <input type="number" step="0.01" wire:model.live="deduction" id="deduction"
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                         @error('deduction')
                             <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span>
@@ -332,7 +332,7 @@
                         <label for="deduction_insurance"
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ဖြတ်တောက်ငွေ
                             (အသက်အာမခံကြေး)</label>
-                        <input type="number" wire:model.live="deduction_insurance" id="deduction_insurance"
+                        <input type="number" step="0.01" wire:model.live="deduction_insurance" id="deduction_insurance"
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                         @error('deduction_insurance')
                             <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span>
@@ -342,7 +342,7 @@
                         <label for="deduction_tax"
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ဖြတ်တောက်ငွေ
                             (၀င်ငွေခွန်)</label>
-                        <input type="number" wire:model.live="deduction_tax" id="deduction_tax"
+                        <input type="number" step="0.01" wire:model.live="deduction_tax" id="deduction_tax"
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                         @error('deduction_tax')
                             <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span>

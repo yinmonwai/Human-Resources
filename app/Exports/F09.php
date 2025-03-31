@@ -19,8 +19,7 @@ class F09 implements FromView ,WithStyles
     /**
     * @return \Illuminate\Support\Collection
     */
-public $selectedMonth, $monthName, $burmeseyear, $budgetYear, $divisionId;
-
+    public $selectedMonth, $monthName, $burmeseyear, $budgetYear, $divisionId;
     public function __construct($selectedMonth, $monthName, $burmeseyear, $budgetYear, $divisionId)
     {
         $this->selectedMonth = $selectedMonth;
