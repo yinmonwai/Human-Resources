@@ -26,26 +26,27 @@ class OfficeSalary extends Component
     public $modal_title, $submit_button_text, $cancel_action, $submit_form;
     public $status, $payscales, $payscale,$salaries;
 
-    public $ho = 0;
-    public $yangon = 0;
-    public $npt = 0;
-    public $mdy = 0;
-    public $shan = 0;
-    public $mon = 0;
-    public $aya = 0;
-    public $sagaing = 0;
-    public $tanintharyi = 0;
-    public $kayin = 0;
-    public $bago = 0;
-    public $magway = 0;
-    public $kayar = 0;
-    public $kachin = 0;
-    public $rakhine = 0;
-    public $chin = 0;
+    public $ho = null;
+    public $yangon = null;
+    public $npt = null;
+    public $mdy = null;
+    public $shan = null;
+    public $mon = null;
+    public $aya = null;
+    public $sagaing = null;
+    public $tanintharyi = null;
+    public $kayin = null;
+    public $bago = null;
+    public $magway = null;
+    public $kayar = null;
+    public $kachin = null;
+    public $rakhine = null;
+    public $chin = null;
 
     
     protected $rules = [
         'payscale_id'=> 'required|exists:payscales,id',
+        'salary_date' => 'required',
     ];
     public function add_new()
     {
@@ -90,7 +91,7 @@ class OfficeSalary extends Component
         $this->validate();
         ModalOffice::create([
             'payscale_id' => $this->payscale_id,
-            'salary_date' => $this->salary_date,
+            'salary_date' => $this->salary_date . '-01',
             'yangon' => $this->yangon,
             'npt' => $this->npt,
             'mdy' => $this->mdy,
@@ -168,7 +169,8 @@ class OfficeSalary extends Component
         $this->office_salary_id = $id;
         $salary = ModalOffice::findOrFail($id);
         $this->payscale_id = $salary->payscale_id;
-        $this->salary_date = $salary->salary_date;
+        // $this->salary_date = $salary->salary_date . '-01';
+        $this->salary_date = date('Y-m', strtotime($salary->salary_date));
         $this->yangon = $salary->yangon;
         $this->npt = $salary->npt;
         $this->mdy = $salary->mdy;
@@ -185,6 +187,7 @@ class OfficeSalary extends Component
         $this->rakhine = $salary->rakhine;
         $this->chin = $salary->chin;
         $this->ho = $salary->ho;
+        $this->calculateTotalSalary();
     }
 
     public function updateOfficeSalary()
@@ -193,7 +196,7 @@ class OfficeSalary extends Component
         $salary = ModalOffice::findOrFail($this->office_salary_id);
         $salary->update([
             'payscale_id' => $this->payscale_id,
-            'salary_date' => $this->salary_date,
+            'salary_date' => $this->salary_date . '-01',
             'yangon' => $this->yangon,
             'npt' => $this->npt,
             'mdy' => $this->mdy,
@@ -211,6 +214,7 @@ class OfficeSalary extends Component
             'chin' => $this->chin,
             'ho' => $this->ho,
         ]);
+        
         $this->message = 'Updated successfully.';
         $this->close_modal();
     }
@@ -224,7 +228,7 @@ class OfficeSalary extends Component
         $this->office_salary_id = $id;
         $salary = ModalOffice::findOrFail($id);
         $this->payscale_id = $salary->payscale_id;
-        $this->salary_date = $salary->salary_date;
+        $this->salary_date = date('Y-m', strtotime($salary->salary_date));
         $this->yangon = $salary->yangon;
         $this->npt = $salary->npt;
         $this->mdy = $salary->mdy;
@@ -241,81 +245,51 @@ class OfficeSalary extends Component
         $this->rakhine = $salary->rakhine;
         $this->chin = $salary->chin;
         $this->ho = $salary->ho;
+        $this->calculateTotalSalary();
         $this->view_modal = true;
+        $this->confirm_edit = false;
+        $this->confirm_add = false;
     }
 
     public function calculateTotalSalary()
 {
-    $totalAdditions = floatval($this->yangon ?? 0) 
-                   + floatval($this->npt ?? 0)
-                   + floatval($this->mdy ?? 0)
-                   + floatval($this->shan ?? 0)
-                   + floatval($this->mon ?? 0)
-                   + floatval($this->aya ?? 0)
-                   + floatval($this->sagaing ?? 0)
-                   + floatval($this->tanintharyi ?? 0)
-                   + floatval($this->kayin ?? 0)
-                   + floatval($this->bago ?? 0)
-                   + floatval($this->magway ?? 0)
-                   + floatval($this->kayar ?? 0)
-                   + floatval($this->rakhine ?? 0)
-                   + floatval($this->chin ?? 0)
-                   + floatval($this->ho ?? 0);
+    $totalAdditions = floatval($this->yangon ?? null) 
+                   + floatval($this->npt ?? null)
+                   + floatval($this->mdy ?? null)
+                   + floatval($this->shan ?? null)
+                   + floatval($this->mon ?? null)
+                   + floatval($this->aya ?? null)
+                   + floatval($this->sagaing ?? null)
+                   + floatval($this->tanintharyi ?? null)
+                   + floatval($this->kayin ?? null)
+                   + floatval($this->bago ?? null)
+                   + floatval($this->magway ?? null)
+                   + floatval($this->kayar ?? null)
+                   + floatval($this->rakhine ?? null)
+                   + floatval($this->chin ?? null)
+                   + floatval($this->ho ?? null);
 
     $this->total_salary = number_format($totalAdditions, 3, '.', '');
 
 }
-
-public function updateHo($value){
-    $this->calculateTotalSalary();
+public function updated($propertyName)
+{
+    if (in_array($propertyName, [
+        'ho', 'yangon', 'npt', 'mdy', 'shan', 'mon', 'aya', 
+        'sagaing', 'tanintharyi', 'kayin', 'bago', 'magway', 
+        'kayar', 'kachin', 'rakhine', 'chin'
+    ])) {
+        $this->calculateTotalSalary();
+    }
 }
 
-public function updateYangon($value){
-    $this->calculateTotalSalary();
-}
-public function updateNpt($value){
-    $this->calculateTotalSalary();
-}
-public function updateMdy($value){
-    $this->calculateTotalSalary();
-}
-public function updateShan($value){
-    $this->calculateTotalSalary();
-}
-public function updateMon($value){
-    $this->calculateTotalSalary();
-}
-public function updateAya($value){
-    $this->calculateTotalSalary();
-}
-public function updateSagaing($value){
-    $this->calculateTotalSalary();
-}
-public function updateTanintharyi($value){
-    $this->calculateTotalSalary();
-}
-public function updateKayin($value){
-    $this->calculateTotalSalary();
-}
-public function updateBago($value){
-    $this->calculateTotalSalary();
-}
-public function updatemagway($value){
-    $this->calculateTotalSalary();
-}
-public function updatekayar($value){
-    $this->calculateTotalSalary();
-}
-public function updateKachin($value){
-    $this->calculateTotalSalary();
-}
-public function updateRakhine($value){
-    $this->calculateTotalSalary();
-}
-public function updateChin($value){
-    $this->calculateTotalSalary();
-}
-
+// public function salaryMonth(){
+//     return 
+//     $salaryMonth = ModalOffice::whereYear('salary_date', \Carbon\Carbon::parse($this->salary_date)->year)
+//     ->whereMonth('salary_date', \Carbon\Carbon::parse($this->salary_date)->month)
+//     ->get();
+// }
+// public $salaryMonth;
     public function mount()
     {
         $this->payscales = Payscale::all();
@@ -330,6 +304,7 @@ public function updateChin($value){
             $officeSearch = '%' . $this->office_salary_search . '%';
             $officeQuery = ModalOffice::query();
             
+           
             if ($this->office_salary_search) {
                 $this->resetPage();
                 $officeQuery->where('ho', 'LIKE', $officeSearch);

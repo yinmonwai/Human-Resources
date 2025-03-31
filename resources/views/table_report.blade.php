@@ -22,7 +22,7 @@
         </div>
     @endif
 
-    @if ($errors->any())
+    {{-- @if ($errors->any())
         <div class="mb-4">
             <ul class="list-disc list-inside text-red-500">
                 @foreach ($errors->all() as $error)
@@ -30,7 +30,7 @@
                 @endforeach
             </ul>
         </div>
-    @endif
+    @endif --}}
 
     <div
         class="font-arial text-md uppercase text-white bg-green-700 py-3 px-6 font-semibold flex flex-row justify-between items-center">
@@ -154,9 +154,6 @@
                                         <img src="{{ asset('storage/upload/'. $value->$val) }}" alt="Image"
                                             class="w-20 h-20 mx-auto rounded-full">
                                     @else
-                                    @if($value->$val == 'payscale_id')
-                                    {{$value->$val->name ?? "-"}}
-                                    @endif
                                         {{ $value->$val ? $value->$val : '-' }}
                                     @endif
                                 @endif

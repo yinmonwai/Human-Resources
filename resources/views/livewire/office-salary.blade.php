@@ -9,7 +9,7 @@
                 'title' => 'လစာအချုပ်',
                 'search_id' => 'office_salary_search',
                 'columns' => ['စဉ်', 'ရုံးချုပ်','လစာနှုန်း','လ','ရန်ကုန်တိုင်း'],
-                'column_vals' => ['ho', 'payscale_id','salary_date','yangon'],
+                'column_vals' => ['ho', 'payscale','salary_date','yangon'],
             ])
         </div>
     </div>

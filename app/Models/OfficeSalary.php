@@ -7,6 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 class OfficeSalary extends Model
 {
     public function payscale(){
-        $this->belongsTo(Payscale::class);
+       return $this->belongsTo(Payscale::class, 'payscale_id');
     }
 }

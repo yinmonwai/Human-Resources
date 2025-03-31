@@ -25,12 +25,14 @@
                                 </option>
                             @endforeach
                         </select> 
+                        @error('payscale_id') <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span> @enderror
                     </div>
                     <div class="mb-4">
                         <label for="salary_date"
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">လ</label>
-                            <x-date-select wire:model.live="salary_date" id="salary_date"
+                            <input type="month" wire:model.live="salary_date" id="salary_date"
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5" />
+                            @error('salary_date') <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span> @enderror
                     </div>
                     <div class="mb-4">
                         <label for="yangon"
@@ -135,9 +137,9 @@
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                     </div>
                     <div class="mb-4">
-                        <label for="total"
+                        <label for="total_salary"
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">စုစုပေါင်း</label>
-                            <input type="number" step="0.0001" name="kayar" wire:model.live="total_salary" id="total_salary"
+                            <input type="number" step="0.0001" name="total_salary" wire:model.live="total_salary" id="total_salary"
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5" />
                     </div>
                 </div>

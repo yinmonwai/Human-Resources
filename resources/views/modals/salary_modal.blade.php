@@ -47,7 +47,7 @@
                     <div class="mb-4">
                         <label for="salary_month"
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">လအမည်</label>
-                        <x-date-select wire:model.live="salary_month" id="salary_month"
+                        <input type="month" wire:model.live="salary_month" id="salary_month"
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5" />
                         @error('salary_month')
                             <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span>
@@ -83,7 +83,7 @@
                 </div>
                 <div class="flex gap-5 mb-4">
                     <div class="mb-4">
-                        <label for="actual_salary"
+                        <label for="total_salary"
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">စုစုပေါင်းလစာ</label>
                         <input type="text" wire:model.live="total_salary" id="total_salary"
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
@@ -93,7 +93,6 @@
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">အမှန်တကယ်လစာ</label>
                         <input type="number" wire:model.live="actual_salary" id="actual_salary"
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
-
                     </div>
                     <div class="mb-4">
                         <label for="current_salary_day"
@@ -147,7 +146,7 @@
                     <div class="mb-4">
                         <label for="salary_month"
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">လအမည်</label>
-                        <x-date-select wire:model.live="salary_month" id="salary_month"
+                        <input type="month" wire:model.live="salary_month" id="salary_month" value=""
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5" />
                         @error('salary_month')
                             <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span>
@@ -354,18 +353,18 @@
                 <!-- last row -->
                 <div class="flex gap-5 mb-4">
                     <div class="mb-4">
-                        <label for="actual_salary"
+                        <label for="total_salary"
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">စုစုပေါင်းလစာ</label>
                         <input type="text" wire:model.live="total_salary" id="total_salary"
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
-                        @error('actual_salary')
+                            @error('total_salary')
                             <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="mb-4">
                         <label for="actual_salary"
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">အမှန်တကယ်လစာ</label>
-                        <input type="number" required wire:model.live="actual_salary" id="actual_salary"
+                        <input type="number" wire:model.live="actual_salary" id="actual_salary"
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                         @error('actual_salary')
                             <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span>

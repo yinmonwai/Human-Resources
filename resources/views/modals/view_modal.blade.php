@@ -37,6 +37,15 @@
                         </select>
                         </div>
                     </div>
+                    <div class="mb-4">
+                        <label for="salary_month"
+                            class="block mb-1 text-gray-600 dark:text-green-500 font-arial">လအမည်</label>
+                        <x-date-select wire:model.live="salary_month" id="salary_month" :value="$salary_month" disabled
+                            class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5" />
+                        @error('salary_month')
+                            <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span>
+                        @enderror
+                    </div>
                 </div>
                 <div class="flex gap-5 mb-4">
                     <div class="mb-4">
