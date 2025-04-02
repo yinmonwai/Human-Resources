@@ -134,7 +134,7 @@ class Staff extends Component
 
         $staffQuery = ModelsStaff::with(['currentRank', 'current_department', 'current_division'])
             ->where('status_id', $this->status)
-            ->when(Auth::user()->role_id != 2 && Auth::user()->role_id != 3, function ($q) {
+            ->when(Auth::user()->role_id != 2 && Auth::user()->role_id != 3 && Auth::user()->role_id != 5, function ($q) {
                 // dd(Auth::user());
                 if (Auth::user()->division_id !== 1) {
                    
@@ -150,7 +150,7 @@ class Staff extends Component
         // Base query for staff
         $staffQuery = ModelsStaff::with(['currentRank', 'current_department', 'current_division'])
             ->where('status_id', $this->status)
-            ->when(Auth::user()->role_id != 2, function ($q) {
+            ->when(Auth::user()->role_id != 2 && Auth::user()->role_id != 5, function ($q) {
                 // return $q->where('current_division_id', Auth::user()->division_id);
                 if (Auth::user()->division_id !== 1) {
                    
@@ -162,7 +162,7 @@ class Staff extends Component
 
 
 
-             if (Auth::user()->role_id != 2 && Auth::user()->role_id != 3) {
+             if (Auth::user()->role_id != 2 && Auth::user()->role_id != 3 && Auth::user()->role_id != 5) {
             $saveDraftCount = ModelsStaff::where('status_id', 1)
                 ->where('current_section_id', Auth::user()->section_id)
                 ->count();

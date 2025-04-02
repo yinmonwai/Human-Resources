@@ -570,7 +570,7 @@ if (!function_exists(function: 'isAdmins')) {
 
 
     function isAdmins() {
-        return  in_array(auth()->user()->role_id, [1,2,3]) ;
+        return  in_array(auth()->user()->role_id, [1,2,3,5]) ;
     }
 
 
@@ -605,6 +605,13 @@ if (!function_exists(function: 'isSuperAdmin')) {
 }
 
 
+if (!function_exists(function: 'isHRRD')) {
+
+    function isHRRD() {
+        return  auth()->user()->role_id ==  5  ;
+    }
+
+}
 
 
 

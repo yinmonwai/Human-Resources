@@ -15,7 +15,7 @@
                     route_name="dashboard" count="" />
             </li> --}}
 
-            @if(isSuperAdmin() || isHRAdmin())
+            @if(isSuperAdmin() || isHRAdmin() || isHRRD())
             <li>
                 <livewire:side-nav-drop-down label="အပြင်အဆင်များ"
                     icon='
@@ -124,6 +124,13 @@
                 ];
                 }
 
+                if (isHRRD() ) {
+                $lists =  [
+                ['group'=>'', 'route_name' => 'attend_training', 'name' => 'သင်တန်းတက်ရောက်'],
+                ['group'=>'', 'route_name' => 'travel_abroad', 'name' => 'နိုင်ငံခြားသွားရောက်မှုများ'],
+                ];
+                }
+
                 if (isFinanceAdmin()) {
                 $lists =
                 [['route_name' => 'personnel_account', 'name' => 'ဝန်ထမ်းရေးရာ+ငွေစာရင်း'],
@@ -207,7 +214,7 @@
                     route_name="dashboard" count="" />
             </li> --}}
 
-            @if(isSuperAdmin() || isHRAdmin())
+            @if(isSuperAdmin() || isHRAdmin() || isHRRD())
             <li>
             <livewire:side-nav-drop-down 
     label=""
@@ -313,6 +320,14 @@
                 ['group'=>'', 'route_name' => 'staff_strength_list', 'name' => 'ဝန်ထမ်းအင်အားစာရင်း'],
                 ['group'=>'', 'route_name' => 'employee_information', 'name' => 'ဝန်ထမ်းအချက်အလက်များ'],
                 ['group'=>'', 'route_name' => 'personnel_account', 'name' => 'ဝန်ထမ်းရေးရာ+ငွေစာရင်း'],
+
+                ];
+                }
+
+                if (isHRRD() ) {
+                $lists = [
+                ['group'=>'', 'route_name' => 'attend_training', 'name' => 'သင်တန်းတက်ရောက်'],
+                ['group'=>'', 'route_name' => 'travel_abroad', 'name' => 'နိုင်ငံခြားသွားရောက်မှုများ'],
 
                 ];
                 }
