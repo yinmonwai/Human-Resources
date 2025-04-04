@@ -1,5 +1,6 @@
 
-<div class="w-full">
+<div class="w-full h-[83vh] overflow-y-auto ">
+    <div>
     <x-primary-button type="button" wire:click="go_pdf()">PDF</x-primary-button>
     <x-primary-button type="button" wire:click="go_word()">WORD</x-primary-button>
     <br><br>
@@ -182,5 +183,6 @@
 
             </div>
         </div>
+    </div>
     </div>
 </div>
