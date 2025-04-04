@@ -1,11 +1,14 @@
-<div class="w-full">
-    <x-primary-button type="button" wire:click="go_pdf()">PDF</x-primary-button>
-        <x-primary-button type="button" wire:click="go_word()">WORD</x-primary-button>
+<div class="w-full bg-white p-10 h-[90vh] overflow-y-auto">
+    <x-primary-button type="button" wire:click="go_excel()" class="mt-5 ml-3">EXCEL</x-primary-button>
         <br><br>
     <div class="flex justify-center w-full h-[83vh] overflow-y-auto">
-        
             <div class="md:w-full p-4">
                 <h1 class="text-center text-black font-semibold text-base">ရင်းနှီးမြှပ်နှံမှုနှင့်နိုင်ငံခြားစီးပွားဆက်သွယ်ရေးဝန်ကြီးဌာန<br>ရင်းနှီးမြှပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>လစာမဲ့ ခွင့်လစာ တွက်ချက်မှုဇယား</h1>
+                <div class="flex gap-8 justify-center my-5 sho">
+                <x-date-select wire:model.live='From' :value="$From"/>
+                    <p class="mt-3">မှ</p>
+                <x-date-select wire:model.live='To' :value="$To" />
+                </div>
                 @foreach($leaves as $leave)
                 <div class="flex justify-between w-full mb-2">
                     <label for="name" class="md:w-5"> </label>

@@ -3,12 +3,12 @@
     <x-primary-button type="button" wire:click="go_word()">WORD</x-primary-button><br>
     <h1 class="text-center font-bold text-xl mb-4 ">ဝန်ထမ်းများ၏ လစာငွေတောင်းခံလွှာ</h1>
     <div class="mb-2">
-        <label class="block font-semibold">ဝန်ထမ်းအမည်  {{$staff->name}}<br>
+        <label class="block font-semibold">ဝန်ထမ်းအမည်  {{$name ?? ""}}<br>
             
         </label>
         
         <p class="text-justify">
-             <span> မြို့နယ် {{$staff->current_department?->name}}</span> 
+             <span> မြို့နယ် {{$department}}</span> 
         </p>
          
     </div>

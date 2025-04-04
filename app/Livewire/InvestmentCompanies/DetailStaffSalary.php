@@ -11,7 +11,7 @@ class DetailStaffSalary extends Component
 {
     public $monthSelect, $year, $month;
     public
-        $staffs, $staff, $staff_id;
+        $staffs, $staff, $staff_id,$name,$department;
     public function go_pdf()
     {
 
@@ -26,20 +26,22 @@ class DetailStaffSalary extends Component
     }
 
 
-    public function mount()
+    public function mount($staff_id)
     {
-
+        $this->staff_id = $staff_id;
         $this->monthSelect = Carbon::now();
-        $this->staffs = Staff::all();
-        $this->staff_id = Staff::all()->first()->id;
+        // $this->staffs = Staff::all();
+        // $this->staff_id = Staff::all()->first()->id;
     }
     public function render()
     {
 
-        $this->staff = Staff::find($this->staff_id)->first();
-
+        // $this->staff = Staff::find($this->staff_id);
+        $staff = Staff::with('payscale')->find($this->staff_id);
+        $this->name = $staff->name ?? "";
+        $this->department = $staff->current_department->name ?? "";
         return view('livewire.investment-companies.detail-staff-salary', [
-            'staffs' => $this->staffs,
+            'staffs' => $staff,
         ]);
     }
 }
