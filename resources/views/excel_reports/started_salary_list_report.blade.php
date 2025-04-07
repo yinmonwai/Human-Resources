@@ -1,4 +1,4 @@
-s<!DOCTYPE html>
+{{-- s<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -118,4 +118,44 @@ s<!DOCTYPE html>
         </div>
     </page>
 </body>
-</html>
+</html> --}}
+        <h1 >ရင်းနှီးမြှပ်နှံမှုနှင့်နိုင်ငံခြားစီးပွားဆက်သွယ်ရေးဝန်ကြီးဌာန<br>ရင်းနှီးမြှပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>စတင်ခန့်ထားသည့်ဝန်ထမ်းများ၏လစာတွက်ချက်မှု</h1>
+        
+        <table >
+            <tr>
+                <td>အမည်</td>
+                <td>-</td>
+                <td>{{ $staff->name ?? "" }}</td>
+            </tr>
+            <tr>
+                
+                <td>ရာထူး</td>
+                <td>-</td>
+                <td>{{ $staff->currentRank?->name }}</td>
+            </tr>
+            <tr>
+                
+                <td>စတင်ထမ်းဆောင်သည့်နေ့</td>
+                <td>-</td>
+                <td>{{ en2mm($staff->government_staff_started_date) }}</td>
+            </tr>
+            <tr>
+                <td>ရုံးမိန့်</td>
+                <td>-</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>{{ $monthName }}လ လစာ</td>
+                <td>=</td>
+                <td>{{ en2mm(number_format($staff->current_salary * (25/$days), 2)) }}</td>
+            </tr>
+            <tr>
+                
+                <td>ဖေဖော်ဝါရီလ အပိုထောက်ပံ့ငွေ</td>
+                @if($addition !== null)
+                <td>=</td>
+                <td>{{ en2mm(number_format($addition * (25/$days), 2)) }}</td>
+                @endif
+            </tr>
+        </table>
+    </div>

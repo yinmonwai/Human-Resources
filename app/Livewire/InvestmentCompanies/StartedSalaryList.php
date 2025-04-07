@@ -2,12 +2,16 @@
 
 namespace App\Livewire\InvestmentCompanies;
 
+use App\Exports\F12;
+use App\Exports\F14;
 use App\Models\Salary;
 use App\Models\Staff;
+use Carbon\Carbon;
 use Livewire\Component;
 use Mccarlosen\LaravelMpdf\Facades\LaravelMpdf as PDF;
 use PhpOffice\PhpWord\IOFactory;
 use PhpOffice\PhpWord\PhpWord;
+use Maatwebsite\Excel\Facades\Excel;
 
 class StartedSalaryList extends Component
 {
@@ -64,12 +68,33 @@ class StartedSalaryList extends Component
     return response()->download($tempFile, $fileName)->deleteFileAfterSend(true);
 }
 
+public $staff_id, $month,$monthName,$addition,$days,$staff;
+
+public function go_excel()
+    {
+        Carbon::setLocale('my');
+        $salaries = Salary::with('staff', 'rank')->get();
+        $salaries = Salary::where('staff_id', $this->staff_id)->get();
+        $this->addition = $salaries->sum('addition');
+        $date = Carbon::now();
+        $this->month = $date->month;
+        $this->monthName = $date->translatedFormat('F');
+        $this->days = $date->daysInMonth;
+        $this->staff = Staff::find($this->staff_id);
+        return Excel::download(new F14($this->staff_id, $this->staff, $salaries, $this->addition, $this->month, $this->monthName, $this->days), 'F14.xlsx');
+    }
      public function render()
      {
-        $salaries = Salary::with('staff', 'rank')->get(); 
-        $staffs = Staff::get();
+        Carbon::setLocale('my');
+        $salaries = Salary::with('staff', 'rank')->get();
+        $salaries = Salary::where('staff_id', $this->staff_id)->get();
+        $this->addition = $salaries->sum('addition');
+        $date = Carbon::now();
+        $this->month = $date->month;
+        $this->monthName = $date->translatedFormat('F');
+        $this->days = $date->daysInMonth;
+        $this->staff = Staff::find($this->staff_id);
         return view('livewire.investment-companies.started-salary-list',[ 
-        'staffs' => $staffs,
         'salaries' => $salaries,
     ]);
     }

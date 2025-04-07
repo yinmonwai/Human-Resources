@@ -1489,7 +1489,6 @@ class StaffDetail extends Component
         $this->staff_status_id = $status;
     }
 
-
     public function handleCustomColumnUpdate($array, $index, $field, $arr_ini, $value, $model, $model_related)
     {
 
@@ -1921,6 +1920,7 @@ class StaffDetail extends Component
 
 
             $this->method = 'create';
+            $this->index = null;
         }
         // -----------------လုပ်ကိုင်ခဲ့ဖူးသည့်အလုပ်အကိုင်--------------------
         $this->data = ChPostings::datas($this->ranks, $this->ministrys, $this->departments);
@@ -1977,7 +1977,9 @@ class StaffDetail extends Component
             $this->siblings_address = null;
             $this->siblings_relation = null;
             $this->method = 'create';
+            $this->index = null;
         }
+
 
         $this->data = StaffDetail\Siblings::datas($this->religions, $this->ethnics, $this->genders, $this->relations);
 
@@ -2069,6 +2071,7 @@ class StaffDetail extends Component
             $this->fatherSibling_relation = null;
 
             $this->method = 'create';
+            $this->index = null;
         }
 
         $this->data = StaffDetail\FatherSibling::datas($this->religions, $this->ethnics, $this->genders, $this->relations);
@@ -2159,6 +2162,7 @@ class StaffDetail extends Component
             $this->motherSibling_relation = null;
 
             $this->method = 'create';
+            $this->index = null;
         }
 
         $this->data = StaffDetail\MotherSibling::datas($this->religions, $this->ethnics, $this->genders, $this->relations);
@@ -2250,6 +2254,7 @@ class StaffDetail extends Component
             $this->spouse_relation = null;
 
             $this->method = 'create';
+            $this->index = null;
         }
 
         $this->data = StaffDetail\Spouse::datas($this->religions, $this->ethnics, $this->genders, $this->relations);
@@ -2341,6 +2346,7 @@ class StaffDetail extends Component
             $this->fatherSibling_relation = null;
 
             $this->method = 'create';
+            $this->index = null;
         }
 
         $this->data = StaffDetail\Children::datas($this->religions, $this->ethnics, $this->genders, $this->relations);
@@ -2433,6 +2439,7 @@ class StaffDetail extends Component
             $this->spouseSibling_relation = null;
 
             $this->method = 'create';
+            $this->index = null;
         }
 
         $this->data = StaffDetail\SpouseSibling::datas($this->religions, $this->ethnics, $this->genders, $this->relations);
@@ -2524,6 +2531,7 @@ class StaffDetail extends Component
             $this->spouseFatherSibling_relation = null;
 
             $this->method = 'create';
+            $this->index = null;
         }
 
         $this->data = StaffDetail\SpouseFatherSibling::datas($this->religions, $this->ethnics, $this->genders, $this->relations);
@@ -2615,6 +2623,7 @@ class StaffDetail extends Component
             $this->spouseMotherSibling_relation = null;
 
             $this->method = 'create';
+            $this->index = null;
         }
 
         $this->data = StaffDetail\SpouseMotherSibling::datas($this->religions, $this->ethnics, $this->genders, $this->relations);
@@ -2742,6 +2751,7 @@ class StaffDetail extends Component
 
 
             $this->method = 'create';
+            $this->index = null;
         }
         // dd($this->educations_all); 
         $this->data = ChEducations::datas($this->educations, $this->educations_all, $this->education_types, $this->education_groups, $this->_countries);
@@ -2843,6 +2853,7 @@ class StaffDetail extends Component
             $this->schools_remark = null;
 
             $this->method = 'create';
+            $this->index = null;
         }
 
         $this->data = ChSchools::datas($this->education_groups, $this->education_types, $this->education, $this->town, $this->from_date, $this->to_date, $this->school_name);
@@ -2963,6 +2974,7 @@ class StaffDetail extends Component
             $this->trainings_remark = null;
 
             $this->method = 'create';
+            $this->index = null;
         }
         // -----------------သင်တန်းအချက်အလက်များ--------------------
         $this->data = ChTrainings::datas($this->training_types, $this->countries, $this->training_locations);
@@ -3066,6 +3078,7 @@ class StaffDetail extends Component
             $this->awards_remark = null;
 
             $this->method = 'create';
+            $this->index = null;
         }
 
 
@@ -3167,6 +3180,7 @@ class StaffDetail extends Component
             $this->abroads_position = null;
 
             $this->method = 'create';
+            $this->index = null;
         }
         // dd($this->abroads_types);
         $this->data = ChAbroads::datas($this->abroads, $this->countries, $this->abroads_types);
@@ -3271,6 +3285,7 @@ class StaffDetail extends Component
             $this->punishments_to_date = null;
 
             $this->method = 'create';
+            $this->index = null;
         }
 
         // ----------------- Punishments -----------------
@@ -3357,6 +3372,7 @@ class StaffDetail extends Component
             $this->socials_remark = null;
 
             $this->method = 'create';
+            $this->index = null;
         }
 
         // ----------------- Socials -----------------
@@ -3391,6 +3407,7 @@ class StaffDetail extends Component
             $this->staff_languages_remark = null;
 
             $this->method = 'create';
+            $this->index = null;
         }
 
         // ----------------- Languages -----------------
@@ -3548,6 +3565,7 @@ class StaffDetail extends Component
             $this->staff_rewards_remark = null;
 
             $this->method = 'create';
+            $this->index = null;
         }
 
         // ----------------- Rewards -----------------
