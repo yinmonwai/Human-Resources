@@ -28,9 +28,7 @@ class InvestmentCompanies11 extends Component
     public function go_excel() 
     {
         return Excel::download(new PA11($this->filterRange ,
-        $this->filterRangeTo  , 
-    
-    $this->year , $this->month , $this->day , $this->toDay , $this->Tomonth , $this->Toyear
+        $this->filterRangeTo, $this->year , $this->month , $this->day , $this->toDay , $this->Tomonth , $this->Toyear
     ), 'PA11.xlsx');
     }
 

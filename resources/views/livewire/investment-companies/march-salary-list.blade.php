@@ -6,9 +6,9 @@
              <h1 class="font-bold text-center text-sm mb-4">ရင်းနှီးမြှုပ်နှံမှုနှင့်
                 ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br> 
                   {{$staff?->name}}
-                  {{$staff?->currentRank?->name}}  ၏  {{ en2mm($selectedYear) }}
-                {{ $monthName }}
-                လစာစာရင်းညှိနှုင်းခြင်း။ 
+                  {{$staff?->currentRank?->name}}  ၏  {{ en2mm($selectedYear) }}ခုနှစ် ၊
+                {{ $monthName }}လ အတွက်
+                လစာစာရင်းညှိနှိုင်းခြင်း။ 
             
             </h1> 
             <div class="w-48">
@@ -68,8 +68,19 @@
                         <td class="border border-black text-right p-2">
                            {{en2mm($salary->actual_salary)}}
                         </td>
+                        @php
+                        if ($salary->current_salary && $salary->current_salary_day) {
+                            $daysInMonth = \Carbon\Carbon::parse($salary->salary_month)->daysInMonth;
+                            $actualSalaryRate = number_format(
+                                floatval(($salary->current_salary * $salary->current_salary_day) / $daysInMonth),
+                                2, '.', ''
+                            );
+                        } else {
+                            $actualSalaryRate = null;
+                        }
+                    @endphp
                         <td class="border border-black text-right p-2"></td>  
-                        <td class="border border-black text-right p-2">{{$salary->total_salary-$salary->actual_salary}}</td>
+                        <td class="border border-black text-right p-2">{{ en2mm(($actualPromotionRate+$actualSalaryRate)-$salary->actual_salary)}}</td>
                         <td class="border border-black text-right p-2"></td>                    
                     </tr>
                     <tr>
@@ -83,17 +94,7 @@
                             {{en2mm($salary->current_salary)}}
                         </td>
                         <td class="border border-black text-right p-2">
-                            @php
-                            if ($salary->current_salary && $salary->current_salary_day) {
-                                $daysInMonth = \Carbon\Carbon::parse($salary->salary_month)->daysInMonth;
-                                $actualSalaryRate = number_format(
-                                    floatval(($salary->current_salary * $salary->current_salary_day) / $daysInMonth),
-                                    2, '.', ''
-                                );
-                            } else {
-                                $actualSalaryRate = null;
-                            }
-                        @endphp
+                           
                         {{ en2mm($actualSalaryRate) }}
                         </td>
                         <td class="border border-black text-right p-2"></td>
@@ -104,8 +105,37 @@
                         <td class="border border-black text-right p-2"></td>
                         <td class="border border-black text-right p-2"></td>                    
                     </tr>
+                    <tr>
+                        <td class="border border-black text-right p-2"></td>
+
+                        <td class="border border-black text-left p-2">
+                           
+                        </td>
+                        <td class="border border-black text-right p-2">
+                         
+                        </td>
+                        <td class="border border-black text-right p-2">
+                           
+                            {{ en2mm($actualPromotionRate+$actualSalaryRate)}}
+                        </td>
+                        @php
+                        $totalactualSalary =0;
+                        @endphp
+                        @php
+                        $totalactualSalary +=$salary->actual_salary;
+                        @endphp
+                        <td class="border border-black text-right p-2"></td>
+                        <td class="border border-black text-right p-2"></td>
+                        <td class="border border-black text-right p-2">{{en2mm($totalactualSalary)}}
+                        </td>
+                        <td class="border border-black text-right p-2"></td>  
+                        <td class="border border-black text-right p-2"></td>
+                        <td class="border border-black text-right p-2"></td>                    
+                    </tr>
                         @endforeach
                         @endif 
+
+                       
                 </tbody>
             </table>
 

@@ -70,8 +70,8 @@ class S1 implements FromView ,WithStyles
     $highestRow = $sheet->getHighestRow(); // e.g. 19
     $highestColumn = $sheet->getHighestColumn(); // e.g. 'N'
 
-    $sheet->getColumnDimension('A')->setWidth(40);
-    $sheet->getColumnDimension('B')->setWidth(20);
+    $sheet->getColumnDimension('A')->setWidth(7);
+    $sheet->getColumnDimension('B')->setWidth(25);
     $sheet->getColumnDimension('C')->setWidth(15);
     $sheet->getColumnDimension('D')->setWidth(15);
     $sheet->getColumnDimension('E')->setWidth(15);
@@ -87,9 +87,9 @@ class S1 implements FromView ,WithStyles
 
     $sheet->getRowDimension(1)->setRowHeight(40);
     // $sheet->getRowDimension(2)->setRowHeight(20);
-    $sheet->getRowDimension(3)->setRowHeight(40);
-    $sheet->getRowDimension(4)->setRowHeight(30);
-    $sheet->getRowDimension(5)->setRowHeight(30);
+    $sheet->getRowDimension(3)->setRowHeight(50);
+    $sheet->getRowDimension(4)->setRowHeight(40);
+    $sheet->getRowDimension(5)->setRowHeight(40);
     $sheet->getRowDimension(6)->setRowHeight(30);
     $sheet->getRowDimension(7)->setRowHeight(30);
     $sheet->getRowDimension(8)->setRowHeight(30);

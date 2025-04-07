@@ -92,7 +92,7 @@
                     <th rowspan="2" colspan="2" style="font-weight:bold;">နုတ်ထွက်ခြင်း</th>
                     <th rowspan="2" colspan="2" style="font-weight:bold;">ထုတ်ပယ်ခြင်း/<br>ထုတ်ပစ်ခြင်း</th>
                     <th rowspan="2" colspan="2" style="font-weight:bold;">ကွယ်လွန်ခြင်း</th>
-                    <th rowspan="2" colspan="3" style="font-weight:bold;">{{en2mm($toDay)}}-{{mmMonth($Tomonth)}}-{{en2mm($Toyear)}}ထိအင်အားစုစုပေါင်း</th>
+                    <th rowspan="2" colspan="3" style="font-weight:bold;">{{en2mm((int)$toDay)}}-{{mmMonth($Tomonth)}}-{{en2mm($Toyear)}}ထိအင်အားစုစုပေါင်း</th>
                     <th rowspan="3" style="font-weight:bold;">မှတ်ချက်</th>
                 </tr>
                 <tr></tr>
