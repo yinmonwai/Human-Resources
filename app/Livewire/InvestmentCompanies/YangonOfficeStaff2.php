@@ -83,7 +83,6 @@ public function go_excel()
               });
         });
     }
-
     $salaries = $query->get();
     $staffCount = $salaries->pluck('staff_id')->unique()->count();
     return view('livewire.investment-companies.yangon-office-staff2', [ 

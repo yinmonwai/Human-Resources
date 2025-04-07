@@ -86,72 +86,7 @@
             <td>၈</td>
             <td>၉</td>
         </tr>
-        {{-- @php
-        $totalCurrentSalaryDay = 0;
-        $totalActualCurrentSalary = 0;
-        $totalAddition = 0;
-        $totalSalary = 0;
-        @endphp
-        @foreach($staffs as $staff)
-        <tr>
-            <td>{{en2mm($loop->index+1)}}</td>
-            <td>{{$staff->name}}</td>
-            <td>{{$staff->current_division->name}}</td>
-            <td>
-                @foreach($staff->salaries as $salary)
-                <div>
-                    <span>{{$salary->current_salary_day}}</span>
-                </div>
-                @php
-                $totalCurrentSalaryDay += $salary->current_salary_day;
-                @endphp
-                @endforeach
-            </td>
-            <td class="text-right">
-                @foreach($staff->salaries as $salary)
-                <div>
-                    <span>{{$salary->actual_current_salary}}</span>
-                </div>
-                @php
-                $totalActualCurrentSalary += $salary->actual_current_salary;
-                @endphp
-                @endforeach
-            </td>
-
-            <td class="text-right">
-                @foreach($staff->salaries as $salary)
-                <div>
-                    <span>{{$salary->addition}}</span>
-                </div>
-                @php
-                $totalAddition += $salary->addition;
-                @endphp
-                @endforeach
-            </td>
-            <td class="text-right">
-                @foreach($staff->salaries as $salary)
-                <div>
-                    <span>{{$salary->actual_current_salary + $salary->addition}}</span>
-                </div>
-                @php
-                $totalSalary += $salary->actual_current_salary + $salary->addition;
-                @endphp
-                @endforeach
-            </td>
-            <td></td>
-            <td></td>
-        </tr>
-        @endforeach
-        <tr class="font-bold">
-            <td></td>
-            <td></td>
-            <td colspan="2">စုစုပေါင်း ({{ en2mm($staffCount) }}) ဦး</td>
-            <td class="text-right">{{en2mm($totalCurrentSalaryDay)}}</td>
-            <td class="text-right">{{en2mm($totalActualCurrentSalary)}}</td>
-            <td class="text-right">{{en2mm($totalAddition)}}</td>
-            <td class="text-right">{{en2mm($totalSalary)}}</td>
-            <td></td>
-        </tr> --}}
+        
         @php
         $totalCurrentSalaryDay = 0;
         $totalActualCurrentSalary = 0;

@@ -81,7 +81,7 @@
                         <td class="border border-black text-left p-1"></td>
                         <td class="border border-black text-left p-1"></td>
                     </tr>
-
+                  @if($monthName)
                     @php
                         $totalMinSalary1 = 0;
                         $totalIncrement1 = 0;
@@ -2079,6 +2079,7 @@
                         <td class="border border-black p-2"></td>
                         <td class="border border-black p-2"></td>
                     </tr>
+                    @endif
 
 
                 </tbody>

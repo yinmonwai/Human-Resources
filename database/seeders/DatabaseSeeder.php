@@ -59,6 +59,7 @@ class DatabaseSeeder extends Seeder
             DepartmentSeeder::class,
             MilitaryServiceSeeder::class,
             OfficeSeeder::class,
+            MenPowerSeeder::class,
         ]);
     }
 }

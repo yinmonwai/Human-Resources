@@ -4,6 +4,7 @@ namespace App\Exports;
 
 // use App\Models\F01;
 
+use App\Models\OfficeSalary;
 use App\Models\Payscale;
 use App\Models\Rank;
 use App\Models\Salary;
@@ -21,37 +22,260 @@ class F01 implements FromView ,WithStyles
     /**
     * @return \Illuminate\Support\Collection
     */
-    // public function collection()
-    // {
-    //     return F01::all();
-    // }
-   
-    public $filterRange; 
-    public $startDate;
-   
-    public function mount(){
-        
-        $this->startDate = Carbon::today()->toDateString();
-       
-    }
-    public function updatedFilterRange($value)
+    public $selectedMonth, $monthName,$monthNumber, $burmeseyear, $budgetYear, $divisionId;
+    public function __construct($selectedMonth, $monthName, $burmeseyear, $budgetYear,$monthNumber)
     {
-        if ($value) {
-            [$this->startDate] = explode(' - ', $value);
-        }
+        $this->selectedMonth = $selectedMonth;
+        $this->monthName = $monthName;
+        $this->burmeseyear = $burmeseyear;
+        $this->budgetYear = $budgetYear;
+        $this->monthNumber = $monthNumber;
+        
     }
-
     public function view(): View
     {
-        $salaries = Salary::with('staff', 'rank')->get();
-        $staffs = Rank::whereIn('staff_type_id', [1, 2, 3])->get();
-        $high_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->get();
-        $low_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 2))->get();
+        $first_payscales = Payscale::where('staff_type_id', 1)
+                           ->where('id', 1)
+                           ->get();
+
+        $second_payscales = Payscale::where('staff_type_id', 1)
+        ->where('id', 2)
+        ->get();
+        $third_payscales = Payscale::where('staff_type_id', 1)
+        ->where('id', 3)
+        ->get();
+        $fourth_payscales = Payscale::where('staff_type_id', 1)
+        ->where('id', 4)
+        ->get();
+        $fifth_payscales = Payscale::where('staff_type_id', 1)
+        ->where('id', 5)
+        ->get();
+        $six_payscales = Payscale::where('staff_type_id', 1)
+        ->where('id', 6)
+        ->get();
+        $seven_payscales = Payscale::where('staff_type_id', 2)
+        ->where('id', 7)
+        ->get();
+        $eight_payscales = Payscale::where('staff_type_id', 2)
+        ->where('id', 8)
+        ->get();
+        $nine_payscales = Payscale::where('staff_type_id', 2)
+        ->where('id', 9)
+        ->get();
+        $ten_payscales = Payscale::where('staff_type_id', 2)
+        ->where('id', 10)
+        ->get();
+        $eleven_payscales = Payscale::where('staff_type_id', 2)
+        ->where('id', 11)
+        ->get();
+        $twelve_payscales = Payscale::where('staff_type_id', 2)
+        ->where('id', 12)
+        ->get();
+        $query = OfficeSalary::query();
+
+        if ($this->selectedMonth) {
+            $query->whereYear('salary_date', Carbon::parse($this->selectedMonth)->year)->whereMonth('salary_date', Carbon::parse($this->selectedMonth)->month);
+        }
+
+        $first_office_salaries = $query
+            ->where('payscale_id', 1)
+            ->whereHas('payscale', function ($q) {
+                $q->where('staff_type_id', 1);
+            })
+            ->get();
+        $query = OfficeSalary::query();
+        if ($this->selectedMonth) {
+            $query->whereYear('salary_date', Carbon::parse($this->selectedMonth)->year)->whereMonth('salary_date', Carbon::parse($this->selectedMonth)->month);
+        }
+
+        $second_office_salaries = $query
+            ->where('payscale_id', 2)
+            ->whereHas('payscale', function ($q) {
+                $q->where('staff_type_id', 1);
+            })
+            ->get();
+
+       
+
+        $query = OfficeSalary::query();
+
+        if ($this->selectedMonth) {
+            $query->whereYear('salary_date', Carbon::parse($this->selectedMonth)->year)->whereMonth('salary_date', Carbon::parse($this->selectedMonth)->month);
+        }
+
+        $third_office_salaries = $query
+            ->where('payscale_id', 3)
+            ->whereHas('payscale', function ($q) {
+                $q->where('staff_type_id', 1);
+            })
+            ->get();
+
+       
+
+        $query = OfficeSalary::query();
+
+        if ($this->selectedMonth) {
+            $query->whereYear('salary_date', Carbon::parse($this->selectedMonth)->year)->whereMonth('salary_date', Carbon::parse($this->selectedMonth)->month);
+        }
+
+        $fourth_office_salaries = $query
+            ->where('payscale_id', 4)
+            ->whereHas('payscale', function ($q) {
+                $q->where('staff_type_id', 1);
+            })
+            ->get();
+
+      
+
+        $query = OfficeSalary::query();
+
+        if ($this->selectedMonth) {
+            $query->whereYear('salary_date', Carbon::parse($this->selectedMonth)->year)->whereMonth('salary_date', Carbon::parse($this->selectedMonth)->month);
+        }
+
+        $fifth_office_salaries = $query
+            ->where('payscale_id', 5)
+            ->whereHas('payscale', function ($q) {
+                $q->where('staff_type_id', 1);
+            })
+            ->get();
+            
+
+        
+
+        $query = OfficeSalary::query();
+
+        if ($this->selectedMonth) {
+            $query->whereYear('salary_date', Carbon::parse($this->selectedMonth)->year)->whereMonth('salary_date', Carbon::parse($this->selectedMonth)->month);
+        }
+
+        $six_office_salaries = $query
+            ->where('payscale_id', 6)
+            ->whereHas('payscale', function ($q) {
+                $q->where('staff_type_id', 1);
+            })
+            ->get();
+
+        
+
+        $query = OfficeSalary::query();
+
+        if ($this->selectedMonth) {
+            $query->whereYear('salary_date', Carbon::parse($this->selectedMonth)->year)->whereMonth('salary_date', Carbon::parse($this->selectedMonth)->month);
+        }
+
+        $seven_office_salaries = $query
+            ->where('payscale_id', 7)
+            ->whereHas('payscale', function ($q) {
+                $q->where('staff_type_id', 2);
+            })
+            ->get();
+
+       
+
+        $query = OfficeSalary::query();
+
+        if ($this->selectedMonth) {
+            $query->whereYear('salary_date', Carbon::parse($this->selectedMonth)->year)->whereMonth('salary_date', Carbon::parse($this->selectedMonth)->month);
+        }
+
+        $eight_office_salaries = $query
+            ->where('payscale_id', 8)
+            ->whereHas('payscale', function ($q) {
+                $q->where('staff_type_id', 2);
+            })
+            ->get();
+
+     
+
+        $query = OfficeSalary::query();
+
+        if ($this->selectedMonth) {
+            $query->whereYear('salary_date', Carbon::parse($this->selectedMonth)->year)->whereMonth('salary_date', Carbon::parse($this->selectedMonth)->month);
+        }
+
+        $nine_office_salaries = $query
+            ->where('payscale_id', 9)
+            ->whereHas('payscale', function ($q) {
+                $q->where('staff_type_id', 2);
+            })
+            ->get();
+
+      
+
+        $query = OfficeSalary::query();
+
+        if ($this->selectedMonth) {
+            $query->whereYear('salary_date', Carbon::parse($this->selectedMonth)->year)->whereMonth('salary_date', Carbon::parse($this->selectedMonth)->month);
+        }
+
+        $ten_office_salaries = $query
+            ->where('payscale_id', 10)
+            ->whereHas('payscale', function ($q) {
+                $q->where('staff_type_id', 2);
+            })
+            ->get();
+
+       
+
+        $query = OfficeSalary::query();
+
+        if ($this->selectedMonth) {
+            $query->whereYear('salary_date', Carbon::parse($this->selectedMonth)->year)->whereMonth('salary_date', Carbon::parse($this->selectedMonth)->month);
+        }
+
+        $eleven_office_salaries = $query
+            ->where('payscale_id', 11)
+            ->whereHas('payscale', function ($q) {
+                $q->where('staff_type_id', 2);
+            })
+            ->get();
+
+    
+
+        $query = OfficeSalary::query();
+
+        if ($this->selectedMonth) {
+            $query->whereYear('salary_date', Carbon::parse($this->selectedMonth)->year)->whereMonth('salary_date', Carbon::parse($this->selectedMonth)->month);
+        }
+
+        $twelve_office_salaries = $query
+            ->where('payscale_id', 12)
+            ->whereHas('payscale', function ($q) {
+                $q->where('staff_type_id', 2);
+            })
+            ->get();
+        $query = OfficeSalary::query();
+
+        if ($this->selectedMonth) {
+            $query->whereYear('salary_date', Carbon::parse($this->selectedMonth)->year)->whereMonth('salary_date', Carbon::parse($this->selectedMonth)->month);
+        }
         $data = [
-            'salaries' => $salaries,
-            'first_payscales' => Payscale::where('staff_type_id', 1)->get(),
-            'second_payscales' => Payscale::where('staff_type_id', 2)->get(),
-           'startDate' => $this->startDate
+            'first_payscales' => $first_payscales,
+            'second_payscales' => $second_payscales,
+            'third_payscales' => $third_payscales,
+            'fourth_payscales' => $fourth_payscales,
+            'fifth_payscales' => $fifth_payscales,
+            'six_payscales' => $six_payscales,
+            'seven_payscales' => $seven_payscales,
+            'eight_payscales' => $eight_payscales,
+            'nine_payscales' => $nine_payscales,
+            'ten_payscales' => $ten_payscales,
+            'eleven_payscales' => $eleven_payscales,
+            'twelve_payscales' => $twelve_payscales,
+            'first_office_salaries' => $first_office_salaries,
+            'second_office_salaries' => $second_office_salaries,
+            'third_office_salaries' => $third_office_salaries,
+            'fourth_office_salaries' => $fourth_office_salaries,
+            'fifth_office_salaries' => $fifth_office_salaries,
+            'six_office_salaries' => $six_office_salaries,
+            'seven_office_salaries' => $seven_office_salaries,
+            'eight_office_salaries' => $eight_office_salaries,
+            'nine_office_salaries' => $nine_office_salaries,
+            'ten_office_salaries' => $ten_office_salaries,
+            'eleven_office_salaries' => $eleven_office_salaries,
+            'twelve_office_salaries' => $twelve_office_salaries,
+            'monthNumber' =>$this->monthNumber,
         ];
         return view('excel_reports.staff_salary_list', $data);
     }
@@ -90,9 +314,9 @@ class F01 implements FromView ,WithStyles
         $sheet->getColumnDimension('F')->setWidth(16.09);
         $sheet->getColumnDimension('G')->setWidth(13.82);
         $sheet->getColumnDimension('H')->setWidth(27.64);
-        $sheet->getColumnDimension('I')->setWidth(36.18);
+        $sheet->getColumnDimension('I')->setWidth(14.36);
         $sheet->getColumnDimension('J')->setWidth(14.36);
-        $sheet->getColumnDimension('K')->setWidth(17.36);
+        // $sheet->getColumnDimension('K')->setWidth(17.36);
         // $sheet->getColumnDimension('L')->setWidth(10.77);
 
         $sheet->getRowDimension(1)->setRowHeight(40);

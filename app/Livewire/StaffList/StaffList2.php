@@ -16,8 +16,6 @@ class StaffList2 extends Component
     {
         $this->staff_id = $staff_id;
     }
-
-
     public function go_pdf(){
         $staffs = Staff::get();
         $today = \Carbon\Carbon::now();
@@ -66,9 +64,6 @@ class StaffList2 extends Component
             'cellMargin' => 80,
         ]);
         $staff = Staff::where('id', $this->staff_id)->first();
-
-    
-        
         $table->addRow();
         $table->addCell(2000, ['vMerge' => 'restart'])->addText('စဥ်', ['bold' => true]);
         $table->addCell(4000, ['vMerge' => 'restart'])->addText('အမည်/ရာထူး/ဌာန', ['bold' => true]);

@@ -6,9 +6,8 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title>March Salary List</title>
     <style type="text/css">
-      
         body {
-           font-family: 'pyidaungsu', sans-serif !important;
+            font-family: 'pyidaungsu', sans-serif !important;
             font-size: 13px;
         }
         h1 {
@@ -49,103 +48,107 @@
     </style>
 </head>
 <body>
-    
-        {{-- <h1>ရင်းနှီးမြှုပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>
-            {{$staff?->gender_id == 1 ? " " : " "}} {{$staff?->name}} ({{$staff?->currentRank->name}}) ၏<br>
-         လစာစာရင်းညှိနှုင်းခြင်း။ 
-        </h1> --}}
-        <table class="">
+    <table class="">
+        <tr>
+            <th colspan="10" style="font-weight:bold;">
+                ရင်းနှီးမြှုပ်နှံမှုနှင့်
+                ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br> 
+                {{$staff?->name}}
+                {{$staff?->currentRank?->name}}  ၏  {{ en2mm($selectedYear) }} ခုနှစ်၊
+                {{ $monthName }}
+                လစာစာရင်းညှိနှုန်းခြင်း။ 
+            </th> 
+        </tr>
+    </table>
+    <table>
+        <thead>
             <tr>
-                <th colspan="10" style="font-weight:bold;">
-                    ရင်းနှီးမြှုပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>
-                    {{$staff?->gender_id == 1 ? " " : " "}} {{$staff?->name}} ({{$staff?->currentRank->name}}) ၏<br>
-                 လစာစာရင်းညှိနှုင်းခြင်း။
-                </th> 
+                <th rowspan="2">စဥ်</th>
+                <th rowspan="2">လစာထုတ်ယူသည့် လ/နှစ်</th>
+                <th rowspan="2">ထုတ်ယူရမည့်<br>လစာနှုန်း</th>
+                <th colspan="2">ထုတ်ပေးရမည့်<br>လစာနှုန်း</th>
+                <th>ထုတ်ယူခဲ့ပြီး<br>လစာနှုန်း</th>
+                <th colspan="2">ထုတ်ယူပြီး<br>လစာငွေ</th>
+                <th colspan="2">ခြားနားလစာငွေ</th>
             </tr>
-        </table>
-        
-        <div class="form-group">
-           
-            <input type="month" wire:model.live='monthsSelect'>
-        </div>
-        
-        <table>
-            <thead>
-                <tr>
-                    <th rowspan="2">စဥ်</th>
-                    <th rowspan="2">လစာထုတ်ယူသည့် လ/နှစ်</th>
-                    <th rowspan="2">ထုတ်ယူရမည့်<br>လစာနှုန်း</th>
-                    <th colspan="2">ထုတ်ပေးရမည့်<br>လစာနှုန်း</th>
-                    <th>ထုတ်ယူခဲ့ပြီး<br>လစာနှုန်း</th>
-                    <th colspan="2">ထုတ်ယူပြီး<br>လစာငွေ</th>
-                    <th colspan="2">ခြားနားလစာငွေ</th>
-                </tr>
-                <tr>
-                    <th>ကျပ်</th>
-                    <th>ပြား</th>
-                    <th></th>
-                    <th>ကျပ်</th>
-                    <th>ပြား</th>
-                    <th>ကျပ်</th>
-                    <th>ပြား</th>
-                </tr>
-            </thead>
-            <tbody>
-                @php
-                    $totalPaid = $totalPaidBeforePromotons + $totalPaidAfterPromotion;
-                    $integerPart = floor($totalPaid);
-                    $decimalPart = $totalPaid - $integerPart;
-                @endphp
-                <tr>
-                    <td>၁</td>
-                    <td class="text-left">
-                        {{-- ၁-{{ en2mm(explode('-', $monthsSelect)[1]) }}-{{ en2mm(explode('-', $monthsSelect)[0]) }}<br> မှ
-                        @if($promotionDate)
-                            {{ en2mm(explode('-', $promotionDate)[2]) }}-{{ en2mm(explode('-', $promotionDate)[1]) }}-{{ en2mm(explode('-', $promotionDate)[0]) }}<br>
-                            {{ en2mm($dayPaidSalaryBeforePromotions) }} ရက်
-                        @endif --}}
-                    </td>
-                    <td class="text-right">{{en2mm($lastActualSalary)}}</td>
-                    <td class="text-right">{{en2mm(floor($totalPaidBeforePromotons))}}</td>
-                    <td class="text-right">{{en2mm($totalPaidBeforePromotons - floor($totalPaidBeforePromotons))}}</td>
-                    <td class="text-right"></td>
-                    <td class="text-right">{{en2mm(floor($lastActualSalary))}}</td>
-                    <td class="text-right">{{en2mm($lastActualSalary - floor($lastActualSalary))}}</td>
-                    <td class="text-right">{{en2mm(floor($totalPaid - $totalPaidBeforePromotons))}}</td>
-                    <td class="text-right">{{en2mm(-floor($totalPaid - $totalPaidBeforePromotons) + ($totalPaid - $totalPaidBeforePromotons))}}</td>
-                </tr>
-                <tr>
-                    <td>၂</td>
-                    <td class="text-left">
-                        @if($promotionDate)
-                            {{ en2mm(explode('-', $promotionDate)[2]) }}-{{ en2mm(explode('-', $promotionDate)[1]) }}-{{ en2mm(explode('-', $promotionDate)[0]) }}<br> မှ
-                            <br> {{ en2mm(explode('-', $lastDay)[2]) }}-{{ en2mm(explode('-', $lastDay)[1]) }}-{{ en2mm(explode('-', $lastDay)[0]) }}<br>ထိ
-                            <br> {{ en2mm($dayPaidSalaryAfterPromotions) }} ရက်
-                        @endif
-                    </td>
-                    <td class="text-right">{{en2mm($staff?->current_salary)}}</td>
-                    <td class="text-right">{{en2mm(floor($totalPaidAfterPromotion))}}</td>
-                    <td class="text-right">{{en2mm($totalPaidAfterPromotion - floor($totalPaidAfterPromotion))}}</td>
-                    <td class="text-right"></td>
-                    <td class="text-right"></td>
-                    <td class="text-right"></td>
-                    <td class="text-right"></td>
-                    <td class="text-right"></td>
-                </tr>
-                <tr class="font-bold">
-                    <td>total</td>
-                    <td></td>
-                    <td></td>
-                    <td class="text-right">{{ en2mm($integerPart) }}</td>
-                    <td class="text-right">{{ en2mm(sprintf('%.10f', $decimalPart)) }}</td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-            </tbody>
-        </table>
+            <tr>
+                <th>ကျပ်</th>
+                <th>ပြား</th>
+                <th></th>
+                <th>ကျပ်</th>
+                <th>ပြား</th>
+                <th>ကျပ်</th>
+                <th>ပြား</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if($selectedMonth)
+                @foreach($staff->salaries as $salary)
+                    <tr>
+                        <td class="border border-black text-right p-2">၁</td>
+                        <td class="border border-black text-left p-2">
+                            {{formatDMYmm($salary->before_promotion_from_date)}} မှ<br> 
+                            {{ formatDMYmm($salary->before_promotion_to_date)}} ထိ<br>
+                            ({{en2mm($salary->previous_salary_before_promotion_day)}})ရက်
+                        </td>
+                        <td class="border border-black text-right p-2">{{en2mm($salary->previous_salary_before_promotion)}}</td>
+                        <td class="border border-black text-right p-2">  
+                            @php
+                            if ($salary->previous_salary_before_promotion && $salary->previous_salary_before_promotion_day) {
+                                $daysInMonth = \Carbon\Carbon::parse($salary->salary_month)->daysInMonth;
+                                $actualPromotionRate = number_format(
+                                    floatval(($salary->previous_salary_before_promotion * $salary->previous_salary_before_promotion_day) / $daysInMonth),
+                                    2, '.', ''
+                                );
+                            } else {
+                                $actualPromotionRate = null;
+                            }
+                            @endphp
+                            {{ en2mm($actualPromotionRate ?? '-') }}
+                        </td>
+                        <td class="border border-black text-right p-2">{{ en2mm($actualPromotionRate ?? '-') }}</td>
+                        <td class="border border-black text-right p-2"></td>
+                        <td class="border border-black text-right p-2">
+                            {{en2mm($salary->actual_salary)}}
+                        </td>
+                        <td class="border border-black text-right p-2"></td>  
+                        <td class="border border-black text-right p-2"></td>
+                        <td class="border border-black text-right p-2"></td>                    
+                    </tr>
+                    <tr>
+                        <td class="border border-black text-right p-2">၂</td>
+                        <td class="border border-black text-left p-2">
+                            {{formatDMYmm($salary->current_salary_from_date)}} မှ<br> 
+                            {{ formatDMYmm($salary->current_salary_to_date)}} ထိ<br>
+                            ({{en2mm($salary->current_salary_day)}})ရက်
+                        </td>
+                        <td class="border border-black text-right p-2">{{en2mm($salary->current_salary)}}</td>
+                        <td class="border border-black text-right p-2">
+                            @php
+                            if ($salary->current_salary && $salary->current_salary_day) {
+                                $daysInMonth = \Carbon\Carbon::parse($salary->salary_month)->daysInMonth;
+                                $actualSalaryRate = number_format(
+                                    floatval(($salary->current_salary * $salary->current_salary_day) / $daysInMonth),
+                                    2, '.', ''
+                                );
+                            } else {
+                                $actualSalaryRate = null;
+                            }
+                            @endphp
+                            {{ en2mm($actualSalaryRate ?? '-') }}
+                        </td>
+                        <td class="border border-black text-right p-2"></td>
+                        <td class="border border-black text-right p-2"></td>
+                        <td class="border border-black text-right p-2"></td>
+                        <td class="border border-black text-right p-2"></td>  
+                        <td class="border border-black text-right p-2"></td>
+                        <td class="border border-black text-right p-2"></td>                    
+                    </tr>
+                @endforeach
+            @endif 
+        </tbody>
+    </table>
 </body>
 </html>
+
 

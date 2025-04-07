@@ -1,24 +1,16 @@
 <div class="w-full">
     <div class="flex justify-center w-full h-[83vh] overflow-y-auto">
         <div class="w-full mx-auto px-3 py-4">
-            {{-- <x-primary-button type="button" wire:click="go_pdf()">PDF</x-primary-button>
-            <x-primary-button type="button" wire:click="go_word()">WORD</x-primary-button>
-            <br><br> --}}
             <x-primary-button type="button" wire:click="go_excel()">Excel</x-primary-button>
-            <br><br> 
-
+            <br><br>
             <h1 class="text-center text-sm mb-2">
                 နိုင်ငံတော်စီမံအုပ်ချုပ်ရေးကောင်စီလက်ထက်<br>ရင်းနှီးမြှုပ်နှံမှုနှင့်
-                နိုင်ငံခြားစီးပွားဆက်သွယ်‌ရေးဝန်ကြီးဌာန၊ ရင်းနှီးမြှုပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန၏</h1>
+                နိုင်ငံခြားစီးပွားဆက်သွယ်‌ရေးဝန်ကြီးဌာန၊ ရင်းနှီးမြှုပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန၏
+            </h1>
             <h2 class="font-bold text-center text-sm mb-4">လစာ၊ ဘွဲ့အလိုက် ချီးမြှင့်ငွေနှင့်
-                အခြားချီးမြှင့်ငွေ/စရိတ်များ ရရှိသည့်<br>ဝန်ထမ်းဦးရေနှင့် စုစုပေါင်း လစာစရိတ်စာရင်းချုပ် ({{ formatDMYmm($startDate)}} )  
+                အခြားချီးမြှင့်ငွေ/စရိတ်များ ရရှိသည့်<br>ဝန်ထမ်းဦးရေနှင့် စုစုပေါင်း လစာစရိတ်စာရင်းချုပ်({{ formatDMYmm($monthNumber)}})
             </h2>
-            <div class="flex items-end justify-start gap-4 my-5">
-                <div class="w-40">
-                    <label class="block mb-2 text-sm font-medium text-gray-700">Date</label>
-                    <x-date-select wire:model.live="startDate" class="border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500" />
-                </div> 
-            </div>
+            <input type="month" wire:model.live="selectedMonth" class="mb-4">
             <table class="md:w-full font-bold text-sm">
                 <thead>
                     <tr>
@@ -50,153 +42,644 @@
                         <td class="border border-black text-center p-2">၁၁</td>
                         <td class="border border-black text-center p-2">၁၂=၆+၇+၈+၉+၁၀+၁၁</td>
                     </tr>
+                    
                     @php
-
-                        $totalActualSalaryFirst = 0;
-                        $totalAdditionEducationFirst = 0;
-                        $totalAdditionFirst = 0;
-                        $totalAdditionRationFirst = 0;
-                        $totalOverallFirst = 0;
+                    $start=1;
                     @endphp
-
+                    @php
+                        $totalhighsalary1 = 0;
+                    @endphp
                     @foreach ($first_payscales as $payscale)
-                        @php
-
-                            $totalActualSalary = $payscale->staff->sum(
-                                fn($staff) => $staff->salaries->sum('actual_salary'),
-                            );
-                            $totalAdditionEducation = $payscale->staff->sum(
-                                fn($staff) => $staff->salaries->sum('addition_education'),
-                            );
-                            $totalAddition = $payscale->staff->sum(fn($staff) => $staff->salaries->sum('addition'));
-                            $totalAdditionRation = $payscale->staff->sum(
-                                fn($staff) => $staff->salaries->sum('addition_ration'),
-                            );
-                            $totalPayscale =
-                                $totalActualSalary + $totalAdditionEducation + $totalAddition + $totalAdditionRation;
-
-                            $totalActualSalaryFirst += $totalActualSalary;
-                            $totalAdditionEducationFirst += $totalAdditionEducation;
-                            $totalAdditionFirst += $totalAddition;
-                            $totalAdditionRationFirst += $totalAdditionRation;
-                            $totalOverallFirst += $totalPayscale;
-                        @endphp
-
                         <tr>
-                            <td class="border border-black p-2">{{ en2mm($loop->index + 1) }}</td>
+                            <td class="border border-black p-2">{{en2mm($start++) }}</td>
                             <td class="border border-black p-2">{{ $payscale->name }}</td>
                             <td class="border border-black p-2">{{ $payscale->ranks[0]->name }} </td>
                             <td class="border border-black p-2">{{ en2mm($payscale->allowed_qty) }}</td>
                             <td class="border border-black p-2">{{ en2mm($payscale->staff->count()) }}</td>
-                            <td class="border border-black p-2">{{ en2mm($totalActualSalary) }}  </td>
-                            <td class="border border-black p-2">{{ en2mm($totalAdditionEducation) }}</td>
-                            <td class="border border-black p-2">{{ en2mm($totalAddition) }}</td>
-                            <td class="border border-black p-2">{{ en2mm($totalAdditionRation) }}</td>
-                            <td class="border border-black p-2">{{ en2mm($totalPayscale) }}</td>
+                            @foreach ($first_office_salaries as $salary)
+                                <td class="border border-black p-2">
+
+                                    @php
+                                        $totalhighsalary1 +=
+                                            $salary->ho +
+                                            $salary->yangon +
+                                            $salary->npt +
+                                            $salary->mdy +
+                                            $salary->shan +
+                                            $salary->mon +
+                                            $salary->aya +
+                                            $salary->sagaing +
+                                            $salary->tanintharyi +
+                                            $salary->kayin +
+                                            $salary->bago +
+                                            $salary->magway +
+                                            $salary->kayar +
+                                            $salary->kachin +
+                                            $salary->rakhine +
+                                            $salary->chin;
+
+                                    @endphp
+                                    <div>
+                                        <span>
+                                            {{ en2mm($totalhighsalary1) }}</span>
+                                    </div>
+                                </td>
+                                <td class="border border-black p-2"></td>
+                                <td class="border border-black p-2"></td>
+                                <td class="border border-black p-2"></td>
+                                <td class="border border-black p-2">{{ en2mm($totalhighsalary1) }}
+                                </td>
+                            @endforeach
                         </tr>
                     @endforeach
-
-                    <tr>
-                        <td class="border border-black p-2 font-semibold"></td>
-                        <td class="border border-black p-2 font-semibold">{{ $first_payscales[0]->staff_type->name }}
-                            စုစုပေါင်း</td>
-                        <td class="border border-black p-2 font-semibold">-</td>
-                        <td class="border border-black p-2 font-semibold">
-                            {{ en2mm($first_payscales->sum('allowed_qty')) }}</td>
-                        <td class="border border-black p-2 font-semibold">
-                            {{ en2mm($first_payscales->sum(fn($scale) => $scale->staff->count())) }}</td>
-                        <td class="border border-black p-2 font-semibold">{{ en2mm($totalActualSalaryFirst) }}</td>
-                        <td class="border border-black p-2 font-semibold">{{ en2mm($totalAdditionEducationFirst) }}
-                        </td>
-                        <td class="border border-black p-2 font-semibold">{{ en2mm($totalAdditionFirst) }}</td>
-                        <td class="border border-black p-2 font-semibold">{{ en2mm($totalAdditionRationFirst) }}</td>
-                        <td class="border border-black p-2 font-semibold">{{ en2mm($totalOverallFirst) }}</td>
-                    </tr>
                     @php
-
-                        $totalActualSalarySecond = 0;
-                        $totalAdditionEducationSecond = 0;
-                        $totalAdditionSecond = 0;
-                        $totalAdditionRationSecond = 0;
-                        $totalOverallSecond = 0;
+                        $totalhighsalary2 = 0;
                     @endphp
 
                     @foreach ($second_payscales as $payscale)
-                        @php
-
-                            $totalActualSalary = $payscale->staff->sum(
-                                fn($staff) => $staff->salaries->sum('actual_salary'),
-                            );
-                            $totalAdditionEducation = $payscale->staff->sum(
-                                fn($staff) => $staff->salaries->sum('addition_education'),
-                            );
-                            $totalAddition = $payscale->staff->sum(fn($staff) => $staff->salaries->sum('addition'));
-                            $totalAdditionRation = $payscale->staff->sum(
-                                fn($staff) => $staff->salaries->sum('addition_ration'),
-                            );
-                            $totalPayscale =
-                                $totalActualSalary + $totalAdditionEducation + $totalAddition + $totalAdditionRation;
-
-                            $totalActualSalarySecond += $totalActualSalary;
-                            $totalAdditionEducationSecond += $totalAdditionEducation;
-                            $totalAdditionSecond += $totalAddition;
-                            $totalAdditionRationSecond += $totalAdditionRation;
-                            $totalOverallSecond += $totalPayscale;
-                        @endphp
-
                         <tr>
-                            <td class="border border-black p-2">{{ en2mm($loop->index + 1) }}</td>
+                            <td class="border border-black p-2">{{ en2mm($start++) }}</td>
                             <td class="border border-black p-2">{{ $payscale->name }}</td>
-                            <td class="border border-black p-2">{{ $payscale->ranks[0]->name }} နှင့်အဆင့်တူ</td>
+                            <td class="border border-black p-2">{{ $payscale->ranks[0]->name }} </td>
                             <td class="border border-black p-2">{{ en2mm($payscale->allowed_qty) }}</td>
                             <td class="border border-black p-2">{{ en2mm($payscale->staff->count()) }}</td>
-                            <td class="border border-black p-2">{{ en2mm($totalActualSalary) }}</td>
-                            <td class="border border-black p-2">{{ en2mm($totalAdditionEducation) }}</td>
-                            <td class="border border-black p-2">{{ en2mm($totalAddition) }}</td>
-                            <td class="border border-black p-2">{{ en2mm($totalAdditionRation) }}</td>
-                            <td class="border border-black p-2">{{ en2mm($totalPayscale) }}</td>
+                            @foreach ($second_office_salaries as $salary)
+                                <td class="border border-black p-2">
+                                    @php
+                                        $totalhighsalary2 +=
+                                            $salary->ho +
+                                            $salary->yangon +
+                                            $salary->npt +
+                                            $salary->mdy +
+                                            $salary->shan +
+                                            $salary->mon +
+                                            $salary->aya +
+                                            $salary->sagaing +
+                                            $salary->tanintharyi +
+                                            $salary->kayin +
+                                            $salary->bago +
+                                            $salary->magway +
+                                            $salary->kayar +
+                                            $salary->kachin +
+                                            $salary->rakhine +
+                                            $salary->chin;
+
+                                    @endphp
+                                    <div>
+                                        <span>
+                                            {{ en2mm($totalhighsalary2) }}</span>
+                                    </div>
+                                </td>
+                                <td class="border border-black p-2"></td>
+                                <td class="border border-black p-2"></td>
+                                <td class="border border-black p-2"></td>
+                                <td class="border border-black p-2">{{ en2mm($totalhighsalary2) }}</td>
+                            @endforeach
                         </tr>
                     @endforeach
 
+
+                    @php
+                        $totalhighsalary3 = 0;
+                    @endphp
+
+                    @foreach ($third_payscales as $payscale)
+                        <tr>
+                            <td class="border border-black p-2">{{ en2mm($start++) }}</td>
+                            <td class="border border-black p-2">{{ $payscale->name }}</td>
+                            <td class="border border-black p-2">{{ $payscale->ranks[0]->name }} </td>
+                            <td class="border border-black p-2">{{ en2mm($payscale->allowed_qty) }}</td>
+                            <td class="border border-black p-2">{{ en2mm($payscale->staff->count()) }}</td>
+                            @foreach ($third_office_salaries as $salary)
+                                <td class="border border-black p-2">
+                                    @php
+                                        $totalhighsalary3 +=
+                                            $salary->ho +
+                                            $salary->yangon +
+                                            $salary->npt +
+                                            $salary->mdy +
+                                            $salary->shan +
+                                            $salary->mon +
+                                            $salary->aya +
+                                            $salary->sagaing +
+                                            $salary->tanintharyi +
+                                            $salary->kayin +
+                                            $salary->bago +
+                                            $salary->magway +
+                                            $salary->kayar +
+                                            $salary->kachin +
+                                            $salary->rakhine +
+                                            $salary->chin;
+
+                                    @endphp
+                                    <div>
+                                        <span>
+                                            {{ en2mm($totalhighsalary3) }}</span>
+                                    </div>
+                                </td>
+                                <td class="border border-black p-2"></td>
+                                <td class="border border-black p-2"></td>
+                                <td class="border border-black p-2"></td>
+                                <td class="border border-black p-2">{{ en2mm($totalhighsalary3) }}</td>
+                            @endforeach
+                        </tr>
+                    @endforeach
+
+                    @php
+                        $totalhighsalary4 = 0;
+                    @endphp
+
+                    @foreach ($fourth_payscales as $payscale)
+                        <tr>
+                            <td class="border border-black p-2">{{ en2mm($start++) }}</td>
+                            <td class="border border-black p-2">{{ $payscale->name }}</td>
+                            <td class="border border-black p-2">{{ $payscale->ranks[0]->name }} </td>
+                            <td class="border border-black p-2">{{ en2mm($payscale->allowed_qty) }}</td>
+                            <td class="border border-black p-2">{{ en2mm($payscale->staff->count()) }}</td>
+                            @foreach ($fourth_office_salaries as $salary)
+                                <td class="border border-black p-2">
+                                    @php
+                                        $totalhighsalary4 +=
+                                            $salary->ho +
+                                            $salary->yangon +
+                                            $salary->npt +
+                                            $salary->mdy +
+                                            $salary->shan +
+                                            $salary->mon +
+                                            $salary->aya +
+                                            $salary->sagaing +
+                                            $salary->tanintharyi +
+                                            $salary->kayin +
+                                            $salary->bago +
+                                            $salary->magway +
+                                            $salary->kayar +
+                                            $salary->kachin +
+                                            $salary->rakhine +
+                                            $salary->chin;
+
+                                    @endphp
+                                    <div>
+                                        <span>
+                                            {{ en2mm($totalhighsalary4) }}</span>
+                                    </div>
+                                </td>
+                                <td class="border border-black p-2"></td>
+                                <td class="border border-black p-2"></td>
+                                <td class="border border-black p-2"></td>
+                                <td class="border border-black p-2">{{ en2mm($totalhighsalary4) }}</td>
+                            @endforeach
+                        </tr>
+                    @endforeach
+
+                    @php
+                        $totalhighsalary5 = 0;
+                    @endphp
+
+                    @foreach ($fifth_payscales as $payscale)
+                        <tr>
+                            <td class="border border-black p-2">{{ en2mm($start++) }}</td>
+                            <td class="border border-black p-2">{{ $payscale->name }}</td>
+                            <td class="border border-black p-2">{{ $payscale->ranks[0]->name }} </td>
+                            <td class="border border-black p-2">{{ en2mm($payscale->allowed_qty) }}</td>
+                            <td class="border border-black p-2">{{ en2mm($payscale->staff->count()) }}</td>
+                            @foreach ($fifth_office_salaries as $salary)
+                                <td class="border border-black p-2">
+                                    @php
+                                        $totalhighsalary5 +=
+                                            $salary->ho +
+                                            $salary->yangon +
+                                            $salary->npt +
+                                            $salary->mdy +
+                                            $salary->shan +
+                                            $salary->mon +
+                                            $salary->aya +
+                                            $salary->sagaing +
+                                            $salary->tanintharyi +
+                                            $salary->kayin +
+                                            $salary->bago +
+                                            $salary->magway +
+                                            $salary->kayar +
+                                            $salary->kachin +
+                                            $salary->rakhine +
+                                            $salary->chin;
+
+                                    @endphp
+                                    <div>
+                                        <span>
+                                            {{ en2mm($totalhighsalary5) }}</span>
+                                    </div>
+                                </td>
+                                <td class="border border-black p-2"></td>
+                                <td class="border border-black p-2"></td>
+                                <td class="border border-black p-2"></td>
+                                <td class="border border-black p-2">{{ en2mm($totalhighsalary5) }}</td>
+                            @endforeach
+                        </tr>
+                    @endforeach
+
+                    @php
+                    $totalhighsalary6 = 0;
+                @endphp
+
+                @foreach ($six_payscales as $payscale)
+                    <tr>
+                        <td class="border border-black p-2">{{ en2mm($start++) }}</td>
+                        <td class="border border-black p-2">{{ $payscale->name }}</td>
+                        <td class="border border-black p-2">{{ $payscale->ranks[0]->name }} </td>
+                        <td class="border border-black p-2">{{ en2mm($payscale->allowed_qty) }}</td>
+                        <td class="border border-black p-2">{{ en2mm($payscale->staff->count()) }}</td>
+                        @foreach ($six_office_salaries as $salary)
+                            <td class="border border-black p-2">
+                                @php
+                                    $totalhighsalary6 +=
+                                        $salary->ho +
+                                        $salary->yangon +
+                                        $salary->npt +
+                                        $salary->mdy +
+                                        $salary->shan +
+                                        $salary->mon +
+                                        $salary->aya +
+                                        $salary->sagaing +
+                                        $salary->tanintharyi +
+                                        $salary->kayin +
+                                        $salary->bago +
+                                        $salary->magway +
+                                        $salary->kayar +
+                                        $salary->kachin +
+                                        $salary->rakhine +
+                                        $salary->chin;
+
+                                @endphp
+                                <div>
+                                    <span>
+                                        {{ en2mm($totalhighsalary6) }}</span>
+                                </div>
+                            </td>
+                            <td class="border border-black p-2"></td>
+                            <td class="border border-black p-2"></td>
+                            <td class="border border-black p-2"></td>
+                            <td class="border border-black p-2">{{ en2mm($totalhighsalary6) }}</td>
+                        @endforeach
+                    </tr>
+                @endforeach 
+                @php
+                $totalOfficerSalary = 0; 
+                $totalOfficerSalary += $totalhighsalary1 + $totalhighsalary2 + $totalhighsalary3 + $totalhighsalary4 + $totalhighsalary5 + $totalhighsalary6;
+            @endphp
+            
+                <tr>
+                    <td class="border border-black p-2 font-semibold"></td>
+                    <td class="border border-black p-2 font-semibold">
+                        အရာထမ်းစုစုပေါင်း</td>
+                    <td class="border border-black p-2 font-semibold">-</td>
+                    <td class="border border-black p-2 font-semibold">
+                        {{ en2mm($first_payscales->sum('allowed_qty') + $second_payscales->sum('allowed_qty')+($third_payscales->sum('allowed_qty'))+$fourth_payscales->sum('allowed_qty')+$fifth_payscales->sum('allowed_qty')+$six_payscales->sum('allowed_qty')) }}
+                    </td>
+                    <td class="border border-black p-2 font-semibold">
+                        {{ en2mm($first_payscales->sum(fn($scale) => $scale->staff->count()) + $second_payscales->sum(fn($scale) => $scale->staff->count())+$third_payscales->sum(fn($scale) => $scale->staff->count())+$fourth_payscales->sum(fn($scale) => $scale->staff->count())+$fifth_payscales->sum(fn($scale) => $scale->staff->count())+$six_payscales->sum(fn($scale) => $scale->staff->count())) }}
+                    </td>
+                    <td class="border border-black p-2 font-semibold">{{en2mm($totalOfficerSalary)}}
+                    </td>
+                    <td class="border border-black p-2 font-semibold">
+
+                    </td>
+                    <td class="border border-black p-2 font-semibold">
+                    </td>
+                    <td class="border border-black p-2 font-semibold">
+                    </td>
+                    <td class="border border-black p-2 font-semibold">{{en2mm($totalOfficerSalary)}}
+                    </td>
+                </tr> 
+                @php
+                $totalhighsalary7 = 0;
+            @endphp
+
+            @foreach ($seven_payscales as $payscale)
+                <tr>
+                    <td class="border border-black p-2">{{ en2mm($start++) }}</td>
+                    <td class="border border-black p-2">{{ $payscale->name }}</td>
+                    <td class="border border-black p-2">{{ $payscale->ranks[0]->name }}နှင့်အဆင့်တူ </td>
+                    <td class="border border-black p-2">{{ en2mm($payscale->allowed_qty) }}</td>
+                    <td class="border border-black p-2">{{ en2mm($payscale->staff->count()) }}</td>
+                    @foreach ($seven_office_salaries as $salary)
+                        <td class="border border-black p-2">
+                            @php
+                                $totalhighsalary7 +=
+                                    $salary->ho +
+                                    $salary->yangon +
+                                    $salary->npt +
+                                    $salary->mdy +
+                                    $salary->shan +
+                                    $salary->mon +
+                                    $salary->aya +
+                                    $salary->sagaing +
+                                    $salary->tanintharyi +
+                                    $salary->kayin +
+                                    $salary->bago +
+                                    $salary->magway +
+                                    $salary->kayar +
+                                    $salary->kachin +
+                                    $salary->rakhine +
+                                    $salary->chin;
+
+                            @endphp
+                            <div>
+                                <span>
+                                    {{ en2mm($totalhighsalary7) }}</span>
+                            </div>
+                        </td>
+                        <td class="border border-black p-2"></td>
+                        <td class="border border-black p-2"></td>
+                        <td class="border border-black p-2"></td>
+                        <td class="border border-black p-2">{{ en2mm($totalhighsalary7) }}</td>
+                    @endforeach
+                </tr>
+            @endforeach 
+
+
+            @php
+            $totalhighsalary8 = 0;
+        @endphp
+
+        @foreach ($eight_payscales as $payscale)
+            <tr>
+                <td class="border border-black p-2">{{ en2mm($start++) }}</td>
+                <td class="border border-black p-2">{{ $payscale->name }}</td>
+                <td class="border border-black p-2">{{ $payscale->ranks[0]->name }}နှင့်အဆင့်တူ </td>
+                <td class="border border-black p-2">{{ en2mm($payscale->allowed_qty) }}</td>
+                <td class="border border-black p-2">{{ en2mm($payscale->staff->count()) }}</td>
+                @foreach ($eight_office_salaries as $salary)
+                    <td class="border border-black p-2">
+                        @php
+                            $totalhighsalary8 +=
+                                $salary->ho +
+                                $salary->yangon +
+                                $salary->npt +
+                                $salary->mdy +
+                                $salary->shan +
+                                $salary->mon +
+                                $salary->aya +
+                                $salary->sagaing +
+                                $salary->tanintharyi +
+                                $salary->kayin +
+                                $salary->bago +
+                                $salary->magway +
+                                $salary->kayar +
+                                $salary->kachin +
+                                $salary->rakhine +
+                                $salary->chin;
+
+                        @endphp
+                        <div>
+                            <span>
+                                {{ en2mm($totalhighsalary8) }}</span>
+                        </div>
+                    </td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2">{{ en2mm($totalhighsalary8) }}</td>
+                @endforeach
+            </tr>
+        @endforeach 
+
+        @php
+            $totalhighsalary9 = 0;
+        @endphp
+
+        @foreach ($nine_payscales as $payscale)
+            <tr>
+                <td class="border border-black p-2">{{ en2mm($start++) }}</td>
+                <td class="border border-black p-2">{{ $payscale->name }}</td>
+                <td class="border border-black p-2">{{ $payscale->ranks[0]->name }}နှင့်အဆင့်တူ </td>
+                <td class="border border-black p-2">{{ en2mm($payscale->allowed_qty) }}</td>
+                <td class="border border-black p-2">{{ en2mm($payscale->staff->count()) }}</td>
+                @foreach ($nine_office_salaries as $salary)
+                    <td class="border border-black p-2">
+                        @php
+                            $totalhighsalary9 +=
+                                $salary->ho +
+                                $salary->yangon +
+                                $salary->npt +
+                                $salary->mdy +
+                                $salary->shan +
+                                $salary->mon +
+                                $salary->aya +
+                                $salary->sagaing +
+                                $salary->tanintharyi +
+                                $salary->kayin +
+                                $salary->bago +
+                                $salary->magway +
+                                $salary->kayar +
+                                $salary->kachin +
+                                $salary->rakhine +
+                                $salary->chin;
+
+                        @endphp
+                        <div>
+                            <span>
+                                {{ en2mm($totalhighsalary9) }}</span>
+                        </div>
+                    </td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2">{{ en2mm($totalhighsalary9) }}</td>
+                @endforeach
+            </tr>
+        @endforeach
+        
+        @php
+            $totalhighsalary10 = 0;
+        @endphp
+
+        @foreach ($ten_payscales as $payscale)
+            <tr>
+                <td class="border border-black p-2">{{ en2mm($start++) }}</td>
+                <td class="border border-black p-2">{{ $payscale->name }}</td>
+                <td class="border border-black p-2">{{ $payscale->ranks[0]->name }}နှင့်အဆင့်တူ </td>
+                <td class="border border-black p-2">{{ en2mm($payscale->allowed_qty) }}</td>
+                <td class="border border-black p-2">{{ en2mm($payscale->staff->count()) }}</td>
+                @foreach ($ten_office_salaries as $salary)
+                    <td class="border border-black p-2">
+                        @php
+                            $totalhighsalary10 +=
+                                $salary->ho +
+                                $salary->yangon +
+                                $salary->npt +
+                                $salary->mdy +
+                                $salary->shan +
+                                $salary->mon +
+                                $salary->aya +
+                                $salary->sagaing +
+                                $salary->tanintharyi +
+                                $salary->kayin +
+                                $salary->bago +
+                                $salary->magway +
+                                $salary->kayar +
+                                $salary->kachin +
+                                $salary->rakhine +
+                                $salary->chin;
+
+                        @endphp
+                        <div>
+                            <span>
+                                {{ en2mm($totalhighsalary10) }}</span>
+                        </div>
+                    </td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2">{{ en2mm($totalhighsalary10) }}</td>
+                @endforeach
+            </tr>
+        @endforeach
+
+        @php
+            $totalhighsalary11 = 0;
+        @endphp
+
+        @foreach ($eleven_payscales as $payscale)
+            <tr>
+                <td class="border border-black p-2">{{ en2mm($start++) }}</td>
+                <td class="border border-black p-2">{{ $payscale->name }}</td>
+                <td class="border border-black p-2">{{ $payscale->ranks[0]->name }}နှင့်အဆင့်တူ </td>
+                <td class="border border-black p-2">{{ en2mm($payscale->allowed_qty) }}</td>
+                <td class="border border-black p-2">{{ en2mm($payscale->staff->count()) }}</td>
+                @foreach ($eleven_office_salaries as $salary)
+                    <td class="border border-black p-2">
+                        @php
+                            $totalhighsalary11 +=
+                                $salary->ho +
+                                $salary->yangon +
+                                $salary->npt +
+                                $salary->mdy +
+                                $salary->shan +
+                                $salary->mon +
+                                $salary->aya +
+                                $salary->sagaing +
+                                $salary->tanintharyi +
+                                $salary->kayin +
+                                $salary->bago +
+                                $salary->magway +
+                                $salary->kayar +
+                                $salary->kachin +
+                                $salary->rakhine +
+                                $salary->chin;
+
+                        @endphp
+                        <div>
+                            <span>
+                                {{ en2mm($totalhighsalary11) }}</span>
+                        </div>
+                    </td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2">{{ en2mm($totalhighsalary11) }}</td>
+                @endforeach
+            </tr>
+        @endforeach
+
+
+        @php
+            $totalhighsalary12 = 0;
+        @endphp
+
+        @foreach ($twelve_payscales as $payscale)
+            <tr>
+                <td class="border border-black p-2">{{ en2mm($start++) }}</td>
+                <td class="border border-black p-2">{{ $payscale->name }}</td>
+                <td class="border border-black p-2">{{ $payscale->ranks[0]->name }}နှင့်အဆင့်တူ </td>
+                <td class="border border-black p-2">{{ en2mm($payscale->allowed_qty) }}</td>
+                <td class="border border-black p-2">{{ en2mm($payscale->staff->count()) }}</td>
+                @foreach ($twelve_office_salaries as $salary)
+                    <td class="border border-black p-2">
+                        @php
+                            $totalhighsalary12 +=
+                                $salary->ho +
+                                $salary->yangon +
+                                $salary->npt +
+                                $salary->mdy +
+                                $salary->shan +
+                                $salary->mon +
+                                $salary->aya +
+                                $salary->sagaing +
+                                $salary->tanintharyi +
+                                $salary->kayin +
+                                $salary->bago +
+                                $salary->magway +
+                                $salary->kayar +
+                                $salary->kachin +
+                                $salary->rakhine +
+                                $salary->chin;
+
+                        @endphp
+                        <div>
+                            <span>
+                                {{ en2mm($totalhighsalary12) }}</span>
+                        </div>
+                    </td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2">{{ en2mm($totalhighsalary12) }}</td>
+                @endforeach
+            </tr>
+        @endforeach
+
+
+        @php
+                $totalEmployeeSalary = 0; 
+                $totalEmployeeSalary += $totalhighsalary7 + $totalhighsalary8 + $totalhighsalary9 + $totalhighsalary10 + $totalhighsalary11 + $totalhighsalary12;
+            @endphp
+            
+                <tr>
+                    <td class="border border-black p-2 font-semibold"></td>
+                    <td class="border border-black p-2 font-semibold">
+                        အမှုထမ်းစုစုပေါင်း</td>
+                    <td class="border border-black p-2 font-semibold">-</td>
+                    <td class="border border-black p-2 font-semibold">
+                        {{ en2mm($seven_payscales->sum('allowed_qty') + $eight_payscales->sum('allowed_qty')+($nine_payscales->sum('allowed_qty'))+$ten_payscales->sum('allowed_qty')+$eleven_payscales->sum('allowed_qty')+$twelve_payscales->sum('allowed_qty')) }}
+                    </td>
+                    <td class="border border-black p-2 font-semibold">
+                        {{ en2mm($seven_payscales->sum(fn($scale) => $scale->staff->count()) + $eight_payscales->sum(fn($scale) => $scale->staff->count())+$nine_payscales->sum(fn($scale) => $scale->staff->count())+$ten_payscales->sum(fn($scale) => $scale->staff->count())+$eleven_payscales->sum(fn($scale) => $scale->staff->count())+$twelve_payscales->sum(fn($scale) => $scale->staff->count())) }}
+                    </td>
+                    <td class="border border-black p-2 font-semibold">{{en2mm($totalEmployeeSalary)}}
+                    </td>
+                    <td class="border border-black p-2 font-semibold">
+
+                    </td>
+                    <td class="border border-black p-2 font-semibold">
+                    </td>
+                    <td class="border border-black p-2 font-semibold">
+                    </td>
+                    <td class="border border-black p-2 font-semibold">{{en2mm($totalEmployeeSalary)}}
+                    </td>
+                </tr> 
                     <tr>
                         <td class="border border-black p-2 font-semibold"></td>
-                        <td class="border border-black p-2 font-semibold">{{ $second_payscales[0]->staff_type->name }}
+                        <td class="border border-black p-2 font-semibold">
                             စုစုပေါင်း</td>
                         <td class="border border-black p-2 font-semibold">-</td>
                         <td class="border border-black p-2 font-semibold">
-                            {{ en2mm($second_payscales->sum('allowed_qty')) }}</td>
-                        <td class="border border-black p-2 font-semibold">
-                            {{ en2mm($second_payscales->sum(fn($scale) => $scale->staff->count())) }}</td>
-                        <td class="border border-black p-2 font-semibold">{{ en2mm($totalActualSalarySecond) }}</td>
-                        <td class="border border-black p-2 font-semibold">{{ en2mm($totalAdditionEducationSecond) }}
-                        </td>
-                        <td class="border border-black p-2 font-semibold">{{ en2mm($totalAdditionSecond) }}</td>
-                        <td class="border border-black p-2 font-semibold">{{ en2mm($totalAdditionRationSecond) }}</td>
-                        <td class="border border-black p-2 font-semibold">{{ en2mm($totalOverallSecond) }}</td>
-                    </tr>
-                    <tr>
-                        <td class="border border-black p-2 font-semibold"></td>
-                        <td class="border border-black p-2 font-semibold">
-                            စုစုပေါင်း</td>
-                        <td class="border border-black p-2 font-semibold">-</td>
-                        <td class="border border-black p-2 font-semibold">
-                            {{ en2mm($second_payscales->sum('allowed_qty') + $first_payscales->sum('allowed_qty')) }}
+                            {{ en2mm($first_payscales->sum('allowed_qty') + $second_payscales->sum('allowed_qty')+($third_payscales->sum('allowed_qty'))+$fourth_payscales->sum('allowed_qty')+$fifth_payscales->sum('allowed_qty')+$six_payscales->sum('allowed_qty')+$seven_payscales->sum(fn($scale) => $scale->staff->count()) + $eight_payscales->sum(fn($scale) => $scale->staff->count())+$nine_payscales->sum(fn($scale) => $scale->staff->count())+$ten_payscales->sum(fn($scale) => $scale->staff->count())+$eleven_payscales->sum(fn($scale) => $scale->staff->count())+$twelve_payscales->sum(fn($scale) => $scale->staff->count())) }} 
                         </td>
                         <td class="border border-black p-2 font-semibold">
-                            {{ en2mm($second_payscales->sum(fn($scale) => $scale->staff->count()) + $first_payscales->sum(fn($scale) => $scale->staff->count())) }}
+                            {{ en2mm($first_payscales->sum(fn($scale) => $scale->staff->count()) + $second_payscales->sum(fn($scale) => $scale->staff->count())+$third_payscales->sum(fn($scale) => $scale->staff->count())+$fourth_payscales->sum(fn($scale) => $scale->staff->count())+$fifth_payscales->sum(fn($scale) => $scale->staff->count())+$six_payscales->sum(fn($scale) => $scale->staff->count())+$seven_payscales->sum(fn($scale) => $scale->staff->count()) + $eight_payscales->sum(fn($scale) => $scale->staff->count())+$nine_payscales->sum(fn($scale) => $scale->staff->count())+$ten_payscales->sum(fn($scale) => $scale->staff->count())+$eleven_payscales->sum(fn($scale) => $scale->staff->count())+$twelve_payscales->sum(fn($scale) => $scale->staff->count())) }}
+                        </td>
+                        <td class="border border-black p-2 font-semibold">{{en2mm($totalEmployeeSalary+$totalOfficerSalary)}}
                         </td>
                         <td class="border border-black p-2 font-semibold">
-                            {{ en2mm($totalActualSalarySecond + $totalActualSalaryFirst) }}</td>
-                        <td class="border border-black p-2 font-semibold">
-                            {{ en2mm($totalAdditionEducationSecond + $totalAdditionEducationFirst) }}
+
                         </td>
                         <td class="border border-black p-2 font-semibold">
-                            {{ en2mm($totalAdditionSecond + $totalAdditionFirst) }}</td>
+                        </td>
                         <td class="border border-black p-2 font-semibold">
-                            {{ en2mm($totalAdditionRationSecond + $totalAdditionRationFirst) }}</td>
-                        <td class="border border-black p-2 font-semibold">
-                            {{ en2mm($totalOverallSecond + $totalOverallFirst) }}</td>
-                    </tr>
+                        </td>
+                        <td class="border border-black p-2 font-semibold">{{en2mm($totalEmployeeSalary+$totalOfficerSalary)}}
+                        </td>
+                    </tr> 
                     <tr>
                         <td class="border border-black  p-2 font-semibold"></td>
                         <td class="border border-black  p-2 font-semibold">ထောက်ပံ့ကြေး</td>

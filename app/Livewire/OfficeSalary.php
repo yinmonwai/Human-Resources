@@ -282,14 +282,6 @@ public function updated($propertyName)
         $this->calculateTotalSalary();
     }
 }
-
-// public function salaryMonth(){
-//     return 
-//     $salaryMonth = ModalOffice::whereYear('salary_date', \Carbon\Carbon::parse($this->salary_date)->year)
-//     ->whereMonth('salary_date', \Carbon\Carbon::parse($this->salary_date)->month)
-//     ->get();
-// }
-// public $salaryMonth;
     public function mount()
     {
         $this->payscales = Payscale::all();

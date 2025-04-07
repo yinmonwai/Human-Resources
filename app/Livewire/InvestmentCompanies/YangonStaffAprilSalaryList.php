@@ -78,7 +78,6 @@ public function go_excel()
                        $q->where('staff_type_id', 1);
                    });
     });
-
 $first_salaries = $query->get();
 $totalfirstStaff = $first_salaries->unique('staff_id')->count();
 

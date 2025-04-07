@@ -211,7 +211,7 @@
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5" />
                     </div>
                     <div class="mb-4">
-                        <label for="before_promotion_from_date"
+                        <label for="before_promotion_to_date"
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ထိ</label>
                         <x-date-select wire:model.live="before_promotion_to_date" id="before_promotion_to_date"
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5" />
@@ -227,17 +227,17 @@
                         @enderror
                     </div>
                     <div class="mb-4">
-                        <label for="previous_salary_before_promotion_day"
+                        <label for="previous_salary_before_promotion"
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ထုတ်ယူရမည့်လစာနှုန်း</label>
                         <input type="number" wire:model.live="previous_salary_before_promotion"
                             id="previous_salary_before_promotion"
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
-                        @error('current_salary')
+                        @error('previous_salary_before_promotion')
                             <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="mb-4">
-                        <label for="previous_salary_before_promotion"
+                        <label for="actual_promition_rate"
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ထုတ်ပေးရမည့်လစာ</label>
                         <input type="number" wire:model="actual_promition_rate" readonly id="actual_promition_rate"
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
@@ -248,13 +248,13 @@
                 <h2 class="font-semibold text-lg text-gray-600 dark:text-green-500 font-arial mb-4">လက်ရှိလစာ</h2>
                 <div class="flex gap-5 mb-4">
                     <div class="mb-4">
-                        <label for="previous_salary_before_increment_day"
+                        <label for="current_salary_from_date"
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">မှ</label>
                         <x-date-select wire:model.live="current_salary_from_date" id="current_salary_from_date"
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5" />
                     </div>
                     <div class="mb-4">
-                        <label for="previous_salary_before_increment_day"
+                        <label for="current_salary_to_date"
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ထိ</label>
                         <x-date-select wire:model.live="current_salary_to_date" id="current_salary_to_date"
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5" />
@@ -278,7 +278,7 @@
                         @enderror
                     </div>
                     <div class="mb-4">
-                        <label for="previous_salary_before_promotion"
+                        <label for="actual_current_salary"
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ထုတ်ပေးရမည့်လစာ</label>
                         <input type="number" wire:model="actual_current_salary" readonly id="actual_current_salary"
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
@@ -371,11 +371,11 @@
                         @enderror
                     </div>
                     <div class="mb-4">
-                        <label for="current_salary_day"
+                        <label for="difference"
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ခြားနားလစာ</label>
                         <x-text-input wire:model.live="difference" id="difference" value="$difference" readonly
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5" />
-                        @error('current_salary_day')
+                        @error('difference')
                             <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span>
                         @enderror
                     </div>

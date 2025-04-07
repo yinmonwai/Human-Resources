@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Exports;
-
 use App\Models\Payscale;
 use App\Models\Rank;
 use Carbon\Carbon;
@@ -11,7 +9,6 @@ use Illuminate\Contracts\View\View;
 use Maatwebsite\Excel\Concerns\WithStyles;
 use PhpOffice\PhpSpreadsheet\Worksheet\PageSetup;
 use Maatwebsite\Excel\Concerns\FromCollection;
-
 class F02 implements FromView ,WithStyles
 {
     /**
@@ -62,30 +59,29 @@ class F02 implements FromView ,WithStyles
         $sheet->getPageMargins()->setHeader(0.3);
         $sheet->getPageMargins()->setFooter(0.67);
 
-        // Enable gridlines for unbordered areas
+       
         $sheet->setShowGridlines(true);
-        // $sheet->setPrintGridlines(true);
-
-        // Dynamically calculate the highest row and column
+      
         $highestRow = $sheet->getHighestRow()-1; // e.g. 19
         $highestColumn = $sheet->getHighestColumn(); // e.g. 'N'
 
         $sheet->getColumnDimension('A')->setWidth(5.64);
         $sheet->getColumnDimension('B')->setWidth(25.82);
         $sheet->getColumnDimension('C')->setWidth(30.09);
-        $sheet->getColumnDimension('D')->setWidth(26.82);
-        $sheet->getColumnDimension('E')->setWidth(14.64);
+        $sheet->getColumnDimension('D')->setWidth(25);
+        $sheet->getColumnDimension('E')->setWidth(20);
         $sheet->getColumnDimension('F')->setWidth(16.09);
-        $sheet->getColumnDimension('G')->setWidth(13.82);
-        $sheet->getColumnDimension('H')->setWidth(27.64);
+        $sheet->getColumnDimension('G')->setWidth(20);
+        $sheet->getColumnDimension('H')->setWidth(25);
         $sheet->getColumnDimension('I')->setWidth(36.18);
-        $sheet->getColumnDimension('J')->setWidth(14.36);
+        $sheet->getColumnDimension('J')->setWidth(20);
         $sheet->getColumnDimension('K')->setWidth(20);
+        $sheet->getColumnDimension('K')->setWidth(16);
         $sheet->getColumnDimension('M')->setWidth(20);
 
         $sheet->getRowDimension(1)->setRowHeight(40);
         $sheet->getRowDimension(2)->setRowHeight(40);
-
+        // $sheet->getRowDimension(3)->setRowHeight(30);
         $sheet->getRowDimension(4)->setRowHeight(75);
         
         $sheet->removeRow(3);
@@ -105,9 +101,6 @@ class F02 implements FromView ,WithStyles
                 ],
             ],
         ]);
-
-
-
         $sheet->getStyle("A3:$highestColumn$highestRow")->applyFromArray([
             'font' => [
                 'name' => 'Pyidaungsu',

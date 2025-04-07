@@ -3,6 +3,7 @@
 namespace App\Livewire\InvestmentCompanies;
 
 use App\Exports\F01;
+use App\Models\OfficeSalary;
 use App\Models\Payscale;
 use App\Models\Rank;
 use App\Models\Salary;
@@ -15,226 +16,292 @@ use PhpOffice\PhpWord\PhpWord;
 
 class StaffSalaryList extends Component
 {
-
-    public $filterRange;
-    public $startDate;
-
-    public function mount()
-    {
-        $this->startDate = Carbon::today()->toDateString();
-    }
-
-    public function updatedFilterRange($value)
+    public $selectedMonth;
+    public $monthName, $monthNumber;
+    public $year, $burmeseyear;
+    public $budgetYear;
+    public $formattedDate; 
+    public function updatedSelectedMonth($value)
     {
         if ($value) {
-            [$this->startDate] = explode(' - ', $value);
+            Carbon::setLocale('my');
+            $date = Carbon::createFromFormat('Y-m', $value);
+            $this->monthNumber = $date->format('y-m-d');
+            $this->monthName = $date->translatedFormat('F');
+            $this->year = $date->format('Y');
+            $this->burmeseyear = $this->convertToBurmeseNumbers($date->format('Y'));
+
+            $this->calculateBudgetYear();
+        } else {
+            $this->resetFilters();
         }
     }
-
-
-     public function go_pdf()
+    protected function resetFilters()
     {
-        $salaries = Salary::with('staff', 'rank')->get();
-        $staffs = Rank::whereIn('staff_type_id', [1, 2, 3])->get();
-        $high_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->get();
-        $low_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 2))->get();
-        
+        $this->monthNumber = null;
+        $this->monthName = null;
+        $this->year = null;
+        $this->burmeseyear = null;
+        $this->budgetYear = null;
 
-        $data = [
-            'salaries' => $salaries,
-            'first_payscales' => Payscale::where('staff_type_id', 1)->get(),
-            'second_payscales' => Payscale::where('staff_type_id', 2)->get(),
-            'staffs'=>$staffs,
-            'high_staffs'=>$high_staffs,
-            'low_staffs'=>$low_staffs,
-           
-        ];
-        $pdf = PDF::loadView('pdf_reports.staff_salary_list_report', $data);
-        return response()->streamDownload(function () use ($pdf) {
-            echo $pdf->output();
-        }, 'staff_salary_list_report_pdf.pdf');
+    }
+
+    public function convertToBurmeseNumbers($number)
+    {
+        $burmeseNumerals = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
+        $arabicNumerals = range(0, 9);
+
+        return str_replace($arabicNumerals, $burmeseNumerals, $number);
+    }
+
+    protected function calculateBudgetYear()
+    {
+        if ($this->monthNumber > 3) {
+            $nextYear = (int) $this->year + 1;
+            $this->budgetYear = $this->burmeseyear . '-' . $this->convertToBurmeseNumbers($nextYear);
+        } else {
+            $previousYear = (int) $this->year - 1;
+            $this->budgetYear = $this->convertToBurmeseNumbers($previousYear) . '-' . $this->burmeseyear;
+        }
     }
     public function go_excel() 
     {
         return Excel::download(new F01(
-    ), 'F01.xlsx');
-    }
-    public function go_word()
-    {
-        $salaries = Salary::with('staff', 'rank')->get();
-        $staffs = Rank::whereIn('staff_type_id', [1, 2, 3])->get();
-        $staffs = Rank::whereIn('staff_type_id', [1, 2, 3])->get();
-        $salaries = Salary::with('staff', 'rank')->get();
-        $first_payscales = Payscale::where('staff_type_id', 1)->get();
-        $second_payscales = Payscale::where('staff_type_id', 2)->get();
-        $phpWord = new PhpWord();
-        $section = $phpWord->addSection(['orientation' => 'landscape', 'margin' => 600]);
-        $phpWord->addTitleStyle(1, ['bold' => true, 'size' => 14], ['alignment' => 'center']);
-        $section->addTitle('နိုင်ငံတော်စီမံအုပ်ချုပ်ရေးကောင်စီလက်ထက်ရင်းနှီးမြှပ်နှံမှုနှင့် နိုင်ငံခြားစီးပွားဆက်သွယ်‌ရေးဝန်ကြီးဌာန၊ ရင်းနှီးမြှပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန၏', 1);
-        $section->addTitle('လစာ၊ ဘွဲ့အလိုက် ချီးမြှင့်ငွေနှင့် အခြားချီးမြှင့်ငွေ/စရိတ်များ ရရှိသည့်ဝန်ထမ်းဦးရေနှင့် စုစုပေါင်း လစာစရိတ်စာရင်းချုပ်(၃၁-၅-၂၀၂၄)', 1);
-        $table = $section->addTable(['borderSize' => 6, 'cellMargin' => 80]);
-        $table->addRow();
-        $table->addCell(2000, ['vMerge' => 'restart'])->addText('စဥ်', ['bold' => true]);
-        $table->addCell(2000, ['vMerge' => 'restart'])->addText('လစာနှုန်း', ['bold' => true]);
-        $table->addCell(2000, ['vMerge' => 'restart'])->addText('ရာထူးအဆင့်', ['bold' => true]);
-        $table->addCell(4000, ['gridSpan' => 2, 'valign' => 'center'])->addText('ဦးရေ');
-        $table->addCell(2000, ['vMerge' => 'restart'])->addText('လစာ', ['bold' => true]);
-        $table->addCell(2000, ['vMerge' => 'restart'])->addText('ဘွဲ့အလိုက်ချီးမြှင့်ငွေ', ['bold' => true]);
-        $table->addCell(2000, ['vMerge' => 'restart'])->addText('အခြားချီးမြှင့်ငွေ/စရိတ်များ', ['bold' => true]);
-        $table->addCell(2000, ['vMerge' => 'restart'])->addText('ဒေသစရိတ်', ['bold' => true]);
-        $table->addCell(2000, ['vMerge' => 'restart'])->addText('လစာနှင့်စရိတ်ပေါင်း', ['bold' => true]);
-        
-        $table->addRow();
-        $table->addCell(2000, ['vMerge' => 'continue']);
-        $table->addCell(2000, ['vMerge' => 'continue']);
-        $table->addCell(2000, ['vMerge' => 'continue']);
-        $table->addCell(2000)->addText('ခွင့်ပြု', ['alignment' => 'center']);
-        $table->addCell(2000)->addText('ခန့်ပြီး', ['alignment' => 'center']);
-        $table->addCell(2000, ['vMerge' => 'continue']);
-        $table->addCell(2000, ['vMerge' => 'continue']);
-        $table->addCell(2000, ['vMerge' => 'continue']);
-        $table->addCell(2000, ['vMerge' => 'continue']);
-        $table->addCell(2000, ['vMerge' => 'continue']);
-
-        $totalActualSalaryFirst = 0;
-        $totalAdditionEducationFirst = 0;
-        $totalAdditionFirst = 0;
-        $totalAdditionRationFirst = 0;
-        $totalOverallFirst = 0;
-        
-        foreach ($first_payscales as $index=> $payscale) {
-            $totalActualSalary = $payscale->staff->sum(fn($staff) => $staff->salaries->sum('actual_salary'),);
-                        $totalAdditionEducation = $payscale->staff->sum(
-                            fn($staff) => $staff->salaries->sum('addition_education'),
-                        );
-                        $totalAddition = $payscale->staff->sum(fn($staff) => $staff->salaries->sum('addition'));
-                        $totalAdditionRation = $payscale->staff->sum(
-                            fn($staff) => $staff->salaries->sum('addition_ration'),
-                        );
-                        $totalPayscale =
-                            $totalActualSalary + $totalAdditionEducation + $totalAddition + $totalAdditionRation;
-            
-                        $totalActualSalaryFirst += $totalActualSalary;
-                        $totalAdditionEducationFirst += $totalAdditionEducation;
-                        $totalAdditionFirst += $totalAddition;
-                        $totalAdditionRationFirst += $totalAdditionRation;
-                        $totalOverallFirst += $totalPayscale;
-            $table->addRow();
-            $table->addCell(2000)->addText(en2mm($index + 1));
-            $table->addCell(2000)->addText(en2mm($payscale->name ?? 0));
-            $table->addCell(2000)->addText($payscale->ranks[0]->name);
-            $table->addCell(2000)->addText(en2mm($payscale->allowed_qty));
-            $table->addCell(2000)->addText(en2mm($payscale->staff->count()));
-            $table->addCell(2000)->addText(en2mm($totalActualSalary) );
-            $table->addCell(2000)->addText( en2mm($totalAdditionEducation));
-            $table->addCell(2000)->addText(en2mm($totalAddition));
-            $table->addCell(2000)->addText(en2mm($totalAdditionRation));
-            $table->addCell(2000)->addText(en2mm($totalPayscale));
-        }
-   
-
-
-        $table->addRow();
-        $table->addCell(2000)->addText();
-        $table->addCell(2000)->addText($first_payscales[0]->staff_type->name.'စုစုပေါင်း');
-        $table->addCell(2000)->addText('-');
-        $table->addCell(2000)->addText(en2mm($first_payscales->sum('allowed_qty')));
-        $table->addCell(2000)->addText(en2mm($first_payscales->sum(fn($scale) => $scale->staff->count())));
-        $table->addCell(2000)->addText(en2mm($totalActualSalaryFirst));
-        $table->addCell(2000)->addText(en2mm($totalAdditionEducationFirst));
-        $table->addCell(2000)->addText(en2mm($totalAdditionFirst));
-        $table->addCell(2000)->addText(en2mm($totalAdditionRationFirst));
-        $table->addCell(2000)->addText(en2mm($totalOverallFirst));
-
-
-        $totalActualSalarySecond = 0;
-        $totalAdditionEducationSecond = 0;
-        $totalAdditionSecond = 0;
-        $totalAdditionRationSecond = 0;
-        $totalOverallSecond = 0;
-        
-        foreach ($second_payscales as $index=> $payscale) {
-            $totalActualSalary = $payscale->staff->sum(fn($staff) => $staff->salaries->sum('actual_salary'),);
-                        $totalAdditionEducation = $payscale->staff->sum(
-                            fn($staff) => $staff->salaries->sum('addition_education'),
-                        );
-                        $totalAddition = $payscale->staff->sum(fn($staff) => $staff->salaries->sum('addition'));
-                        $totalAdditionRation = $payscale->staff->sum(
-                            fn($staff) => $staff->salaries->sum('addition_ration'),
-                        );
-                        $totalPayscale =
-                            $totalActualSalary + $totalAdditionEducation + $totalAddition + $totalAdditionRation;
-            
-                        $totalActualSalarySecond += $totalActualSalary;
-                        $totalAdditionEducationSecond += $totalAdditionEducation;
-                        $totalAdditionSecond += $totalAddition;
-                        $totalAdditionRationSecond += $totalAdditionRation;
-                        $totalOverallSecond += $totalPayscale;
-            $table->addRow();
-            $table->addCell(2000)->addText(en2mm($index + 1));
-            $table->addCell(2000)->addText(en2mm($payscale->name ?? 0));
-            $table->addCell(2000)->addText($payscale->ranks[0]->name);
-            $table->addCell(2000)->addText(en2mm($payscale->allowed_qty));
-            $table->addCell(2000)->addText(en2mm($payscale->staff->count()));
-            $table->addCell(2000)->addText(en2mm($totalActualSalary) );
-            $table->addCell(2000)->addText( en2mm($totalAdditionEducation));
-            $table->addCell(2000)->addText(en2mm($totalAddition));
-            $table->addCell(2000)->addText(en2mm($totalAdditionRation));
-            $table->addCell(2000)->addText(en2mm($totalPayscale));
-        }
-   
-
-
-        $table->addRow();
-        $table->addCell(2000)->addText();
-        $table->addCell(2000)->addText($second_payscales[0]->staff_type->name.'စုစုပေါင်း');
-        $table->addCell(2000)->addText('-');
-        $table->addCell(2000)->addText(en2mm($second_payscales->sum('allowed_qty')));
-        $table->addCell(2000)->addText(en2mm($second_payscales->sum(fn($scale) => $scale->staff->count())));
-        $table->addCell(2000)->addText(en2mm($totalActualSalarySecond));
-        $table->addCell(2000)->addText(en2mm($totalAdditionEducationSecond));
-        $table->addCell(2000)->addText(en2mm($totalAdditionSecond));
-        $table->addCell(2000)->addText(en2mm($totalAdditionRationSecond));
-        $table->addCell(2000)->addText(en2mm($totalOverallSecond));
-
-        $table->addRow();
-        $table->addCell(2000)->addText();
-        $table->addCell(2000)->addText('စုစုပေါင်း');
-        $table->addCell(2000)->addText('-');
-        $table->addCell(2000)->addText(en2mm($second_payscales->sum('allowed_qty')+$first_payscales->sum('allowed_qty')));
-        $table->addCell(2000)->addText(en2mm($second_payscales->sum(fn($scale) => $scale->staff->count())+$first_payscales->sum(fn($scale) => $scale->staff->count())));
-        $table->addCell(2000)->addText(en2mm($totalActualSalarySecond+$totalActualSalaryFirst));
-        $table->addCell(2000)->addText(en2mm($totalAdditionEducationSecond+$totalAdditionEducationFirst));
-        $table->addCell(2000)->addText(en2mm($totalAdditionSecond+$totalAdditionFirst));
-        $table->addCell(2000)->addText(en2mm($totalAdditionRationSecond+$totalAdditionRationFirst));
-        $table->addCell(2000)->addText(en2mm($totalOverallSecond+$totalOverallFirst));
-
-        $table->addRow();
-        $table->addCell(2000)->addText();
-        $table->addCell(2000)->addText('ထောက်ပံ့ကြေး');
-        $table->addCell(2000)->addText('-');
-        $table->addCell(2000)->addText();
-        $table->addCell(2000)->addText();
-        $table->addCell(2000)->addText();
-        $table->addCell(2000)->addText();
-        $table->addCell(2000)->addText();
-        $table->addCell(2000)->addText();
-        $table->addCell(2000)->addText();
-        $fileName = 'staff_salary_list.docx';
-        $filePath = storage_path('app/' . $fileName);
-        $phpWord->save($filePath);
-
-        return response()->download($filePath)->deleteFileAfterSend(true);
+            $this->selectedMonth,
+            $this->monthName,
+            $this->burmeseyear,
+            $this->budgetYear,$this->monthNumber
+        ), 'PE02.xlsx');
     }
     public function render()
     {
-        $salaries = Salary::with('staff', 'rank')->get();
-        $first_payscales = Payscale::where('staff_type_id', 1)->get();
-        $second_payscales = Payscale::where('staff_type_id', 2)->get();
+        $first_payscales = Payscale::where('staff_type_id', 1)
+                           ->where('id', 1)
+                           ->get();
+
+        $second_payscales = Payscale::where('staff_type_id', 1)
+        ->where('id', 2)
+        ->get();
+        $third_payscales = Payscale::where('staff_type_id', 1)
+        ->where('id', 3)
+        ->get();
+        $fourth_payscales = Payscale::where('staff_type_id', 1)
+        ->where('id', 4)
+        ->get();
+        $fifth_payscales = Payscale::where('staff_type_id', 1)
+        ->where('id', 5)
+        ->get();
+        $six_payscales = Payscale::where('staff_type_id', 1)
+        ->where('id', 6)
+        ->get();
+        $seven_payscales = Payscale::where('staff_type_id', 2)
+        ->where('id', 7)
+        ->get();
+        $eight_payscales = Payscale::where('staff_type_id', 2)
+        ->where('id', 8)
+        ->get();
+        $nine_payscales = Payscale::where('staff_type_id', 2)
+        ->where('id', 9)
+        ->get();
+        $ten_payscales = Payscale::where('staff_type_id', 2)
+        ->where('id', 10)
+        ->get();
+        $eleven_payscales = Payscale::where('staff_type_id', 2)
+        ->where('id', 11)
+        ->get();
+        $twelve_payscales = Payscale::where('staff_type_id', 2)
+        ->where('id', 12)
+        ->get();
+        $query = OfficeSalary::query();
+
+        if ($this->selectedMonth) {
+            $query->whereYear('salary_date', Carbon::parse($this->selectedMonth)->year)->whereMonth('salary_date', Carbon::parse($this->selectedMonth)->month);
+        }
+        $first_office_salaries = $query
+            ->where('payscale_id', 1)
+            ->whereHas('payscale', function ($q) {
+                $q->where('staff_type_id', 1);
+            })
+            ->get();
+        $query = OfficeSalary::query();
+        if ($this->selectedMonth) {
+            $query->whereYear('salary_date', Carbon::parse($this->selectedMonth)->year)->whereMonth('salary_date', Carbon::parse($this->selectedMonth)->month);
+        }
+
+        $second_office_salaries = $query
+            ->where('payscale_id', 2)
+            ->whereHas('payscale', function ($q) {
+                $q->where('staff_type_id', 1);
+            })
+            ->get();
+
+       
+
+        $query = OfficeSalary::query();
+
+        if ($this->selectedMonth) {
+            $query->whereYear('salary_date', Carbon::parse($this->selectedMonth)->year)->whereMonth('salary_date', Carbon::parse($this->selectedMonth)->month);
+        }
+
+        $third_office_salaries = $query
+            ->where('payscale_id', 3)
+            ->whereHas('payscale', function ($q) {
+                $q->where('staff_type_id', 1);
+            })
+            ->get();
+
+       
+
+        $query = OfficeSalary::query();
+
+        if ($this->selectedMonth) {
+            $query->whereYear('salary_date', Carbon::parse($this->selectedMonth)->year)->whereMonth('salary_date', Carbon::parse($this->selectedMonth)->month);
+        }
+
+        $fourth_office_salaries = $query
+            ->where('payscale_id', 4)
+            ->whereHas('payscale', function ($q) {
+                $q->where('staff_type_id', 1);
+            })
+            ->get();
+
+      
+
+        $query = OfficeSalary::query();
+
+        if ($this->selectedMonth) {
+            $query->whereYear('salary_date', Carbon::parse($this->selectedMonth)->year)->whereMonth('salary_date', Carbon::parse($this->selectedMonth)->month);
+        }
+
+        $fifth_office_salaries = $query
+            ->where('payscale_id', 5)
+            ->whereHas('payscale', function ($q) {
+                $q->where('staff_type_id', 1);
+            })
+            ->get();
+        $query = OfficeSalary::query();
+
+        if ($this->selectedMonth) {
+            $query->whereYear('salary_date', Carbon::parse($this->selectedMonth)->year)->whereMonth('salary_date', Carbon::parse($this->selectedMonth)->month);
+        }
+
+        $six_office_salaries = $query
+            ->where('payscale_id', 6)
+            ->whereHas('payscale', function ($q) {
+                $q->where('staff_type_id', 1);
+            })
+            ->get();
+        $query = OfficeSalary::query();
+
+        if ($this->selectedMonth) {
+            $query->whereYear('salary_date', Carbon::parse($this->selectedMonth)->year)->whereMonth('salary_date', Carbon::parse($this->selectedMonth)->month);
+        }
+
+        $seven_office_salaries = $query
+            ->where('payscale_id', 7)
+            ->whereHas('payscale', function ($q) {
+                $q->where('staff_type_id', 2);
+            })
+            ->get();
+        $query = OfficeSalary::query();
+
+        if ($this->selectedMonth) {
+            $query->whereYear('salary_date', Carbon::parse($this->selectedMonth)->year)->whereMonth('salary_date', Carbon::parse($this->selectedMonth)->month);
+        }
+
+        $eight_office_salaries = $query
+            ->where('payscale_id', 8)
+            ->whereHas('payscale', function ($q) {
+                $q->where('staff_type_id', 2);
+            })
+            ->get();
+        $query = OfficeSalary::query();
+
+        if ($this->selectedMonth) {
+            $query->whereYear('salary_date', Carbon::parse($this->selectedMonth)->year)->whereMonth('salary_date', Carbon::parse($this->selectedMonth)->month);
+        }
+
+        $nine_office_salaries = $query
+            ->where('payscale_id', 9)
+            ->whereHas('payscale', function ($q) {
+                $q->where('staff_type_id', 2);
+            })
+            ->get();
+
+      
+
+        $query = OfficeSalary::query();
+
+        if ($this->selectedMonth) {
+            $query->whereYear('salary_date', Carbon::parse($this->selectedMonth)->year)->whereMonth('salary_date', Carbon::parse($this->selectedMonth)->month);
+        }
+
+        $ten_office_salaries = $query
+            ->where('payscale_id', 10)
+            ->whereHas('payscale', function ($q) {
+                $q->where('staff_type_id', 2);
+            })
+            ->get();
+
+       
+
+        $query = OfficeSalary::query();
+
+        if ($this->selectedMonth) {
+            $query->whereYear('salary_date', Carbon::parse($this->selectedMonth)->year)->whereMonth('salary_date', Carbon::parse($this->selectedMonth)->month);
+        }
+
+        $eleven_office_salaries = $query
+            ->where('payscale_id', 11)
+            ->whereHas('payscale', function ($q) {
+                $q->where('staff_type_id', 2);
+            })
+            ->get();
+
+    
+
+        $query = OfficeSalary::query();
+
+        if ($this->selectedMonth) {
+            $query->whereYear('salary_date', Carbon::parse($this->selectedMonth)->year)->whereMonth('salary_date', Carbon::parse($this->selectedMonth)->month);
+        }
+
+        $twelve_office_salaries = $query
+            ->where('payscale_id', 12)
+            ->whereHas('payscale', function ($q) {
+                $q->where('staff_type_id', 2);
+            })
+            ->get();
+        $query = OfficeSalary::query();
+
+        if ($this->selectedMonth) {
+            $query->whereYear('salary_date', Carbon::parse($this->selectedMonth)->year)->whereMonth('salary_date', Carbon::parse($this->selectedMonth)->month);
+        }
         return view('livewire.investment-companies.staff-salary-list', [
-            'salaries'=>$salaries,
             'first_payscales' => $first_payscales,
             'second_payscales' => $second_payscales,
+            'third_payscales' => $third_payscales,
+            'fourth_payscales' => $fourth_payscales,
+            'fifth_payscales' => $fifth_payscales,
+            'six_payscales' => $six_payscales,
+            'seven_payscales' => $seven_payscales,
+            'eight_payscales' => $eight_payscales,
+            'nine_payscales' => $nine_payscales,
+            'ten_payscales' => $ten_payscales,
+            'eleven_payscales' => $eleven_payscales,
+            'twelve_payscales' => $twelve_payscales,
+            'first_office_salaries' => $first_office_salaries,
+            'second_office_salaries' => $second_office_salaries,
+            'third_office_salaries' => $third_office_salaries,
+            'fourth_office_salaries' => $fourth_office_salaries,
+            'fifth_office_salaries' => $fifth_office_salaries,
+            'six_office_salaries' => $six_office_salaries,
+            'seven_office_salaries' => $seven_office_salaries,
+            'eight_office_salaries' => $eight_office_salaries,
+            'nine_office_salaries' => $nine_office_salaries,
+            'ten_office_salaries' => $ten_office_salaries,
+            'eleven_office_salaries' => $eleven_office_salaries,
+            'twelve_office_salaries' => $twelve_office_salaries,
         ]);
     }
  

@@ -350,15 +350,24 @@ $totaltwentytwoStaff = $twentytwo_salaries->unique('staff_id')->count();
     public function styles(Worksheet $sheet)
     {
 
-    // Set paper size and orientation
-    $sheet->getPageSetup()->setPaperSize(PageSetup::PAPERSIZE_LEGAL); // Set paper size to A4
-    $sheet->getPageSetup()->setOrientation(PageSetUp::ORIENTATION_LANDSCAPE); // Set orientation to Landscape
+    $sheet->getPageSetup()->setPaperSize(PageSetup::PAPERSIZE_LEGAL);
 
-    // Fit to page width
+    $sheet->getPageSetup()->setOrientation(PageSetup::ORIENTATION_LANDSCAPE);
+
+    // Set page margins (in inches)
+    $sheet->getPageMargins()->setTop(0.3);
+    $sheet->getPageMargins()->setHeader(0.3);
+    $sheet->getPageMargins()->setLeft(0.29);
+    $sheet->getPageMargins()->setRight(0.17);
+    $sheet->getPageMargins()->setBottom(0.5);
+    $sheet->getPageMargins()->setFooter(0.3);
+
+
+  
     $sheet->getPageSetup()->setFitToWidth(1);
     $sheet->getPageSetup()->setFitToHeight(0);
 
-    $sheet->getPageSetup()->setScale(100);
+    $sheet->getPageSetup()->setScale(75);
 
     // Enable gridlines for unbordered areas
     $sheet->setShowGridlines(true);
@@ -368,33 +377,33 @@ $totaltwentytwoStaff = $twentytwo_salaries->unique('staff_id')->count();
     $highestRow = $sheet->getHighestRow(); // e.g. 19
     $highestColumn = $sheet->getHighestColumn(); // e.g. 'N'
 
-    $sheet->getColumnDimension('A')->setWidth(7);
-    $sheet->getColumnDimension('B')->setWidth(20);
-    $sheet->getColumnDimension('C')->setWidth(30);
-    $sheet->getColumnDimension('D')->setWidth(30);
-    $sheet->getColumnDimension('E')->setWidth(20);
-    $sheet->getColumnDimension('F')->setWidth(20);
-    $sheet->getColumnDimension('G')->setWidth(20);
-    $sheet->getColumnDimension('H')->setWidth(20);
-    $sheet->getColumnDimension('I')->setWidth(20);
-    $sheet->getColumnDimension('J')->setWidth(20);
-    $sheet->getColumnDimension('K')->setWidth(20);
-    $sheet->getColumnDimension('L')->setWidth(20);
-    $sheet->getColumnDimension('M')->setWidth(20);
-    $sheet->getColumnDimension('N')->setWidth(30);
-    $sheet->getColumnDimension('O')->setWidth(30);
-    $sheet->getColumnDimension('P')->setWidth(30);
+    $sheet->getColumnDimension('A')->setWidth(3.36);
+    $sheet->getColumnDimension('B')->setWidth(30.18);
+    $sheet->getColumnDimension('C')->setWidth(17.55);
+    $sheet->getColumnDimension('D')->setWidth(19.36);
+    $sheet->getColumnDimension('E')->setWidth(13.36);
+    $sheet->getColumnDimension('F')->setWidth(16.64);
+    $sheet->getColumnDimension('G')->setWidth(14.82);
+    $sheet->getColumnDimension('H')->setWidth(16.64);
+    $sheet->getColumnDimension('I')->setWidth(12.18);
+    $sheet->getColumnDimension('J')->setWidth(10.64);
+    $sheet->getColumnDimension('K')->setWidth(15.09);
+    $sheet->getColumnDimension('L')->setWidth(18.64);
+    $sheet->getColumnDimension('M')->setWidth(15.18);
+    $sheet->getColumnDimension('N')->setWidth(18.91);
+    $sheet->getColumnDimension('O')->setWidth(9.09);
+    $sheet->getColumnDimension('P')->setWidth(10.36);
    
    
    
     
 
-    $sheet->getRowDimension(1)->setRowHeight(40);
-    $sheet->getRowDimension(2)->setRowHeight(30);
+    $sheet->getRowDimension(1)->setRowHeight(19.5);
+    $sheet->getRowDimension(2)->setRowHeight(39);
     // $sheet->getRowDimension(3)->setRowHeight(30);
-    $sheet->getRowDimension(4)->setRowHeight(60);
-    $sheet->getRowDimension(5)->setRowHeight(30);
-    $sheet->getRowDimension(6)->setRowHeight(30);
+    $sheet->getRowDimension(4)->setRowHeight(58.5);
+    $sheet->getRowDimension(5)->setRowHeight(16.5);
+    $sheet->getRowDimension(6)->setRowHeight(16.5);
     $sheet->getRowDimension(7)->setRowHeight(30);
     $sheet->getRowDimension(8)->setRowHeight(30);
    
@@ -408,7 +417,7 @@ $totaltwentytwoStaff = $twentytwo_salaries->unique('staff_id')->count();
     $sheet->getStyle('A1:P1')->applyFromArray([
         'font' => [
             'name' => 'Pyidaungsu',
-            'size' => 13,
+            'size' => 11,
         ],
         'alignment' => [
             'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
@@ -423,7 +432,7 @@ $totaltwentytwoStaff = $twentytwo_salaries->unique('staff_id')->count();
     $sheet->getStyle('A3')->applyFromArray([
         'font' => [
             'name' => 'Pyidaungsu',
-            'size' => 13,
+            'size' => 11,
         ],
         'alignment' => [
             'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
@@ -438,7 +447,7 @@ $totaltwentytwoStaff = $twentytwo_salaries->unique('staff_id')->count();
     $sheet->getStyle("A3:$highestColumn$highestRow")->applyFromArray([
         'font' => [
             'name' => 'Pyidaungsu',
-            'size' => 13,
+            'size' => 11,
         ],
         'alignment' => [
             'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER, // Custom alignment for A and B

@@ -179,7 +179,6 @@ class StaffReport2 extends Component
         
         return view('livewire.staff-report.staff-report2', [
             'ranks' => Rank::where('is_dica',1)->get(),
-            'depts' => Division::all(),
             'staffs' => $this->staffs,
             'pension' => $this->pension_year,
         ]);

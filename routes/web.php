@@ -178,6 +178,7 @@ use App\Livewire\StaffStrengthList;
 use App\Livewire\TravelAbroad;
 use App\Livewire\User;
 use App\Livewire\VacancyOverByDivision;
+use App\Livewire\YangonPermanentStaff;
 use App\Models\Ministry;
 use App\Models\Office;
 use App\Models\Promotion;
@@ -343,6 +344,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
           // Route::get('/employee-commencement-calculation', StartedSalaryList::class)->name('started_salary_list');
     Route::get('/detail_staff_salary/{staff_id}', DetailStaffSalary::class)->name('pdf_staff_report_detail_staff_salary');
     Route::get('/permanent_staff', PermanentStaff::class)->name('permanent_staff');
+    Route::get('/yangon_permanent_staff',YangonPermanentStaff::class)->name('yangon_permanent_staff');
     Route::get('/staff-list-region-state', StaffList1::class)->name('staff_list1');
     Route::get('/general-staff-statistics', StaffList3::class)->name('staff_list3');
     Route::get('/planning-accounting-division-staff-list', StaffList4::class)->name('staff_list4');
