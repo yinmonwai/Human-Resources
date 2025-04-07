@@ -77,7 +77,7 @@ class LocalTrainingReport2 extends Component
                     $textRun = $table->addCell(5500, ['vMerge' => 'restart'])->addTextRun(['indentation' => ['left' => 100]]);
                     $textRun->addText($staff->name);
                     $textRun->addTextBreak();
-                    $textRun->addText($staff->current_rank->name);
+                    $textRun->addText($staff->current_rank?->name);
                     $cell = $table->addCell(5500, ['vMerge' => 'restart']);
                     $textRun = $cell->addTextRun(['indentation' => ['left' => 100]]);
 

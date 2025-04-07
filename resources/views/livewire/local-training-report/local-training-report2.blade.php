@@ -69,7 +69,7 @@
                                 {{ en2mm(++$count) }}
                             </td>
                             <td class="border border-black  text-left p-1">
-                                {{ $staff->name }}<br>{{$staff->currentRank->name}}
+                                {{ $staff->name }}<br>{{$staff->currentRank?->name}}
                             </td>
                             {{-- <td class="border border-black border-b-0 text-left p-1">
                                 {{  }}
