@@ -5,10 +5,11 @@
             <div class="md:w-full p-4">
                 <h1 class="text-center text-black font-semibold text-base">ရင်းနှီးမြှပ်နှံမှုနှင့်နိုင်ငံခြားစီးပွားဆက်သွယ်ရေးဝန်ကြီးဌာန<br>ရင်းနှီးမြှပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>လစာမဲ့ ခွင့်လစာ တွက်ချက်မှုဇယား</h1>
                 <div class="flex gap-8 justify-center my-5 sho">
-                <x-date-select wire:model.live='From' :value="$From"/>
+                <x-date-select wire:model.live='From' id="From"  :value="$From"/>
                     <p class="mt-3">မှ</p>
-                <x-date-select wire:model.live='To' :value="$To" />
+                <x-date-select wire:model.live='To' id="To" :value="$To" />
                 </div>
+
                 @foreach($leaves as $leave)
                 <div class="flex justify-between w-full mb-2">
                     <label for="name" class="md:w-5"> </label>
@@ -60,7 +61,7 @@
                     <label for="" class="md:w-5"> </label>
                     <label for="name" class="md:w-1/3">ဖြတ်တောက် ရမည့်ခွင့်လစာ</label>
                     <label for="" class="md:w-5">=</label>
-                    <label for="name" class="md:w-3/5">{{ $leave->staff?->current_salary/30*$dateDifference}}</label>
+                    <label for="name" class="md:w-3/5">{{ $salaryPerDay}}</label>
                 </div>
                 @endforeach
             </div>

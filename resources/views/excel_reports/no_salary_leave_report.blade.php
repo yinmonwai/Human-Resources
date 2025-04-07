@@ -4,7 +4,7 @@
             <th colspan="6">ရင်းနှီးမြှပ်နှံမှုနှင့်နိုင်ငံခြားစီးပွားဆက်သွယ်ရေးဝန်ကြီးဌာန</th>
         </tr>
         <tr>
-            <th colspan="6">ရင်း�နှီးမြှပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန</th>
+            <th colspan="6">ရင်းနှီးမြှပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန</th>
         </tr>
         <tr>
             <th colspan="6">လစာမဲ့ ခွင့်လစာ တွက်ချက်မှုဇယား</th>
@@ -30,14 +30,11 @@
                 </td>
                 <td>{{ $leave->order_no }}</td>
                 <td>
-                    @php
-                        $fromDate = \Carbon\Carbon::parse($leave->from_date);
-                        $toDate = \Carbon\Carbon::parse($leave->to_date);
-                        $dateDifference = $fromDate->diffInDays($toDate) + 1;
-                    @endphp
-                    {{ $leave->staff?->current_salary / 30 * $dateDifference }}
+                    {{$salaryPerDay}}
                 </td>
             </tr>
         @endforeach
+        
     </tbody>
 </table>
+

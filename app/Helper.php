@@ -487,6 +487,41 @@ function getNextDay($date){
     return Carbon::parse($date)->addDay()->format('d-m-Y');
 }
 }
+if(!function_exists('ToMMKText')){
+    function ToMMKText($number) {
+        $name = ['', 'ဆယ်', 'ရာ', 'ထောင်', 'သောင်း', 'သိန်း', 'သန်း'];
+    
+        $integerPart = floor($number);
+        $integerArray = array_reverse(array_map('intval', str_split((string)$integerPart)));
+    
+        $strr = '';
+        foreach ($integerArray as $index => $value) {
+            if ($value > 0) {
+                $mmSay = $index > 6 ? '' : $name[$index];
+                $strr = en2mmText($value) . $mmSay . $strr;
+            }
+        }
+        $strr .= 'ကျပ်';
+    
+        $fractionalPart = round($number - $integerPart, 2) * 100; 
+        $fractionalStr = '';
+        if ($fractionalPart > 0) {
+            $tens = floor($fractionalPart / 10);
+            $ones = $fractionalPart % 10;        
+    
+            if ($tens > 0) {
+                $fractionalStr .= en2mmText($tens) . 'ဆယ်';  
+            }
+            if ($ones > 0) {
+                $fractionalStr .= en2mmText($ones);  
+            }
+            $fractionalStr .= 'ပြား';
+        }
+    
+        return $strr . ($fractionalStr ? 'နှင့် ' . $fractionalStr : '');
+    }
+    
+} 
 
 if (!function_exists(function: 'toMMText')) {
 
@@ -507,6 +542,27 @@ function toMMText($integer) {
 }
 }
 
+if(! function_exists('en2mmKyat')) {
+     function en2mmKyat($content){
+        $en = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+         $my = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
+ 
+         $integerPart = floor($content);
+         return str_replace($en, $my, (string) $integerPart);
+ }
+
+}
+
+if (! function_exists('en2mmk')) {
+    function en2mmk($content){
+        $en = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+         $my = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
+   
+         $decimal = bcsub((string) $content, (string) floor($content), 2);
+         $decimalPart = explode('.', $decimal)[1];
+         return str_replace($en, $my, (string) $decimalPart);
+   }
+}
 if (! function_exists('en2mmText')) {
     function en2mmText($content)
     {

@@ -55,8 +55,6 @@
                 <button type="button"
                 class="w-full h-auto py-2 text-white bg-blue-500 rounded font-arial hover:bg-blue-600"
                 wire:click="go_report({{ $staff_id }}, '_detail_staff_salary')">F17 ဝန်ထမ်းများ၏လစာငွေတောင်းခံလွှာ</button>
-                
-               
                
             <button type="button"
                 class="w-full h-auto py-2 text-white bg-blue-500 rounded font-arial hover:bg-blue-600"
