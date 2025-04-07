@@ -1158,9 +1158,10 @@ class StaffDetail extends Component
 
 
         $_status = $this->staff_status_id;
-        if ($_status == 3 || $_status == 4) {
-            return $this->commentStaff();
-        }
+        // if ($_status == 3 || $_status == 4) {
+        //     return $this->commentStaff();
+        // }
+        
         $rules = $this->validate_rules();
         $this->validate($rules);
 
@@ -1422,7 +1423,7 @@ class StaffDetail extends Component
     {
         // $this->displayAlertBox = true;
         if ($rq == true) {
-            $this->staff_status_id = 3;
+            // $this->staff_status_id = 3;
             $this->displayAlertBox = true;
             // return redirect()->route('staff',3);
         }
@@ -1486,7 +1487,7 @@ class StaffDetail extends Component
 
     public function setStaffStatus($status)
     {
-        $this->staff_status_id = $status;
+        $this->staff_status_id = $status;        
     }
 
     public function handleCustomColumnUpdate($array, $index, $field, $arr_ini, $value, $model, $model_related)
@@ -1921,6 +1922,7 @@ class StaffDetail extends Component
 
             $this->method = 'create';
             $this->index = null;
+            $this->editId = null;
         }
         // -----------------လုပ်ကိုင်ခဲ့ဖူးသည့်အလုပ်အကိုင်--------------------
         $this->data = ChPostings::datas($this->ranks, $this->ministrys, $this->departments);
@@ -1978,6 +1980,7 @@ class StaffDetail extends Component
             $this->siblings_relation = null;
             $this->method = 'create';
             $this->index = null;
+            $this->editId = null;
         }
 
 
@@ -2072,6 +2075,7 @@ class StaffDetail extends Component
 
             $this->method = 'create';
             $this->index = null;
+            $this->editId = null;
         }
 
         $this->data = StaffDetail\FatherSibling::datas($this->religions, $this->ethnics, $this->genders, $this->relations);
@@ -2163,6 +2167,7 @@ class StaffDetail extends Component
 
             $this->method = 'create';
             $this->index = null;
+            $this->editId = null;
         }
 
         $this->data = StaffDetail\MotherSibling::datas($this->religions, $this->ethnics, $this->genders, $this->relations);
@@ -2255,7 +2260,9 @@ class StaffDetail extends Component
 
             $this->method = 'create';
             $this->index = null;
+            $this->editId = null;
         }
+
 
         $this->data = StaffDetail\Spouse::datas($this->religions, $this->ethnics, $this->genders, $this->relations);
 
@@ -2347,6 +2354,7 @@ class StaffDetail extends Component
 
             $this->method = 'create';
             $this->index = null;
+            $this->editId = null;
         }
 
         $this->data = StaffDetail\Children::datas($this->religions, $this->ethnics, $this->genders, $this->relations);
@@ -2440,6 +2448,7 @@ class StaffDetail extends Component
 
             $this->method = 'create';
             $this->index = null;
+            $this->editId = null;
         }
 
         $this->data = StaffDetail\SpouseSibling::datas($this->religions, $this->ethnics, $this->genders, $this->relations);
@@ -2532,6 +2541,7 @@ class StaffDetail extends Component
 
             $this->method = 'create';
             $this->index = null;
+            $this->editId = null;
         }
 
         $this->data = StaffDetail\SpouseFatherSibling::datas($this->religions, $this->ethnics, $this->genders, $this->relations);
@@ -2624,6 +2634,7 @@ class StaffDetail extends Component
 
             $this->method = 'create';
             $this->index = null;
+            $this->editId = null;
         }
 
         $this->data = StaffDetail\SpouseMotherSibling::datas($this->religions, $this->ethnics, $this->genders, $this->relations);
@@ -2752,6 +2763,7 @@ class StaffDetail extends Component
 
             $this->method = 'create';
             $this->index = null;
+            $this->editId = null;
         }
         // dd($this->educations_all); 
         $this->data = ChEducations::datas($this->educations, $this->educations_all, $this->education_types, $this->education_groups, $this->_countries);
@@ -2854,6 +2866,7 @@ class StaffDetail extends Component
 
             $this->method = 'create';
             $this->index = null;
+            $this->editId = null;
         }
 
         $this->data = ChSchools::datas($this->education_groups, $this->education_types, $this->education, $this->town, $this->from_date, $this->to_date, $this->school_name);
@@ -2975,6 +2988,7 @@ class StaffDetail extends Component
 
             $this->method = 'create';
             $this->index = null;
+            $this->editId = null;
         }
         // -----------------သင်တန်းအချက်အလက်များ--------------------
         $this->data = ChTrainings::datas($this->training_types, $this->countries, $this->training_locations);
@@ -3079,6 +3093,7 @@ class StaffDetail extends Component
 
             $this->method = 'create';
             $this->index = null;
+            $this->editId = null;
         }
 
 
@@ -3181,6 +3196,7 @@ class StaffDetail extends Component
 
             $this->method = 'create';
             $this->index = null;
+            $this->editId = null;
         }
         // dd($this->abroads_types);
         $this->data = ChAbroads::datas($this->abroads, $this->countries, $this->abroads_types);
@@ -3286,6 +3302,7 @@ class StaffDetail extends Component
 
             $this->method = 'create';
             $this->index = null;
+            $this->editId = null;
         }
 
         // ----------------- Punishments -----------------
@@ -3373,6 +3390,7 @@ class StaffDetail extends Component
 
             $this->method = 'create';
             $this->index = null;
+            $this->editId = null;
         }
 
         // ----------------- Socials -----------------
@@ -3408,6 +3426,7 @@ class StaffDetail extends Component
 
             $this->method = 'create';
             $this->index = null;
+            $this->editId = null;
         }
 
         // ----------------- Languages -----------------
@@ -3566,6 +3585,7 @@ class StaffDetail extends Component
 
             $this->method = 'create';
             $this->index = null;
+            $this->editId = null;
         }
 
         // ----------------- Rewards -----------------
