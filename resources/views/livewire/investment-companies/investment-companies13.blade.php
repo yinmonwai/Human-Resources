@@ -15,19 +15,20 @@
                     <x-searchable-select
                     placeholder="ပညာအရည်အချင်း"
                     class="block w-full mt-1"
+                    wire:change='handleCustomColumnUpdateEducation($event.target.value,)'
                     property="education_id" :values="$educations"
                        />
                    </div>
                    <div class="w-96 mr-6">
-                    <x-searchable-select
-                    placeholder="ပညာအရည်အချင်းအမျိုးအစား"
+                    <input type="text"
+                    placeholder="ပညာအရည်အချင်းအမျိုးအစား" :disable
                     class="block w-full mt-1"
                     property="education_type_id" :values="$education_types"
                        />
                 </div>
                 <div class="w-96 mr-6">
-                    <x-searchable-select
-                    placeholder="ပညာအရည်အချင်းအုပ်စု"
+                    <input type="text"
+                    placeholder="ပညာအရည်အချင်းအုပ်စု" :disable
                     class="block w-full mt-1"
                     property="education_group_id" :values="$education_groups"
                        />

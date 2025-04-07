@@ -523,7 +523,7 @@ class StaffDetail extends Component
 
             case 'job_info':
                 $recommendations = Recommendation::where('staff_id', $staff_id)->get();
-                $postings = Posting::where('staff_id', $staff_id)->get();
+                $postings = Posting::where('staff_id', $staff_id)->orderBy('rank_id', 'desc')->get();
 
                 // dd($postings);
 
@@ -2030,7 +2030,7 @@ class StaffDetail extends Component
                 'relation' => $sibling->relation->name,
             ];
 
-            if ($this->editIndex === null) {
+            if ($this->editId === null) {
                 $this->siblings[] = $display;
                 $this->alert_messages = 'Created Successfully!';
             } else {
@@ -2122,7 +2122,7 @@ class StaffDetail extends Component
                 'address' => $fatherSibling->address,
                 'relation' => $fatherSibling->relation->name,
             ];
-            if ($this->editIndex === null) {
+            if ($this->editId === null) {
                 $this->father_siblings[] = $display;
                 $this->alert_messages = 'Created Successfully!';
             } else {
@@ -2214,7 +2214,7 @@ class StaffDetail extends Component
                 'address' => $motherSibling->address,
                 'relation' => $motherSibling->relation->name,
             ];
-            if ($this->editIndex === null) {
+            if ($this->editId === null) {
                 $this->mother_siblings[] = $display;
                 $this->alert_messages = 'Created Successfully!';
             } else {
@@ -2308,7 +2308,7 @@ class StaffDetail extends Component
                 'address' => $spouse->address,
                 'relation' => $spouse->relation->name,
             ];
-            if ($this->editIndex === null) {
+            if ($this->editId === null) {
                 $this->spouses[] = $display;
                 $this->alert_messages = 'Created Successfully!';
             } else {
@@ -2401,7 +2401,7 @@ class StaffDetail extends Component
                 'address' => $child->address,
                 'relation' => $child->relation->name,
             ];
-            if ($this->editIndex === null) {
+            if ($this->editId === null) {
                 $this->children[] = $display;
                 $this->alert_messages = 'Created Successfully!';
             } else {
@@ -2495,7 +2495,7 @@ class StaffDetail extends Component
                 'address' => $spouseSibling->address,
                 'relation' => $spouseSibling->relation->name,
             ];
-            if ($this->editIndex === null) {
+            if ($this->editId === null) {
                 $this->spouse_siblings[] = $display;
                 $this->alert_messages = 'Created Successfully!';
             } else {
@@ -2588,7 +2588,7 @@ class StaffDetail extends Component
                 'address' => $spouseFatherSibling->address,
                 'relation' => $spouseFatherSibling->relation->name,
             ];
-            if ($this->editIndex === null) {
+            if ($this->editId === null) {
                 $this->spouse_father_siblings[] = $display;
                 $this->alert_messages = 'Created Successfully!';
             } else {
@@ -2680,7 +2680,7 @@ class StaffDetail extends Component
                 'address' => $spouseMotherSibling->address,
                 'relation' => $spouseMotherSibling->relation->name,
             ];
-            if ($this->editIndex === null) {
+            if ($this->editId === null) {
                 $this->spouse_mother_siblings[] = $display;
                 $this->alert_messages = 'Created Successfully!';
             } else {
@@ -2820,7 +2820,7 @@ class StaffDetail extends Component
                 'degree_certificate' => $education->degree_certificate,
             ];
 
-            if ($this->editIndex === null) {
+            if ($this->editId === null) {
                 $this->educations[] = $display;
                 $this->alert_messages = 'Created Successfully!';
             } else {
@@ -2922,7 +2922,7 @@ class StaffDetail extends Component
                 'remark' => $school->remark,
             ];
 
-            if ($this->editIndex === null) {
+            if ($this->editId === null) {
                 $this->schools[] = $display;
                 $this->alert_messages = 'Created Successfully!';
             } else {
@@ -3052,7 +3052,7 @@ class StaffDetail extends Component
             ];
             // dd($this->trainings_diploma_name);
 
-            if ($this->editIndex === null) {
+            if ($this->editId === null) {
                 $this->trainings[] = $display;
                 $this->alert_messages = 'Created Successfully!';
             } else {
@@ -3143,7 +3143,7 @@ class StaffDetail extends Component
                 'remark' => $award->remark,
             ];
 
-            if ($this->editIndex === null) {
+            if ($this->editId === null) {
                 $this->awards[] = $display;
                 $this->alert_messages = 'Created Successfully!';
             } else {
@@ -3259,7 +3259,7 @@ class StaffDetail extends Component
                 'abroad_type_id' => $abroad->abroad_type_id == 1 ? 'ဟုတ်' : 'မဟုတ်'
             ];
 
-            if ($this->editIndex === null) {
+            if ($this->editId === null) {
                 $this->abroads[] = $display;
                 $this->alert_messages = 'Cerated Successfully!';
             } else {
@@ -3352,7 +3352,7 @@ class StaffDetail extends Component
                 'to_date' => Carbon::parse($punishment->to_date)->format('d/m/Y'),
             ];
 
-            if ($this->editIndex === null) {
+            if ($this->editId === null) {
                 $this->punishments[] = $display;
                 $this->alert_messages = 'Created Successfully!';
             } else {
@@ -3469,7 +3469,7 @@ class StaffDetail extends Component
                 'remark' => $social->remark,
             ];
 
-            if ($this->editIndex === null) {
+            if ($this->editId === null) {
                 $this->socials[] = $display;
                 $this->alert_messages = 'Created Successfully!';
             } else {
@@ -3634,7 +3634,7 @@ class StaffDetail extends Component
                 'remark' => $reward->remark,
             ];
 
-            if ($this->editIndex === null) {
+            if ($this->editId === null) {
                 $this->staff_rewards[] = $display;
                 $this->alert_messages = 'Created Successfully!';
             } else {
@@ -3780,10 +3780,16 @@ class StaffDetail extends Component
                         'remark' => $posting->remark,
         ];
 
-        if ($this->editIndex === null) {
+
+        
+        if ($this->editId  === null ) {
+            // dd($this->editIndex);
             $this->postings[] = $display;
             $this->alert_messages = 'Created Successfully!';
         } else {
+
+            // dd($this->editId);
+
             $this->postings[$this->editIndex] = $display;
             $this->alert_messages = 'Updated successfully!';
         }
