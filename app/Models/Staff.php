@@ -547,6 +547,12 @@ public function labourAtt($year, $month)
         return $this->belongsTo(Department::class, 'salary_paid_by', 'id');
     }
 
+    public function internalTransfer(){
+        return $this->belongsTo(InternalTransfer::class, );
+    }
+
+
+
 
    
 }
