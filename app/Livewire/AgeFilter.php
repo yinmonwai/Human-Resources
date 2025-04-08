@@ -88,24 +88,40 @@ class AgeFilter extends Component
     public function go_word($ageText = null, $ageTwo = null, $signID = null, $selectedRankId = null, $selectedRankName = null)
     {
 
+        // $now = Carbon::now();
+        // $query = Staff::query();
+    
+        // if (!empty($this->age) && is_numeric($this->age)) {
+        //     $birthDate = $now->copy()->subYears($this->age);
+            
+        //     if ($this->signID) {
+        //         if ($this->signID == '>') {
+        //             $query->whereYear('dob', '<=', $birthDate->year);
+        //         } elseif ($this->signID == '<') {
+        //             $query->whereYear('dob', '>', $birthDate->year);
+        //         } elseif ($this->signID == '=') {
+        //             $query->whereYear('dob', '=', $birthDate->year);
+        //         } elseif ($this->signID == 'between' && !empty($this->ageTwo) && is_numeric($this->ageTwo)) {
+        //             $birthDateFrom = $now->copy()->subYears($this->age);
+        //             $birthDateTo = $now->copy()->subYears($this->ageTwo);
+        //             $query->whereBetween('dob', [$birthDateTo, $birthDateFrom]);
+        //         }
+        //     }
+        // }
         $now = Carbon::now();
         $query = Staff::query();
-    
         if (!empty($this->age) && is_numeric($this->age)) {
             $birthDate = $now->copy()->subYears($this->age);
-            
-            if ($this->signID) {
-                if ($this->signID == '>') {
-                    $query->whereYear('dob', '<=', $birthDate->year);
-                } elseif ($this->signID == '<') {
-                    $query->whereYear('dob', '>', $birthDate->year);
-                } elseif ($this->signID == '=') {
-                    $query->whereYear('dob', '=', $birthDate->year);
-                } elseif ($this->signID == 'between' && !empty($this->ageTwo) && is_numeric($this->ageTwo)) {
-                    $birthDateFrom = $now->copy()->subYears($this->age);
-                    $birthDateTo = $now->copy()->subYears($this->ageTwo);
-                    $query->whereBetween('dob', [$birthDateTo, $birthDateFrom]);
-                }
+            if ($this->signID === '>') {
+                $query->where('dob', '<=', $birthDate);
+            } elseif ($this->signID === '<') {
+                $query->where('dob', '>', $birthDate);
+            } elseif ($this->signID === '=') {
+                $query->whereYear('dob', '=', $birthDate->year);
+            } elseif ($this->signID === 'between' && !empty($this->ageTwo) && is_numeric($this->ageTwo)) {
+                $birthDateFrom = $now->copy()->subYears($this->age);
+                $birthDateTo = $now->copy()->subYears($this->ageTwo);
+                $query->whereBetween('dob', [$birthDateTo, $birthDateFrom]);
             }
         }
     
@@ -151,7 +167,7 @@ class AgeFilter extends Component
         // $header_subseq->addPreserveText('{PAGE}', ['name' => 'Pyidaungsu Numbers', 'size' => 13], ['alignment' => 'center', 'spaceBefore' => 0, 'spaceAfter' => 0]);
         // $footer = $section->addFooter();
         // $footer->addText('လျှို့ဝှက်',null,array('align'=>'center', 'spaceBefore' => 200));
-
+        $pStyle_7=array('align' => 'center', 'spaceAfter' => 0, 'spaceBefore' => 0);
         $phpWord->addTitleStyle(1, ['bold' => true, 'size' => 13], ['alignment' => 'center','spaceBefore' => 200,'lineHeight' => 1]);
         $phpWord->addTitleStyle(2, ['bold' => true, 'size' => 13], ['alignment' => 'center','lineHeight' => 1]);
         // $phpWord->addTitleStyle(2, ['bold' => true, 'size' => 10], ['alignment' => 'center']);
@@ -174,16 +190,16 @@ class AgeFilter extends Component
        
        
         $table = $section->addTable(['borderSize' => 6, 'cellMargin' => 80]);
-        $table->addRow();
-        $table->addCell(1000,['vMerge' => 'restart'])->addText('စဥ်',['font'=>'Pyidaungsu','size'=>11],['alignment'=>'center','spaceBefore'=>600]);
-        $table->addCell(4000,['vMerge' => 'restart'])->addText('အမည်',['font'=>'Pyidaungsu','size'=>11],['alignment'=>'center','spaceBefore'=>600]);
-        $table->addCell(4500,['vMerge' => 'restart'])->addText('ရာထူး',['font'=>'Pyidaungsu','size'=>11],['alignment'=>'center','spaceBefore'=>600]);
-        $table->addCell(3000,['vMerge' => 'restart'])->addText('မွေးသက္ကရာဇ်',['font'=>'Pyidaungsu','size'=>11],['alignment'=>'center','spaceBefore'=>600]);
-        $table->addCell(3000,['vMerge' => 'restart'])->addText('အသက်',['font'=>'Pyidaungsu','size'=>11],['alignment'=>'center','spaceBefore'=>600]);
-        $table->addCell(2000, ['gridSpan' => 2, 'valign' => 'center'])->addText('အသက်'.$ageText.'နှင့်'.$age.$signID,['font'=>'Pyidaungsu','size'=>11],['alignment'=>'center','spaceBefore'=>200]);
-        $table->addCell(2000,['vMerge' => 'restart'])->addText('မှတ်ချက်',['font'=>'Pyidaungsu','size'=>11],['alignment'=>'center','spaceBefore'=>600]);
+        $table->addRow(50, ['tblHeader' => true]);
+        $table->addCell(1000,['vMerge' => 'restart'])->addText('စဥ်',['font'=>'Pyidaungsu','size'=>11,'bold' => true],['alignment'=>'center','spaceBefore'=>600]);
+        $table->addCell(4000,['vMerge' => 'restart'])->addText('အမည်',['font'=>'Pyidaungsu','size'=>11,'bold' => true],['alignment'=>'center','spaceBefore'=>600]);
+        $table->addCell(4500,['vMerge' => 'restart'])->addText('ရာထူး',['font'=>'Pyidaungsu','size'=>11,'bold' => true],['alignment'=>'center','spaceBefore'=>600]);
+        $table->addCell(3000,['vMerge' => 'restart'])->addText('မွေးသက္ကရာဇ်',['font'=>'Pyidaungsu','size'=>11,'bold' => true],['alignment'=>'center','spaceBefore'=>600]);
+        $table->addCell(3000,['vMerge' => 'restart'])->addText('အသက်',['font'=>'Pyidaungsu','size'=>11,'bold' => true],['alignment'=>'center','spaceBefore'=>600]);
+        $table->addCell(2000, ['gridSpan' => 2, 'valign' => 'center'])->addText('အသက်'.$ageText.'နှင့်'.$age.$signID,['font'=>'Pyidaungsu','size'=>11,'bold' => true],['alignment'=>'center','spaceBefore'=>200]);
+        $table->addCell(2000,['vMerge' => 'restart'])->addText('မှတ်ချက်',['font'=>'Pyidaungsu','size'=>11,'bold' => true],['alignment'=>'center','spaceBefore'=>600]);
 
-        $table->addRow();
+        $table->addRow(50);
         $table->addCell(1000, ['vMerge' => 'continue']);
         $table->addCell(4000, ['vMerge' => 'continue']);
         $table->addCell(4500, ['vMerge' => 'continue']);
@@ -230,31 +246,47 @@ class AgeFilter extends Component
 
     public function render()
     {
-        $now = Carbon::now();
-        $query = Staff::query();
+        // $now = Carbon::now();
+        // $query = Staff::query();
 
-        if (!empty($this->age) && is_numeric($this->age)) {
-            $birthDate = $now->copy()->subYears($this->age);
+        // if (!empty($this->age) && is_numeric($this->age)) {
+        //     $birthDate = $now->copy()->subYears($this->age);
             
             
-            if ($this->signID) {
-                if ($this->signID == '>') {
+        //     if ($this->signID) {
+        //         if ($this->signID == '>') {
 
-                    $query->whereYear('dob', '<=', $birthDate->year);
-                } elseif ($this->signID == '<') {
+        //             $query->whereYear('dob', '<=', $birthDate->year);
+        //         } elseif ($this->signID == '<') {
                     
-                    $query->whereYear('dob', '>', $birthDate->year);
-                } elseif ($this->signID == '=') {
-                    $query->whereYear('dob', '=', $birthDate->year);
-                }
-                 elseif ($this->signID == 'between' && !empty($this->ageTwo) && is_numeric($this->ageTwo)) {
+        //             $query->whereYear('dob', '>', $birthDate->year);
+        //         } elseif ($this->signID == '=') {
+        //             $query->whereYear('dob', '=', $birthDate->year);
+        //         }
+        //          elseif ($this->signID == 'between' && !empty($this->ageTwo) && is_numeric($this->ageTwo)) {
                     
-                    $birthDateFrom = $now->copy()->subYears($this->age);
-                    $birthDateTo = $now->copy()->subYears($this->ageTwo);
-                    $query->whereBetween('dob', [$birthDateTo, $birthDateFrom]);
-                }
-            }
+        //             $birthDateFrom = $now->copy()->subYears($this->age);
+        //             $birthDateTo = $now->copy()->subYears($this->ageTwo);
+        //             $query->whereBetween('dob', [$birthDateTo, $birthDateFrom]);
+        //         }
+        //     }
+        // }
+            $now = Carbon::now();
+    $query = Staff::query();
+    if (!empty($this->age) && is_numeric($this->age)) {
+        $birthDate = $now->copy()->subYears($this->age);
+        if ($this->signID === '>') {
+            $query->where('dob', '<=', $birthDate);
+        } elseif ($this->signID === '<') {
+            $query->where('dob', '>', $birthDate);
+        } elseif ($this->signID === '=') {
+            $query->whereYear('dob', '=', $birthDate->year);
+        } elseif ($this->signID === 'between' && !empty($this->ageTwo) && is_numeric($this->ageTwo)) {
+            $birthDateFrom = $now->copy()->subYears($this->age);
+            $birthDateTo = $now->copy()->subYears($this->ageTwo);
+            $query->whereBetween('dob', [$birthDateTo, $birthDateFrom]);
         }
+    }
 
         if ($this->division_id) {
             $query->where('current_division_id', $this->division_id);
@@ -272,3 +304,53 @@ class AgeFilter extends Component
         return view('livewire.age-filter');
     }
 }
+
+
+// public function render()
+// {
+//     $now = Carbon::now();
+//     $query = Staff::query();
+//     if (!empty($this->age) && is_numeric($this->age)) {
+//         $birthDate = $now->copy()->subYears($this->age);
+//         if ($this->signID === '>') {
+//             $query->where('dob', '<=', $birthDate);
+//         } elseif ($this->signID === '<') {
+//             $query->where('dob', '>', $birthDate);
+//         } elseif ($this->signID === '=') {
+//             $query->whereYear('dob', '=', $birthDate->year);
+//         } elseif ($this->signID === 'between' && !empty($this->ageTwo) && is_numeric($this->ageTwo)) {
+//             $birthDateFrom = $now->copy()->subYears($this->age);
+//             $birthDateTo = $now->copy()->subYears($this->ageTwo);
+//             $query->whereBetween('dob', [$birthDateTo, $birthDateFrom]);
+//         }
+//     }
+//     if (!empty($this->selectedRankId)) {
+//         $query->where('current_rank_id', $this->selectedRankId);
+//     }
+//     $this->staffs = $query->with('currentRank')->get();
+//     $selectedRankName = null;
+//     if (!empty($this->selectedRankId)) {
+//         $selectedRankName = Rank::find($this->selectedRankId)?->name ?? 'ရာထူးအားလုံး';
+//     }
+
+//     if (!function_exists('getSignName')) {
+//         function getSignName($signID)
+//         {
+//             return match ($signID) {
+//                 'all' => 'အားလုံး',
+//                 'between' => 'နှစ်ကြား',
+//                 '>' => 'နှစ်အထက်',
+//                 '=' => 'နှစ်',
+//                 '<' => 'နှစ်အောက်',
+//                 default => '',
+//             };
+//         }
+//     }
+//     return view('livewire.f-t-r.foreign-gone-total', [
+//         'staffs' => $this->staffs,
+//         'ranks' => $this->ranks,
+//         'age' => $this->age,
+//         'signID' => $this->signID,
+//         'selectedRankName' => $selectedRankName,
+//     ]);
+// }

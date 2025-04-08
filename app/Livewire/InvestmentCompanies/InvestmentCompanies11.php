@@ -361,11 +361,6 @@ $table->addCell(2000, ['vMerge' => 'continue']);
 
     public function render()
     {
-
-
-
-
-
         [$year, $month, $day] = explode('-', $this->filterRange);
         $this->year = $year;
         $this->month = $month;
@@ -375,8 +370,6 @@ $table->addCell(2000, ['vMerge' => 'continue']);
         $this->Toyear = $Toyear;
         $this->Tomonth = $Tomonth;
         $this->toDay = $day;
-
-
 
         $date_limit = $this->filterRange;
         $_date_limit = $this->filterRangeTo;

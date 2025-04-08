@@ -674,7 +674,7 @@
         </button>
     </div>
     @include('livewire/tables/multiple', [
-    'column_names' => ['အမျိုးအစား', 'ပြည်တွင်း/နိုင်းငံခြား', 'ခုနှစ်','မှတ်ချက်'],
+    'column_names' => ['အမျိုးအစား', 'ပြည်တွင်း/နိုင်ငံခြား', 'ခုနှစ်','မှတ်ချက်'],
     'action_name'=>'staff_rewards',
     'columns' => ['name', 'type','year','remark'],
     'column_vals'=>$staff_rewards,
