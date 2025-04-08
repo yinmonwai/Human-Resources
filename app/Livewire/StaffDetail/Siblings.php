@@ -55,13 +55,13 @@ class Siblings extends Component
                     'type' => 'text',
                     'wire_array_name' => 'siblings',
                     'wire_array_key' => 'occupation',
-                    'require' => true,
+                    'require' => false,
                 ],
                 [
                     'type' => 'text',
                     'wire_array_name' => 'siblings',
                     'wire_array_key' => 'address',
-                    'require' => true,
+                    'require' => false,
                 ],
                 [
                     'type' => 'search_select',
@@ -85,8 +85,6 @@ class Siblings extends Component
             'siblings_religion' => 'required',
             'siblings_gender' => 'required',
             'siblings_place_of_birth' => 'required',
-            'siblings_occupation' => 'required',
-            'siblings_address' => 'required',
             'siblings_relation' => 'required',
 
         ];
@@ -100,8 +98,6 @@ class Siblings extends Component
             'siblings_religion.required' => 'religion is required',
             'siblings_gender.required' => 'gender is required',
             'siblings_place_of_birth.required' => 'place of birth is required',
-            'siblings_occupation.required' => 'occupation is required',
-            'siblings_address.required' => 'address is required',
             'siblings_relation.required' => 'relation is required',
         ];
     }

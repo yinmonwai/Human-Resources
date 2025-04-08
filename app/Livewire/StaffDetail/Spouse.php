@@ -55,13 +55,13 @@ class Spouse extends Component
                     'type' => 'text',
                     'wire_array_name' => 'spouse',
                     'wire_array_key' => 'occupation',
-                    'require' => true,
+                    'require' => false,
                 ],
                 [
                     'type' => 'text',
                     'wire_array_name' => 'spouse',
                     'wire_array_key' => 'address',
-                    'require' => true,
+                    'require' => false,
                 ],
                 [
                     'type' => 'search_select',
@@ -85,8 +85,6 @@ class Spouse extends Component
             'spouse_religion' => 'required',
             'spouse_gender' => 'required',
             'spouse_place_of_birth' => 'required',
-            'spouse_occupation' => 'required',
-            'spouse_address' => 'required',
             'spouse_relation' => 'required',
 
         ];
@@ -100,8 +98,6 @@ class Spouse extends Component
             'spouse_religion.required' => 'religion is required',
             'spouse_gender.required' => 'gender is required',
             'spouse_place_of_birth.required' => 'place of birth is required',
-            'spouse_occupation.required' => 'occupation is required',
-            'spouse_address.required' => 'address is required',
             'spouse_relation.required' => 'relation is required',
         ];
     }

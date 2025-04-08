@@ -55,13 +55,13 @@ class Children extends Component
                     'type' => 'text',
                     'wire_array_name' => 'children',
                     'wire_array_key' => 'occupation',
-                    'require' => true,
+                    'require' => false,
                 ],
                 [
                     'type' => 'text',
                     'wire_array_name' => 'children',
                     'wire_array_key' => 'address',
-                    'require' => true,
+                    'require' => false,
                 ],
                 [
                     'type' => 'search_select',
@@ -85,8 +85,6 @@ class Children extends Component
             'children_religion' => 'required',
             'children_gender' => 'required',
             'children_place_of_birth' => 'required',
-            'children_occupation' => 'required',
-            'children_address' => 'required',
             'children_relation' => 'required',
 
         ];
@@ -100,8 +98,6 @@ class Children extends Component
             'children_religion.required' => 'religion is required',
             'children_gender.required' => 'gender is required',
             'children_place_of_birth.required' => 'place of birth is required',
-            'children_occupation.required' => 'occupation is required',
-            'children_address.required' => 'address is required',
             'children_relation.required' => 'relation is required',
         ];
     }
