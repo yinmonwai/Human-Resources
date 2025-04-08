@@ -11,9 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('father_siblings', function (Blueprint $table) {
-            $table->string('occupation')->nullable();
-            $table->string('address')->nullable();
+        Schema::table('spouse_mother_siblings', function (Blueprint $table) {
+            $table->string('occupation')->nullable()->change();
+            $table->string('address')->nullable()->change();
         });
     }
 
@@ -22,7 +22,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('father_siblings', function (Blueprint $table) {
+        Schema::table('spouse_mother_siblings', function (Blueprint $table) {
             $table->string('occupation');
             $table->string('address');
         });
