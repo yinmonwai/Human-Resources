@@ -117,7 +117,7 @@
                         'ဌာန',
                         'ဌာနခွဲ',
                         'လုပ်ဆောင်ချက်',
-                        ((Auth::user()->role_id == 1 || Auth::user()->role_id == 2 || Auth::user()->role_id == 5) ? 
+                        ((Auth::user()->role_id == 1 || Auth::user()->role_id == 2 || Auth::user()->role_id == 3 || Auth::user()->role_id == 5) ? 
             ($status == 5 ? 'ဆောင်ရွက်ချက်' : (in_array($status, [3, 4]) ? 'မှတ်ချက်' : null)) 
             : null),
                         
