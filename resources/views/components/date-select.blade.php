@@ -10,6 +10,13 @@
                 const day = parseInt(this.day, 10);
                 const month = parseInt(this.month, 10);
                 const year = parseInt(this.year, 10);
+                
+                // Validate day and month ranges
+                if (month < 1 || month > 12 || day < 1 || day > 31) {
+                    this.value = null;
+                    return;
+                }
+                
                 const date = new Date(year, month - 1, day);
 
                 if (!isNaN(date.getTime()) && date.getDate() === day && date.getMonth() + 1 === month) {
@@ -23,6 +30,15 @@
         },
 
         moveToNext($event, nextRef) {
+            const value = $event.target.value;
+            const max = $event.target.getAttribute('data-max');
+            
+            // Validate against max value before moving
+            if (max && parseInt(value) > parseInt(max)) {
+                $event.target.value = max;
+                this[$event.target.name] = max;
+            }
+            
             if ($event.target.value.length === $event.target.maxLength || $event.key === 'ArrowRight') {
                 $refs[nextRef].focus();
             }
@@ -39,6 +55,18 @@
             this.month = '';
             this.year = '';
             this.value = null;
+        },
+        
+        validateInput($event) {
+            const value = $event.target.value;
+            const max = $event.target.getAttribute('data-max');
+            
+            if (value && max && parseInt(value) > parseInt(max)) {
+                $event.target.value = max;
+                this[$event.target.name] = max;
+            }
+            
+            this.updateFormattedValue();
         }
     }"
     x-effect="if (value) { 
@@ -50,31 +78,35 @@
         }
     }"
 >
-    <div class="flex items-center space-x-2  bg-gray-50 border rounded-md p-1">
+    <div class="flex items-center space-x-2 bg-gray-50 border rounded-md p-1">
         <input
             x-model="day"
             x-ref="dayInput"
+            name="day"
             type="text"
             maxlength="2"
-            class="w-9 text-center bg-gray-50 text-gray-900 text-sm rounded-lg border-none focus:ring-green-500 focus:border-green-500  p-2"
+            data-max="31"
+            class="w-9 text-center bg-gray-50 text-gray-900 text-sm rounded-lg border-none focus:ring-green-500 focus:border-green-500 p-2"
             placeholder="DD"
             @input="moveToNext($event, 'monthInput')"
             @keydown.right="moveToNext($event, 'monthInput')"
             @keydown.left="moveToPrev($event, 'dayInput')"
-            @change="updateFormattedValue()"
+            @change="validateInput($event)"
         />
         <span>/</span>
         <input
             x-model="month"
             x-ref="monthInput"
+            name="month"
             type="text"
             maxlength="2"
-            class="w-9 text-center bg-gray-50 text-gray-900 text-sm rounded-lg border-none focus:ring-green-500 focus:border-green-500  p-2"
+            data-max="12"
+            class="w-9 text-center bg-gray-50 text-gray-900 text-sm rounded-lg border-none focus:ring-green-500 focus:border-green-500 p-2"
             placeholder="MM"
             @input="moveToNext($event, 'yearInput')"
             @keydown.right="moveToNext($event, 'yearInput')"
             @keydown.left="moveToPrev($event, 'dayInput')"
-            @change="updateFormattedValue()"
+            @change="validateInput($event)"
         />
         <span>/</span>
         <input
@@ -82,7 +114,7 @@
             x-ref="yearInput"
             type="text"
             maxlength="4"
-            class="w-12 text-center bg-gray-50 text-gray-900 text-sm rounded-lg border-none focus:ring-green-500 focus:border-green-500  p-2"
+            class="w-12 text-center bg-gray-50 text-gray-900 text-sm rounded-lg border-none focus:ring-green-500 focus:border-green-500 p-2"
             placeholder="YYYY"
             @keydown.left="moveToPrev($event, 'monthInput')"
             @change="updateFormattedValue()"
