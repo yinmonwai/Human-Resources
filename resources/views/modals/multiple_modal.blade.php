@@ -41,6 +41,22 @@
                                         property="{{ $data['column_types'][$index]['wire_array_name'] }}_{{ $data['column_types'][$index]['wire_array_key'] }}"
                                         class="w-full p-3 text-base border border-gray-300 rounded-lg font-arial bg-white focus:ring-2 focus:ring-green-500 focus:border-green-500" />
                                 </div>
+
+                                @elseif($data['column_types'][$index]['type'] == 'searchSelect')
+                                {{-- @dd($data['column_types'][$index]['wire_array_key'] ) --}}
+                                <div class="m-3 w-full">
+                                    <label for="name"
+                                        class="block mb-2 text-gray-600 dark:text-green-500 font-arial text-base">
+                                        {{ isset($data['column_names'][$index]) ? $data['column_names'][$index] : '' }}
+                                        <span class="text-rose-700">
+                                            {{ isset($data['column_types'][$index]['require']) && $data['column_types'][$index]['require'] ? '*' : '' }}
+                                        </span>
+                                    </label>
+                                    <x-searchSelect placeholder="Select..." :values="$data['column_types'][$index]['select_values']"
+                                        property="{{ $data['column_types'][$index]['wire_array_name'] }}_{{ $data['column_types'][$index]['wire_array_key'] }}"
+                                        class="w-full p-3 text-base border border-gray-300 rounded-lg font-arial bg-white focus:ring-2 focus:ring-green-500 focus:border-green-500" />
+                                </div>
+
                             @elseif ($data['column_types'][$index]['type'] == 'file')
                                 @if (isset($educations_degree_certificate) && $educations_degree_certificate)
                                     <div class="relative flex items-center">
@@ -57,6 +73,7 @@
                                         </a>
                                     </div>
                                 @else
+
                                     <div class="relative flex items-center">
                                     <x-input-file
                                         wire:model="{{ $data['column_types'][$index]['wire_array_name'] }}_{{ $data['column_types'][$index]['wire_array_key'] }}"

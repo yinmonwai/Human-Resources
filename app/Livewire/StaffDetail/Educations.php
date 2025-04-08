@@ -71,12 +71,11 @@ class Educations extends Component
 
                 ],
                 [
-                    'type' => 'select',
+                    'type' => 'searchSelect',
                     'wire_array_name' => 'educations',
                     'wire_array_key' => 'country_id',
                     'select_values' => $_countries,
-
-                    'require' => false
+                    'require' => true
 
                 ],
                 [
@@ -95,6 +94,7 @@ class Educations extends Component
     {
         return [
             'educations_education' => 'required',
+            'educations_country_id' => 'required',
            
         ];
     }
@@ -105,6 +105,7 @@ class Educations extends Component
 
         return [
             'educations_education.required' => 'Education group field is required.',
+            'educations_country_id.required' => 'Country field is required.',
            
         ];
     }

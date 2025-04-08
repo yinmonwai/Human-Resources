@@ -126,7 +126,6 @@
     </div>
 </div> --}}
 
-
 <div x-data="{
     open: false,
     search: '',
