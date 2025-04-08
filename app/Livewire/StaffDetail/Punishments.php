@@ -13,7 +13,7 @@ class Punishments extends Component
             'column_names' => ['ပြစ်ဒဏ်အမျိုးအစား', 'ပြစ်ဒဏ်ချမှတ်ခံရသည့် အကြောင်းအရင်း', 'မှ', 'ထိ'],
             'column_types' => [
                 [
-                    'type' => 'select',
+                    'type' => 'search_select',
                     'wire_array_name' => 'punishments',
                     'next_col_update' => null,
                     'wire_array_key' => 'penalty_type',

@@ -1337,7 +1337,7 @@ class StaffDetail extends Component
 
         $staff_create = $dataMapping[$this->tab] ?? $dataMapping['default'];
         if (Auth::user()->role_id != 2) {
-            $staff_create['current_division_id'] = Auth::user()->division_id;
+            $staff_create['current_division_id'] = $this->current_division_id ?? Auth::user()->division_id;
         }
         if ($_status != null) {
             if ($_status == 5) {

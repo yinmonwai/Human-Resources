@@ -139,37 +139,33 @@
         <x-input-error class="mt-2" :messages="$errors->get('place_of_birth')" required />
     </div>
     <div class="col-span-4">
-        <x-input-label
+        <div class="flex gap-4">
+        <x-input-label class="mt-4"
             :value="__('နိုင်ငံသားစိစစ်ရေးကတ်ပြားအမှတ်(တိုင်းဒေသကြီး/ပြည်နယ်, မြို့/မြို့နယ်, အမှတ်အသား, ကုဒ်)')" />
-        <div class="flex flex-row justify-center gap-4">
-            <div class="w-full">
+        <div class="flex flex-row gap-4">
                 <x-select wire:model.live="nrc_region_id" :values="$nrc_region_ids" placeholder="Select Region ID"
-                    id="nrc_region_id" name="nrc_region_id" class="block w-full mt-1" required />
+                    id="nrc_region_id" name="nrc_region_id" class="block w-20 mt-1" required />
                 <x-input-error class="mt-2" :messages="$errors->get('nrc_region_id')" />
-            </div>
-            <div class="w-full">
                 <x-select wire:model="nrc_township_code_id" :values="$nrc_township_codes"
                     placeholder="Select Township Code" id="nrc_township_code_id" name="nrc_township_code_id"
-                    class="block w-full mt-1" required />
+                    class="block w-24 mt-1" required />
                 <x-input-error class="mt-2" :messages="$errors->get('nrc_township_code_id')" />
-            </div>
-            <div class="w-full">
                 <x-select wire:model="nrc_sign_id" :values="$nrc_signs" placeholder="Select Sign" id="nrc_sign_id"
-                    name="nrc_sign_id" class="block w-full mt-1" required />
+                    name="nrc_sign_id" class="block w-20 mt-1" required />
                 <x-input-error class="mt-2" :messages="$errors->get('nrc_sign_id')" />
-            </div>
-            <div class="w-full">
                 <x-text-input wire:model="nrc_code" id="nrc_code" placeholder="Code" name="nrc_code" type="text"
-                    class="block w-full mt-1" required />
+                    class="block w-52 mt-1" required />
                 <x-input-error class="mt-2" :messages="$errors->get('nrc_code')" />
-            </div>
+        </div>
         </div>
         <br>
+
 
         <div class="grid grid-cols-2 gap-4 my-2">
             <!-- NRC Front Section -->
             <div class="flex flex-col">
                 <div class="mb-4">
+                    <label for="nrc_front" class="cursor-pointer">
                     @if ($staff_nrc_front && $nrc_front == null)
                     <img src="{{ asset('storage/upload/'. $staff_nrc_front) }}"
                         class="w-40 h-40 border-2 border-gray-400 rounded-md">
@@ -177,33 +173,39 @@
                     <img src="{{ $nrc_front ? $nrc_front->temporaryUrl() : asset('img/img.png') }}"
                         class="w-40 h-40 border-2 border-gray-400 rounded-md">
                     @endif
+                    </label>
                 </div>
                 <x-input-label for="nrc_front" :value="__('နိုင်ငံသားစိစစ်ရေးကတ်ပြား (အရှေ့ဘက်)')" />
-                <x-input-file wire:model='nrc_front' id="nrc_front" accept=".jpg, .jpeg, .png" name="nrc_front"
-                    class="block w-full mt-1 text-sm text-gray-700 placeholder-gray-400 bg-white border border-gray-300 rounded-lg cursor-pointer focus:outline-none font-arial" />
+                
+                <input wire:model='nrc_front' id="nrc_front" accept=".jpg, .jpeg, .png" name="nrc_front" type="file"
+                    class="hidden" />
                 <x-input-error class="mt-1" :messages="$errors->get('nrc_front')" />
             </div>
 
             <!-- NRC Back Section -->
             <div class="flex flex-col">
                 <div class="mb-4">
+                    <label for="nrc_back" class="cursor-pointer">
                     @if ($staff_nrc_back && $nrc_back == null)
-                    <img src="{{ asset('storage/upload/'. $staff_nrc_back) }}"
-                        class="w-40 h-40 border-2 border-gray-400 rounded-md">
+                        <img src="{{ asset('storage/upload/'. $staff_nrc_back) }}"
+                        class="w- h-40 border-2 border-gray-400 rounded-md">
                     @else
+                    <div class="border-gray-400 rounded-md w-50 h-40 border-2">
                     <img src="{{ $nrc_back ? $nrc_back->temporaryUrl() : asset('img/img.png') }}"
-                        class="w-40 h-40 border-2 border-gray-400 rounded-md">
+                        class="w-40 h-40 ">
+                    </div>
                     @endif
+                    </label>
                 </div>
                 <x-input-label for="nrc_back" :value="__('နိုင်ငံသားစိစစ်ရေးကတ်ပြား (အနောက်ဘက်)')" />
                 <input wire:model='nrc_back' id="nrc_back" accept=".jpg, .jpeg, .png" name="nrc_back" type="file"
-                    class="block w-full mt-1 text-sm text-gray-700 placeholder-gray-400 bg-white border border-gray-300 rounded-lg cursor-pointer focus:outline-none font-arial" />
+                    class="hidden" />
                 <x-input-error class="mt-1" :messages="$errors->get('nrc_back')" />
             </div>
         </div>
     </div>
     <div class="col-span-4 my-2">
-        <div class="grid grid-cols-3 gap-4">
+        <div class="grid grid-cols-3 gap-4 ">
             <div>
                 <x-input-label for="ဖုန်းနံပါတ်" :value="__('ဖုန်းနံပါတ်')" />
                 <x-text-input wire:model="phone" id="phone" name="phone" type="text" class="block w-full mt-1"
