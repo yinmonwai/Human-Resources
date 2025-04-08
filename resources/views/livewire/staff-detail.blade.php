@@ -152,7 +152,7 @@
                             @break
                             @endswitch
                             @else
-                            <x-confirm-button confirm-status="1"> Save Draft </x-confirm-button>
+                            <x-primary-button wire:click="setStaffStatus(1)"> Save Draft </x-primary-button>
                             @endif
                             @endif
                     </div>
