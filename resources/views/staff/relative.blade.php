@@ -1,6 +1,6 @@
 <div class="grid grid-cols-4 gap-x-6 gap-y-4 py-5 px-10">
     <div class="col-span-4">
-        <x-input-label :value="__('အဘ(အမည်, လူမျိုး, ဘာသာ, အလုပ်အကိုင်)')" />
+        <x-input-label :value="__('အဘ(အမည်, လူမျိုး, ဘာသာ, အလုပ်အကိုင်,ဇာတိ)')" />
         <div class="flex flex-row justify-center gap-4">
             <div class="w-full">
                 <x-input-label value="အမည်"/>
@@ -35,16 +35,17 @@
                     <div class="mt-2 text-red-600 text-sm">{{ $message }}</div>
                 @enderror
             </div>
-        </div>
-    </div>
-
-    <div class="col-span-4">
-        <x-input-label :value="__('အဘ (ဇာတိ, ပြည်နယ်/တိုင်းဒေသကြီး, ခရိုင်, မြို့/မြို့နယ်, လမ်း, ရပ်ကွက်,အိမ်နံပါတ်)')" />
-        <div class="flex flex-row justify-center gap-4">
+            
+        
             <div class="w-full">
+                <x-input-label :value="__('အဘ၏ ဇာတိ')" />
                 <x-text-input wire:model="father_place_of_birth" placeholder="ဇာတိ" id="father_place_of_birth" name="father_place_of_birth" class="mt-1 block w-full" />
                 <x-input-error class="mt-2" :messages="$errors->get('father_place_of_birth')" />
             </div>
+    </div><br>
+    <div class="col-span-4">
+        <x-input-label :value="__('အဘ၏လက်ရှိနေရပ်လိပ်စာ ( ပြည်နယ်/တိုင်းဒေသကြီး,မြို့/မြို့နယ်,လမ်း,ရပ်ကွက်,အိမ်နံပါတ်)')" />
+    <div class="flex flex-row justify-center gap-4">
             <div class="w-full">
                 <x-select
                     wire:model.live="father_address_region_id"
@@ -67,24 +68,27 @@
                 />
                 <x-input-error class="mt-2" :messages="$errors->get('father_address_township_or_town_id')" />
             </div>
+            <div class="w-full">
+                <x-text-input wire:model="father_address_street" placeholder="လမ်း" id="father_address_street" name="father_address_street" type="text" class="mt-1 block w-full" />
+                <x-input-error class="mt-2" :messages="$errors->get('father_address_street')" />
+            </div>
         </div>
     </div>
-    <div class="col-span-2 flex flex-row justify-center gap-4">
-        <div class="w-full">
-            <x-text-input wire:model="father_address_street" placeholder="လမ်း" id="father_address_street" name="father_address_street" type="text" class="mt-1 block w-full" />
-            <x-input-error class="mt-2" :messages="$errors->get('father_address_street')" />
-        </div>
-        <div class="w-full">
-            <x-text-input wire:model="father_address_ward" placeholder="ရပ်ကွက်" id="father_address_ward" name="father_address_ward" type="text" class="mt-1 block w-full" />
+    <br>
+    <div class="flex flex-row justify-left gap-4">
+        <div class="w-1/3">
+            <x-text-input wire:model="father_address_ward" placeholder="ရပ်ကွက်" id="father_address_ward" name="father_address_ward" type="text" class="mt-1 block w-1/3" />
             <x-input-error class="mt-2" :messages="$errors->get('father_address_ward')" />
         </div>
-        <div class="w-full">
-            <x-text-input wire:model="father_address_house_no" placeholder="အိမ်နံပါတ်" id="father_address_house_no" name="father_address_ward" type="text" class="mt-1 block w-full" />
+        <div class="w-1/3">
+            <x-text-input wire:model="father_address_house_no" placeholder="အိမ်နံပါတ်" id="father_address_house_no" name="father_address_ward" type="text" class="mt-1 block w-1/3" />
             <x-input-error class="mt-2" :messages="$errors->get('father_address_house_no')" />
         </div>
-    </div>
+    </div><br>
+   
     <div class="col-span-4">
-        <x-input-label :value="__('အမိ (အမည်, လူမျိုး, ဘာသာ, အလုပ်အကိုင်)')" />
+       
+        <x-input-label :value="__('အမိ (အမည်, လူမျိုး, ဘာသာ, အလုပ်အကိုင်,ဇာတိ)')" />
         <div class="flex flex-row items-center justify-center gap-4">
             <div class="w-full">
                 <x-input-label value='အမည်'/>
@@ -106,54 +110,61 @@
                 <x-text-input wire:model="mother_occupation" placeholder="အလုပ်အကိုင်" id="mother_occupation" name="mother_occupation" type="text" class="mt-1 block w-full" />
                 <x-input-error class="mt-2" :messages="$errors->get('mother_occupation')" />
             </div>
-        </div>
+                <div class="w-full">
+                    <x-input-label :value="__('အမိ၏ ဇာတိ')" />
+                    <x-text-input wire:model="mother_place_of_birth" placeholder="ဇာတိ" id="mother_place_of_birth" name="mother_place_of_birth" class="mt-1 block w-full" />
+                    <x-input-error class="mt-2" :messages="$errors->get('mother_place_of_birth')" />
+                </div>
     </div>
-    <div class="col-span-4">
-        <x-input-label :value="__('အမိ (ဇာတိ, ပြည်နယ်/တိုင်းဒေသကြီး, ခရိုင်, မြို့/မြို့နယ်, လမ်း, ရပ်ကွက်,အိမ်နံပါတ်)')" />
-        <div class="flex flex-row justify-center gap-4">
-            <div class="w-full">
-                <x-text-input wire:model="mother_place_of_birth" placeholder="ဇာတိ" id="mother_place_of_birth" name="mother_place_of_birth" class="mt-1 block w-full" />
-                <x-input-error class="mt-2" :messages="$errors->get('mother_place_of_birth')" />
-            </div>
-            <div class="w-full">
-                <x-select
-                    wire:model.live="mother_address_region_id"
-                    placeholder="ပြည်နယ်/တိုင်းဒေသကြီးရွေးပါ"
-                    :values="$regions"
-                    id="mother_address_region_id"
-                    name="mother_address_region_id"
-                    class="mt-1 block w-full"
-                />
-                <x-input-error class="mt-2" :messages="$errors->get('mother_address_region_id')" />
-            </div>
-            <div class="w-full">
-                <x-select
-                    wire:model="mother_address_township_or_town_id"
-                    placeholder="မြို့/မြို့နယ်ရွေးပါ"
-                    :values="$mother_townships"
-                    id="mother_address_township_or_town_id"
-                    name="mother_address_township_or_town_id"
-                    class="mt-1 block w-full"
-                />
-                <x-input-error class="mt-2" :messages="$errors->get('mother_address_township_or_town_id')" />
-            </div>
+</div><br>
+
+
+
+
+<div class="col-span-4">
+    <x-input-label :value="__('အမိ၏လက်ရှိနေရပ်လိပ်စာ ( ပြည်နယ်/တိုင်းဒေသကြီး,မြို့/မြို့နယ်,လမ်း,ရပ်ကွက်,အိမ်နံပါတ်)')" />
+<div class="flex flex-row justify-center gap-4">
+        <div class="w-full">
+            <x-select
+                wire:model.live="mother_address_region_id"
+                placeholder="ပြည်နယ်/တိုင်းဒေသကြီးရွေးပါ"
+                :values="$regions"
+                id="mother_address_region_id"
+                name="mother_address_region_id"
+                class="mt-1 block w-full"
+            />
+            <x-input-error class="mt-2" :messages="$errors->get('mother_address_region_id')" />
         </div>
-    </div>
-    <div class="col-span-2 flex flex-row justify-center gap-4">
+        <div class="w-full">
+            <x-select
+                wire:model="mother_address_township_or_town_id"
+                placeholder="မြို့/မြို့နယ်ရွေးပါ"
+                :values="$mother_townships"
+                id="mother_address_township_or_town_id"
+                name="mother_address_township_or_town_id"
+                class="mt-1 block w-full"
+            />
+            <x-input-error class="mt-2" :messages="$errors->get('mother_address_township_or_town_id')" />
+        </div>
         <div class="w-full">
             <x-text-input wire:model="mother_address_street" placeholder="လမ်း" id="mother_address_street" name="mother_address_street" type="text" class="mt-1 block w-full" />
             <x-input-error class="mt-2" :messages="$errors->get('mother_address_street')" />
         </div>
-        <div class="w-full">
-            <x-text-input wire:model="mother_address_ward" placeholder="ရပ်ကွက်" id="mother_address_ward" name="mother_address_ward" type="text" class="mt-1 block w-full" />
-            <x-input-error class="mt-2" :messages="$errors->get('mother_address_ward')" />
-        </div>
-        <div class="w-full">
-            <x-text-input wire:model="mother_address_house_no" placeholder="အိမ်နံပါတ်" id="mother_address_house_no" name="mother_address_house_no" type="text" class="mt-1 block w-full" />
-            <x-input-error class="mt-2" :messages="$errors->get('mother_address_house_no')" />
-        </div>
     </div>
 </div>
+<br>
+<div class="flex flex-row justify-left gap-4">
+    <div class="w-1/3">
+        <x-text-input wire:model="mother_address_ward" placeholder="ရပ်ကွက်" id="mother_address_ward" name="mother_address_ward" type="text" class="mt-1 block w-full" />
+        <x-input-error class="mt-2" :messages="$errors->get('mother_address_ward')" />
+    </div>
+    <div class="w-1/3">
+        <x-text-input wire:model="mother_address_house_no" placeholder="အိမ်နံပါတ်" id="mother_address_house_no" name="mother_address_ward" type="text" class="mt-1 block w-full" />
+        <x-input-error class="mt-2" :messages="$errors->get('mother_address_house_no')" />
+    </div>
+</div><br>
+
+   
 
 @foreach ($relatives as $key => $relative)
     <div class="w-full h-auto py-5">

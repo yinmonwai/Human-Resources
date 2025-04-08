@@ -371,13 +371,7 @@ $table->addCell(2000, ['vMerge' => 'continue']);
         $this->month = $month;
         $this->day = $day;
 
-
-
-
-
         [$Toyear, $Tomonth, $day] = explode('-', $this->filterRangeTo);
-
-
         $this->Toyear = $Toyear;
         $this->Tomonth = $Tomonth;
         $this->toDay = $day;
