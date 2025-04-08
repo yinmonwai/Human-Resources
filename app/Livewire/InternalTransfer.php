@@ -167,6 +167,8 @@ class InternalTransfer extends Component
         ]);
         $this->confirm_edit = false;
         $this->confirm_add = false;
+        $this->resetPage();
+
     }
 
     public function edit_modal($id)
@@ -205,6 +207,8 @@ class InternalTransfer extends Component
 
     
         $this->internal_transfer->update();
+        $this->resetPage();
+
         $this->message = 'Updated successfully.';
         $this->close_modal();
     }
@@ -221,6 +225,10 @@ class InternalTransfer extends Component
 
         ModelsInternalTransfer::findOrFail($id)->delete();
         $this->confirm_delete = false;
+        $this->resetPage();
+            return redirect()->route('internal_transfer' , $this->staff->id);
+        
+
     }
 
    
