@@ -1485,10 +1485,20 @@ class StaffDetail extends Component
         $this->mother_townships = Township::where('region_id', $value)->get();
     }
 
-    public function setStaffStatus($status)
-    {
-        $this->staff_status_id = $status;        
-    }
+    // protected $listeners = ['setStaffStatusFromJS' => 'setStaffStatus'];
+
+    // protected $listeners = ['setStaffStatusFromJS' => 'setStaffStatus'];
+
+
+public function setStaffStatus($status)
+{
+    $this->staff_status_id = $status;
+    session()->flash('message', 'Staff status updated successfully.');
+}
+
+public function showConfirmStatus($status){
+    $this->dispatch('confirm', ['message' => 'Are you sure you want to change the status?', $status]);
+}
 
     public function handleCustomColumnUpdate($array, $index, $field, $arr_ini, $value, $model, $model_related)
     {

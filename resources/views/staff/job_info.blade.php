@@ -188,7 +188,7 @@
         />
         <x-input-error class="mt-2" :messages="$errors->get('current_section_id')" />
     </div> --}}
-
+    @if(auth()->user()->division_id == 1)
     <div>
         <x-input-label for="လက်ရှိဌာနစိတ်" :value="__('လက်ရှိဌာနစိတ်ရွေးပါ')" />
         <x-select
@@ -200,6 +200,7 @@
         />
         <x-input-error class="mt-2" :messages="$errors->get('current_section_id')" />
     </div>
+    @endif
 </div>
 <div class="w-full h-auto py-5">
     <div class="pb-2 flex flex-row items-center gap-2 mb-3 font-arial font-semibold text-sm">
