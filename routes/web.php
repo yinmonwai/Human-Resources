@@ -106,6 +106,7 @@ use App\Livewire\Leave;
 use App\Livewire\AllRetire;
 use App\Livewire\AwardWinnerList;
 use App\Livewire\CalculationSystem;
+use App\Livewire\InternalTransfer;
 use App\Livewire\DivisionRank;
 use App\Livewire\GraduateList;
 use App\Livewire\Leave\LeaveNuberPercent;
@@ -422,7 +423,7 @@ Route::get('/sortable' , SortableStaff::class)->name('sortable');
 
 
 Route::get('/all_retire_report' , AllRetire::class)->name('all_retire_report');
-
+Route::get('/internal_transfer/{staff}', InternalTransfer::class)->name('internal_transfer');
     Route::get(
         'user_create',
         User::class

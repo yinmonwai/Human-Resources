@@ -216,6 +216,8 @@
                                     href="{{ route('staff_increment', [$value->id]) }}" wire:navigate>နှစ်တိုး</a> |
                                 <a class="font-arial text-green-600 dark:text-green-500 hover:underline"
                                     href="{{ route('staff_promotion', [$value->id]) }}" wire:navigate>ရာထူးတိုး</a> |
+                                    <a class="font-arial text-green-600 dark:text-green-500 hover:underline"
+                                    href="{{ route('internal_transfer', [$value->id]) }}" wire:navigate>ဌာနတွင်းပြောင်းရွှေ့</a> |
                                 <a class="font-arial text-green-600 dark:text-green-500 hover:underline"
                                     href="{{ route('staff_depromotion', [$value->id]) }}" wire:navigate>ရာထူးလျော့</a> |
                                 <a class="font-arial text-green-600 dark:text-green-500 hover:underline"
