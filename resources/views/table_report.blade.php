@@ -159,7 +159,6 @@
                                 @endif
                             </td>
                         @endforeach
-                        
                         @else  
                              {{-- @dd( $value->division_id)--}}
                                 <td class="px-6 py-4 text-gray-500 dark:text-gray-300">{{ $value->staff->name ? $value->staff->name : '-' }}</td>
@@ -208,7 +207,7 @@
                         </td>
                         @if ($title == 'ဝန်ထမ်း')
                             
-                            @if (Auth::user()->role_id == 1 || Auth::user()->role_id == 2 || Auth::user()->role_id == 5)
+                            @if (Auth::user()->role_id == 1 || Auth::user()->role_id == 2 || Auth::user()->role_id == 3 || Auth::user()->role_id == 5)
                             <td>
                                 <a class="font-arial text-green-600 dark:text-green-500 hover:underline"
                                     href="{{ route('staff_leave', [$value->id]) }}" wire:navigate>ခွင့်</a> |
