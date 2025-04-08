@@ -85,7 +85,7 @@
                     </svg>
                 </div>
                 <input wire:model.live='{{ $search_id }}' type="text" id="{{ $search_id }}"
-                    class="block p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-green-500 focus:border-green-500 w-40"
+                    class="block p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-green-500 focus:border-green-500 w-[18rem]"
                     placeholder="{{ $title }} ရှာဖွေရန်">
             </div>
 

@@ -1,12 +1,13 @@
 <div class="fixed z-50 inset-0 overflow-y-auto bg-gray-900 bg-opacity-20 flex justify-center items-center text-left " wire:ignore.self>
     <!-- Modal Content -->
-    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl w-96 p-4  h-[83vh] overflow-y-auto">
+    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl  w-[35rem]  p-4  h-[83vh] overflow-y-auto">
         <!-- Modal Content -->
         <h2 class="text-lg font-semibold mb-4 text-gray-500 dark:text-white font-arial uppercase">{{ $modal_title }}</h2>
         <form wire:submit.prevent="{{$submit_form}}">
 
 
 
+           <div class=" flex  gap-x-4">
             <div class="mb-4">
                 <label for="from_rank_id" class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ယခင်ရာထူး</label>
                 <div class="relative">
@@ -42,8 +43,10 @@
 
                 @error('from_division_id') <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span> @enderror
             </div>
+           </div>
 
 
+         <div class=" flex gap-x-4">
             <div class="mb-4">
                 <label for="to_rank_id" class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ဌာနတွင်းပြောင်းရွှေ့ရာထူး</label>
                 <div class="relative">
@@ -81,6 +84,7 @@
 
                 @error('to_division_id') <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span> @enderror
             </div>
+         </div>
          
             <div class="mb-4">
                 <label for="transfer_date" class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ဌာနတွင်းပြောင်းရွှေ့သည့်နေ့  (ရက် ၊ လ ၊ နှစ်)</label>
