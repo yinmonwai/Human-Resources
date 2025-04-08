@@ -62,7 +62,7 @@ x-init="init"
         <li @click="selectOption('')" class="cursor-pointer select-none py-2 pl-3 pr-9 hover:bg-gray-100 hover:text-gray-800" :class="{'bg-sky-600 text-white': selectedOption == ''}">
             {{-- <span class="font-normal block truncate text-left">Select...</span> --}}
         </li>
-        <template x-for="option in filteredOptions" :key="option.id">
+        <template x-for="option in filteredOptions.sort((a, b) => a.name.localeCompare(b.name))" :key="option.id">
             <li @click="selectOption(option)" class="cursor-pointer flex justify-start select-none py-2 pl-3 pr-9 hover:bg-gray-100 hover:text-gray-800" :class="{'bg-sky-600 text-white': selectedOption && selectedOption.id === option.id}">
                 <span x-text="option.name" class="font-normal text-center block truncate"></span>
             </li>
