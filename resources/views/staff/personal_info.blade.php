@@ -167,11 +167,15 @@
                 <div class="mb-4">
                     <label for="nrc_front" class="cursor-pointer">
                     @if ($staff_nrc_front && $nrc_front == null)
+                    <div class="border-gray-400 rounded-md w-48 h-36 border-2">
                     <img src="{{ asset('storage/upload/'. $staff_nrc_front) }}"
-                        class="w-40 h-40 border-2 border-gray-400 rounded-md">
+                        class="w-36 h-36 border-2 border-gray-400 rounded-md">
+                    </div>
                     @else
+                    <div class="border-gray-400 rounded-md w-48 h-36 border-2">
                     <img src="{{ $nrc_front ? $nrc_front->temporaryUrl() : asset('img/img.png') }}"
-                        class="w-40 h-40 border-2 border-gray-400 rounded-md">
+                        class="w-48 h-36">
+                        </div>
                     @endif
                     </label>
                 </div>
@@ -187,12 +191,14 @@
                 <div class="mb-4">
                     <label for="nrc_back" class="cursor-pointer">
                     @if ($staff_nrc_back && $nrc_back == null)
+                    <div class="border-gray-400 rounded-md w-48 h-36 border-2">
                         <img src="{{ asset('storage/upload/'. $staff_nrc_back) }}"
-                        class="w- h-40 border-2 border-gray-400 rounded-md">
+                        class="w-36 h-36 border-2 border-gray-400 rounded-md">
+                    </div>
                     @else
-                    <div class="border-gray-400 rounded-md w-50 h-40 border-2">
+                    <div class="border-gray-400 rounded-md w-48 h-36 border-2">
                     <img src="{{ $nrc_back ? $nrc_back->temporaryUrl() : asset('img/img.png') }}"
-                        class="w-40 h-40 ">
+                        class="w-48 h-36">
                     </div>
                     @endif
                     </label>
