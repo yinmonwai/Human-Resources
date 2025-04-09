@@ -110,126 +110,179 @@
                     <td>၂၃</td>
                 </tr>
 
-                @php
-                    $count1 = $high_q->where('retire_type_id', 5)->count();
-                    $count2 = $high_q->where('retire_type_id', 2)->count();
-                    $count3 = $high_q->whereIn('retire_type_id', [3, 4])->count();
-                    $count4 = $high_q->where('retire_type_id', 1)->count();
-                    $total1 =
-                        $high_dlimit_staffs +
-                        $low_dlimit_staffs +
-                        $high_new_staffs +
-                        $high_transfer_new_staffs -
-                        $high_leave_staffs +
-                        $count1 +
-                        $count2 +
-                        $count3 +
-                        $count4;
-                @endphp
+                 @php
+                        $count1 = $high_q->where('retire_type_id', 5)->count();
+                        $count2 = $high_q->where('retire_type_id', 2)->count();
+                        $count3 = $high_q->whereIn('retire_type_id', [3, 4])->count();
+                        $count4 = $high_q->where('retire_type_id', 1)->count();
+                        $total1 =
+                            $high_dlimit_staffs +
+                            $low_dlimit_staffs +
+                            $high_new_staffs +
+                            $high_transfer_new_staffs -
+                            $high_leave_staffs +
+                            $count1 +
+                            $count2 +
+                            $count3 +
+                            $count4;
+                    @endphp
 
-                @php
-                    $count1 = $low_q->where('retire_type_id', 5)->count();
-                    $count2 = $low_q->where('retire_type_id', 2)->count();
-                    $count3 = $low_q->whereIn('retire_type_id', [3, 4])->count();
-                    $count4 = $low_q->where('retire_type_id', 1)->count();
+                    @php
+                        $count1 = $low_q->where('retire_type_id', 5)->count();
+                        $count2 = $low_q->where('retire_type_id', 2)->count();
+                        $count3 = $low_q->whereIn('retire_type_id', [3, 4])->count();
+                        $count4 = $low_q->where('retire_type_id', 1)->count();
 
-                    $total2 =
-                        $low_dlimit_staffs2 +
-                        $low_new_staffs2 +
-                        $low_transfer_new_staffs -
-                        $low_leave_staffs2 +
-                        $count1 +
-                        $count2 +
-                        $count3 +
-                        $count4;
-                @endphp
-                @php
-                    $count1 = $high_q2->where('retire_type_id', 5)->count();
-                    $count2 = $high_q2->where('retire_type_id', 2)->count();
-                    $count3 = $high_q2->whereIn('retire_type_id', [3, 4])->count();
-                    $count4 = $high_q2->where('retire_type_id', 1)->count();
-                    $total3 =
-                        $high_dlimit_staffs2 +
-                        $low_dlimit_staffs2 +
-                        $high_new_staffs2 +
-                        $high_transfer_new_staffs2 -
-                        $high_leave_staffs2 +
-                        $count1 +
-                        $count2 +
-                        $count3 +
-                        $count4;
-                @endphp
+                        $total2 =
+                            $low_dlimit_staffs2 +
+                            $low_new_staffs2 +
+                            $low_transfer_new_staffs -
+                            $low_leave_staffs2 +
+                            $count1 +
+                            $count2 +
+                            $count3 +
+                            $count4;
+                    @endphp
+                    @php
+                        $count1 = $high_q2->where('retire_type_id', 5)->count();
+                        $count2 = $high_q2->where('retire_type_id', 2)->count();
+                        $count3 = $high_q2->whereIn('retire_type_id', [3, 4])->count();
+                        $count4 = $high_q2->where('retire_type_id', 1)->count();
+                        $total3 =
+                            $high_dlimit_staffs2 +
+                            $low_dlimit_staffs2 +
+                            $high_new_staffs2 +
+                            $high_transfer_new_staffs2 -
+                            $high_leave_staffs2 +
+                            $count1 +
+                            $count2 +
+                            $count3 +
+                            $count4;
+                    @endphp
 
-                @php
-                    $count1 = $low_q2->where('retire_type_id', 5)->count();
-                    $count2 = $low_q2->where('retire_type_id', 2)->count();
-                    $count3 = $low_q2->whereIn('retire_type_id', [3, 4])->count();
-                    $count4 = $low_q2->where('retire_type_id', 1)->count();
-                    $total4 =
-                        $low_dlimit_staffs2 +
-                        $low_dlimit_staffs2 +
-                        $low_new_staffs2 +
-                        $low_transfer_new_staffs2 -
-                        $low_leave_staffs2 +
-                        $count1 +
-                        $count2 +
-                        $count3 +
-                        $count4;
-                @endphp
+                    @php
+                        $count1 = $low_q2->where('retire_type_id', 5)->count();
+                        $count2 = $low_q2->where('retire_type_id', 2)->count();
+                        $count3 = $low_q2->whereIn('retire_type_id', [3, 4])->count();
+                        $count4 = $low_q2->where('retire_type_id', 1)->count();
+                        $total4 =
+                            $low_dlimit_staffs2 +
+                            $low_dlimit_staffs2 +
+                            $low_new_staffs2 +
+                            $low_transfer_new_staffs2 -
+                            $low_leave_staffs2 +
+                            $count1 +
+                            $count2 +
+                            $count3 +
+                            $count4;
+                    @endphp
 
 
-                <tr>
-                    <td></td>
-                   
-                    <td>
-                        {{ en2mm($high_dlimit_staffs + $high_dlimit_staffs2) }}</td>
-                    <td>
-                        {{ en2mm($low_dlimit_staffs + $low_dlimit_staffs2) }}</td>
-                    <td>
-                        {{ en2mm($high_dlimit_staffs + $low_dlimit_staffs + ($high_dlimit_staffs2 + $low_dlimit_staffs2)) }}
-                    </td>
-                    <td>
-                        {{ en2mm($high_new_staffs + $high_new_staffs2) }}</td>
-                    <td>{{ en2mm($low_new_staffs + $low_new_staffs2) }}
-                    </td>
-                    <td>
-                        {{ en2mm($high_transfer_new_staffs + $high_transfer_new_staffs2) }}</td>
-                    <td>
-                        {{ en2mm($low_transfer_new_staffs + $low_transfer_new_staffs2) }}</td>
-                    <td>
-                        {{ en2mm($high_leave_staffs + $high_leave_staffs2) }}</td>
-                    <td>
-                        {{ en2mm($low_leave_staffs + $low_leave_staffs2) }}</td>
-                    <td>
-                        {{ en2mm($high_q->where('retire_type_id', 5)->count() + $high_q2->where('retire_type_id', 5)->count()) }}
-                    </td>
-                    <td>
-                        {{ en2mm($low_q->where('retire_type_id', 5)->count() + $low_q2->where('retire_type_id', 5)->count()) }}
-                    </td>
-                    <td>
-                        {{ en2mm($high_q->where('retire_type_id', 2)->count() + $high_q2->where('retire_type_id', 2)->count()) }}
-                    </td>
-                    <td>
-                        {{ en2mm($low_q->where('retire_type_id', 2)->count() + $low_q2->where('retire_type_id', 2)->count()) }}
-                    </td>
-                    <td>
-                        {{ en2mm($high_q->whereIn('retire_type_id', [3, 4])->count() + $high_q2->whereIn('retire_type_id', [3, 4])->count()) }}
-                    </td>
-                    <td>
-                        {{ en2mm($low_q->where('retire_type_id', [3, 4])->count() + $low_q2->where('retire_type_id', [3, 4])->count()) }}
-                    </td>
-                    <td>
-                        {{ en2mm($high_q->where('retire_type_id', 1)->count() + $high_q2->where('retire_type_id', 1)->count()) }}
-                    </td>
-                    <td>
-                        {{ en2mm($low_q->where('retire_type_id', 1)->count() + $low_q2->where('retire_type_id', 1)->count()) }}
-                    </td>
-                    <td>{{ en2mm($total1 + $total3) }}</td>
-                    <td>{{ en2mm($total2 + $total4) }}</td>
-                    <td>{{ en2mm($total1 + $total3 + $total2 + $total4) }}
-                    </td>
-                    <td></td>
-                </tr>
+                    <tr>
+                        <td></td>
+                       
+                        <td>
+                            {{ en2mm($high_dlimit_staffs + $high_dlimit_staffs2) }}</td>
+                        <td>
+                            {{ en2mm($low_dlimit_staffs + $low_dlimit_staffs2) }}</td>
+                        <td>
+                            {{ en2mm($high_dlimit_staffs + $low_dlimit_staffs + ($high_dlimit_staffs2 + $low_dlimit_staffs2)) }}
+                        </td>
+                        <td>
+                            {{ en2mm($high_new_staffs + $high_new_staffs2) }}</td>
+                        <td>{{ en2mm($low_new_staffs + $low_new_staffs2) }}
+                        </td>
+                        <td>
+                            {{ en2mm($high_transfer_new_staffs + $high_transfer_new_staffs2) }}</td>
+                        <td>
+                            {{ en2mm($low_transfer_new_staffs + $low_transfer_new_staffs2) }}</td>
+                        <td>
+                            {{ en2mm($high_leave_staffs + $high_leave_staffs2) }}</td>
+                        <td>
+                            {{ en2mm($low_leave_staffs + $low_leave_staffs2) }}</td>
+                        <td>
+                            {{ en2mm($high_q->where('retire_type_id', 5)->count() + $high_q2->where('retire_type_id', 5)->count()) }}
+                        </td>
+                        <td>
+                            {{ en2mm($low_q->where('retire_type_id', 5)->count() + $low_q2->where('retire_type_id', 5)->count()) }}
+                        </td>
+                        <td>
+                            {{ en2mm($high_q->where('retire_type_id', 2)->count() + $high_q2->where('retire_type_id', 2)->count()) }}
+                        </td>
+                        <td>
+                            {{ en2mm($low_q->where('retire_type_id', 2)->count() + $low_q2->where('retire_type_id', 2)->count()) }}
+                        </td>
+                        <td>
+                            {{ en2mm($high_q->whereIn('retire_type_id', [3, 4])->count() + $high_q2->whereIn('retire_type_id', [3, 4])->count()) }}
+                        </td>
+                        <td>
+                            {{ en2mm($low_q->where('retire_type_id', [3, 4])->count() + $low_q2->where('retire_type_id', [3, 4])->count()) }}
+                        </td>
+                        <td>
+                            {{ en2mm($high_q->where('retire_type_id', 1)->count() + $high_q2->where('retire_type_id', 1)->count()) }}
+                        </td>
+                        <td>
+                            {{ en2mm($low_q->where('retire_type_id', 1)->count() + $low_q2->where('retire_type_id', 1)->count()) }}
+                        </td>
+                        <td>{{ en2mm($total1 + $total3) }}</td>
+                        <td>{{ en2mm($total2 + $total4) }}</td>
+                        <td>{{ en2mm($total1 + $total3 + $total2 + $total4) }}
+                        </td>
+                        <td></td>
+                    </tr>
+
+                    <tr>
+                        <td>စုစုပေါင်း</td>
+                       
+                        <td>
+                            {{ en2mm($high_dlimit_staffs + $high_dlimit_staffs2) }}</td>
+                        <td>
+                            {{ en2mm($low_dlimit_staffs + $low_dlimit_staffs2) }}</td>
+                        <td>
+                            {{ en2mm($high_dlimit_staffs + $low_dlimit_staffs + ($high_dlimit_staffs2 + $low_dlimit_staffs2)) }}
+                        </td>
+                        <td>
+                            {{ en2mm($high_new_staffs + $high_new_staffs2) }}</td>
+                        <td>{{ en2mm($low_new_staffs + $low_new_staffs2) }}
+                        </td>
+                        <td>
+                            {{ en2mm($high_transfer_new_staffs + $high_transfer_new_staffs2) }}</td>
+                        <td>
+                            {{ en2mm($low_transfer_new_staffs + $low_transfer_new_staffs2) }}</td>
+                        <td>
+                            {{ en2mm($high_leave_staffs + $high_leave_staffs2) }}</td>
+                        <td>
+                            {{ en2mm($low_leave_staffs + $low_leave_staffs2) }}</td>
+                        <td>
+                            {{ en2mm($high_q->where('retire_type_id', 5)->count() + $high_q2->where('retire_type_id', 5)->count()) }}
+                        </td>
+                        <td>
+                            {{ en2mm($low_q->where('retire_type_id', 5)->count() + $low_q2->where('retire_type_id', 5)->count()) }}
+                        </td>
+                        <td>
+                            {{ en2mm($high_q->where('retire_type_id', 2)->count() + $high_q2->where('retire_type_id', 2)->count()) }}
+                        </td>
+                        <td>
+                            {{ en2mm($low_q->where('retire_type_id', 2)->count() + $low_q2->where('retire_type_id', 2)->count()) }}
+                        </td>
+                        <td>
+                            {{ en2mm($high_q->whereIn('retire_type_id', [3, 4])->count() + $high_q2->whereIn('retire_type_id', [3, 4])->count()) }}
+                        </td>
+                        <td>
+                            {{ en2mm($low_q->where('retire_type_id', [3, 4])->count() + $low_q2->where('retire_type_id', [3, 4])->count()) }}
+                        </td>
+                        <td>
+                            {{ en2mm($high_q->where('retire_type_id', 1)->count() + $high_q2->where('retire_type_id', 1)->count()) }}
+                        </td>
+                        <td>
+                            {{ en2mm($low_q->where('retire_type_id', 1)->count() + $low_q2->where('retire_type_id', 1)->count()) }}
+                        </td>
+                        <td>{{ en2mm($total1 + $total3) }}</td>
+                        <td>{{ en2mm($total2 + $total4) }}</td>
+                        <td>{{ en2mm($total1 + $total3 + $total2 + $total4) }}
+                        </td>
+                        <td></td>
+                    </tr>
             </tbody>
         </table>
 

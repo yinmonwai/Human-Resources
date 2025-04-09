@@ -30,14 +30,9 @@ public function mount()
     $this->year = $year;
     $this->month = $month;
     $this->day = $day;
-
-
-
     $this->filterRangeTo = Carbon::now()->format('Y-m-d');
 
     [$Toyear, $Tomonth, $day] = explode('-', $this->filterRangeTo);
-
-
     $this->Toyear = $Toyear;
     $this->Tomonth = $Tomonth;
     $this->toDay = $day;
