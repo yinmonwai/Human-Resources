@@ -1807,11 +1807,10 @@ public function showConfirmStatus($status){
 
     public function save_recommendations_modal()
     {
-
         try {
             $this->validate(
-                chRecommendations::rules(),
-                chRecommendations::messages()
+                ChRecommendations::rules(),
+                ChRecommendations::messages()
             );
         } catch (ValidationException $e) {
             $errors = $e->validator->errors()->all();
@@ -1821,69 +1820,18 @@ public function showConfirmStatus($status){
             ]);
             return;
         }
-
-        $chrecommendation = new chRecommendations;
-
-        if ($this->editIndex === null && $this->editId === null) {
-            $id = null;
-        } else {
-            $id = $this->recommendations[$this->editIndex]['id'] ?? null;
-        }
-        $recommendation = $chrecommendation->recommendCreate(
-            $this->editId,
-            $this->staff->id,
-            $this->recommendations_recommend_by,
-        );
-
-        if ($recommendation) {
-            $display = [
-               'id' => $recommendation->id,
-               'recommend_by' => $recommendation->recommend_by,
-            ];
-
-            if ($this->editId === null) {
-                $this->recommendations[] = $display;
-                $this->alert_messages = 'Created Successfully!';
-
-            } else {
-                $this->recommendations[$this->editIndex] = $display;
-                $this->alert_messages = 'Updated successfully!';
-            }
-        }
-
-
-        $this->dispatch('alert', ['type' => 'success', 'message' => $this->alert_messages]);
-
-        $this->add_model = null;
-    }
-    public function save_recommendaions_modal()
-    {
-        // try {
-        //     $this->validate(
-               
-        //     );
-        // } catch (ValidationException $e) {
-        //     $errors = $e->validator->errors()->all();
-        //     $this->dispatch('validation', [
-        //         'type' => 'Validation Error',
-        //         'message' => $errors[0],
-        //     ]);
-
-        //     return;
-        // }
-
-        $chrecommendation = new chRecommendations;
+        $chrecommendations = new ChRecommendations;
 
         if ($this->method == 'create') {
 
 
-            $recommendation = $chrecommendation->setCreate(
+            $recommendation = $chrecommendations->setCreate(
                 $this->staff->id,
-                $this->recommendations_recommend_by,
+                $this->recommendations_recommend_by
             );
 
             if ($recommendation) {
-                $this->staff_languages[] = [
+                $this->recommendations[] = [
                     'id' => $recommendation->id,
                     'recommend_by' => $recommendation->recommend_by,
                 ];
@@ -1892,33 +1840,32 @@ public function showConfirmStatus($status){
 
             $this->dispatch('alert', ['type' => 'success', 'message' => 'Created successfully!']);
         } else if ($this->method == 'edit') {
-
-
-            if (array_key_exists($this->editId, $this->recommendations_recommend_by)) {
-                $id = $this->recommendations_recommend_by[$this->editId]['id'];
-
-                $recommendation = $chrecommendation->setEditData(
+            if (array_key_exists($this->editId, $this->recommendations)) {
+                $id = $this->recommendations[$this->editId]['id'];
+        
+                $recommendation = $chrecommendations->setEditData(
                     $id,
                     $this->staff->id,
-                    $this-> recommendations_recommend_by,
+                    $this->recommendations_recommend_by
                 );
-
-                $this->recommendation[$this->editId] = [
+        
+                \Log::info('Updated recommendation:', ['id' => $recommendation->id, 'recommend_by' => $recommendation->recommend_by]);
+        
+                $this->recommendations[$this->editId] = [
                     'id' => $recommendation->id,
-                    'recommend_by' => $recommendation->recommend_by
+                    'recommend_by' => $recommendation->recommend_by,
                 ];
+        
+                $this->dispatch('alert', ['type' => 'success', 'message' => 'Updated successfully!']);
+            } else {
+                \Log::warning('Recommendation not found for edit:', ['editId' => $this->editId]);
             }
-
-
-            $this->dispatch('alert', ['type' => 'success', 'message' => 'Updated successfully!']);
         }
-
+        
         $this->add_model = null;
+        
     }
-   
-    
-
-    public function confirmRemoveRecommendation($index, $id)
+       public function confirmRemoveRecommendation($index, $id)
     {
         $this->dispatch('showRemoveConfirmation', index: $index, id: $id);
     }

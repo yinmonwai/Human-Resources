@@ -40,17 +40,43 @@ class recommendations extends Component
         ];
     }
     
-    public function recommendCreate($id,$staffId,$recommendations_recommend_by){
-        $recommendation = Recommendation::updateOrCreate([
-            'id'=>$id
-        ],
+    // public function recommendationCreate($id,$staffId,$recommendations_recommend_by){
+    //     dd($id);
+    //     $recommendation = Recommendation::updateOrCreate([
+    //         'id'=>$id
+    //     ],
         
-            [
-        'staff_id' => $staffId,
-        'recommend_by' => $recommendations_recommend_by == '' ? null : $recommendations_recommend_by,
-          ]);
+    //         [
+    //     'staff_id' => $staffId,
+    //     'recommend_by' => $recommendations_recommend_by == '' ? null : $recommendations_recommend_by,
+    //       ]);
   
-          return $recommendation;
-      }
+    //       return $recommendation;
+    //   }
+      public function setCreate($staffId, $recommendations_recommend_by)
+    {
+        $recommendation = Recommendation::updateOrCreate(
+            [
+                'staff_id' => $staffId,
+                'recommend_by' => $recommendations_recommend_by == '' ? null : $recommendations_recommend_by,
+              
+            ]
+        );
+    
+        return $recommendation;
+    }
+    
+    public function setEditData($editId, $staffId, $recommendations_recommend_by)
+    {
+        $recommendation = Recommendation::findOrFail($editId);
+    
+        $recommendation->staff_id = $staffId;
+        $recommendation->recommend_by = $recommendations_recommend_by == '' ? null : $recommendations_recommend_by;
+    
+        $recommendation->save();
+    
+        return $recommendation;
+    }
+
 }
 
