@@ -178,7 +178,9 @@ class Abroads extends Component
         $abroads_position,
     ){
 
-        $ab = Abroad::updateOrCreate([
+        $ab = Abroad::updateOrCreate(
+            
+            [
                         'id' => $id,
                     ], [
                         'staff_id' => $staffId,

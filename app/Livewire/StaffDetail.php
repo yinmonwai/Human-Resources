@@ -3179,6 +3179,7 @@ public function showConfirmStatus($status){
             $this->method = 'edit';
             $this->editIndex = $index;
             $id = $this->abroads[$index]['id'];
+            $this->editId = $id;
 
             $oldData = Abroad::findOrFail($id);
             $this->abroads_country = $oldData->countries()->pluck('country_id')->toArray();
@@ -3239,6 +3240,7 @@ public function showConfirmStatus($status){
         if ($this->editIndex === null) {
             $this->editId = null;
         }
+        
         $abroad = $abroads->setCreate(
             $this->editId,
             $this->staff->id,

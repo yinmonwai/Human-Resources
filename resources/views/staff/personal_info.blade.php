@@ -236,7 +236,8 @@
             :value="__('လက်ရှိနေရပ်လိပ်စာ အပြည့်အစုံ (ပြည်နယ်/တိုင်းဒေသကြီး,ခရိုင်,မြို့/မြို့နယ်,ရပ်ကွက်,လမ်း,အိမ်နံပါတ်)')" />
         <div class="grid grid-cols-5 gap-5">
             <div>
-                <x-select required wire:model.live="current_address_region_id" :values="$regions"
+                <x-searchSelect required wire:model.live="current_address_region_id" :values="$regions"
+                property="current_address_region_id"
                     placeholder="ပြည်နယ်/တိုင်းဒေသကြီး" name="current_address_region_id" class="block w-full mt-1" />
                 <x-input-error class="mt-2" :messages="$errors->get('current_address_region_id')" />
             </div>
