@@ -190,7 +190,7 @@
                                         id="{{ $data['column_types'][$index]['wire_array_key'] }}"
                                         name="{{ $data['column_types'][$index]['wire_array_key'] }}"
                                         type="{{ $data['column_types'][$index]['type'] }}"
-                                        class="block w-[10rem] p-2 text-sm border rounded " />
+                                        class="block w-full p-2 text-sm border rounded " />
 
                                 </div>
                             @endif
@@ -263,7 +263,7 @@
                                         id="{{ $data['column_types'][$index]['wire_array_key'] }}"
                                         name="{{ $data['column_types'][$index]['wire_array_key'] }}"
                                         type="{{ $data['column_types'][$index]['type'] }}"
-                                        class="block w-[10rem] p-2 text-sm border rounded " />
+                                        class="block w-full p-2 text-sm border rounded " />
 
                                 </div>
                             @elseif (
@@ -325,7 +325,7 @@
                                             id="{{ $data['column_types'][$index]['wire_array_key'] }}"
                                             name="{{ $data['column_types'][$index]['wire_array_key'] }}"
                                             type="{{ $data['column_types'][$index]['type'] }}"
-                                            class="block w-[10rem] p-2 text-sm border rounded " />
+                                            class="block w-full p-2 text-sm border rounded " />
 
                                     </div>
                                 @endif
@@ -370,7 +370,7 @@
                                         id="{{ $data['column_types'][$index]['wire_array_key'] }}"
                                         name="{{ $data['column_types'][$index]['wire_array_key'] }}"
                                         type="{{ $data['column_types'][$index]['type'] }}"
-                                        class="block w-[10rem] p-2 text-sm border rounded " />
+                                        class="block w-full p-2 text-sm border rounded " />
 
                                 </div>
                             @elseif($data['column_types'][$index]['type'] == 'search')
