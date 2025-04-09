@@ -423,8 +423,10 @@ public function updateActualCurrentSalary(){
             'before_increment_to_date'   ,
             'before_promotion_from_date',
             'before_promotion_to_date',
-            'total_salary'   
+            'total_salary'  
+            
         ]);
+        $this->difference = null; 
         $this->confirm_edit = false;
         $this->confirm_add = false;
         $this->view_modal = false;
@@ -463,7 +465,7 @@ public function updateActualCurrentSalary(){
         $this->before_promotion_from_date = $salary->before_promotion_from_date;
         $this->before_promotion_to_date = $salary->before_promotion_to_date;
         $this->total_salary = $salary->total_salary;
-        $this->difference = $salary->total_salary - $salary->actual_salary;
+        $this->difference = number_format(floatval($salary->total_salary - $salary->actual_salary), 2, '.', '');
         $this->actual_current_salary = $this->currentSalaryRate();
         $this->actual_promition_rate = $this->beforePromotionRate();
         $this->actual_before_increment_rate = $this->beforeIncrementRate();
@@ -502,7 +504,7 @@ public function updateActualCurrentSalary(){
         $this->before_promotion_from_date = $salary->before_promotion_from_date;
         $this->before_promotion_to_date = $salary->before_promotion_to_date;
         $this->total_salary = $salary->total_salary;
-        $this->difference = $salary->total_salary - $salary->actual_salary;
+        $this->difference = number_format(floatval($salary->total_salary - $salary->actual_salary), 2, '.', '');
         $this->actual_current_salary = $this->currentSalaryRate();
         $this->actual_promition_rate = $this->beforePromotionRate();
         $this->actual_before_increment_rate = $this->beforeIncrementRate();

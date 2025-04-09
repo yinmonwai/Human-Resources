@@ -95,7 +95,7 @@ class Postings extends Component
     public static function messages(): array
     {
         return [
-            'postings_rank.required' => 'rank eield is required.',
+            'postings_rank.required' => 'rank Field is required.',
             'postings_from_date.required' => 'from date is required.',
             'postings_ministry.required' => 'ministry field is required.',
         ];

@@ -84,6 +84,8 @@ use App\Livewire\StaffDetail\Socials as ChSocials;
 use App\Livewire\StaffDetail\StaffLanguages as ChLanguages;
 use App\Livewire\StaffDetail\StaffRewards as ChStaffRewards;
 use App\Livewire\StaffDetail\Educations as ChEducations;
+use App\Livewire\StaffDetail\Recommendations as chRecommendations;
+
 
 use Illuminate\Support\Carbon as SupportCarbon;
 use Illuminate\Validation\ValidationException;
@@ -1777,89 +1779,144 @@ public function showConfirmStatus($status){
 
     // // ------------------start အလုပ်အကိုင်အတွက် ထောက်ခံသူများ---------------
 
-    function add_recommendation_modal($type)
+    public function add_recommendation_modal($type, $index = null)
     {
-        $this->data = [
-            'modal_title' => 'အလုပ်အကိုင်အတွက် ထောက်ခံသူများ',
-            'old_data' => null,
-            'del_method' => 'removeRecommendation',
+        if ($index !== null) {
+            $this->method = 'edit';
+            $this->editId = $index;
+            // ----------------- Languages -----------------
+            $id = $this->recommendations[$index]['id'];
 
-        ];
+            $oldData = Recommendation::findOrFail($id);
+            $this->recommendations_recommend_by = $oldData->recommend_by;
+        } else {
+            $this->recommendations_recommend_by = null;
+
+            $this->method = 'create';
+            $this->index = null;
+            $this->editId = null;
+        }
+
+        // ----------------- Languages -----------------
+        $this->data = chRecommendations::datas($this->recommend_by);
 
         $this->add_model = $type;
-        $this->submit_form = "save_{$type}";
+        $this->submit_form = "save_recommendations_modal";
     }
-    function edit_recommendation_modal($type, $index)
-    {
-        $value = $this->recommendations[$index];
-
-        // dd($value['recommend_by']);
-        $this->recommend_by = $value['recommend_by'];
-        $this->update_index = $index;
-        $this->data = [
-            'modal_title' => 'အလုပ်အကိုင်အတွက် ထောက်ခံသူများ',
-            'old_data' => [$value['recommend_by'], $index, $value['id']],
-            'del_method' => 'removeRecommendation',
-
-        ];
-
-        $this->add_model = $type;
-        $this->submit_form = "save_{$type}";
-    }
+    public $recommendations_recommend_by;
 
     public function save_recommendations_modal()
     {
-        if ($this->staff) {
-            if ($this->update_index !== null) {
-                // Ensure $this->recommendations is an array
-                if (!is_array($this->recommendations)) {
-                    // Optionally log an error or dispatch an alert
-                    // $this->dispatch('alert', ['type' => 'error', 'message' => 'Recommendations data is invalid']);
-                    return;
-                }
 
-                // Check if the index exists
-                if (array_key_exists($this->update_index, $this->recommendations)) {
-                    $id = $this->recommendations[$this->update_index]['id'];
-                    $this->recommendations[$this->update_index] = ['id' => $id, 'recommend_by' => $this->recommend_by];
-
-                    $rec = Recommendation::findOrFail($id);
-                    $rec->recommend_by = $this->recommend_by;
-                    $rec->save();
-
-
-                    $this->dispatch('alert', ['type' => 'success', 'message' => 'Updated successfully!']);
-                }
-            } else {
-                $this->validate(
-                    RecommendationValidation::rules(),
-                    RecommendationValidation::messages()
-                );
-
-                $rec = Recommendation::updateOrCreate([
-                    'recommend_by' => $this->recommend_by,
-                    'staff_id' => $this->staff->id,
-                ]);
-
-                // Ensure $this->recommendations is an array before appending
-                if (!is_array($this->recommendations)) {
-                    $this->recommendations = [];
-                }
-
-                $this->recommendations[] = [
-                    'id' => $rec->id,
-                    'recommend_by' => $rec->recommend_by,
-                ];
-
-                $this->dispatch('alert', ['type' => 'success', 'message' => 'Created successfully!']);
-            }
-
-            $this->add_model = null;
-        } else {
+        try {
+            $this->validate(
+                chRecommendations::rules(),
+                chRecommendations::messages()
+            );
+        } catch (ValidationException $e) {
+            $errors = $e->validator->errors()->all();
+            $this->dispatch('validation', [
+                'type' => 'Validation Error',
+                'message' => $errors[0],
+            ]);
             return;
         }
-    }
 
+        $chrecommendation = new chRecommendations;
+
+        if ($this->editIndex === null && $this->editId === null) {
+            $id = null;
+        } else {
+            $id = $this->recommendations[$this->editIndex]['id'] ?? null;
+        }
+        $recommendation = $chrecommendation->recommendCreate(
+            $this->editId,
+            $this->staff->id,
+            $this->recommendations_recommend_by,
+        );
+
+        if ($recommendation) {
+            $display = [
+               'id' => $recommendation->id,
+               'recommend_by' => $recommendation->recommend_by,
+            ];
+
+            if ($this->editId === null) {
+                $this->recommendations[] = $display;
+                $this->alert_messages = 'Created Successfully!';
+
+            } else {
+                $this->recommendations[$this->editIndex] = $display;
+                $this->alert_messages = 'Updated successfully!';
+            }
+        }
+
+
+        $this->dispatch('alert', ['type' => 'success', 'message' => $this->alert_messages]);
+
+        $this->add_model = null;
+    }
+    public function save_recommendaions_modal()
+    {
+        // try {
+        //     $this->validate(
+               
+        //     );
+        // } catch (ValidationException $e) {
+        //     $errors = $e->validator->errors()->all();
+        //     $this->dispatch('validation', [
+        //         'type' => 'Validation Error',
+        //         'message' => $errors[0],
+        //     ]);
+
+        //     return;
+        // }
+
+        $chrecommendation = new chRecommendations;
+
+        if ($this->method == 'create') {
+
+
+            $recommendation = $chrecommendation->setCreate(
+                $this->staff->id,
+                $this->recommendations_recommend_by,
+            );
+
+            if ($recommendation) {
+                $this->staff_languages[] = [
+                    'id' => $recommendation->id,
+                    'recommend_by' => $recommendation->recommend_by,
+                ];
+            }
+
+
+            $this->dispatch('alert', ['type' => 'success', 'message' => 'Created successfully!']);
+        } else if ($this->method == 'edit') {
+
+
+            if (array_key_exists($this->editId, $this->recommendations_recommend_by)) {
+                $id = $this->recommendations_recommend_by[$this->editId]['id'];
+
+                $recommendation = $chrecommendation->setEditData(
+                    $id,
+                    $this->staff->id,
+                    $this-> recommendations_recommend_by,
+                );
+
+                $this->recommendation[$this->editId] = [
+                    'id' => $recommendation->id,
+                    'recommend_by' => $recommendation->recommend_by
+                ];
+            }
+
+
+            $this->dispatch('alert', ['type' => 'success', 'message' => 'Updated successfully!']);
+        }
+
+        $this->add_model = null;
+    }
+   
+    
 
     public function confirmRemoveRecommendation($index, $id)
     {
@@ -3877,7 +3934,15 @@ public function showConfirmStatus($status){
             $this->removeModel('educations', StaffLanguage::class, $index, []);
             $this->alert_messages = 'Educations deleted successfully!';
 
-        } elseif ($del_method == 'removeSchool') {
+        } 
+        elseif ($del_method == 'removeRecommendation') {
+            $recommendations = Recommendation::findOrFail($id);
+            
+            $recommendations->delete();
+            $this->removeModel('recommendations', Recommendation::class, $index, []);
+            $this->alert_messages = 'Recommendation deleted successfully!';
+
+        }elseif ($del_method == 'removeSchool') {
 
             $schools = School::findOrFail($id);
             $schools->delete();
