@@ -139,10 +139,10 @@
         <x-input-error class="mt-2" :messages="$errors->get('place_of_birth')" required />
     </div>
     <div class="col-span-4">
-        <div class="flex gap-4">
+        <div class="block">
         <x-input-label class="mt-4"
             :value="__('နိုင်ငံသားစိစစ်ရေးကတ်ပြားအမှတ်(တိုင်းဒေသကြီး/ပြည်နယ်, မြို့/မြို့နယ်, အမှတ်အသား, ကုဒ်)')" />
-        <div class="flex flex-row gap-4">
+        <div class="flex flex-row gap-4 mt-3">
                 <x-select wire:model.live="nrc_region_id" :values="$nrc_region_ids" placeholder="Select Region ID"
                     id="nrc_region_id" name="nrc_region_id" class="block w-20 mt-1" required />
                 <x-input-error class="mt-2" :messages="$errors->get('nrc_region_id')" />
@@ -153,8 +153,10 @@
                 <x-select wire:model="nrc_sign_id" :values="$nrc_signs" placeholder="Select Sign" id="nrc_sign_id"
                     name="nrc_sign_id" class="block w-20 mt-1" required />
                 <x-input-error class="mt-2" :messages="$errors->get('nrc_sign_id')" />
+                <div class="w-40">
                 <x-text-input wire:model="nrc_code" id="nrc_code" placeholder="Code" name="nrc_code" type="text"
-                    class="block w-52 mt-1" required />
+                    class="block w-full mt-1" required />
+                </div>
                 <x-input-error class="mt-2" :messages="$errors->get('nrc_code')" />
         </div>
         </div>
@@ -211,21 +213,21 @@
         </div>
     </div>
     <div class="col-span-4 my-2">
-        <div class="grid grid-cols-3 gap-4 ">
+        <div class="flex gap-4 ">
             <div>
                 <x-input-label for="ဖုန်းနံပါတ်" :value="__('ဖုန်းနံပါတ်')" />
-                <x-text-input wire:model="phone" id="phone" name="phone" type="text" class="block w-full mt-1"
+                <x-text-input wire:model="phone" id="phone" name="phone" type="text" class="block mt-1"
                     required />
                 <x-input-error class="mt-2" :messages="$errors->get('phone')" />
             </div>
             <div>
                 <x-input-label for="လက်ကိုင်ဖုန်း" :value="__('လက်ကိုင်ဖုန်း')" />
-                <x-text-input wire:model="mobile" id="mobile" name="mobile" type="text" class="block w-full mt-1" />
+                <x-text-input wire:model="mobile" id="mobile" name="mobile" type="text" class="block mt-1" />
                 <x-input-error class="mt-2" :messages="$errors->get('mobile')" />
             </div>
             <div>
                 <x-input-label for="အီးမေးလ်" :value="__('အီးမေးလ်')" />
-                <x-text-input wire:model="email" id="email" name="email" type="text" class="block w-full mt-1"
+                <x-text-input wire:model="email" id="email" name="email" type="text" class="block mt-1"
                     required />
                 <x-input-error class="mt-2" :messages="$errors->get('email')" />
             </div>
@@ -269,7 +271,8 @@
             :value="__('အမြဲတမ်းနေရပ်လိပ်စာ အပြည့်အစုံ (ပြည်နယ်/တိုင်းဒေသကြီး,ခရိုင်,မြို့/မြို့နယ်,ရပ်ကွက်,လမ်း,အိမ်နံပါတ်)')" />
         <div class="grid grid-cols-5 gap-4">
             <div>
-                <x-select required wire:model.live="permanent_address_region_id" :values="$regions"
+                <x-searchSelect required wire:model.live="permanent_address_region_id" :values="$regions"
+                property="permanent_address_region_id"
                     placeholder="ပြည်နယ်/တိုင်းဒေသကြီး" name="permanent_address_region_id" class="block w-full mt-1" />
                 <x-input-error class="mt-2" :messages="$errors->get('permanent_address_region_id')" />
             </div>

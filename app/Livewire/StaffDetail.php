@@ -392,6 +392,7 @@ class StaffDetail extends Component
 
     public function mount()
     {
+        
         $this->educations_all = Education::all();
         $this->saveDraftCheck = false;
         $this->cancel_action = 'close_master_modal';

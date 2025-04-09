@@ -128,7 +128,7 @@
     </div>
     <div>
         <x-input-label for="အသစ်ခန့်" :value="__('အသစ်ခန့်')" />
-        <x-radio-input id1="newly_appointed_1" id2="newly_appointed_2" wire="is_newly_appointed" required/>
+        <x-radio id1="newly_appointed_1" id2="newly_appointed_2" wire="is_newly_appointed" required/>
         <x-input-error class="mt-2" :messages="$errors->get('is_newly_appointed')" />
     </div>
     <div>
