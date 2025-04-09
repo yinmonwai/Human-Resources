@@ -87,12 +87,12 @@ class S1 implements FromView ,WithStyles
 
     $sheet->getRowDimension(1)->setRowHeight(40);
     // $sheet->getRowDimension(2)->setRowHeight(20);
-    $sheet->getRowDimension(3)->setRowHeight(50);
-    $sheet->getRowDimension(4)->setRowHeight(40);
-    $sheet->getRowDimension(5)->setRowHeight(40);
-    $sheet->getRowDimension(6)->setRowHeight(30);
-    $sheet->getRowDimension(7)->setRowHeight(30);
-    $sheet->getRowDimension(8)->setRowHeight(30);
+    $sheet->getRowDimension(3)->setRowHeight(40);
+    $sheet->getRowDimension(4)->setRowHeight(60);
+    $sheet->getRowDimension(5)->setRowHeight(60);
+    $sheet->getRowDimension(6)->setRowHeight(60);
+    $sheet->getRowDimension(7)->setRowHeight(60);
+    // $sheet->getRowDimension(8)->setRowHeight(50);
    
 
 

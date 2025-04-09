@@ -15,14 +15,39 @@ use PhpOffice\PhpWord\PhpWord;
 
 class InvestmentCompanies13 extends Component
 {
-    public $education_id , $education_type_id , $education_group_id ;
-    public $education_types , $education_groups , $educations;
-    public function mount(){
-    $this->education_types = EducationType::all();
-    $this->education_groups = EducationGroup::all();
-    $this->educations = Education::all();
-    }
+    // public $education_id , $education_type_id , $education_group_id ;
+    // public $education_types , $education_groups , $educations;
+    // public function mount(){
+    // $this->education_types = EducationType::all();
+    // $this->education_groups = EducationGroup::all();
+    // $this->educations = Education::all();
+    // }
 
+
+
+//     public $education_group_id, $education_type_id, $education_id;
+//     public $education_groups, $education_types, $educations;
+
+// public function mount()
+// {
+//     $this->education_groups = EducationGroup::all();
+//     $this->education_types = EducationType::all();
+//     $this->educations = Education::all();
+// }
+public $education_group_id;
+public $education_type_id;
+public $education_id;
+
+public $education_groups = [];
+public $education_types = [];
+public $educations = [];
+
+public function mount()
+{
+    $this->education_groups = EducationGroup::all();
+    $this->education_types = EducationType::all();
+    $this->educations = Education::all();
+}
     public function go_pdf(){
         $staffs = Staff::get();
         $data = [
@@ -88,8 +113,8 @@ class InvestmentCompanies13 extends Component
     $phpWord->addTitleStyle(2, ['bold' => true, 'size' => 13], ['alignment' => 'center']);
     $section->addTitle('ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန', 1);
     $section->addTitle('ဘွဲ့ရရှိသူများစာရင်း', 2);
-    $table = $section->addTable(['borderSize' => 8, 'cellMargin' => 60]);
-    $table->addRow();
+    $table = $section->addTable(['borderSize' => 8, 'cellMargin' => 4]);
+    $table->addRow(50, ['tblHeader' => true]);
     $table->addCell(700)->addText('စဥ်', ['bold' => true],['alignment'=>'center','spaceBefore'=>100]);
     $table->addCell(3500)->addText('အမည်', ['bold' => true],['alignment'=>'center','spaceBefore'=>100]);
     $table->addCell(3500)->addText('ရာထူး', ['bold' => true],['alignment'=>'center','spaceBefore'=>100]);
@@ -117,8 +142,8 @@ class InvestmentCompanies13 extends Component
         : null);
 
         // Add Country
-        $table->addCell(2000)->addText($staff->staff_educations->isNotEmpty()
-        ? $staff->staff_educations->pluck('country.name')->filter()->implode('၊ ')
+        $table->addCell(2000)->addText($staff->abroads->isNotEmpty()
+        ? $staff->abroads->pluck('country.name')->filter()->implode('၊ ')
         : null );
         $table->addCell(1500)->addText('');
     }
@@ -127,49 +152,69 @@ class InvestmentCompanies13 extends Component
         $writer->save('php://output');
     }, 'investment_companies_report_13.docx');
 }
-    public function render()
-{
-    $staffs = Staff::where('current_rank_id', '!=', 23)
-    ->whereNull('retire_type_id')
-    ->whereNull('retire_date')
-    ->whereHas('staff_educations')
+//     public function render()
+// {
+//     $staffs = Staff::get();
+//     return view('livewire.investment-companies.investment-companies13',[
+//         'staffs' => $staffs,
+        
+//     ]);
+// }
 
-    // Main filters
-    ->when($this->education_group_id, fn($query) =>
-        $query->whereHas('staff_educations.education', fn($q) =>
-            $q->where('education_group_id', $this->education_group_id)
-        )
-    )
-    ->when($this->education_type_id, fn($query) =>
-        $query->whereHas('staff_educations.education', fn($q) =>
-            $q->where('education_type_id', $this->education_type_id)
-        )
-    )
-    ->when($this->education_id, fn($query) =>
-        $query->whereHas('staff_educations', fn($q) =>
-            $q->where('education_id', $this->education_id)
-        )
-    )->with(['staff_educations' => function ($q) {
-        $q->with(['education' => function ($query) {
-            if ($this->education_group_id) {
-                $query->where('education_group_id', $this->education_group_id);
-            }
-            if ($this->education_type_id) {
-                $query->where('education_type_id', $this->education_type_id);
-            }
-            if ($this->education_id) {
-                $query->where('id', $this->education_id);
-            }
 
-        }]);
-    }])->distinct()->paginate(20);
-    //  $staffs = Staff::get();
-    $currentPage = $staffs->currentPage();
-    $perPage = $staffs->perPage();
-    $startIndex = ($currentPage - 1) * $perPage + 1;
-    return view('livewire.investment-companies.investment-companies13',[
-        'staffs' => $staffs,
-        'startIndex'=>$startIndex,
-    ]);
-}
+// public function render()
+// {
+//     $staffs = Staff::with(['staff_educations.education','currentRank'])
+//         ->when($this->education_group_id, function ($query) {
+//             $query->whereHas('staff_educations.education.educationGroup', function ($q) {
+//                 $q->where('id', $this->education_group_id);
+//             });
+//         })
+//         ->when($this->education_type_id, function ($query) {
+//             $query->whereHas('staff_educations.education.educationType', function ($q) {
+//                 $q->where('id', $this->education_type_id);
+//             });
+//         })
+//         ->when($this->education_id, function ($query) {
+//             $query->whereHas('staff_educations', function ($q) {
+//                 $q->where('education_id', $this->education_id);
+//             });
+//         })
+//         ->get();
+
+//     return view('livewire.investment-companies.investment-companies13', [
+//         'staffs' => $staffs,
+//     ]);
+// }
+
+public function render()
+    {
+        $staffs = Staff::with([
+                'staff_educations.education.educationGroup',
+                'staff_educations.education.educationType',
+                'currentRank'
+            ])
+            ->when($this->education_group_id, function ($query) {
+                $query->whereHas('staff_educations.education.educationGroup', function ($q) {
+                    $q->where('id', $this->education_group_id);
+                });
+            })
+            ->when($this->education_type_id, function ($query) {
+                $query->whereHas('staff_educations.education.educationType', function ($q) {
+                    $q->where('id', $this->education_type_id);
+                });
+            })
+            ->when($this->education_id, function ($query) {
+                $query->whereHas('staff_educations', function ($q) {
+                    $q->where('education_id', $this->education_id);
+                });
+            })
+            ->get();
+
+        return view('livewire.investment-companies.investment-companies13', [
+            'staffs' => $staffs,
+        ]);
+    }
+
+
 }

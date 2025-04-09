@@ -12,206 +12,150 @@ use PhpOffice\PhpWord\PhpWord;
 
 class InvestmentCompanies12 extends Component
 {
-    public $filterRange;
-    public $year;
-    public $month;
-    public $date;
-    public function go_pdf()
-    {
-        $date_limit = $this->filterRange;
-        $date_limit_query = Staff::where('join_date', '<=', $date_limit);
-        $high_staff_query = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1));
-        $low_staff_query = Staff::whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]));
 
-        $high_new_appointed_staffs = $high_staff_query
-            ->where('is_newly_appointed', true)
-            ->count();
-        $low_new_appointed_staffs = $low_staff_query
-            ->where('is_newly_appointed', true)
-            ->count();
+public $filterRange;
+public $year;
+public $month;
+public $day;
+public $toDay;
+public $filterRangeTo;
+public $Tomonth;
+public $Toyear;
 
-        $high_transferred_staffs = $high_staff_query
-            ->where('is_newly_appointed', false)
-            ->count();
-        $low_transferred_staffs = $low_staff_query
-            ->where('is_newly_appointed', false)
-            ->count();
+public function mount()
+{
+    $this->filterRange = Carbon::now()->subMonth()->format('Y-m-d'); 
 
-        $high_leave_staffs = $high_staff_query->where('retire_type_id', 6)->count();
-        $low_leave_staffs = $low_staff_query->where('retire_type_id', 6)->count();
+    [$year, $month, $day] = explode('-', $this->filterRange);
+    $this->year = $year;
+    $this->month = $month;
+    $this->day = $day;
 
-        $d_limit_high_staffs = $date_limit_query->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->count();
-        $d_limit_low_staffs = $date_limit_query->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))->count();
 
-        $data = [
-            'year' => $this->year,
-            'month' => $this->month,
-            'date' => $this->date,
-            'high_new_appointed_staffs' => $high_new_appointed_staffs,
-            'low_new_appointed_staffs' => $low_new_appointed_staffs,
-            'high_transferred_staffs' => $high_transferred_staffs,
-            'low_transferred_staffs' => $low_transferred_staffs,
-            'd_limit_high_staffs' => $d_limit_high_staffs,
-            'd_limit_low_staffs' => $d_limit_low_staffs,
-            'high_staff_query' => $high_staff_query,
-            'low_staff_query' => $low_staff_query,
-            'high_leave_staffs' => $high_leave_staffs,
-            'low_leave_staffs' => $low_leave_staffs,
-        ];
-        $pdf = PDF::loadView('pdf_reports.investment_companies_report_12', $data);
-        return response()->streamDownload(function () use ($pdf) {
-            echo $pdf->output();
-        }, 'investment_companies_pdf_12.pdf');
-    }
-    
+
+    $this->filterRangeTo = Carbon::now()->format('Y-m-d');
+
+    [$Toyear, $Tomonth, $day] = explode('-', $this->filterRangeTo);
+
+
+    $this->Toyear = $Toyear;
+    $this->Tomonth = $Tomonth;
+    $this->toDay = $day;
+}
     public function go_excel() 
     {
-        return Excel::download(new PA12($this->filterRange , 
-    $this->year , $this->month , $this->date
+        return Excel::download(new PA12($this->filterRange ,
+        $this->filterRangeTo, $this->year , $this->month , $this->day , $this->toDay , $this->Tomonth , $this->Toyear
     ), 'PA12.xlsx');
     }
-    public function go_word()
+
+
+public function render()
 {
-    $date_limit = '2024-03-31';
-    $date_limit_query = Staff::where('join_date', '<=', $date_limit);
-    $high_staff_query = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1));
-    $low_staff_query = Staff::whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]));
+    [$year, $month, $day] = explode('-', $this->filterRange);
+    $this->year = $year;
+    $this->month = $month;
+    $this->day = $day;
 
-    $high_new_appointed_staffs = $high_staff_query->where('is_newly_appointed', true)->count();
-    $low_new_appointed_staffs = $low_staff_query->where('is_newly_appointed', true)->count();
-    $high_transferred_staffs = $high_staff_query->where('is_newly_appointed', false)->count();
-    $low_transferred_staffs = $low_staff_query->where('is_newly_appointed', false)->count();
-    $high_leave_staffs = $high_staff_query->where('retire_type_id', 6)->count();
-    $low_leave_staffs = $low_staff_query->where('retire_type_id', 6)->count();
+    [$Toyear, $Tomonth, $day] = explode('-', $this->filterRangeTo);
+    $this->Toyear = $Toyear;
+    $this->Tomonth = $Tomonth;
+    $this->toDay = $day;
 
-    $d_limit_high_staffs = $date_limit_query->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->count();
-    $d_limit_low_staffs = $date_limit_query->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))->count();
+    $date_limit = $this->filterRange;
+    $_date_limit = $this->filterRangeTo;
 
-    
-    $phpWord = new PhpWord();
-    $section = $phpWord->addSection(['orientation' => 'landscape', 'margin' => 600]); 
-    $section->addText('Investment Companies Report - 12', ['bold' => true, 'size' => 16]);
-    $table = $section->addTable(['borderSize' => 6, 'borderColor' => '000000', 'cellMargin' => 80]);
-    $table->addRow();
-    $table->addCell(2000,['vMerge' => 'restart'])->addText('စဥ်');
-    $table->addCell(3000, ['gridSpan' => 3, 'valign' => 'center'])->addText('မူလအင်အား');
-    $table->addCell(2000, ['gridSpan' => 2, 'valign' => 'center'])->addText('အသစ်ခန့်အပ်');
-    $table->addCell(2000, ['gridSpan' => 2, 'valign' => 'center'])->addText('အခြားဌာနမှရောက်ရှိ');
-    $table->addCell(2000, ['gridSpan' => 2, 'valign' => 'center'])->addText('အခြားဌာနသို့ပြောင်းရွေ့ခြင်း');
-    $table->addCell(2000, ['gridSpan' => 2, 'valign' => 'center'])->addText('ပင်စင်ခံစားခြင်း');
-    $table->addCell(2000, ['gridSpan' => 2, 'valign' => 'center'])->addText('နုတ်ထွက်ခြင်း');
-    $table->addCell(2000, ['gridSpan' => 2, 'valign' => 'center'])->addText('ထုတ်ပယ်ခြင်း/ထုတ်ပစ်ခြင်း');
-    $table->addCell(2000, ['gridSpan' => 2, 'valign' => 'center'])->addText('ကွယ်လွန်ခြင်း');
-    $table->addCell(3000, ['gridSpan' => 3, 'valign' => 'center'])->addText('၃၁-၃-၂၀၂၄ထိအင်အားစုစုပေါင်း');
-    $table->addCell(2000,['vMerge' => 'restart'])->addText('မှတ်ချက်');
+    $ten_years_ago = Carbon::now()->subYears(10);
 
-    $table->addRow();
-    $table->addCell(2000, ['vMerge' => 'continue']);
-    $table->addCell(1000)->addText('ရာ', ['alignment' => 'center']);
-    $table->addCell(1000)->addText('မှု', ['alignment' => 'center']);
-    $table->addCell(1000)->addText('ပေါင်း', ['alignment' => 'center']);
-    $table->addCell(1000)->addText('ရာ', ['alignment' => 'center']);
-    $table->addCell(1000)->addText('မှု', ['alignment' => 'center']);
-    $table->addCell(1000)->addText('ရာ', ['alignment' => 'center']);
-    $table->addCell(1000)->addText('မှု', ['alignment' => 'center']);
-    $table->addCell(1000)->addText('ရာ', ['alignment' => 'center']);
-    $table->addCell(1000)->addText('မှု', ['alignment' => 'center']);
-    $table->addCell(1000)->addText('ရာ', ['alignment' => 'center']);
-    $table->addCell(1000)->addText('မှု', ['alignment' => 'center']);
-    $table->addCell(1000)->addText('ရာ', ['alignment' => 'center']);
-    $table->addCell(1000)->addText('မှု', ['alignment' => 'center']);
-    $table->addCell(1000)->addText('ရာ', ['alignment' => 'center']);
-    $table->addCell(1000)->addText('မှု', ['alignment' => 'center']);
-    $table->addCell(1000)->addText('ရာ', ['alignment' => 'center']);
-    $table->addCell(1000)->addText('မှု', ['alignment' => 'center']);
-    $table->addCell(1000)->addText('ရာ', ['alignment' => 'center']);
-    $table->addCell(1000)->addText('မှု', ['alignment' => 'center']);
-    $table->addCell(1000)->addText('ပေါင်း', ['alignment' => 'center']);
-    $table->addCell(2000, ['vMerge' => 'continue']);
+    $date_limit_carbon = Carbon::parse($date_limit);
+    $_date_limit_carbon = Carbon::parse($_date_limit);
 
-    
-   
-    $table->addRow();
-    $table->addCell()->addText('၁');
-    $table->addCell()->addText(en2mm($high_staff_query->count()));
-    $table->addCell()->addText(en2mm($low_staff_query->count()));
-    $table->addCell()->addText(en2mm($high_staff_query->count() + $low_staff_query->count()));
-    $table->addCell()->addText(en2mm($high_new_appointed_staffs));
-    $table->addCell()->addText(en2mm($low_new_appointed_staffs) );
-    $table->addCell()->addText(en2mm($high_transferred_staffs));
-    $table->addCell()->addText(en2mm($low_transferred_staffs));
-    $table->addCell()->addText( en2mm($high_leave_staffs));
-    $table->addCell()->addText(en2mm($low_leave_staffs));
-    $table->addCell()->addText(en2mm($high_staff_query->where('retire_type_id', 5)->count()));
-    $table->addCell()->addText(en2mm($low_staff_query->where('retire_type_id', 5)->count()));
-    $table->addCell()->addText(en2mm($high_staff_query->where('retire_type_id', 2)->count()));
-    $table->addCell()->addText(en2mm($low_staff_query->where('retire_type_id', 2)->count()));
-    $table->addCell()->addText(en2mm($high_staff_query->whereIn('retire_type_id', [3, 4])->count()));
-    $table->addCell()->addText(en2mm($low_staff_query->whereIn('retire_type_id', [3, 4])->count()));
-    $table->addCell()->addText(en2mm($high_staff_query->where('retire_type_id', 1)->count()));
-    $table->addCell()->addText(en2mm($low_staff_query->where('retire_type_id', 1)->count()));
-    $table->addCell()->addText(en2mm($d_limit_high_staffs));
-    $table->addCell()->addText(en2mm($d_limit_low_staffs));
-    $table->addCell()->addText(en2mm($d_limit_high_staffs + $d_limit_low_staffs));
-    $table->addCell()->addText();
-   
-    $fileName = 'investment_companies_report_12.docx';
-    $temp_file = tempnam(sys_get_temp_dir(), $fileName);
+    $date_limit_ten_years_ago = $date_limit_carbon->subYears(10);
+    $_date_limit_ten_years_ago = $_date_limit_carbon->subYears(10);
 
-    $phpWord->save($temp_file, 'Word2007');
+    //over 10 years
+    $date_limit_query = Staff::where('join_date', '<=', $date_limit)->where('join_date', '<', $ten_years_ago);
+    $high_q = Staff::where('join_date', '<', $ten_years_ago)->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1));
+    $low_q = Staff::where('join_date', '<', $ten_years_ago)->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]));
+    $high_dlimit_staffs = $date_limit_query->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->count();
+    $low_dlimit_staffs = $date_limit_query->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))->count();
 
-    return response()->download($temp_file, $fileName)->deleteFileAfterSend(true);
+    $new_query = Staff::where('join_date', '>', $date_limit)->where('join_date', '<=', $ten_years_ago);
+    $high_new_staffs = $new_query->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->count();
+    $low_new_staffs = $new_query->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))->count();
+
+    $high_transfer_new_staffs = $high_q
+        ->where('is_newly_appointed', false)
+        ->where('join_date', '<=', $ten_years_ago)->count();
+    $low_transfer_new_staffs = $low_q
+        ->where('is_newly_appointed', false)
+        ->where('join_date', '<=', $ten_years_ago)->count();
+
+    $high_leave_staffs = $high_q
+        ->where('retire_type_id', 6)
+        ->where('join_date', '<=', $ten_years_ago)->count();
+    $low_leave_staffs = $low_q
+        ->where('retire_type_id', 6)
+        ->where('join_date', '<=', $ten_years_ago)->count();
+
+    $_date_limit_query = Staff::where('join_date', '<=', $_date_limit);
+    $high_dlimit2_staffs = $_date_limit_query->where('join_date', '<=', $ten_years_ago)->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->count();
+    $low_dlimit2_staffs = $_date_limit_query->where('join_date', '<=', $ten_years_ago)->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))->count();
+
+    //below 10 years
+    $date_limit_query2 = Staff::where('join_date', '<=', $date_limit)->where('join_date', '>', $ten_years_ago);
+    $high_q2 =  Staff::where('join_date', '>', $ten_years_ago)->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1));
+    $low_q2 =  Staff::where('join_date', '>', $ten_years_ago)->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]));
+    $high_dlimit_staffs2 = $date_limit_query2->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->count();
+    $low_dlimit_staffs2 = $date_limit_query2->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))->count();
+
+    $new_query2 = Staff::where('join_date', '>', $date_limit)->where('join_date', '>', $ten_years_ago);
+    $high_new_staffs2 = $new_query2->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->count();
+    $low_new_staffs2 = $new_query2->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))->count();
+
+    $high_transfer_new_staffs2 = $high_q2
+        ->where('is_newly_appointed', false)
+        ->where('join_date', '>', $ten_years_ago)->count();
+    $low_transfer_new_staffs2 = $low_q2
+        ->where('is_newly_appointed', false)
+        ->where('join_date', '>', $ten_years_ago)->count();
+
+    $high_leave_staffs2 = $high_q2
+        ->where('retire_type_id', 6)
+        ->where('join_date', '>', $ten_years_ago)->count();
+    $low_leave_staffs2 = $low_q2
+        ->where('retire_type_id', 6)
+        ->where('join_date', '>', $ten_years_ago)->count();
+
+    $high_dlimit2_staffs2 = $_date_limit_query->where('join_date', '>', $ten_years_ago)->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->count();
+    $low_dlimit2_staffs2 = $_date_limit_query->where('join_date', '>', $ten_years_ago)->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))->count();
+
+    return view('livewire.investment-companies.investment-companies12', [
+        'high_dlimit_staffs' => $high_dlimit_staffs,
+        'low_dlimit_staffs' => $low_dlimit_staffs,
+        'high_new_staffs' => $high_new_staffs,
+        'low_new_staffs' => $low_new_staffs,
+        'high_transfer_new_staffs' => $high_transfer_new_staffs,
+        'low_transfer_new_staffs' => $low_transfer_new_staffs,
+        'high_leave_staffs' => $high_leave_staffs,
+        'low_leave_staffs' => $low_leave_staffs,
+        'high_q' => $high_q,
+        'low_q' => $low_q,
+        'high_dlimit_staffs2' => $high_dlimit_staffs2,
+        'low_dlimit_staffs2' => $low_dlimit_staffs2,
+        'high_dlimit2_staffs' => $high_dlimit2_staffs,
+        'low_dlimit2_staffs' => $low_dlimit2_staffs,
+        'high_new_staffs2' => $high_new_staffs2,
+        'low_new_staffs2' => $low_new_staffs2,
+        'high_transfer_new_staffs2' => $high_transfer_new_staffs2,
+        'low_transfer_new_staffs2' => $low_transfer_new_staffs2,
+        'high_leave_staffs2' => $high_leave_staffs2,
+        'low_leave_staffs2' => $low_leave_staffs2,
+        'high_q2' => $high_q2,
+        'low_q2' => $low_q2,
+        'high_dlimit2_staffs2' => $high_dlimit2_staffs2,
+        'low_dlimit2_staffs2' => $low_dlimit2_staffs2,
+
+    ]);
 }
-    public function render()
-    {
-        $date_limit = $this->filterRange;
-        $date_limit_query = Staff::where('join_date', '<=', $date_limit);
-        $high_staff_query = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1));
-        $low_staff_query = Staff::whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]));
-
-
-        if ($this->filterRange) {
-            [$year, $month, $date] = explode('-', $this->filterRange);
-            $this->year = $year;
-            $this->month = $month;
-            $this->date = $date;
-        }
-        $high_new_appointed_staffs = $high_staff_query
-            ->where('is_newly_appointed', true)
-            ->count();
-        $low_new_appointed_staffs = $low_staff_query
-            ->where('is_newly_appointed', true)
-            ->count();
-
-        $high_transferred_staffs = $high_staff_query
-            ->where('is_newly_appointed', false)
-            ->count();
-        $low_transferred_staffs = $low_staff_query
-            ->where('is_newly_appointed', false)
-            ->count();
-
-        $high_leave_staffs = $high_staff_query->where('retire_type_id', 6)->count();
-        $low_leave_staffs = $low_staff_query->where('retire_type_id', 6)->count();
-
-        $d_limit_high_staffs = $date_limit_query->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->count();
-        $d_limit_low_staffs = $date_limit_query->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))->count();
-
-        return view('livewire.investment-companies.investment-companies12', [
-            'high_new_appointed_staffs' => $high_new_appointed_staffs,
-            'low_new_appointed_staffs' => $low_new_appointed_staffs,
-            'high_transferred_staffs' => $high_transferred_staffs,
-            'low_transferred_staffs' => $low_transferred_staffs,
-            'd_limit_high_staffs' => $d_limit_high_staffs,
-            'd_limit_low_staffs' => $d_limit_low_staffs,
-            'high_staff_query' => $high_staff_query,
-            'low_staff_query' => $low_staff_query,
-            'high_leave_staffs' => $high_leave_staffs,
-            'low_leave_staffs' => $low_leave_staffs,
-        ]);
-    }
-
-    public function mount()
-    {
-        $this->filterRange = Carbon::now()->format('Y-m-d');
-    }
 }

@@ -26,7 +26,7 @@ class MarchSalaryList extends Component
     public function mount($staff_id)
     {
         $this->staff_id = $staff_id;
-        $this->staff = Staff::with('currentRank')->find($this->staff_id);
+
     }
     public function updatedSelectedMonth($value)
 {
@@ -83,7 +83,7 @@ class MarchSalaryList extends Component
 
     public function render()
     {
-        $staff = Staff::where('id', $this->staff_id)
+        $this->staff = Staff::where('id', $this->staff_id)
             ->with(['salaries' => function ($query) {
                 if ($this->selectedMonth) {
                     $query->whereYear('salary_month', Carbon::parse($this->selectedMonth)->year)->whereMonth('salary_month', Carbon::parse($this->selectedMonth)->month);
@@ -91,8 +91,11 @@ class MarchSalaryList extends Component
             }])->first();
 
         return view('livewire.investment-companies.march-salary-list', [
-            'staff' => $staff,
-            'selectedMonth'=> $this->selectedMonth,
+            'staff' => $this->staff,
+            'selectedMonth' => $this->selectedMonth,
+            'monthName' => $this->monthName,
+            'burmeseyear' => $this->burmeseyear,
+            'budgetYear' => $this->budgetYear,
             'selectedYear' => $this->selectedYear,
         ]);
     }

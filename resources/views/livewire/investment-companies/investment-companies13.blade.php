@@ -8,35 +8,37 @@
             <h2 class="font-semibold text-base text-center">ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန</h2>
             <h2 class="font-semibold text-base text-center">ဘွဲ့ရရှိသူများစာရင်း</h2>
             <br>
-
-            <div class="flex justify-around my-3" >
-
-                <div class=" w-96 mr-6">
-                    <x-searchable-select
-                    placeholder="ပညာအရည်အချင်း"
-                    class="block w-full mt-1"
-                    wire:change='handleCustomColumnUpdateEducation($event.target.value,)'
-                    property="education_id" :values="$educations"
-                       />
-                   </div>
-                   <div class="w-96 mr-6">
-                    <input type="text"
-                    placeholder="ပညာအရည်အချင်းအမျိုးအစား" :disable
-                    class="block w-full mt-1"
-                    property="education_type_id" :values="$education_types"
-                       />
+            <div class="flex gap-4 mb-4">
+                <div>
+                    <label>ပညာအရည်အချင်းအုပ်စု</label>
+                    <select wire:model="education_group_id" class="border border-gray-300 rounded">
+                     
+                        @foreach($education_groups as $group)
+                            <option value="{{ $group->id }}">{{ $group->name }}</option>
+                        @endforeach
+                    </select>
                 </div>
-                <div class="w-96 mr-6">
-                    <input type="text"
-                    placeholder="ပညာအရည်အချင်းအုပ်စု" :disable
-                    class="block w-full mt-1"
-                    property="education_group_id" :values="$education_groups"
-                       />
+            
+                <div>
+                    <label>ပညာအရည်အချင်းအမျိုးအစား</label>
+                    <select wire:model="education_type_id" class="border border-gray-300 rounded">
+                        @foreach($education_types as $type)
+                            <option value="{{ $type->id }}">{{ $type->name }}</option>
+                        @endforeach
+                    </select>
                 </div>
-            </div> 
-            {{-- <x-select wire:model.live="education_id" :values="$educations" placeholder='ဘွဲ့ရွေးပါ' />
-            <x-select wire:model.live="education_type_id" :values="$education_types" placeholder='ဘွဲ့အမျိုးအစားရွေးပါ' />
-            <x-select wire:model.live="education_group_id" :values="$education_groups" placeholder='ဘွဲ့အုပ်စုရွေးပါ' /> --}}
+            
+                <div>
+                    <label>ပညာအရည်အရည်</label>
+                    <select wire:model="education_id" class="border border-gray-300 rounded">
+                        @foreach($educations as $edu)
+                            <option value="{{ $edu->id }}">{{ $edu->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
+            
+            
 
             <table class="md:w-full">
                 <thead>
@@ -67,11 +69,12 @@
                             <td class="border border-black p-2 text-center">
                                 {{ $educationNames }}
                             </td>
+                            {{-- @php
+                            $countryNames = $staff->abroads->map(fn($abroad) => $abroad->country?->name)->implode(', ');
+                            @endphp --}}
                             
                         <td class="border border-black p-2 text-center">
-                            {{ $staff->abroads->pluck('country.name')->unique()->join(', ') }}
-
-                           
+                          {{-- {{ $countryNames }} --}}
                         </td>
                         
                             <td class="border border-black p-2 text-center"></td>

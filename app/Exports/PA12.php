@@ -3,6 +3,7 @@
 namespace App\Exports;
 
 use App\Models\Staff;
+use Carbon\Carbon;
 use Maatwebsite\Excel\Concerns\FromView;
 use Illuminate\Contracts\View\View;
 use Maatwebsite\Excel\Concerns\WithStyles;
@@ -20,63 +21,142 @@ class PA12 implements FromView ,WithStyles
     // {
     //     return PA12::all();
     // }
-    public $filterRange;
-    public $year;
-    public $month;
-    public $date;
+    // public $filterRange;
+    // public $year;
+    // public $month;
+    // public $date;
 
 
-    public function __construct($filterRange ,$year ,$month,$date)
+    // public function __construct($filterRange ,$year ,$month,$date)
+    // {
+    //     $this->filterRange = $filterRange ;
+    //     $this->year  =  $year;
+    //      $this->month  =  $month;
+    //      $this->date  =  $date;
+
+    // }
+    public $filterRange , $filterRangeTo;
+   public $year ,$month ,$day ,$toDay ,$Tomonth ,$Toyear;
+
+
+    public function __construct($filterRange , $filterRangeTo ,
+    $year ,
+    $month,
+    $day,
+    $toDay,
+    $Tomonth,
+    $Toyear
+    )
     {
         $this->filterRange = $filterRange ;
+        $this->filterRangeTo = $filterRangeTo;
         $this->year  =  $year;
          $this->month  =  $month;
-         $this->date  =  $date;
+         $this->day  =  $day;
+         $this->toDay  =  $toDay;
+         $this->Tomonth  =  $Tomonth;
+         $this->Toyear = $Toyear;
 
     }
+    
     public function view(): View
     {
 
+        
         $date_limit = $this->filterRange;
-        $date_limit_query = Staff::where('join_date', '<=', $date_limit);
-        $high_staff_query = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1));
-        $low_staff_query = Staff::whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]));
+        $_date_limit = $this->filterRangeTo;
+        $ten_years_ago = Carbon::now()->subYears(10);
+        //over 10 years
+        $date_limit_query = Staff::where('join_date', '<=', $date_limit)->where('join_date', '<', $ten_years_ago);
+        $high_q = Staff::where('join_date', '<', $ten_years_ago)->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1));
+        $low_q = Staff::where('join_date', '<', $ten_years_ago)->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]));
+        $high_dlimit_staffs = $date_limit_query->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->count();
+        $low_dlimit_staffs = $date_limit_query->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))->count();
 
-        $high_new_appointed_staffs = $high_staff_query
-            ->where('is_newly_appointed', true)
-            ->count();
-        $low_new_appointed_staffs = $low_staff_query
-            ->where('is_newly_appointed', true)
-            ->count();
+        $new_query = Staff::where('join_date', '>', $date_limit)->where('join_date', '<=', $ten_years_ago);
+        $high_new_staffs = $new_query->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->count();
+        $low_new_staffs = $new_query->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))->count();
 
-        $high_transferred_staffs = $high_staff_query
+
+
+
+        $high_transfer_new_staffs = $high_q
             ->where('is_newly_appointed', false)
-            ->count();
-        $low_transferred_staffs = $low_staff_query
+            ->where('join_date', '<=', $ten_years_ago)->count();
+        $low_transfer_new_staffs = $low_q
             ->where('is_newly_appointed', false)
-            ->count();
+            ->where('join_date', '<=', $ten_years_ago)->count();
 
-        $high_leave_staffs = $high_staff_query->where('retire_type_id', 6)->count();
-        $low_leave_staffs = $low_staff_query->where('retire_type_id', 6)->count();
+        $high_leave_staffs = $high_q
+            ->where('retire_type_id', 6)
+            ->where('join_date', '<=', $ten_years_ago)->count();
+        $low_leave_staffs = $low_q
+            ->where('retire_type_id', 6)
+            ->where('join_date', '<=', $ten_years_ago)->count();
 
-        $d_limit_high_staffs = $date_limit_query->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->count();
-        $d_limit_low_staffs = $date_limit_query->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))->count();
+        $_date_limit_query = Staff::where('join_date', '<=', $_date_limit);
+        $high_dlimit2_staffs = $_date_limit_query->where('join_date', '<=', $ten_years_ago)->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->count();
+        $low_dlimit2_staffs = $_date_limit_query->where('join_date', '<=', $ten_years_ago)->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))->count();
 
+        //below 10 years
+        $date_limit_query2 = Staff::where('join_date', '<=', $date_limit)->where('join_date', '>', $ten_years_ago);
+        $high_q2 =  Staff::where('join_date', '>', $ten_years_ago)->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1));
+        $low_q2 =  Staff::where('join_date', '>', $ten_years_ago)->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]));
+        $high_dlimit_staffs2 = $date_limit_query2->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->count();
+        $low_dlimit_staffs2 = $date_limit_query2->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))->count();
+
+        $new_query2 = Staff::where('join_date', '>', $date_limit)->where('join_date', '>', $ten_years_ago);
+        $high_new_staffs2 = $new_query2->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->count();
+        $low_new_staffs2 = $new_query2->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))->count();
+
+        $high_transfer_new_staffs2 = $high_q2
+            ->where('is_newly_appointed', false)
+            ->where('join_date', '>', $ten_years_ago)->count();
+        $low_transfer_new_staffs2 = $low_q2
+            ->where('is_newly_appointed', false)
+            ->where('join_date', '>', $ten_years_ago)->count();
+
+        $high_leave_staffs2 = $high_q2
+            ->where('retire_type_id', 6)
+            ->where('join_date', '>', $ten_years_ago)->count();
+        $low_leave_staffs2 = $low_q2
+            ->where('retire_type_id', 6)
+            ->where('join_date', '>', $ten_years_ago)->count();
+
+        $high_dlimit2_staffs2 = $_date_limit_query->where('join_date', '>', $ten_years_ago)->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->count();
+        $low_dlimit2_staffs2 = $_date_limit_query->where('join_date', '>', $ten_years_ago)->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))->count();
 
         $data = [
-           'year' => $this->year,
-            'month' => $this->month,
-            'date' => $this->date,
-            'high_new_appointed_staffs' => $high_new_appointed_staffs,
-            'low_new_appointed_staffs' => $low_new_appointed_staffs,
-            'high_transferred_staffs' => $high_transferred_staffs,
-            'low_transferred_staffs' => $low_transferred_staffs,
-            'd_limit_high_staffs' => $d_limit_high_staffs,
-            'd_limit_low_staffs' => $d_limit_low_staffs,
-            'high_staff_query' => $high_staff_query,
-            'low_staff_query' => $low_staff_query,
+           'high_dlimit_staffs' => $high_dlimit_staffs,
+            'low_dlimit_staffs' => $low_dlimit_staffs,
+            'high_new_staffs' => $high_new_staffs,
+            'low_new_staffs' => $low_new_staffs,
+            'high_transfer_new_staffs' => $high_transfer_new_staffs,
+            'low_transfer_new_staffs' => $low_transfer_new_staffs,
             'high_leave_staffs' => $high_leave_staffs,
             'low_leave_staffs' => $low_leave_staffs,
+            'high_q' => $high_q,
+            'low_q' => $low_q,
+            'high_dlimit_staffs2' => $high_dlimit_staffs2,
+            'low_dlimit_staffs2' => $low_dlimit_staffs2,
+            'high_dlimit2_staffs' => $high_dlimit2_staffs,
+            'low_dlimit2_staffs' => $low_dlimit2_staffs,
+            'high_new_staffs2' => $high_new_staffs2,
+            'low_new_staffs2' => $low_new_staffs2,
+            'high_transfer_new_staffs2' => $high_transfer_new_staffs2,
+            'low_transfer_new_staffs2' => $low_transfer_new_staffs2,
+            'high_leave_staffs2' => $high_leave_staffs2,
+            'low_leave_staffs2' => $low_leave_staffs2,
+            'high_q2' => $high_q2,
+            'low_q2' => $low_q2,
+            'high_dlimit2_staffs2' => $high_dlimit2_staffs2,
+            'low_dlimit2_staffs2' => $low_dlimit2_staffs2,
+             'year' => $this->year ,
+             'month' => $this->month,
+             'day' => $this->day,
+             'toDay' => $this->toDay,
+             'Tomonth' => $this->Tomonth,
+             'Toyear' => $this->Toyear
 
         ];
 

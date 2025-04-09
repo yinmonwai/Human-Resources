@@ -5,57 +5,39 @@
             <x-primary-button type="button" wire:click="go_word()">WORD</x-primary-button> --}}
             <x-primary-button type="button" wire:click="go_excel()">Excel</x-primary-button>
             <br><br>
-            <h1 class="font-semibold text-base mb-2 text-center"> <h1 class="font-semibold text-base mb-2 text-center">ရင်နှီးမြှုပ်နှံမှုနှင့်နိုင်ငံခြားစီးပွားဆက်သွယ်ရေးဝန်ကြီးဌာန</h1></h1>
-            <h1 class="font-semibold text-base mb-2 text-center"> <h1 class="font-semibold text-base mb-2 text-center">ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန၏ ဝန်ထမ်းအင်အားပြုန်းတီးမှုအခြေအနေနှင့်  ဝန်ထမ်းအင်အားစာရင်းချုပ်
-            </h1></h1>
-            {{-- <input type="date" wire:model.live='filterRange'> --}}
-            Date
-            <x-date-select wire:model.live='filterRange' />
-            <br><br>
-            @php
+            <div class="flex items-center space-x-4">
+                <div class="flex items-center space-x-2">
+                    <label for="startDate" class="font-semibold">Start Date</label>
+                    <x-date-select id="startDate" wire:model.live="filterRange" />
+                </div>
 
-                $totalHighStaff = 0;
-                $totalLowStaff = 0;
-                $totalAllStaff = 0;
-                $totalHighNewAppointed = 0;
-                $totalLowNewAppointed = 0;
-                $totalHighTransferred = 0;
-                $totalLowTransferred = 0;
-                $totalHighLeave = 0;
-                $totalLowLeave = 0;
-                $totalHighQuery5 = 0;
-                $totalLowQuery5 = 0;
-                $totalHighQuery2 = 0;
-                $totalLowQuery2 = 0;
-                $totalHighQuery3 = 0;
-                $totalLowQuery3 = 0;
-                $totalHighQuery1 = 0;
-                $totalLowQuery1 = 0;
-                $totalDLimitHigh = 0;
-                $totalDLimitLow = 0;
-                $totalDLimitHighLow = 0;
-            @endphp
+                <div class="flex items-center space-x-2">
+                    <label for="endDate" class="font-semibold">End Date</label>
+                    <x-date-select id="endDate" wire:model.live="filterRangeTo" />
+                </div>
+            </div><br>
 
-            <table class="md:w-full">
+            <table class="w-full">
                 <thead>
                     <tr>
-                        <th rowspan="2" class="border border-black text-center p-2">စဥ်</th>
-                        <th colspan="3" class="border border-black text-center p-2">မူလအင်အား</th>
-                        <th colspan="2" class="border border-black text-center p-2">အသစ်ခန့်အပ်</th>
-                        <th colspan="2" class="border border-black text-center p-2">အခြားဌာနမှ<br>ရောက်ရှိ</th>
-                        <th colspan="2" class="border border-black text-center p-2">အခြားဌာနသို့<br>ပြေင်းရွှေ့ခြင်း
-                        </th>
-                        <th colspan="2" class="border border-black text-center p-2">ပင်စင်ခံစားခြင်း</th>
-                        <th colspan="2" class="border border-black text-center p-2">နုတ်ထွက်ခြင်း</th>
-                        <th colspan="2" class="border border-black text-center p-2">ထုတ်ပယ်ခြင်း/<br>ထုတ်ပစ်ခြင်း
-                        </th>
-                        <th colspan="2" class="border border-black text-center p-2">ကွယ်လွန်ခြင်း</th>
+                        <th rowspan="2" class="border border-black p-2 text-center">စဉ်</th>
+                       
+                        <th colspan="3" class="border border-black p-2 text-center">
+                            မူလအင်အား
 
-                        <th colspan="3" class="border border-black text-center p-2">
-                            {{ formatDMYmm($date . '-' . $month . '-' . $year) }}
-                            ထိအင်အားစုစုပေါင်း </th>
-
-                        <th rowspan="2" class="border border-black text-center p-2">မှတ်ချက်</th>
+                        </th>
+                        <th colspan="2" class="border border-black p-2 text-center">အသစ်ခန့်အပ်</th>
+                        <th colspan="2" class="border border-black p-2 text-center">အခြားဌာနမှ<br>ရောက်ရှိ</th>
+                        <th colspan="2" class="border border-black p-2 text-center">အခြားဌာနသို့<br>ပြောင်းရွေ့ခြင်း
+                        </th>
+                        <th colspan="2" class="border border-black p-2 text-center">ပင်စင်ခံစားခြင်း</th>
+                        <th colspan="2" class="border border-black p-2 text-center">နုတ်ထွက်ခြင်း</th>
+                        <th colspan="2" class="border border-black p-2 text-center">ထုတ်ပယ်ခြင်း/<br>ထုတ်ပစ်ခြင်း
+                        </th>
+                        <th colspan="2" class="border border-black p-2 text-center">ကွယ်လွန်ခြင်း</th>
+                        <th colspan="3" class="border border-black p-2 text-center">
+                            လက်ကျန်အင်အား</th>
+                        <th rowspan="2" class="border border-black p-2 text-center">မှတ်ချက်</th>
                     </tr>
                     <tr>
                         <th class="border border-black text-center p-2">ရာ</th>
@@ -81,82 +63,161 @@
                     </tr>
                 </thead>
                 <tbody>
-
-
-                    @php
-                        $totalHighStaff += $high_staff_query->count();
-                        $totalLowStaff += $low_staff_query->count();
-                        $totalAllStaff += $high_staff_query->count() + $low_staff_query->count();
-                        $totalHighNewAppointed += $high_new_appointed_staffs;
-                        $totalLowNewAppointed += $low_new_appointed_staffs;
-                        $totalHighTransferred += $high_transferred_staffs;
-                        $totalLowTransferred += $low_transferred_staffs;
-                        $totalHighLeave += $high_leave_staffs;
-                        $totalLowLeave += $low_leave_staffs;
-                        $totalHighQuery5 += $high_staff_query->where('retire_type_id', 5)->count();
-                        $totalLowQuery5 += $low_staff_query->where('retire_type_id', 5)->count();
-                        $totalHighQuery2 += $high_staff_query->where('retire_type_id', 2)->count();
-                        $totalLowQuery2 += $low_staff_query->where('retire_type_id', 2)->count();
-                        $totalHighQuery3 += $high_staff_query->whereIn('retire_type_id', [3, 4])->count();
-                        $totalLowQuery3 += $low_staff_query->whereIn('retire_type_id', [3, 4])->count();
-                        $totalHighQuery1 += $high_staff_query->where('retire_type_id', 1)->count();
-                        $totalLowQuery1 += $low_staff_query->where('retire_type_id', 1)->count();
-                        $totalDLimitHigh += $d_limit_high_staffs;
-                        $totalDLimitLow += $d_limit_low_staffs;
-                        $totalDLimitHighLow += $d_limit_high_staffs + $d_limit_low_staffs;
-                    @endphp
-
-                    <tr>
-                        <td class="border border-black text-center p-2">၁</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($high_staff_query->count()) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($low_staff_query->count()) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($totalAllStaff) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($high_new_appointed_staffs) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($low_new_appointed_staffs) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($high_transferred_staffs) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($low_transferred_staffs) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($high_leave_staffs) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($low_leave_staffs) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($totalHighQuery5) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($totalLowQuery5) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($totalHighQuery2) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($totalLowQuery2) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($totalHighQuery3) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($totalLowQuery3) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($totalHighQuery1) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($totalLowQuery1) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($d_limit_high_staffs) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($d_limit_low_staffs) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($totalDLimitHighLow) }}</td>
-                        <td class="border border-black text-center p-2"></td>
+                    <tr class="">
+                        <td class="p-2 border border-black text-center">၁</td>
+                      
+                        <td class="p-2 border border-black text-center">၃</td>
+                        <td class="p-2 border border-black text-center">၄</td>
+                        <td class="p-2 border border-black text-center">၅</td>
+                        <td class="p-2 border border-black text-center">၆</td>
+                        <td class="p-2 border border-black text-center">၇</td>
+                        <td class="p-2 border border-black text-center">၈</td>
+                        <td class="p-2 border border-black text-center">၉</td>
+                        <td class="p-2 border border-black text-center">၁၀</td>
+                        <td class="p-2 border border-black text-center">၁၁</td>
+                        <td class="p-2 border border-black text-center">၁၂</td>
+                        <td class="p-2 border border-black text-center">၁၃</td>
+                        <td class="p-2 border border-black text-center">၁၄</td>
+                        <td class="p-2 border border-black text-center">၁၅</td>
+                        <td class="p-2 border border-black text-center">၁၆</td>
+                        <td class="p-2 border border-black text-center">၁၇</td>
+                        <td class="p-2 border border-black text-center">၁၈</td>
+                        <td class="p-2 border border-black text-center">၁၉</td>
+                        <td class="p-2 border border-black text-center">၂၀</td>
+                        <td class="p-2 border border-black text-center">၂၁</td>
+                        <td class="p-2 border border-black text-center">၂၂</td>
+                        <td class="p-2 border border-black text-center">၂၃</td>
                     </tr>
 
+                    @php
+                        $count1 = $high_q->where('retire_type_id', 5)->count();
+                        $count2 = $high_q->where('retire_type_id', 2)->count();
+                        $count3 = $high_q->whereIn('retire_type_id', [3, 4])->count();
+                        $count4 = $high_q->where('retire_type_id', 1)->count();
+                        $total1 =
+                            $high_dlimit_staffs +
+                            $low_dlimit_staffs +
+                            $high_new_staffs +
+                            $high_transfer_new_staffs -
+                            $high_leave_staffs +
+                            $count1 +
+                            $count2 +
+                            $count3 +
+                            $count4;
+                    @endphp
+
+                    @php
+                        $count1 = $low_q->where('retire_type_id', 5)->count();
+                        $count2 = $low_q->where('retire_type_id', 2)->count();
+                        $count3 = $low_q->whereIn('retire_type_id', [3, 4])->count();
+                        $count4 = $low_q->where('retire_type_id', 1)->count();
+
+                        $total2 =
+                            $low_dlimit_staffs2 +
+                            $low_new_staffs2 +
+                            $low_transfer_new_staffs -
+                            $low_leave_staffs2 +
+                            $count1 +
+                            $count2 +
+                            $count3 +
+                            $count4;
+                    @endphp
+                    @php
+                        $count1 = $high_q2->where('retire_type_id', 5)->count();
+                        $count2 = $high_q2->where('retire_type_id', 2)->count();
+                        $count3 = $high_q2->whereIn('retire_type_id', [3, 4])->count();
+                        $count4 = $high_q2->where('retire_type_id', 1)->count();
+                        $total3 =
+                            $high_dlimit_staffs2 +
+                            $low_dlimit_staffs2 +
+                            $high_new_staffs2 +
+                            $high_transfer_new_staffs2 -
+                            $high_leave_staffs2 +
+                            $count1 +
+                            $count2 +
+                            $count3 +
+                            $count4;
+                    @endphp
+
+                    @php
+                        $count1 = $low_q2->where('retire_type_id', 5)->count();
+                        $count2 = $low_q2->where('retire_type_id', 2)->count();
+                        $count3 = $low_q2->whereIn('retire_type_id', [3, 4])->count();
+                        $count4 = $low_q2->where('retire_type_id', 1)->count();
+                        $total4 =
+                            $low_dlimit_staffs2 +
+                            $low_dlimit_staffs2 +
+                            $low_new_staffs2 +
+                            $low_transfer_new_staffs2 -
+                            $low_leave_staffs2 +
+                            $count1 +
+                            $count2 +
+                            $count3 +
+                            $count4;
+                    @endphp
+
+
                     <tr>
-                        <td class="border border-black text-center p-2 font-bold">စုစုပေါင်း</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($totalHighStaff) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($totalLowStaff) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($totalAllStaff) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($totalHighNewAppointed) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($totalLowNewAppointed) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($totalHighTransferred) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($totalLowTransferred) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($totalHighLeave) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($totalLowLeave) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($totalHighQuery5) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($totalLowQuery5) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($totalHighQuery2) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($totalLowQuery2) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($totalHighQuery3) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($totalLowQuery3) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($totalHighQuery1) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($totalLowQuery1) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($totalDLimitHigh) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($totalDLimitLow) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($totalDLimitHighLow) }}</td>
+                        <td class="border border-black text-center p-2"></td>
+                       
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($high_dlimit_staffs + $high_dlimit_staffs2) }}</td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($low_dlimit_staffs + $low_dlimit_staffs2) }}</td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($high_dlimit_staffs + $low_dlimit_staffs + ($high_dlimit_staffs2 + $low_dlimit_staffs2)) }}
+                        </td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($high_new_staffs + $high_new_staffs2) }}</td>
+                        <td class="border border-black text-center p-2">{{ en2mm($low_new_staffs + $low_new_staffs2) }}
+                        </td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($high_transfer_new_staffs + $high_transfer_new_staffs2) }}</td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($low_transfer_new_staffs + $low_transfer_new_staffs2) }}</td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($high_leave_staffs + $high_leave_staffs2) }}</td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($low_leave_staffs + $low_leave_staffs2) }}</td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($high_q->where('retire_type_id', 5)->count() + $high_q2->where('retire_type_id', 5)->count()) }}
+                        </td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($low_q->where('retire_type_id', 5)->count() + $low_q2->where('retire_type_id', 5)->count()) }}
+                        </td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($high_q->where('retire_type_id', 2)->count() + $high_q2->where('retire_type_id', 2)->count()) }}
+                        </td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($low_q->where('retire_type_id', 2)->count() + $low_q2->where('retire_type_id', 2)->count()) }}
+                        </td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($high_q->whereIn('retire_type_id', [3, 4])->count() + $high_q2->whereIn('retire_type_id', [3, 4])->count()) }}
+                        </td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($low_q->where('retire_type_id', [3, 4])->count() + $low_q2->where('retire_type_id', [3, 4])->count()) }}
+                        </td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($high_q->where('retire_type_id', 1)->count() + $high_q2->where('retire_type_id', 1)->count()) }}
+                        </td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($low_q->where('retire_type_id', 1)->count() + $low_q2->where('retire_type_id', 1)->count()) }}
+                        </td>
+                        <td class="border border-black text-center p-2">{{ en2mm($total1 + $total3) }}</td>
+                        <td class="border border-black text-center p-2">{{ en2mm($total2 + $total4) }}</td>
+                        <td class="border border-black text-center p-2">{{ en2mm($total1 + $total3 + $total2 + $total4) }}
+                        </td>
                         <td class="border border-black text-center p-2"></td>
                     </tr>
                 </tbody>
             </table>
+
+            <div>
+                <p class="float-right mr-32">(လက်မှတ်)<br>တာဝန်ခံအရာရှိ</p>
+
+            </div>
+
+
         </div>
     </div>
 </div>

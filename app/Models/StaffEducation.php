@@ -13,6 +13,7 @@ class StaffEducation extends Model
         return $this->belongsTo(Education::class);
     }
 
+
     public function staff(){
         return $this->belongsTo(Staff::class);
     }

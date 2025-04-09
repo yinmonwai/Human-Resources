@@ -31,8 +31,6 @@ class InvestmentCompanies11 extends Component
         $this->filterRangeTo, $this->year , $this->month , $this->day , $this->toDay , $this->Tomonth , $this->Toyear
     ), 'PA11.xlsx');
     }
-
-    
     public function go_pdf()
     {
 
@@ -320,14 +318,6 @@ $table->addCell(2000, ['vMerge' => 'continue']);
     $table->addCell(1000)->addText(en2mm($low_dlimit2_staffs + $low_dlimit2_staffs2));
     $table->addCell(1000)->addText(en2mm(($high_dlimit2_staffs + $low_dlimit2_staffs) + ($high_dlimit2_staffs2 + $low_dlimit2_staffs2)));
     $table->addCell(1000)->addText();
-
-    // $phpWord->addTitleStyle(1, ['bold' => true, 'size' => 10], ['alignment' => 'left']);
-    // $phpWord->addTitleStyle(2, ['bold' => true, 'size' => 10], ['alignment' => 'center']);
-    // $phpWord->addTitleStyle(3, ['bold' => true, 'size' => 10], ['alignment' => 'right']);
-    // $section->addTitle('ရှင်းလင်းချက်။', 1);
-    // $section->addTitle('လက်ထောက်ညွှန်ကြားရေးမှူး ဒေါ်ဧဧသန့်သည် လုပ်သက် ၁၀နှစ်အထက်သို့ရောက်ရှိ
-    // လက်ထောက်ညွှန်ကြားရေးမှူး ‌ဒေါ်မေသူဇာဝင့်သည် လုပ်သက် ၁၀နှစ်အထက်သို့ရောက်ရှိ', 2);
-    // $section->addTitle('(လက်မှတ်)<br>တာဝန်ခံအရာရှိ', 3);
     
     $fileName = 'investment_companies_report_11.docx';
     $filePath = storage_path($fileName);

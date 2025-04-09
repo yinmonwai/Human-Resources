@@ -64,13 +64,13 @@
             <button type="button"
                 class="w-full h-auto py-2 text-white bg-blue-500 rounded font-arial hover:bg-blue-600"
                 wire:click="go_report({{ $staff_id }}, '_salary-negotiation-promotion')">
-                F19 လစာညှိနှိုင်း(ရာထူးတိုး)
+                F19 လစာညှိနှိုင်း(ရာထူးတိုး၊နှစ်တိုး)
             </button>
-            <button type="button"
+            {{-- <button type="button"
                 class="w-full h-auto py-2 text-white bg-blue-500 rounded font-arial hover:bg-blue-600"
                 wire:click="go_report({{ $staff_id }}, '_salary-adjustment-annual-increase')">
                 F20 လစာညှိနှိုင်း(နှစ်တိုး)
-            </button>
+            </button> --}}
                
                    @endif
         </div>

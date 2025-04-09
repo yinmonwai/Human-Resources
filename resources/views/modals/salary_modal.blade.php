@@ -160,13 +160,13 @@
                 </h2>
                 <div class="flex gap-5 mb-4">
                     <div class="mb-4">
-                        <label for="previous_salary_before_increment_day"
+                        <label for="before_increment_from_date"
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">မှ</label>
                         <x-date-select wire:model.live="before_increment_from_date" id="before_increment_from_date"
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5" />
                     </div>
                     <div class="mb-4">
-                        <label for="previous_salary_before_increment_day"
+                        <label for="before_increment_to_date"
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ထိ</label>
                         <x-date-select wire:model.live="before_increment_to_date" id="before_increment_to_date"
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5" />
@@ -184,14 +184,14 @@
                     </div>
                     {{-- @dd($previous_salary_before_increment) --}}
                     <div class="mb-4">
-                        <label for="previous_salary_before_promotion"
+                        <label for="previous_salary_before_increment"
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ထုတ်ယူရမည့်လစာနှုန်း</label>
                         <input type="number" wire:model.live="previous_salary_before_increment"
                             id="previous_salary_before_increment"
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                     </div>
                     <div class="mb-4">
-                        <label for="previous_salary_before_promotion"
+                        <label for="actual_before_increment_rate"
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ထုတ်ပေးရမည့်လစာ</label>
                         <input type="number" wire:model="actual_before_increment_rate"
                             id="actual_before_increment_rate" readonly
