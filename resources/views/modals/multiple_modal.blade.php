@@ -69,6 +69,7 @@
                                             target="_blank" class="text-blue-600 hover:text-blue-800 px-10">
                                             <i class="fa-solid fa-file text-3xl text-blue"></i>
                                         </a>
+                                        
                                     </div>
                                 @else
                                     <div class="relative flex items-center">
