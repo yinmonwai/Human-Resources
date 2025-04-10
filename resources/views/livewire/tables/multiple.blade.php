@@ -60,6 +60,7 @@
                                 </div>
                             </td>                           
                 </tr>
+               
             @else
 
             <tr
@@ -69,14 +70,14 @@
                 {{-- @dd($add_modal) --}}
                 @if($value == 'country' && $add_modal === 'add_abroads_modal')
                 <td class="px-4 py-4 ">
-
                     @foreach($column_val[$value] as $country)
                     <div class="bg-blue-600 rounded-md text-white m-2 p-1">{{$country->name}}</div>
-
                     @endforeach
                 </td>
-
-                
+                @elseif($value == 'particular' && $add_modal === 'add_abroads_modal')
+                <td class="px-4 py-4 text-wrap break-words">
+                    {{ Str::limit($column_val[$value] ?? '-', 18) }}
+                </td>
                 @else
 
                 <td class="px-4 py-4 ">{{$column_val[$value]}}</td>

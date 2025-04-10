@@ -45,7 +45,7 @@ class Abroads extends Component
 
 
                 [
-                    'type' => 'text',
+                    'type' => 'textarea',
                     'wire_array_name' => 'abroads',
                     'wire_array_key' => 'particular',
                     'require' => true

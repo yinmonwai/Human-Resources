@@ -886,7 +886,7 @@ class StaffDetail extends Component
         $this->payscale_id = $staff->payscale_id;
         $this->current_section_id = $staff->current_section_id;
         $this->current_salary = $staff->current_salary;
-        $this->current_increment_time = $staff->current_increment_time;
+        $this->current_increment_time = $staff->current_increment_time ?? 0;
         $this->last_increment_date = $staff->last_increment_date;
         $this->is_parents_citizen_when_staff_born = $staff->is_parents_citizen_when_staff_born;
     }

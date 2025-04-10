@@ -405,6 +405,19 @@
                                         name="{{ $data['column_types'][$index]['wire_array_key'] }}"
                                         class="block w-full mt-1" />
                                 </div>
+                            @elseif($data['column_types'][$index]['type'] == 'textarea')
+                            <div class="m-3 w-full">
+                                <label for="name"
+                                    class="block mb-2 text-gray-600 dark:text-green-500 font-arial text-base">
+                                    {{ $data['column_names'][$index] ?? '' }}<span
+                                        class="text-rose-700">{{ $data['column_types'][$index]['require'] ? '*' : '' }}</span>
+                                </label>
+                                <x-textarea-input :NoneedValidate=true wire:model="{{ $data['column_types'][$index]['wire_array_name'] }}_{{ $data['column_types'][$index]['wire_array_key'] }}"
+                                id="{{ $data['column_types'][$index]['wire_array_key'] }}"
+                                 name="{{ $data['column_types'][$index]['wire_array_key'] }}"
+                                  />
+                            </div>
+                            
                             @elseif ($data['column_types'][$index]['type'] == 'select')
                                 <div class="m-3 w-full">
                                     <label for="name"
