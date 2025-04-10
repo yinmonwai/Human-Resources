@@ -546,7 +546,7 @@ class StaffDetail extends Component
                     // dd( $post->rank);
                     $this->postings[] = [
                         'id' => $post->id,
-                        'rank' => $post->rank->name,
+                        'rank' => $post->rank->name?? "",
                         'from_date' => Carbon::parse($post->from_date)->format('d/m/Y'),
                         'to_date' => Carbon::parse($post->to_date)->format('d/m/Y'),
 

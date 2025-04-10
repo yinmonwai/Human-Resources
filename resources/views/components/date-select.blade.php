@@ -58,6 +58,10 @@
         },
         
         validateInput($event) {
+
+            $event.target.value = $event.target.value.replace(/[^0-9]/g, '');
+            this[$event.target.name] = $event.target.value;
+
             const value = $event.target.value;
             const max = $event.target.getAttribute('data-max');
             
@@ -67,6 +71,13 @@
             }
             
             this.updateFormattedValue();
+        },
+         handleKeydown($event) {
+            // Prevent non-numeric keys except navigation and control keys
+            if (!/^[0-9]$/.test($event.key) && 
+                !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Backspace', 'Delete', 'Tab'].includes($event.key)) {
+                $event.preventDefault();
+            }
         }
     }"
     x-effect="if (value) { 
@@ -78,6 +89,7 @@
         }
     }"
 >
+
     <div class="flex items-center space-x-2 bg-gray-50 border rounded-md p-1">
         <input
             x-model="day"
@@ -92,6 +104,7 @@
             @keydown.right="moveToNext($event, 'monthInput')"
             @keydown.left="moveToPrev($event, 'dayInput')"
             @change="validateInput($event)"
+            @keydown="handleKeydown($event)"
         />
         <span>/</span>
         <input
@@ -107,6 +120,7 @@
             @keydown.right="moveToNext($event, 'yearInput')"
             @keydown.left="moveToPrev($event, 'dayInput')"
             @change="validateInput($event)"
+            @keydown="handleKeydown($event)"
         />
         <span>/</span>
         <input
@@ -118,6 +132,7 @@
             placeholder="YYYY"
             @keydown.left="moveToPrev($event, 'monthInput')"
             @change="updateFormattedValue()"
+            @keydown="handleKeydown($event)"
         />
     </div>
     
