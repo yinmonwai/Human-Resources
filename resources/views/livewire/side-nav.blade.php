@@ -50,7 +50,6 @@
         ['group'=>'Staff and Compensation','route_name' => 'division_rank', 'name' => 'ဌာနအလိုက်ဖွဲ့စည်းပုံ'],
 
         ['group'=>'Staff and Compensation','route_name' => 'penalty_type', 'name' => 'ပြစ်ဒဏ်အမျိုးအစား'],
-        ['group'=>'Staff and Compensation','route_name' => 'salary', 'name' => 'လစာ'],
 
         ['group'=>'pension','route_name' => 'pension_type', 'name' => 'ပင်စင်အမျိုးအစား'],
         ['group'=>'pension','route_name' => 'pension_year', 'name' => 'ပင်စင်နှစ်'],
@@ -249,7 +248,6 @@
         ['group'=>'Staff and Compensation','route_name' => 'division_rank', 'name' => 'ဌာနအလိုက်ဖွဲ့စည်းပုံ'],
 
         ['group'=>'Staff and Compensation','route_name' => 'penalty_type', 'name' => 'ပြစ်ဒဏ်အမျိုးအစား'],
-        ['group'=>'Staff and Compensation','route_name' => 'salary', 'name' => 'လစာ'],
 
         ['group'=>'pension','route_name' => 'pension_type', 'name' => 'ပင်စင်အမျိုးအစား'],
         ['group'=>'pension','route_name' => 'pension_year', 'name' => 'ပင်စင်နှစ်'],

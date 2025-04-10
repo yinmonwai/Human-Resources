@@ -67,19 +67,19 @@
         <x-input-label for="ဘာသာ" :value="__('ဘာသာ')" />
         <x-select wire:model="religion_id" :values="$religions" placeholder="ဘာသာရွေးပါ" name="religion_id"
             class="block w-full mt-1" />
-        <x-input-error class="mt-2" :messages="$errors->get('religion_id')" />
+        <x-input-error class="mt-2 min-w" :messages="$errors->get('religion_id')" />
     </div>
     <div>
         <x-input-label :value="__('အရပ်အမြင့်(ပေ, လက်မ)')" />
         <div class="flex flex-row gap-2">
             <div>
                 <x-text-input wire:model="height_feet" placeholder="ပေ" id="height_feet" name="height_feet"
-                    type="number" class="block w-full mt-1" required />
+                    type="number" class="block mt-1" required />
                 <x-input-error class="mt-2" :messages="$errors->get('height_feet')" required />
             </div>
             <div>
                 <x-text-input wire:model="height_inch" placeholder="လက်မ" id="height_inch" name="height_inch"
-                    type="number" class="block w-full mt-1" />
+                    type="number" class="block mt-1" />
                 <x-input-error class="mt-2" :messages="$errors->get('height_inch')" />
             </div>
         </div>

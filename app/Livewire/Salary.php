@@ -564,18 +564,18 @@ public function updateActualCurrentSalary(){
     }
    
     public $staff_id;
-    public function mount($staff_id)
-{
-    $this->staff_id = $staff_id;
-    $this->staffId = $this->staff_id;
-    $staff = Staff::find($this->staffId);
-    $this->currentRankId = $staff->current_rank_id;
-    $this->ranks = Rank::all();
-    $this->currentDivisionId = $staff->current_division_id;
-    $this->divisions = Division::all();
+//     public function mount($staff_id)
+// {
+//     $this->staff_id = $staff_id;
+//     $this->staffId = $this->staff_id;
+//     $staff = Staff::find($this->staffId);
+//     $this->currentRankId = $staff->current_rank_id;
+//     $this->ranks = Rank::all();
+//     $this->currentDivisionId = $staff->current_division_id;
+//     $this->divisions = Division::all();
     
    
-}
+// }
     public function render()
 {
     $staffId = $this->staff_id;
@@ -584,7 +584,7 @@ public function updateActualCurrentSalary(){
     $ranks = Rank::all();
 
     // $currentRankId = $staff->current_rank_id;
-    $currentRankName = $staff->currentRank->name;
+    $currentRankName = $staff->currentRank->name?? "";
 
     $divisions = Division::all();
     $this->modal_title = $this->confirm_add ? 'လစာသိမ်းရန်' : 'လစာပြင်ရန်';
