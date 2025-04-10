@@ -147,7 +147,7 @@
         <div class="block">
             <x-input-label class="mt-4" :value="__('နိုင်ငံသားစိစစ်ရေးကတ်ပြားအမှတ်(တိုင်းဒေသကြီး/ပြည်နယ်, မြို့/မြို့နယ်, အမှတ်အသား, ကုဒ်)')" />
             <div class="flex flex-row gap-4 mt-3">
-                <x-select wire:model.live="nrc_region_id" :values="$nrc_region_ids" placeholder="Select Region ID"
+                <x-select-nrc wire:model.live="nrc_region_id" :values="$nrc_region_ids" placeholder="Select Region ID"
                     id="nrc_region_id" name="nrc_region_id" class="block w-20 mt-1" required />
 
                 <x-input-error class="mt-2" :messages="$errors->get('nrc_region_id')" />
