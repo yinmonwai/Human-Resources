@@ -140,17 +140,17 @@ class PA02 implements FromView ,WithStyles
         $sheet->getRowDimension(3)->setRowHeight(26.3);
         $sheet->getRowDimension(4)->setRowHeight(25);
         $sheet->getRowDimension(5)->setRowHeight(45);
-        $sheet->getRowDimension(6)->setRowHeight(33.8);
+        $sheet->getRowDimension(6)->setRowHeight(45);
         $sheet->getRowDimension(7)->setRowHeight(24.8);
         $sheet->getRowDimension(8)->setRowHeight(22.5);   
 
         $sheet->removeRow(2);
         $sheet->removeRow(4);
-        // $sheet->removeRow($highestRow+1);
+       
         
 
         for ($row = 6; $row <= $highestRow; $row++) {
-            $sheet->getRowDimension($row)->setRowHeight(33.8);
+            $sheet->getRowDimension($row)->setRowHeight(33.75);
         }
 
         $sheet->getRowDimension(22)->setRowHeight(33.8);
