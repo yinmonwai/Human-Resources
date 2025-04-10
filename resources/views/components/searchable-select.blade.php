@@ -18,6 +18,7 @@
     selectOption(option) {
         this.selectedId = (option === '') ? option : option.id;
         this.open = false;
+        $wire.handleCustomColumnUpdateEducation(this.selectedId);
     },
     setDropdownPosition(button) {
         const rect = button.getBoundingClientRect();
