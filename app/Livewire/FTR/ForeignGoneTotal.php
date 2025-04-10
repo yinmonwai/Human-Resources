@@ -112,49 +112,50 @@ $section->addText(
         $pStyle_2 = ['align' => 'center', 'spaceAfter' => 0, 'spaceBefore' => 0];
         $pStyle_3 = ['align' => 'center', 'spaceAfter' => 0, 'spaceBefore' => 0];
         $table->addRow(50, ['tblHeader' => true]);
-        $table->addCell(1500)->addText("စဥ်", ['bold' => true],$pStyle_1);
-        $table->addCell(4000)->addText("အမည်/ရာထူး", ['bold' => true],$pStyle_1);
+        $table->addCell(1000)->addText("စဥ်", ['bold' => true],$pStyle_1);
+        $table->addCell(5000)->addText("အမည်/ရာထူး", ['bold' => true],$pStyle_1);
         $table->addCell(4000)->addText("ဌာနခွဲ", ['bold' => true],$pStyle_1);
-        $table->addCell(2800)->addText("မွေးသက္ကရာဇ်", ['bold' => true],$pStyle_1);
-        $table->addCell(2500)->addText("အလုပ်စတင်\nဝင်ရောက်သည့်\nရက်စွဲ", ['bold' => true],$pStyle_2);
-        $table->addCell(2500)->addText("လက်ရှိ\nအဆင့်ရ\nရက်စွဲ", ['bold' => true],$pStyle_2);
+        $table->addCell(2700)->addText("မွေးသက္ကရာဇ်", ['bold' => true],$pStyle_1);
+        $table->addCell(2800)->addText("အလုပ်စတင်\nဝင်ရောက်သည့်\nရက်စွဲ", ['bold' => true],$pStyle_2);
+        $table->addCell(2700)->addText("လက်ရှိ\nအဆင့်ရ\nရက်စွဲ", ['bold' => true],$pStyle_2);
         $table->addCell(3000)->addText("နောက်ဆုံး\nသွားရောက်ခဲ့\nသည့်နိုင်ငံ/မြို့", ['bold' => true],$pStyle_2);
-        $table->addCell(6000)->addText("နောက်ဆုံးသွား\nရောက်ခဲ့သည့်\nအကြောင်းအရာ\nကာလ (မှ-ထိ)", ['bold' => true],$pStyle_2);
-        $table->addCell(2000)->addText("အကြိမ်ရေ", ['bold' => true],$pStyle_1);
+        $table->addCell(3000)->addText("နောက်ဆုံးသွား\nရောက်ခဲ့သည့်\nအကြောင်းအရာ\nကာလ (မှ-ထိ)", ['bold' => true],$pStyle_2);
+        $table->addCell(1500)->addText("အကြိမ်ရေ", ['bold' => true],$pStyle_1);
         $index = 1;
     foreach ($this->staffs as $staff) {
     $allCountries = $staff->abroads->pluck('country_id')->unique();
     $totalAbroads = $staff->abroads->count();
     $lastAbroad = $staff->abroads->sortByDesc('to_date')->first();
-    // $dob = \Carbon\Carbon::parse($staff->dob);
-    // $diff = $dob->diff(\Carbon\Carbon::now());
-    // $age =  $diff->y . ' နှစ် '  . $diff->m . ' လ';
-    $dob = \Carbon\Carbon::parse($staff->dob);
-    $diff = $dob->diff(\Carbon\Carbon::now());
-    $age =  $diff->y . ' နှစ်၊'  . $diff->m . ' လ';
+    
 
-    $government_staff_started_date = \Carbon\Carbon::parse($staff->government_staff_started_date);
-    $diff = $government_staff_started_date->diff(\Carbon\Carbon::now());
-    $age =  $diff->y . ' နှစ်၊'  . $diff->m . ' လ';
+                                $dob = \Carbon\Carbon::parse($staff->dob);
+                                $diff = $dob->diff(\Carbon\Carbon::now());
+                                $dobage =  $diff->y . ' နှစ် ၊'  . $diff->m . ' လ';
+                                
+                                $government_staff_started_date = \Carbon\Carbon::parse($staff->government_staff_started_date);
+                                $diff = $government_staff_started_date->diff(\Carbon\Carbon::now());
+                                $governmentage =  $diff->y . ' နှစ်၊'  . $diff->m . ' လ';
 
-    $current_rank_date = \Carbon\Carbon::parse($staff->current_rank_date);
-    $diff = $current_rank_date->diff(\Carbon\Carbon::now());
-    $age =  $diff->y . ' နှစ်၊ '  . $diff->m . ' လ';
+                                $current_rank_date = \Carbon\Carbon::parse($staff->current_rank_date);
+                                $diff = $current_rank_date->diff(\Carbon\Carbon::now());
+                                $currentage =  $diff->y . ' နှစ်၊ '  . $diff->m . ' လ';
+                            
+
 
     foreach ($allCountries as $countryId) {
         $table->addRow();
-        $table->addCell(1500)->addText(en2mm($index++),null,$pStyle_1);
-        $table->addCell(4000)->addText($staff->name . "\n" . ($staff->currentRank->name ?? ''),null,$pStyle_1);
+        $table->addCell(1000)->addText(en2mm($index++),null,$pStyle_1);
+        $table->addCell(5000)->addText($staff->name . "\n" . ($staff->currentRank->name ?? ''),null,$pStyle_1);
         $table->addCell(4000)->addText($staff->current_division->name ?? '',null,$pStyle_1);
 
-        $table->addCell(2800)->addText( formatDMYmm($staff->dob) . "\n" . en2mm($age),null,$pStyle_1);
-        $table->addCell(2500)->addText( formatDMYmm($staff->government_staff_started_date)."\n".en2mm($age),null,$pStyle_1 );
-        $table->addCell(2500)->addText(formatDMYmm($staff->current_rank_date)."\n".en2mm($age),null,$pStyle_1);
+        $table->addCell(2700)->addText( formatDMYmm($staff->dob) . "\n" . en2mm($dobage),null,$pStyle_1);
+        $table->addCell(2800)->addText( formatDMYmm($staff->government_staff_started_date)."\n".en2mm($governmentage),null,$pStyle_1 );
+        $table->addCell(2700)->addText(formatDMYmm($staff->current_rank_date)."\n".en2mm($currentage),null,$pStyle_1);
         $table->addCell(3000)->addText($lastAbroad?->countries->pluck('name')->unique()->join(', ') ?? '',null,$pStyle_2);
         if ($lastAbroad) {
             $table->addCell(3000)->addText($lastAbroad->particular.formatDMYmm($lastAbroad->from_date) . ' မှ ' . formatDMYmm($lastAbroad->to_date).'ထိ',null,$pStyle_2);
         }
-        $table->addCell(3000)->addText(en2mm($totalAbroads).'ကြိမ်',null,$pStyle_1);
+        $table->addCell(1500)->addText(en2mm($totalAbroads).'ကြိမ်',null,$pStyle_1);
     }
 }
     $fileName = 'A02.docx';

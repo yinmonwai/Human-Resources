@@ -69,6 +69,7 @@ class LocalTrainingReport2 extends Component
         $table->addCell(3000)->addText("ရရှိခဲ့သည့်\nအဆင့်", ['bold' => true],$pStyle_7);
         $index = 1;
         foreach ($this->staffs as $index => $staff) {
+            
             $isFirstTraining = true;
     
             foreach ($staff->trainings as $training) {
