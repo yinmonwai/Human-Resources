@@ -111,8 +111,6 @@
                         @if(auth()->user()->role_id != 2 && auth()->user()->role_id != 1)
                         <x-primary-button wire:click="setStaffStatus({{$staff->status_id}})"> Save
                         </x-primary-button>
-                        {{-- <x-primary-button wire:click="setStaffStatus(1)"> Save
-                        </x-primary-button> --}}
                         @endif
                         <x-confirm-button confirm-status="5"> Approve </x-confirm-button>
                         {{-- <x-primary-button wire:click="setStaffStatus(3)"> Reject </x-primary-button> --}}
