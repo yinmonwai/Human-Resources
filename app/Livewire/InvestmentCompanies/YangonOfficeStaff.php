@@ -73,8 +73,6 @@ class YangonOfficeStaff extends Component
 
     public function render()
     {
-      
-
         $query = OfficeSalary::query();
 
         if ($this->selectedMonth) {
@@ -91,7 +89,8 @@ class YangonOfficeStaff extends Component
         if ($this->selectedMonth) {
             $query->whereYear('salary_date', Carbon::parse($this->selectedMonth)->year)->whereMonth('salary_date', Carbon::parse($this->selectedMonth)->month);
         }
-        // $totalfirtPayscaleStaff = $second_office_salaries->unique('staff_id')->count();
+        $totalfirtStaff = $first_office_salaries->unique('staff_id')->count();
+        
 
         $second_office_salaries = $query
             ->where('payscale_id', 2)
@@ -268,6 +267,7 @@ class YangonOfficeStaff extends Component
         $totalthirteenStaff = $thirteen_office_salaries->unique('staff_id')->count();
         return view('livewire.investment-companies.yangon-office-staff', [
             'first_office_salaries' => $first_office_salaries,
+            'totalfirstStaff' => $totalfirtStaff,
             'second_office_salaries' => $second_office_salaries,
             'totalsecondStaff' => $totalsecondStaff,
             'third_office_salaries' => $third_office_salaries,

@@ -7,21 +7,21 @@
             <h1 class="mb-1 text-base font-bold text-center">Education Report</h1>
             <div class="flex justify-around my-3" >
                 <div class=" w-96 mr-6">
-                    <x-searchable-select
+                    <x-select
                     placeholder="ပညာအရည်အချင်း"
                     class="block w-full mt-1"
                     property="education_id" :values="$educations"
                        />
                    </div>
                    <div class="w-96 mr-6">
-                    <x-searchable-select
+                    <x-select
                     placeholder="ပညာအရည်အချင်းအမျိုးအစား"
                     class="block w-full mt-1"
                     property="education_type_id" :values="$education_types"
                        />
                 </div>
                 <div class="w-96 mr-6">
-                    <x-searchable-select
+                    <x-select
                     placeholder="ပညာအရည်အချင်းအုပ်စု"
                     class="block w-full mt-1"
                     property="education_group_id" :values="$education_groups"
@@ -38,9 +38,12 @@
                     </tr>
                 </thead>
                 <tbody>
+                    @php
+                        $start = 1;
+                    @endphp
                     @foreach ($staffs as $index => $staff)
                         <tr>
-                            <td class="p-1 text-left border border-black">{{ en2mm($startIndex++) }}</td>
+                            <td class="p-1 text-left border border-black">{{en2mm($start++)}}</td>
                             <td class="p-1 text-left border border-black">{{ $staff->name }}</td>
                             <td class="p-1 text-left border border-black">{{ $staff->currentRank?->name }}</td>
                             <td class="p-1 text-left border border-black">
@@ -55,10 +58,7 @@
                     @endforeach
                 </tbody>
             </table>
-            <div class="mt-4">
-                {{ $staffs->links('pagination') }}
-            </div>
-
+            
 
         </div>
     </div>

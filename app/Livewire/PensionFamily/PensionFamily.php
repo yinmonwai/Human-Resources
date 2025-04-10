@@ -55,7 +55,7 @@ class PensionFamily extends Component
             'marginRight'  => Converter::inchToTwip(0.5),
         ]);
         $phpWord->setDefaultFontSize(11); 
-        $section->addText('ရင်းနှီးမြှပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန', ['bold' => true, 'size' => 11], ['align' => 'center']);
+        $section->addText('ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန', ['bold' => true, 'size' => 11], ['align' => 'center']);
         $section->addText('မိသားစုပင်စင်ခံစားခဲ့သည့်စာရင်း', ['bold' => true, 'size' => 11], ['align' => 'center']);
         $table = $section->addTable(['borderSize' => 6, 'cellMargin' => 4]);
         $pStyle_1 = ['align' => 'center', 'spaceAfter' => 350, 'spaceBefore' => 350];
@@ -75,7 +75,6 @@ class PensionFamily extends Component
         $table->addCell(3000, ['vMerge' => 'restart'])->addText($textContent_2, ['bold' => true], $pStyle_2);
         $textContent_3 = "ကွယ်လွန်သူ\nသည်\nပင်စင်စားဖြစ်လျှင်\nပင်စင်ယူ\nသောနေ့";
         $table->addCell(3000, ['vMerge' => 'restart'])->addText($textContent_3, ['bold' => true], $pStyle_2);
-        // $table->addCell(3000)->addText('ကွယ်လွန်သူသည်ပင်စင်စား ဖြစ်လျှင်ပင်စင်ယူသောနေ့', ['bold' => true],$pStyle_2);
         $table->addCell(3000)->addText("ကွယ်လွန်သူနှင့်\nတော်စပ်ပုံ", ['bold' => true],$pStyle_2);
         $table->addCell(3000)->addText("မိသားစု\nပင်စင်\nခံစားသည့်နေ့", ['bold' => true],$pStyle_2);
         $table->addCell(3000)->addText("ထုတ်ယူလို\nသည့်ဘဏ်", ['bold' => true],$pStyle_2);

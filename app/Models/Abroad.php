@@ -13,6 +13,11 @@ class Abroad extends Model
     {
         return $this->belongsToMany(Country::class, 'abroad_countries');
     }
+    public function abroadCountries()
+{
+    return $this->hasMany(AbroadCountry::class);
+}
+
   
 
 }

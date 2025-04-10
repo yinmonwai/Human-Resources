@@ -60,7 +60,7 @@ class DetailStaffSalary extends Component
     public function render()
     {
 
-        // $this->staff = Staff::find($this->staff_id);
+       
         $staff = Staff::with('payscale')->find($this->staff_id);
         $this->name = $staff->name ?? "";
         $deduction = get2monthDeduction($this->month, $this->year);

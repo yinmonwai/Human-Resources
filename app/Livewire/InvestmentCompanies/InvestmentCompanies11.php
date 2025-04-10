@@ -33,8 +33,6 @@ class InvestmentCompanies11 extends Component
     }
     public function go_pdf()
     {
-
-
         $date_limit = $this->filterRange;
         $_date_limit = $this->filterRangeTo;
         $ten_years_ago = Carbon::now()->subYears(10);

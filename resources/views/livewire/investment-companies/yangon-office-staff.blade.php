@@ -124,33 +124,11 @@
                                 <td class="border border-black text-right p-2">{{ en2mm($salary->kachin) }}</td>
                                 <td class="border border-black text-right p-2">{{ en2mm($salary->rakhine) }}</td>
                                 <td class="border border-black text-right p-2">{{ en2mm($salary->chin) }}</td>
-                                <td class="border border-black text-right p-2">{{ en2mm($totalfirstsalary) }}</td>
+                                <td class="border border-black text-right p-2"></td>
                                 <td class="border border-black text-right p-2"></td>
                             </tr>
                         @endforeach
-                        {{-- @php
-                        $divisionStaffCounts = [
-                            12 => $totalyangon1,
-                            13 => $totalnpt1,
-                            14 => $totalmdy1,
-                            15 => $totalshan1,
-                            16 => $totalmon1,
-                            17 => $totalaya1,
-                            18 => $totalsagaing1,
-                            19 => $totaltanintharyi1,
-                            20 => $totalkayin1,
-                            21 => $totalbago1,
-                            22 => $totalmagway1,
-                            23 => $totalkayar1,
-                            24 => $totalkachin1,
-                            25 => $totalrakhine1,
-                            26 => $totalchin1,
-                        ];
-                        @endphp --}}
-                        
-
-
-                        <tr class="font-bold">
+                         <tr class="font-bold">
                             <td class="border border-black text-center p-2"></td>
                             <td class="border border-black text-left p-2"></td>
                             <td class="border border-black text-right p-2"></td>
@@ -171,9 +149,7 @@
                             <td class="border border-black text-right p-2"></td>
                             <td class="border border-black text-right p-2"></td>
                             <td class="border border-black text-right p-2"></td>
-                        </tr>
-
-
+                        </tr> 
                         @php
                             $totalsecondsalary = 0;
                             $totalho2 = 0;

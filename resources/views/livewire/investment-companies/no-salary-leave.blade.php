@@ -1,5 +1,5 @@
 <div class="w-full bg-white p-10 h-[90vh] overflow-y-auto">
-    <x-primary-button type="button" wire:click="go_excel()" class="mt-5 ml-3">EXCEL</x-primary-button>
+    <x-primary-button type="button" wire:click="go_excel()" class="mt-5 ml-3">Excel</x-primary-button>
         <br><br>
     <div class="flex justify-center w-full h-[83vh] overflow-y-auto">
             <div class="md:w-full p-4">

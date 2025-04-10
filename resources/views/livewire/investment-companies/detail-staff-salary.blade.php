@@ -40,7 +40,7 @@
                 <label class="block font-semibold">
                     နေ့စွဲ၊{{ en2mm($year) }}ခုနှစ်၊{{ $monthName }}လအတွက် တောင်းခံအပ်ပါသည်(ကာလကိုဖော်ပြရန်)<br>
                     ...............................<br>
-                    လက်ထောက်ညွှန်ကြားရေးမှူး အဖြစ် ကျွန်ုပ်၏လစာ<br>
+                    {{ $current_rank->name ?? ''}} အဖြစ် ကျွန်ုပ်၏လစာ<br>
                     ...............................<br>
                     လစာအဖြစ် သတ်မှတ်ထားသော အခြားလစဉ်<br>
                     ဝင်ငွေများ(သီးခြားဖော်ပြရန်)<br>
@@ -553,7 +553,7 @@
                        <td></td>
                        <td></td>
                        <td class="text-center">အသားတင်ထုတ်ပေးငွေ ...</td>
-                       <td class="border-b border-r border-l border-black">{{ $actualSalary }}</td>
+                       <td class="border-b border-r border-l border-black">{{ en2mm($actualSalary) }}</td>
                        <td class="border-b border-r border-black">{{ $pyar }}</td>
                     </tr>
                 </tbody>

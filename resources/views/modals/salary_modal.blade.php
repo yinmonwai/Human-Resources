@@ -68,7 +68,7 @@
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                     </div>
                     <div class="mb-4">
-                        <label for="previous_salary_before_promotion"
+                        <label for="actual_current_salary"
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ထုတ်ပေးရမည့်လစာ</label>
                         <input type="number" wire:model="actual_current_salary" readonly id="actual_current_salary"
                             class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
