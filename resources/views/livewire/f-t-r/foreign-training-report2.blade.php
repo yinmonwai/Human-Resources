@@ -49,7 +49,7 @@
                                         {{ $index == 0 ? $staff->name : null }}
                                     </td>
                                     <td class="border border-black {{$loop->last ? '' : 'border-b-0'}} border-t-0 text-center p-2">
-                                        {{ $index == 0 ? $staff->current_rank->name : null }}
+                                        {{ $index == 0 ? $staff->current_rank?->name : null }}
                                     </td>
 
                                     <td class="border border-black text-center p-2">{{ formatDMYmm($abroad->from_date) }}</td>

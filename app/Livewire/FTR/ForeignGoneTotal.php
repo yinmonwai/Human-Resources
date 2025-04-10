@@ -120,7 +120,7 @@ $section->addText(
         $table->addCell(2700)->addText("လက်ရှိ\nအဆင့်ရ\nရက်စွဲ", ['bold' => true],$pStyle_2);
         $table->addCell(3000)->addText("နောက်ဆုံး\nသွားရောက်ခဲ့\nသည့်နိုင်ငံ/မြို့", ['bold' => true],$pStyle_2);
         $table->addCell(3000)->addText("နောက်ဆုံးသွား\nရောက်ခဲ့သည့်\nအကြောင်းအရာ\nကာလ (မှ-ထိ)", ['bold' => true],$pStyle_2);
-        $table->addCell(1500)->addText("အကြိမ်ရေ", ['bold' => true],$pStyle_1);
+        $table->addCell(2000)->addText("အကြိမ်ရေ", ['bold' => true],$pStyle_1);
         $index = 1;
     foreach ($this->staffs as $staff) {
     $allCountries = $staff->abroads->pluck('country_id')->unique();
@@ -155,7 +155,7 @@ $section->addText(
         if ($lastAbroad) {
             $table->addCell(3000)->addText($lastAbroad->particular.formatDMYmm($lastAbroad->from_date) . ' မှ ' . formatDMYmm($lastAbroad->to_date).'ထိ',null,$pStyle_2);
         }
-        $table->addCell(1500)->addText(en2mm($totalAbroads).'ကြိမ်',null,$pStyle_1);
+        $table->addCell(2000)->addText(en2mm($totalAbroads).'ကြိမ်',null,$pStyle_1);
     }
 }
     $fileName = 'A02.docx';

@@ -46,7 +46,7 @@
                                         <td class="border border-black text-center p-2" rowspan="{{ $abroadCount }}">{{ $staff->name }}
                                         </td>
                                         <td class="border border-black text-center p-2" rowspan="{{ $abroadCount }}">
-                                            {{ $staff->current_rank->name }}</td>
+                                            {{ $staff->current_rank?->name }}</td>
                                     @endif
 
                                     <td class="border border-black text-center p-2">{{ $abroad->from_date }}</td>

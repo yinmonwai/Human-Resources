@@ -65,7 +65,7 @@ class ForeignTrainingReport extends Component
                     $table->addCell(2000)->addText($index);
                     $table->addCell(2000)->addText($staff->name);
 
-                    $table->addCell(2000)->addText($staff->current_rank->name);
+                    $table->addCell(2000)->addText($staff->current_rank?->name);
                 } else {
                     $table->addCell(2000);
                     $table->addCell(2000);
