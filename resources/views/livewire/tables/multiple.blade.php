@@ -20,7 +20,8 @@
             @foreach($column_vals as $index => $column_val)
 
             @if($column_vals === $educations)
-                <tr>
+                <tr
+                class="border-b font-arial dark:bg-gray-800 dark:border-gray-700  dark:hover:bg-gray-600 {{(int)$index % 2 ? 'bg-white hover:bg-gray-50' : 'bg-gray-200 hover:bg-white'}}">
                             <td class="px-4 py-4 ">{{$column_val['education']}}</td>
                             <td class="px-4 py-4 ">{{$column_val['education_type']}}</td>
                             <td class="px-4 py-4 ">{{$column_val['education_group']}}</td>

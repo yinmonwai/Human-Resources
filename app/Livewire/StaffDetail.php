@@ -1426,9 +1426,10 @@ class StaffDetail extends Component
     {
         // $this->displayAlertBox = true;
         if ($rq == true) {
-            // $this->staff_status_id = 3;
+            
             $this->displayAlertBox = true;
-            // return redirect()->route('staff',3);
+            $this->staff_status_id = 2;
+            // return redirect()->route('staff',2);
         }
         
         

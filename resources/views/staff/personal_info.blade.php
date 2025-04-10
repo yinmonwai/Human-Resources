@@ -1,22 +1,25 @@
 <div class="grid grid-cols-4 gap-x-6 gap-y-4 py-5 px-10">
-    <div class="col-span-4">
+    <div class="col-span-4 cursor-pointer relative" x-data="{ isUploading: false }"
+        @click="isUploading = true; $refs.photo.click()">
         @if ($staff_photo && $photo == null)
-        <img src="{{ asset('storage/upload/'. $staff_photo) }}"
-            class="w-20 h-20 mb-4 border-2 border-green-400 rounded-full dark:border-green-600">
+            <img src="{{ asset('storage/upload/' . $staff_photo) }}"
+                class="w-20 h-20 mb-4 border-2 border-green-400 rounded-full dark:border-green-600 hover:opacity-50">
         @else
-        <img src="{{ $photo ? $photo->temporaryUrl() :asset('img/user.png')}}"
-            class="w-20 h-20 mb-4 border-2 border-green-400 rounded-full dark:border-green-600">
+            <img src="{{ $photo ? $photo->temporaryUrl() : asset('img/user.png') }}"
+                class="w-20 h-20 mb-4 border-2 border-green-400 rounded-full dark:border-green-600 hover:opacity-50">
         @endif
-    </div>
-
-    <div>
-        <x-input-label for="ဓါတ်ပုံ" :value="__('ဓါတ်ပုံ')" />
-        <x-input-file wire:model='photo' id="photo" accept=".jpg, .jpeg, .png" name="photo" />
+        <div
+            class="absolute top-0 left-0 w-20 h-20 rounded-full flex items-center justify-center bg-black bg-opacity-50 opacity-0 hover:opacity-100">
+            <i class="fa-solid fa-camera text-white opacity-75 text-2xl"></i>
+        </div>
+        <input type="file" wire:model="photo" id="photo" accept=".jpg, .jpeg, .png" name="photo" x-ref="photo"
+            class="hidden" />
         <x-input-error class="mt-1" :messages="$errors->get('photo')" />
     </div>
     <div>
         <x-input-label for="အမည်" :value="__('အမည်')" />
-        <x-text-input wire:model="name" id="name" name="name" type="text" class="block w-full mt-1" required />
+        <x-text-input wire:model="name" id="name" name="name" type="text" class="block w-full mt-1"
+            required />
         <x-input-error class="mt-2" :messages="$errors->get('name')" required />
     </div>
     <div>
@@ -26,7 +29,8 @@
     </div>
     <div>
         <x-input-label for="အခြားအမည်" :value="__('အခြားအမည်')" />
-        <x-text-input wire:model="other_name" id="other_name" name="other_name" type="text" class="block w-full mt-1" />
+        <x-text-input wire:model="other_name" id="other_name" name="other_name" type="text"
+            class="block w-full mt-1" />
         <x-input-error class="mt-2" :messages="$errors->get('other_name')" />
     </div>
     <div>
@@ -36,8 +40,9 @@
     </div>
     <div>
         <x-input-label for="မွေးသက္ကရာဇ်" :value="__('မွေးသက္ကရာဇ် (ရက် ၊ လ ၊ နှစ်)')" />
-        <x-date-select wire:model="dob" id="dob" name="dob" class="block w-full mt-1" required placeholder="dd-mm-yyyy"/>
-        <x-input-error class="mt-2" :messages="$errors->get('dob')" required/>
+        <x-date-select wire:model="dob" id="dob" name="dob" class="block w-full mt-1" required
+            placeholder="dd-mm-yyyy" />
+        <x-input-error class="mt-2" :messages="$errors->get('dob')" required />
     </div>
     <div>
         <x-input-label for="Attendid" :value="__('Attend Id')" />
@@ -86,14 +91,14 @@
     </div>
     <div>
         <x-input-label for="ဆံပင်အရောင်" :value="__('ဆံပင်အရောင်')" />
-        <x-text-input wire:model="hair_color" id="hair_color" name="hair_color" type="text" class="block w-full mt-1"
-            required />
+        <x-text-input wire:model="hair_color" id="hair_color" name="hair_color" type="text"
+            class="block w-full mt-1" required />
         <x-input-error class="mt-2" :messages="$errors->get('hair_color')" required />
     </div>
     <div>
         <x-input-label for="မျက်စိအရောင်" :value="__('မျက်စိအရောင်')" />
-        <x-text-input wire:model="eye_color" id="eye_color" name="eye_color" type="text" class="block w-full mt-1"
-            required />
+        <x-text-input wire:model="eye_color" id="eye_color" name="eye_color" type="text"
+            class="block w-full mt-1" required />
         <x-input-error class="mt-2" :messages="$errors->get('eye_color')" required />
     </div>
     <div>
@@ -104,8 +109,8 @@
     </div>
     <div>
         <x-input-label for="အသားအရောင်" :value="__('အသားအရောင်')" />
-        <x-text-input wire:model="skin_color" id="skin_color" name="skin_color" type="text" class="block w-full mt-1"
-            required />
+        <x-text-input wire:model="skin_color" id="skin_color" name="skin_color" type="text"
+            class="block w-full mt-1" required />
         <x-input-error class="mt-2" :messages="$errors->get('skin_color')" required />
     </div>
     <div>
@@ -134,31 +139,32 @@
     </div>
     <div>
         <x-input-label for="မွေးဖွားရာဇာတိ" :value="__('မွေးဖွားရာဇာတိ')" />
-        <x-text-input wire:model="place_of_birth" id="place_of_birth" name="place_of_birth" class="block w-full mt-1"
-            required />
+        <x-text-input wire:model="place_of_birth" id="place_of_birth" name="place_of_birth"
+            class="block w-full mt-1" required />
         <x-input-error class="mt-2" :messages="$errors->get('place_of_birth')" required />
     </div>
     <div class="col-span-4">
         <div class="block">
-        <x-input-label class="mt-4"
-            :value="__('နိုင်ငံသားစိစစ်ရေးကတ်ပြားအမှတ်(တိုင်းဒေသကြီး/ပြည်နယ်, မြို့/မြို့နယ်, အမှတ်အသား, ကုဒ်)')" />
-        <div class="flex flex-row gap-4 mt-3">
+            <x-input-label class="mt-4" :value="__('နိုင်ငံသားစိစစ်ရေးကတ်ပြားအမှတ်(တိုင်းဒေသကြီး/ပြည်နယ်, မြို့/မြို့နယ်, အမှတ်အသား, ကုဒ်)')" />
+            <div class="flex flex-row gap-4 mt-3">
                 <x-select wire:model.live="nrc_region_id" :values="$nrc_region_ids" placeholder="Select Region ID"
                     id="nrc_region_id" name="nrc_region_id" class="block w-20 mt-1" required />
+
                 <x-input-error class="mt-2" :messages="$errors->get('nrc_region_id')" />
-                <x-select wire:model="nrc_township_code_id" :values="$nrc_township_codes"
-                    placeholder="Select Township Code" id="nrc_township_code_id" name="nrc_township_code_id"
-                    class="block w-24 mt-1" required />
+
+                <x-select wire:model="nrc_township_code_id" :values="$nrc_township_codes" placeholder="Select Township Code"
+                    id="nrc_township_code_id" name="nrc_township_code_id" class="block w-24 mt-1" required />
+
                 <x-input-error class="mt-2" :messages="$errors->get('nrc_township_code_id')" />
                 <x-select wire:model="nrc_sign_id" :values="$nrc_signs" placeholder="Select Sign" id="nrc_sign_id"
                     name="nrc_sign_id" class="block w-20 mt-1" required />
                 <x-input-error class="mt-2" :messages="$errors->get('nrc_sign_id')" />
                 <div class="w-40">
-                <x-text-input wire:model="nrc_code" id="nrc_code" placeholder="Code" name="nrc_code" type="text"
-                    class="block w-full mt-1" required />
+                    <x-text-input wire:model="nrc_code" id="nrc_code" placeholder="Code" name="nrc_code"
+                        type="text" class="block w-full mt-1" required />
                 </div>
                 <x-input-error class="mt-2" :messages="$errors->get('nrc_code')" />
-        </div>
+            </div>
         </div>
         <br>
 
@@ -168,23 +174,23 @@
             <div class="flex flex-col">
                 <div class="mb-4">
                     <label for="nrc_front" class="cursor-pointer">
-                    @if ($staff_nrc_front && $nrc_front == null)
-                    <div class="border-gray-400 rounded-md w-48 h-36 border-2">
-                    <img src="{{ asset('storage/upload/'. $staff_nrc_front) }}"
-                        class="w-36 h-36 border-2 border-gray-400 rounded-md">
-                    </div>
-                    @else
-                    <div class="border-gray-400 rounded-md w-48 h-36 border-2">
-                    <img src="{{ $nrc_front ? $nrc_front->temporaryUrl() : asset('img/img.png') }}"
-                        class="w-48 h-36">
-                        </div>
-                    @endif
+                        @if ($staff_nrc_front && $nrc_front == null)
+                            <div class="border-gray-400 rounded-md w-48 h-36 border-2 flex flex-row justify-center items-center">
+                                <img src="{{ asset('storage/upload/' . $staff_nrc_front) }}"
+                                    class="w-48 h-36 border-2 border-gray-400 rounded-md hover:opacity-50">
+                            </div>
+                        @else
+                            <div class="border-gray-400 rounded-md w-48 h-36 border-2 flex flex-row justify-center items-center">
+                                <img src="{{ $nrc_front ? $nrc_front->temporaryUrl() : asset('img/img.png') }}"
+                                    class="w-48 h-36 hover:opacity-50">
+                            </div>
+                        @endif
                     </label>
                 </div>
                 <x-input-label for="nrc_front" :value="__('နိုင်ငံသားစိစစ်ရေးကတ်ပြား (အရှေ့ဘက်)')" />
-                
-                <input wire:model='nrc_front' id="nrc_front" accept=".jpg, .jpeg, .png" name="nrc_front" type="file"
-                    class="hidden" />
+
+                <input wire:model='nrc_front' id="nrc_front" accept=".jpg, .jpeg, .png" name="nrc_front"
+                    type="file" class="hidden" />
                 <x-input-error class="mt-1" :messages="$errors->get('nrc_front')" />
             </div>
 
@@ -192,22 +198,22 @@
             <div class="flex flex-col">
                 <div class="mb-4">
                     <label for="nrc_back" class="cursor-pointer">
-                    @if ($staff_nrc_back && $nrc_back == null)
-                    <div class="border-gray-400 rounded-md w-48 h-36 border-2">
-                        <img src="{{ asset('storage/upload/'. $staff_nrc_back) }}"
-                        class="w-36 h-36 border-2 border-gray-400 rounded-md">
-                    </div>
-                    @else
-                    <div class="border-gray-400 rounded-md w-48 h-36 border-2">
-                    <img src="{{ $nrc_back ? $nrc_back->temporaryUrl() : asset('img/img.png') }}"
-                        class="w-48 h-36">
-                    </div>
-                    @endif
+                        @if ($staff_nrc_back && $nrc_back == null)
+                            <div class="border-gray-400 rounded-md w-48 h-36 border-2 ">
+                                <img src="{{ asset('storage/upload/' . $staff_nrc_back) }}"
+                                    class="w-48 h-36 border-2 border-gray-400 rounded-md hover:opacity-50">
+                            </div>
+                        @else
+                            <div class="border-gray-400 rounded-md w-48 h-36 border-2 flex flex-row justify-center items-center">
+                                <img src="{{ $nrc_back ? $nrc_back->temporaryUrl() : asset('img/img.png') }}"
+                                    class="w-48 h-36 hover:opacity-50">
+                            </div>
+                        @endif
                     </label>
                 </div>
                 <x-input-label for="nrc_back" :value="__('နိုင်ငံသားစိစစ်ရေးကတ်ပြား (အနောက်ဘက်)')" />
-                <input wire:model='nrc_back' id="nrc_back" accept=".jpg, .jpeg, .png" name="nrc_back" type="file"
-                    class="hidden" />
+                <input wire:model='nrc_back' id="nrc_back" accept=".jpg, .jpeg, .png" name="nrc_back"
+                    type="file" class="hidden" />
                 <x-input-error class="mt-1" :messages="$errors->get('nrc_back')" />
             </div>
         </div>
@@ -222,7 +228,8 @@
             </div>
             <div>
                 <x-input-label for="လက်ကိုင်ဖုန်း" :value="__('လက်ကိုင်ဖုန်း')" />
-                <x-text-input wire:model="mobile" id="mobile" name="mobile" type="text" class="block mt-1" />
+                <x-text-input wire:model="mobile" id="mobile" name="mobile" type="text"
+                    class="block mt-1" />
                 <x-input-error class="mt-2" :messages="$errors->get('mobile')" />
             </div>
             <div>
@@ -234,18 +241,20 @@
         </div>
     </div>
     <div class="col-span-4">
-        <x-input-label
-            :value="__('လက်ရှိနေရပ်လိပ်စာ အပြည့်အစုံ (ပြည်နယ်/တိုင်းဒေသကြီး,ခရိုင်,မြို့/မြို့နယ်,ရပ်ကွက်,လမ်း,အိမ်နံပါတ်)')" />
+        <x-input-label :value="__(
+            'လက်ရှိနေရပ်လိပ်စာ အပြည့်အစုံ (ပြည်နယ်/တိုင်းဒေသကြီး,ခရိုင်,မြို့/မြို့နယ်,ရပ်ကွက်,လမ်း,အိမ်နံပါတ်)',
+        )" />
         <div class="grid grid-cols-5 gap-5">
             <div>
                 <x-searchSelect required wire:model.live="current_address_region_id" :values="$regions"
-                property="current_address_region_id"
-                    placeholder="ပြည်နယ်/တိုင်းဒေသကြီး" name="current_address_region_id" class="block w-full mt-1" />
+                    property="current_address_region_id" placeholder="ပြည်နယ်/တိုင်းဒေသကြီး"
+                    name="current_address_region_id" class="block w-full mt-1" />
                 <x-input-error class="mt-2" :messages="$errors->get('current_address_region_id')" />
             </div>
             <div>
                 <x-select required wire:model="current_address_township_or_town_id" :values="$current_address_townships"
-                    placeholder="မြို့/မြို့နယ်" name="current_address_township_or_town_id" class="block w-full mt-1" />
+                    placeholder="မြို့/မြို့နယ်" name="current_address_township_or_town_id"
+                    class="block w-full mt-1" />
                 <x-input-error class="mt-2" :messages="$errors->get('current_address_township_or_town_id')" />
             </div>
             <div>
@@ -267,24 +276,26 @@
         </div>
     </div>
     <div class="col-span-4">
-        <x-input-label
-            :value="__('အမြဲတမ်းနေရပ်လိပ်စာ အပြည့်အစုံ (ပြည်နယ်/တိုင်းဒေသကြီး,ခရိုင်,မြို့/မြို့နယ်,ရပ်ကွက်,လမ်း,အိမ်နံပါတ်)')" />
+        <x-input-label :value="__(
+            'အမြဲတမ်းနေရပ်လိပ်စာ အပြည့်အစုံ (ပြည်နယ်/တိုင်းဒေသကြီး,ခရိုင်,မြို့/မြို့နယ်,ရပ်ကွက်,လမ်း,အိမ်နံပါတ်)',
+        )" />
         <div class="grid grid-cols-5 gap-4">
             <div>
                 <x-searchSelect required wire:model.live="permanent_address_region_id" :values="$regions"
-                property="permanent_address_region_id"
-                    placeholder="ပြည်နယ်/တိုင်းဒေသကြီး" name="permanent_address_region_id" class="block w-full mt-1" />
+                    property="permanent_address_region_id" placeholder="ပြည်နယ်/တိုင်းဒေသကြီး"
+                    name="permanent_address_region_id" class="block w-full mt-1" />
                 <x-input-error class="mt-2" :messages="$errors->get('permanent_address_region_id')" />
             </div>
             <div>
-                <x-select required wire:model="permanent_address_township_or_town_id"
-                    :values="$permanent_address_townships" placeholder="မြို့/မြို့နယ်"
-                    name="permanent_address_township_or_town_id" class="block w-full mt-1" />
+                <x-select required wire:model="permanent_address_township_or_town_id" :values="$permanent_address_townships"
+                    placeholder="မြို့/မြို့နယ်" name="permanent_address_township_or_town_id"
+                    class="block w-full mt-1" />
                 <x-input-error class="mt-2" :messages="$errors->get('permanent_address_township_or_town_id')" />
             </div>
             <div>
-                <x-text-input wire:model="permanent_address_ward" placeholder="ရပ်ကွက်/ရွာ" id="permanent_address_ward"
-                    name="permanent_address_ward" type="text" class="block w-full mt-1" />
+                <x-text-input wire:model="permanent_address_ward" placeholder="ရပ်ကွက်/ရွာ"
+                    id="permanent_address_ward" name="permanent_address_ward" type="text"
+                    class="block w-full mt-1" />
                 <x-input-error class="mt-2" :messages="$errors->get('permanent_address_ward')" />
             </div>
             <div>
@@ -301,24 +312,23 @@
         </div>
     </div>
     <div class="col-span-2">
-        <x-input-label for="ယခင်နေခဲ့ဖူးသောဒေသနှင့် နေရပ်လိပ်စာ အပြည့်အစုံ"
-            :value="__('ယခင်နေခဲ့ဖူးသောဒေသနှင့် နေရပ်လိပ်စာ အပြည့်အစုံ')" />
+        <x-input-label for="ယခင်နေခဲ့ဖူးသောဒေသနှင့် နေရပ်လိပ်စာ အပြည့်အစုံ" :value="__('ယခင်နေခဲ့ဖူးသောဒေသနှင့် နေရပ်လိပ်စာ အပြည့်အစုံ')" />
         <x-textarea-input wire:model="previous_addresses" id="previous_addresses" name="previous_addresses"
             class="block w-full mt-1" />
         <x-input-error class="mt-2" :messages="$errors->get('previous_addresses')" />
     </div>
     <div class="col-span-2"></div>
     <div>
-        <x-input-label for="တပ်မတော်သို့ဝင်ခဲ့ဖူးလျှင်/တပ်မတော်သားဖြစ်လျှင်(က)ကိုယ်ပိုင်အမှတ်"
-            :value="__('(က) တပ်မတော်သို့ဝင်ခဲ့ဖူးလျှင်/တပ်မတော်သားဖြစ်လျှင် ကိုယ်ပိုင်အမှတ်')" />
-        <x-text-input wire:model="military_solider_no" id="military_solider_no" name="military_solider_no" type="text"
-            class="block w-full mt-1" />
+        <x-input-label for="တပ်မတော်သို့ဝင်ခဲ့ဖူးလျှင်/တပ်မတော်သားဖြစ်လျှင်(က)ကိုယ်ပိုင်အမှတ်" :value="__('(က) တပ်မတော်သို့ဝင်ခဲ့ဖူးလျှင်/တပ်မတော်သားဖြစ်လျှင် ကိုယ်ပိုင်အမှတ်')" />
+        <x-text-input wire:model="military_solider_no" id="military_solider_no" name="military_solider_no"
+            type="text" class="block w-full mt-1" />
         <x-input-error class="mt-2" :messages="$errors->get('military_solider_no')" />
     </div>
     <div>
 
         <x-input-label for="(ခ) တပ်သို့ဝင်သည့်နေ့" :value="__('(ခ) တပ်သို့ဝင်သည့်နေ့ (ရက် ၊ လ ၊ နှစ်)')" />
-        <x-date-select wire:model="military_join_date" id="military_join_date" name="military_join_date" class="block w-full mt-1" placeholder="dd-mm-yyyy"/>
+        <x-date-select wire:model="military_join_date" id="military_join_date" name="military_join_date"
+            class="block w-full mt-1" placeholder="dd-mm-yyyy" />
         <x-input-error class="mt-2" :messages="$errors->get('military_join_date')" />
     </div>
     <div>
@@ -329,12 +339,14 @@
     </div>
     <div>
         <x-input-label for="(ဃ) ပြန်တမ်းဝင်ဖြစ်သည့်နေ့" :value="__('(ဃ) ပြန်တမ်းဝင်ဖြစ်သည့်နေ့ (ရက် ၊ လ ၊ နှစ်)')" />
-        <x-date-select wire:model="military_gazetted_date" id="military_gazetted_date"  name="military_gazetted_date" class="block w-full mt-1" placeholder="dd-mm-yyyy"/>
+        <x-date-select wire:model="military_gazetted_date" id="military_gazetted_date" name="military_gazetted_date"
+            class="block w-full mt-1" placeholder="dd-mm-yyyy" />
         <x-input-error class="mt-2" :messages="$errors->get('military_gazetted_date')" />
     </div>
     <div>
         <x-input-label for="(င) တပ်ထွက်သည့်နေ့" :value="__('(င) တပ်ထွက်သည့်နေ့ (ရက် ၊ လ ၊ နှစ်)')" />
-        <x-date-select wire:model="military_leave_date" id="military_leave_date"  name="military_leave_date" class="block w-full mt-1" placeholder="dd-mm-yyyy"/>
+        <x-date-select wire:model="military_leave_date" id="military_leave_date" name="military_leave_date"
+            class="block w-full mt-1" placeholder="dd-mm-yyyy" />
         <x-input-error class="mt-2" :messages="$errors->get('military_leave_date')" />
     </div>
     <div>
@@ -370,12 +382,14 @@
     </div>
     <div>
         <x-input-label for="စစ်မှုထမ်းဟောင်းအမှတ်" :value="__('စစ်မှုထမ်းဟောင်းအမှတ်')" />
-        <x-text-input wire:model="veteran_no" id="veteran_no" name="veteran_no" type="text" class="block w-full mt-1" />
+        <x-text-input wire:model="veteran_no" id="veteran_no" name="veteran_no" type="text"
+            class="block w-full mt-1" />
         <x-input-error class="mt-2" :messages="$errors->get('veteran_no')" />
     </div>
     <div>
         <x-input-label for="စစ်မှုထမ်းဟောင်းရက်စွဲ" :value="__('စစ်မှုထမ်းဟောင်းရက်စွဲ (ရက် ၊ လ ၊ နှစ်)')" />
-        <x-date-select wire:model="veteran_date" id="veteran_date"  name="veteran_date" class="block w-full mt-1" placeholder="dd-mm-yyyy"/>
+        <x-date-select wire:model="veteran_date" id="veteran_date" name="veteran_date" class="block w-full mt-1"
+            placeholder="dd-mm-yyyy" />
         <x-input-error class="mt-2" :messages="$errors->get('veteran_date')" />
     </div>
     <div>
@@ -398,8 +412,8 @@
     </div>
     <div>
         <x-input-label for="အဆိုပြုလွှာ" :value="__('အဆိုပြုလွှာ')" />
-        <x-text-input wire:model="life_insurance_proposal" id="life_insurance_proposal" name="life_insurance_proposal"
-            type="text" class="block w-full mt-1" />
+        <x-text-input wire:model="life_insurance_proposal" id="life_insurance_proposal"
+            name="life_insurance_proposal" type="text" class="block w-full mt-1" />
         <x-input-error class="mt-2" :messages="$errors->get('life_insurance_proposal')" />
     </div>
     <div>
@@ -416,11 +430,9 @@
     </div>
 
     <div>
-        <x-input-label for="ပြည်သူ့စစ်မှုထမ်းတာ၀န်ထမ်းဆောင်မှုအ‌ခြေအနေ"
-            :value="__('ပြည်သူ့စစ်မှုထမ်းတာ၀န်ထမ်းဆောင်မှုအ‌ခြေအနေ')" />
+        <x-input-label for="ပြည်သူ့စစ်မှုထမ်းတာ၀န်ထမ်းဆောင်မှုအ‌ခြေအနေ" :value="__('ပြည်သူ့စစ်မှုထမ်းတာ၀န်ထမ်းဆောင်မှုအ‌ခြေအနေ')" />
         <x-select wire:model="military_service_id" :values="$military_services" placeholder="အ‌ခြေအနေရွေးပါ"
             id="military_service_id" name="military_service_id" class="block w-full mt-1" />
         <x-input-error class="mt-2" :messages="$errors->get('military_service_id')" />
     </div>
 </div>
-
