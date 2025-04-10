@@ -1,6 +1,6 @@
 <div class=" w-full bg-white shadow-md rounded-lg">
     <div class="flex justify-center items-center mb-4 mt-2">
-        <h2 class="text-xl font-bold text-gray-700">ပြုန်းတီးစရင်း Reports</h2>
+        <h2 class="text-xl font-bold text-gray-700">ပြုန်းတီးစာရင်း Reports</h2>
        
     </div>
     <div class="overflow-x-auto mt-6 h-[80vh]">

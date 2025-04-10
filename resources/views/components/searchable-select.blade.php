@@ -65,7 +65,7 @@ x-init="init"
                 :class="{'bg-sky-600 text-white': selectedOption == ''}">
             </li>
 
-            <template x-for="option in filteredOptions.sort((a, b) => a.name.localeCompare(b.name))" :key="option.id">
+            <template x-for="option in filteredOptions" :key="option.id">
                 <li @click="selectOption(option)" class="w-full min-w-[300px] cursor-pointer flex justify-start select-none py-2 pl-3 pr-9 hover:bg-gray-100 hover:text-gray-800"
                     :class="{'bg-sky-600 text-white': selectedOption && selectedOption.id === option.id}">
                     <span x-text="option.name" class="font-normal text-left block whitespace-normal break-words leading-snug"></span>
