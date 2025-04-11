@@ -178,6 +178,9 @@
             @case('multiple_modal')
             @include('modals/multiple_modal')
             @break
+            @case('particular_modal')
+            @include('modals/particular_modal')
+            @break
             @endswitch
         </div>
     </div>

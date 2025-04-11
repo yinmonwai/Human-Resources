@@ -3185,8 +3185,8 @@ public function showConfirmStatus($status){
 
             $oldData = Abroad::findOrFail($id);
             $this->abroads_country = $oldData->countries()->pluck('country_id')->toArray();
-            $this->abroads_towns = $oldData->particular;
-            $this->abroads_particular = $oldData->training_success_fail;
+            $this->abroads_towns = $oldData->towns;
+            $this->abroads_particular = $oldData->particular;
             $this->abroads_abroad_type_id = $oldData->abroad_type_id;
             $this->abroads_training_success_fail = $oldData->training_success_fail;
             $this->abroads_training_success_count = $oldData->training_success_count;
@@ -3331,6 +3331,13 @@ public function showConfirmStatus($status){
     }
 
 
+    public $fullText = '';
+
+public function showFullText($text)
+{
+    $this->fullText = $text;
+    $this->add_model = 'particular_modal';
+}
     public function save_punishments_modal()
     {
         try {

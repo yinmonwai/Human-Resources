@@ -76,8 +76,12 @@
                 </td>
                 @elseif($value == 'particular' && $add_modal === 'add_abroads_modal')
                 <td class="px-4 py-4 text-wrap break-words">
-                    {{ Str::limit($column_val[$value] ?? '-', 18) }}
-                </td>
+                    <button type="button"
+                        class="font-arial text-gray-600 dark:text-gray-500 hover:underline"
+                        wire:click="showFullText('{{ $column_val[$value] }}')">
+                        {{ Str::limit($column_val[$value] ?? '-', 20) }}
+                    </button>
+                </td>        
                 @else
 
                 <td class="px-4 py-4 ">{{$column_val[$value]}}</td>
