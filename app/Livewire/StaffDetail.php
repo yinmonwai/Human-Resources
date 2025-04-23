@@ -1161,12 +1161,12 @@ class StaffDetail extends Component
 
 
         $_status = $this->staff_status_id;
-        // if ($_status == 3 || $_status == 4) {
-        //     return $this->commentStaff();
-        // }
-        
+        if ($_status == 3 || $_status == 4) {
+            return $this->commentStaff();
+        }
         $rules = $this->validate_rules();
         $this->validate($rules);
+
 
         $staff = Staff::find($this->staff_id);
 
@@ -1425,12 +1425,16 @@ class StaffDetail extends Component
     public function commentStaff($rq = false)
     {
         // $this->displayAlertBox = true;
-        if ($rq == true) {
+        // if ($rq == true) {
             
-            $this->displayAlertBox = true;
-            $this->staff_status_id = 2;
-            // return redirect()->route('staff',2);
+        //     $this->displayAlertBox = true;
+        //     $this->staff_status_id = 2;
+           
+        // }
+        if ($rq == true) {
+            $this->staff_status_id = 5;
         }
+        $this->displayAlertBox = true;
         
         
     }
