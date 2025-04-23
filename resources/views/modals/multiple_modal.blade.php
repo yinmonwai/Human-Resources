@@ -115,15 +115,13 @@
                                             class="text-rose-700">{{ $data['column_types'][$index]['require'] ? '*' : '' }}</span>
                                     </label>
                                     @if (!is_string($data['column_types'][$index]['select_values']))
-                                        {{-- <x-select
+                                       
+                                            <x-select
                                             wire:model="{{ $data['column_types'][$index]['wire_array_name'] }}_{{ $data['column_types'][$index]['wire_array_key'] }}"
                                             id="{{ $data['column_types'][$index]['wire_array_key'] }}"
                                             name="{{ $data['column_types'][$index]['wire_array_key'] }}"
                                             class="block w-full p-2 text-sm border rounded" :values="$data['column_types'][$index]['select_values']"
-                                            placeholder="Select..." /> --}}
-                                            <x-select placeholder="Select..." :values="$data['column_types'][$index]['select_values']"
-                                        property="{{ $data['column_types'][$index]['wire_array_name'] }}_{{ $data['column_types'][$index]['wire_array_key'] }}"
-                                        class="w-full p-3 text-base border border-gray-300 rounded-lg font-arial bg-white focus:ring-2 focus:ring-green-500 focus:border-green-500" />
+                                            placeholder="Select..." />
                                     @endif
                                 </div>
                             @elseif($data['column_types'][$index]['type'] == 'search')
