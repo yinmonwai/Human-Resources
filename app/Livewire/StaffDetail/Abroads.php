@@ -11,7 +11,7 @@ class Abroads extends Component
     public static function datas($abroads, $countries, $abroads_types)
     {
         return  [
-            'modal_title' => 'လုပ်ကိုင်ခဲ့ဖူးသည့်အလုပ်အကိုင်',
+            'modal_title' => 'နိုင်ငံခြားသွားရောက်ခြင်း',
             'column_names' => [
                 'သွားရောက်ခဲ့သည့်နိုင်ငံ',
                 'မြို့',
