@@ -18,6 +18,7 @@
                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6" />
                 </svg>
+                
             </button>
         </div>
     @endif
@@ -88,7 +89,6 @@
                     class="block p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-green-500 focus:border-green-500 w-40"
                     placeholder="{{ $title }} ရှာဖွေရန်">
             </div>
-
 
             <button wire:click='add_new' type="button"
                 class="text-green-500 bg-white border border-white hover:bg-green-200 hover:text-green-700 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-full text-sm p-2.5 text-center inline-flex items-center dark:text-green-800 dark:border-gray-200 dark:hover:text-green-700 dark:focus:ring-green-700 dark:hover:bg-green-200 dark:bg-gray-200">
@@ -299,9 +299,13 @@
     @endif
     </div>
     @if ($confirm_edit || $confirm_add)
+        {{-- @dd($modal) --}}
         @include($modal)
+        {{-- @include('modals/salary_modal') --}}
+
     @endif
     @if($view_modal && $salaries)
+
         @include('modals/view_modal')
         @elseif ($view_modal && $office_salary)
         @include('modals/officeSalary-view')

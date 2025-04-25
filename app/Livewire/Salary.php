@@ -323,6 +323,7 @@ public function updateActualCurrentSalary(){
 
     public function add_new()
     {
+
         $this->resetValidation();
         $this->reset([
             'staff_name',
@@ -575,18 +576,20 @@ public function updateActualCurrentSalary(){
 //     $this->divisions = Division::all();
     
    
-// }
+// }\
+
+public $staffs,$staff,$currentRankName;
     public function render()
 {
-    $staffId = $this->staff_id;
-    $staffs = Staff::where('id', $staffId)->get();
-    $staff = Staff::find($staffId);
-    $ranks = Rank::all();
+    $this->staffId = $this->staff_id;
+    $this->staffs = Staff::where('id', $this->staff_id)->get();
+    $this->staff = Staff::find($this->staff_id);
+    $this->ranks = Rank::all();
 
     // $currentRankId = $staff->current_rank_id;
-    $currentRankName = $staff->currentRank->name?? "";
+    $this->currentRankName = $staff->currentRank->name?? "";
 
-    $divisions = Division::all();
+    $this->divisions = Division::all();
     $this->modal_title = $this->confirm_add ? 'လစာသိမ်းရန်' : 'လစာပြင်ရန်';
     $this->submit_button_text = $this->confirm_add ? 'သိမ်းရန်' : 'သိမ်းရန်';
     $this->cancel_action = 'close_modal';
@@ -600,14 +603,15 @@ public function updateActualCurrentSalary(){
             $query->where('name', 'LIKE', $salarySearch);
         });
     }
-    $salaries = $salaryQuery->where('staff_id', $staffId)->with('staff')->paginate();
+    $salaries = $salaryQuery->where('staff_id', $this->staffId)->with('staff')->paginate();
+    // dd($this->total_salary);
     return view('livewire.salary', [
-        'staffs' => $staffs,
-        'ranks' => $ranks,
-        'staff' => $staff,
-        'divisions'=> $divisions,
+        'staffs' => $this->staffs,
+        'ranks' => $this->ranks,
+        'staff' => $this->staff,
+        'divisions'=> $this->divisions,
         'salaries' => $salaries,   
-        'actual_current_salary' => $this->actual_current_salary  ,
+        'actual_current_salary' => $this->actual_current_salary,
         'actual_promition_rate' => $this->actual_promition_rate,
         'actual_before_increment_rate' => $this->actual_before_increment_rate,
         'difference' => $this->difference,

@@ -90,14 +90,14 @@
             </div>
 
 
-            <button wire:click='add_new' type="button"
+            {{-- <button wire:click='add_new' type="button"
                 class="text-green-500 bg-white border border-white hover:bg-green-200 hover:text-green-700 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-full text-sm p-2.5 text-center inline-flex items-center dark:text-green-800 dark:border-gray-200 dark:hover:text-green-700 dark:focus:ring-green-700 dark:hover:bg-green-200 dark:bg-gray-200">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" stroke-width="1.5"
                     stroke="currentColor" class="w-4 h-4">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                 </svg>
                 <span class="sr-only">Add Icon</span>
-            </button>
+            </button> --}}
 
         </div>
     </div>
@@ -273,8 +273,10 @@
     <div class="px-6 py-3 bg-gray-100 dark:bg-gray-700">
         {{ $data_values->links('pagination') }}
     </div>
+
     @if ($confirm_edit || $confirm_add)
-        @include($modal)
+        @dd('lll')
+        {{-- @include($modal) --}}
     @endif
 </div>
 

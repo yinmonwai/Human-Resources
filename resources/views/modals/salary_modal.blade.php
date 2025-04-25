@@ -4,7 +4,7 @@
         <h2 class="text-lg font-semibold mb-4 text-gray-500 dark:text-white font-arial uppercase">{{ $modal_title }}
         </h2>
         <form wire:submit.prevent="{{ $submit_form }}">
-            {{-- နေ့စား --}}
+
             @if ($currentRankId == 23)
                 <div class="flex gap-5 mb-4">
                     <div class="mb-4 hidden">
@@ -19,6 +19,7 @@
                     <div class="mb-4">
                         <label for="rank"
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ရာထူး</label>
+
                         <div class="relative">
                             <select wire:model="currentRankId" id="currentRankId"
                                 class="text-sm font-arial block w-full mb-4 p-2.5 border border-gray-300 rounded-md shadow-sm focus:border-green-500 focus:ring focus:ring-green-500 focus:ring-opacity-50">
@@ -154,7 +155,6 @@
                     </div>
                 </div>
 
-                <!-- second row -->
 
                 <h2 class="font-semibold text-lg text-gray-600 dark:text-green-500 font-arial mb-4">နှစ်မတိုးခင်လစာ
                 </h2>
@@ -182,7 +182,6 @@
                             <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span>
                         @enderror
                     </div>
-                    {{-- @dd($previous_salary_before_increment) --}}
                     <div class="mb-4">
                         <label for="previous_salary_before_increment"
                             class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ထုတ်ယူရမည့်လစာနှုန်း</label>
@@ -200,7 +199,6 @@
                 </div>
                 <hr class="mb-3">
 
-                <!-- third row -->
                 <h2 class="font-semibold text-lg text-gray-600 dark:text-green-500 font-arial mb-4">ရာထူးမတိုးခင်လစာ
                 </h2>
                 <div class="flex gap-5 mb-4">
@@ -244,7 +242,6 @@
                     </div>
                 </div>
                 <hr class="mb-3">
-                <!-- fourth row -->
                 <h2 class="font-semibold text-lg text-gray-600 dark:text-green-500 font-arial mb-4">လက်ရှိလစာ</h2>
                 <div class="flex gap-5 mb-4">
                     <div class="mb-4">
@@ -285,7 +282,6 @@
                     </div>
                 </div>
                 <hr class="mb-3">
-                <!-- fifth row -->
                 <div class="flex gap-5 mb-4">
                     <div class="mb-4">
                         <label for="addition" class="block mb-1 text-gray-600 dark:text-green-500 font-arial">အခြား
@@ -317,7 +313,6 @@
                     </div>
                 </div>
 
-                <!--sixth row -->
                 <div class="flex gap-5 mb-4">
                     <div class="mb-4">
                         <label for="deduction"
@@ -350,7 +345,6 @@
                     </div>
                 </div>
 
-                <!-- last row -->
                 <div class="flex gap-5 mb-4">
                     <div class="mb-4">
                         <label for="total_salary"
@@ -381,7 +375,6 @@
                     </div>
                 </div>
             @endif
-            <!-- buttons -->
             <div class="flex gap-5 mb-4">
                 <button type="submit"
                     class="bg-green-700 hover:bg-green-800 text-white px-4 py-2 rounded font-arial">{{ $submit_button_text }}</button>
