@@ -16,21 +16,14 @@ return new class extends Migration
     {
         Schema::create('last_pay_certificates', function (Blueprint $table) {
             $table->id();
-            
             $table->foreignIdFor(ModelsStaff::class , 'staff_id');
             $table->foreignIdFor(Division::class , 'from_division_id');
             $table->foreignIdFor(Division::class , 'to_division_id');
             $table->string('transfer_date');
-
             $table->string('ordered_date');
             $table->string('paid_up_to_date');
-
             $table->integer('amount');
-            
             $table->string('order_no');
-            
-            
-
             $table->timestamps();
         });
     }

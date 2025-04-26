@@ -15,6 +15,7 @@ class LastPayCertificateMain extends Component
     public $confirm_delete = false;
     public $confirm_edit = false;
     public $confirm_add = false;
+    public $status;
     public function render()
     {
         $lastPayCerts = LastPayCertificate::where('staff_id'  , $this->staff->id)->paginate(30);
