@@ -8,8 +8,7 @@
             </h2>
             <br><br>
             <div class="w-48">
-                <input type="month" wire:model.live='selectedMonth'
-                    class="w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                <input type="month" wire:model.live='selectedMonth' class="w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
             </div><br>
             <table class="md:w-full">
                 <thead>
@@ -243,7 +242,6 @@
                             $totalSalary3 = $actualSalary3 - $salary->deduction_tax - $salary->deduction_insurance;
                             $totalFinalSalary3 = $totalSalary3 + $salary->addition;
 
-                            // Summing up values for totals
                             $totalMinSalary3 += $salary->staff->payscale->min_salary;
                             $totalIncrement3 += $salary->staff->payscale->increment;
                             $totalBaseSalary3 += $baseSalary3;

@@ -41,601 +41,752 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @php
-                        $total_salary1 = 0;
-                        $grouped_salaries = $first_salaries->groupBy(
-                            fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
-                        );
-                    @endphp
+                    @if ($selectedFinancialYear)
 
-                    @foreach ($grouped_salaries as $group)
-                        <tr>
-                            <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
-                            <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}</td>
-                            <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
+                        @php
+                            $total_salary1 = 0;
+                            $monthly_totals = array_fill_keys(
+                                ['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'],
+                                0,
+                            );
 
-                            @php $row_salary = 0; @endphp
+                            $grouped_salaries = $first_salaries->groupBy(
+                                fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
+                            );
+                        @endphp
 
-                            @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
-                                <td class="border border-black text-center p-2">
-                                    @php
-                                        $salary = $group->firstWhere(
-                                            fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
-                                        );
-                                    @endphp
-                                    @if ($salary)
-                                        {{ en2mm($salary->actual_salary) }}
+                        @foreach ($grouped_salaries as $group)
+                            <tr>
+                                <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}</td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
+
+                                @php $row_salary = 0; @endphp
+
+                                @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
+                                    <td class="border border-black text-center p-2">
                                         @php
-                                            $row_salary += $salary->actual_salary;
-                                            $total_salary1 += $salary->actual_salary;
+                                            $salary = $group->firstWhere(
+                                                fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
+                                            );
                                         @endphp
-                                    @else
-                                        -
-                                    @endif
-                                </td>
-                            @endforeach
 
-                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}</td>
-                        </tr>
-                    @endforeach
-
-
-                    <tr>
-                        <td class="border border-black text-center p-2"></td>
-                        <td class="border border-black text-center p-2 font-bold"></td>
-                        <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalfirstStaff) }}</td>
-
-                        @for ($i = 0; $i < 12; $i++)
-                            <td class="border border-black text-center p-2"></td>
-                        @endfor
-
-                        <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary1) }}</td>
-                    </tr>
-                    @php
-                        $total_salary2 = 0;
-                        $grouped_salaries = $second_salaries->groupBy(
-                            fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
-                        );
-                    @endphp
-
-                    @foreach ($grouped_salaries as $group)
-                        <tr>
-                            <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
-                            <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}</td>
-                            <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
-
-                            @php $row_salary = 0; @endphp
-
-                            @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
-                                <td class="border border-black text-center p-2">
-                                    @php
-                                        $salary = $group->firstWhere(
-                                            fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
-                                        );
-                                    @endphp
-                                    @if ($salary)
-                                        {{ en2mm($salary->actual_salary) }}
-                                        @php
-                                            $row_salary += $salary->actual_salary;
-                                            $total_salary2 += $salary->actual_salary;
-                                        @endphp
-                                    @else
-                                        -
-                                    @endif
-                                </td>
-                            @endforeach
-
-                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}</td>
-                        </tr>
-                    @endforeach
-
-                    <tr>
-                        <td class="border border-black text-center p-2"></td>
-                        <td class="border border-black text-center p-2 font-bold"></td>
-                        <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalsecondStaff) }}</td>
-
-                        @for ($i = 0; $i < 12; $i++)
-                            <td class="border border-black text-center p-2"></td>
-                        @endfor
-
-                        <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary2) }}</td>
-                    </tr>
-
-
-                    @php
-                        $total_salary3 = 0;
-                        $grouped_salaries = $third_salaries->groupBy(
-                            fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
-                        );
-                    @endphp
-
-                    @foreach ($grouped_salaries as $group)
-                        <tr>
-                            <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
-                            <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}</td>
-                            <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
-
-                            @php $row_salary = 0; @endphp
-
-                            @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
-                                <td class="border border-black text-center p-2">
-                                    @php
-                                        $salary = $group->firstWhere(
-                                            fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
-                                        );
-                                    @endphp
-                                    @if ($salary)
-                                        {{ en2mm($salary->actual_salary) }}
-                                        @php
-                                            $row_salary += $salary->actual_salary;
-                                            $total_salary3 += $salary->actual_salary;
-                                        @endphp
-                                    @else
-                                        -
-                                    @endif
-                                </td>
-                            @endforeach
-
-                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}</td>
-                        </tr>
-                    @endforeach
-
-                    <tr>
-                        <td class="border border-black text-center p-2"></td>
-                        <td class="border border-black text-center p-2 font-bold"></td>
-                        <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalthirdStaff) }}</td>
-
-                        @for ($i = 0; $i < 12; $i++)
-                            <td class="border border-black text-center p-2"></td>
-                        @endfor
-
-                        <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary3) }}</td>
-                    </tr>
-
-                    @php
-                        $total_salary4 = 0;
-                        $grouped_salaries = $fourth_salaries->groupBy(
-                            fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
-                        );
-                    @endphp
-
-                    @foreach ($grouped_salaries as $group)
-                        <tr>
-                            <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
-                            <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}</td>
-                            <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
-
-                            @php $row_salary = 0; @endphp
-
-                            @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
-                                <td class="border border-black text-center p-2">
-                                    @php
-                                        $salary = $group->firstWhere(
-                                            fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
-                                        );
-                                    @endphp
-                                    @if ($salary)
-                                        {{ en2mm($salary->actual_salary) }}
-                                        @php
-                                            $row_salary += $salary->actual_salary;
-                                            $total_salary4 += $salary->actual_salary;
-                                        @endphp
-                                    @else
-                                        -
-                                    @endif
-                                </td>
-                            @endforeach
-
-                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}</td>
-                        </tr>
-                    @endforeach
-
-                    <tr>
-                        <td class="border border-black text-center p-2"></td>
-                        <td class="border border-black text-center p-2 font-bold"></td>
-                        <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalfourthStaff) }}</td>
-
-                        @for ($i = 0; $i < 12; $i++)
-                            <td class="border border-black text-center p-2"></td>
-                        @endfor
-
-                        <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary4) }}</td>
-                    </tr>
-
-
-                    @php
-                        $total_salary5 = 0;
-                        $grouped_salaries = $five_salaries->groupBy(
-                            fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
-                        );
-                    @endphp
-
-                    @foreach ($grouped_salaries as $group)
-                        <tr>
-                            <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
-                            <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}</td>
-                            <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
-
-                            @php $row_salary = 0; @endphp
-
-                            @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
-                                <td class="border border-black text-center p-2">
-                                    @php
-                                        $salary = $group->firstWhere(
-                                            fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
-                                        );
-                                    @endphp
-                                    @if ($salary)
-                                        {{ en2mm($salary->actual_salary) }}
-                                        @php
-                                            $row_salary += $salary->actual_salary;
-                                            $total_salary5 += $salary->actual_salary;
-                                        @endphp
-                                    @else
-                                        -
-                                    @endif
-                                </td>
-                            @endforeach
-
-                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}</td>
-                        </tr>
-                    @endforeach
-
-                    <tr>
-                        <td class="border border-black text-center p-2"></td>
-                        <td class="border border-black text-center p-2 font-bold"></td>
-                        <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalfiveStaff) }}</td>
-
-                        @for ($i = 0; $i < 12; $i++)
-                            <td class="border border-black text-center p-2"></td>
-                        @endfor
-
-                        <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary5) }}</td>
-                    </tr>
-
-
-                    @php
-                        $total_salary6 = 0;
-                        $grouped_salaries = $six_salaries->groupBy(
-                            fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
-                        );
-                    @endphp
-
-                    @foreach ($grouped_salaries as $group)
-                        <tr>
-                            <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
-                            <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}</td>
-                            <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
-
-                            @php $row_salary = 0; @endphp
-
-                            @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
-                                <td class="border border-black text-center p-2">
-                                    @php
-                                        $salary = $group->firstWhere(
-                                            fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
-                                        );
-                                    @endphp
-                                    @if ($salary)
-                                        {{ en2mm($salary->actual_salary) }}
-                                        @php
-                                            $row_salary += $salary->actual_salary;
-                                            $total_salary6 += $salary->actual_salary;
-                                        @endphp
-                                    @else
-                                        -
-                                    @endif
-                                </td>
-                            @endforeach
-
-                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}</td>
-                        </tr>
-                    @endforeach
-
-                    <tr>
-                        <td class="border border-black text-center p-2"></td>
-                        <td class="border border-black text-center p-2 font-bold"></td>
-                        <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalsixStaff) }}</td>
-
-                        @for ($i = 0; $i < 12; $i++)
-                            <td class="border border-black text-center p-2"></td>
-                        @endfor
-
-                        <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary6) }}</td>
-
-                    </tr>
-
-                    @php
-                        $totalOfficerStaff = 0;
-                        $totalOfficerSalary = 0;
-                    @endphp
-
-                    @php
-                        $totalOfficerStaff +=
-                            $totalfirstStaff +
-                            $totalsecondStaff +
-                            $totalthirdStaff +
-                            $totalfourthStaff +
-                            $totalfiveStaff +
-                            $totalsixStaff;
-                        $totalOfficerSalary +=
-                            $total_salary1 +
-                            $total_salary2 +
-                            $total_salary3 +
-                            $total_salary4 +
-                            $total_salary5 +
-                            $total_salary6;
-                    @endphp
-
-                    <tr>
-                        <td class="border border-black text-center p-2"></td>
-                        <td class="border border-black text-center p-2 font-bold">အရာထမ်း</td>
-                        <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalOfficerStaff) }}</td>
-
-                        @for ($i = 0; $i < 12; $i++)
-                            <td class="border border-black text-center p-2"></td>
-                        @endfor
-
-                        <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalOfficerSalary) }}</td>
-                    </tr>
-
-
-                    @php
-                        $total_salary7 = 0;
-                        $grouped_salaries = $seven_salaries->groupBy(
-                            fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
-                        );
-                    @endphp
-
-                    @foreach ($grouped_salaries as $group)
-                        <tr>
-                            <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
-                            <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}</td>
-                            <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
-
-                            @php $row_salary = 0; @endphp
-
-                            @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
-                                <td class="border border-black text-center p-2">
-                                    @php
-                                        $salary = $group->firstWhere(
-                                            fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
-                                        );
-                                    @endphp
-                                    @if ($salary)
-                                        {{ en2mm($salary->actual_salary) }}
-                                        @php
-                                            $row_salary += $salary->actual_salary;
-                                            $total_salary7 += $salary->actual_salary;
-                                        @endphp
-                                    @else
-                                        -
-                                    @endif
-                                </td>
-                            @endforeach
-
-                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}</td>
-                        </tr>
-                    @endforeach
-
-                    <tr>
-                        <td class="border border-black text-center p-2"></td>
-                        <td class="border border-black text-center p-2 font-bold"></td>
-                        <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalsevenStaff) }}</td>
-
-                        @for ($i = 0; $i < 12; $i++)
-                            <td class="border border-black text-center p-2"></td>
-                        @endfor
-
-                        <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary7) }}</td>
-
-                    </tr>
-
-                    @php
-                    $total_salary8 = 0;
-                    $grouped_salaries = $eight_salaries->groupBy(
-                        fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
-                    );
-                @endphp
-
-                @foreach ($grouped_salaries as $group)
-                    <tr>
-                        <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
-                        <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}</td>
-                        <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
-
-                        @php $row_salary = 0; @endphp
-
-                        @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
-                            <td class="border border-black text-center p-2">
-                                @php
-                                    $salary = $group->firstWhere(
-                                        fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
-                                    );
-                                @endphp
-                                @if ($salary)
-                                    {{ en2mm($salary->actual_salary) }}
-                                    @php
-                                        $row_salary += $salary->actual_salary;
-                                        $total_salary8 += $salary->actual_salary;
-                                    @endphp
-                                @else
-                                    -
-                                @endif
-                            </td>
+                                        @if ($salary)
+                                            {{ en2mm($salary->actual_salary) }}
+                                            @php
+                                                $row_salary += $salary->actual_salary;
+                                                $total_salary1 += $salary->actual_salary;
+                                                $monthly_totals[$num] += $salary->actual_salary;
+                                            @endphp
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
+                                @endforeach
+
+                                <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}</td>
+                            </tr>
                         @endforeach
 
-                        <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}</td>
-                    </tr>
-                @endforeach
 
-                <tr>
-                    <td class="border border-black text-center p-2"></td>
-                    <td class="border border-black text-center p-2 font-bold"></td>
-                    <td class="border border-black text-center p-2 font-bold">{{ en2mm($totaleightStaff) }}</td>
+                        <tr>
+                            <td class="border border-black text-center p-2"></td>
+                            <td class="border border-black text-center p-2 font-bold">စုစုပေါင်း</td>
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalfirstStaff) }}</td>
 
-                    @for ($i = 0; $i < 12; $i++)
-                        <td class="border border-black text-center p-2"></td>
-                    @endfor
+                            @foreach (['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'] as $monthNum)
+                                <td class="border border-black text-center p-2 font-bold">
+                                    {{ en2mm($monthly_totals[$monthNum]) }}</td>
+                            @endforeach
 
-                    <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary8) }}</td>
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary1) }}</td>
+                        </tr>
 
-                </tr>
 
-                @php
-                $total_salary9 = 0;
-                $grouped_salaries = $nine_salaries->groupBy(
-                    fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
-                );
-            @endphp
-
-            @foreach ($grouped_salaries as $group)
-                <tr>
-                    <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
-                    <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}</td>
-                    <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
-
-                    @php $row_salary = 0; @endphp
-
-                    @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
-                        <td class="border border-black text-center p-2">
-                            @php
-                                $salary = $group->firstWhere(
-                                    fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
-                                );
-                            @endphp
-                            @if ($salary)
-                                {{ en2mm($salary->actual_salary) }}
-                                @php
-                                    $row_salary += $salary->actual_salary;
-                                    $total_salary9 += $salary->actual_salary;
-                                @endphp
-                            @else
-                                -
-                            @endif
-                        </td>
-                    @endforeach
-
-                    <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}</td>
-                </tr>
-            @endforeach
-
-            <tr>
-                <td class="border border-black text-center p-2"></td>
-                <td class="border border-black text-center p-2 font-bold"></td>
-                <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalnineStaff) }}</td>
-
-                @for ($i = 0; $i < 12; $i++)
-                    <td class="border border-black text-center p-2"></td>
-                @endfor
-
-                <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary9) }}</td>
-
-            </tr>
-
-            @php
-                $total_salary10 = 0;
-                $grouped_salaries = $ten_salaries->groupBy(
-                    fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
-                );
-            @endphp
-
-            @foreach ($grouped_salaries as $group)
-                <tr>
-                    <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
-                    <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}</td>
-                    <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
-
-                    @php $row_salary = 0; @endphp
-
-                    @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
-                        <td class="border border-black text-center p-2">
-                            @php
-                                $salary = $group->firstWhere(
-                                    fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
-                                );
-                            @endphp
-                            @if ($salary)
-                                {{ en2mm($salary->actual_salary) }}
-                                @php
-                                    $row_salary += $salary->actual_salary;
-                                    $total_salary10 += $salary->actual_salary;
-                                @endphp
-                            @else
-                                -
-                            @endif
-                        </td>
-                    @endforeach
-
-                    <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}</td>
-                </tr>
-            @endforeach
-
-            <tr>
-                <td class="border border-black text-center p-2"></td>
-                <td class="border border-black text-center p-2 font-bold"></td>
-                <td class="border border-black text-center p-2 font-bold">{{ en2mm($totaltenStaff) }}</td>
-
-                @for ($i = 0; $i < 12; $i++)
-                    <td class="border border-black text-center p-2"></td>
-                @endfor
-
-                <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary10) }}</td>
-
-            </tr>
-
-            @php
-            $total_salary11 = 0;
-            $grouped_salaries = $eleven_salaries->groupBy(
-                fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
-            );
-        @endphp
-
-        @foreach ($grouped_salaries as $group)
-            <tr>
-                <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
-                <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}</td>
-                <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
-
-                @php $row_salary = 0; @endphp
-
-                @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
-                    <td class="border border-black text-center p-2">
                         @php
+                            $total_salary2 = 0;
+                            $monthly_totals = array_fill_keys(
+                                ['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'],
+                                0,
+                            );
+                            $grouped_salaries = $second_salaries->groupBy(
+                                fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
+                            );
+                        @endphp
+
+                        @foreach ($grouped_salaries as $group)
+                            <tr>
+                                <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}</td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
+
+                                @php $row_salary = 0; @endphp
+
+                                @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
+                                    <td class="border border-black text-center p-2">
+                                        @php
+                                            $salary = $group->firstWhere(
+                                                fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
+                                            );
+                                        @endphp
+                                        @if ($salary)
+                                            {{ en2mm($salary->actual_salary) }}
+                                            @php
+                                                $row_salary += $salary->actual_salary;
+                                                $total_salary2 += $salary->actual_salary;
+                                                $monthly_totals[$num] += $salary->actual_salary;
+                                            @endphp
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
+                                @endforeach
+
+                                <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}</td>
+                            </tr>
+                        @endforeach
+
+                        {{-- Totals Row --}}
+                        <tr>
+                            <td class="border border-black text-center p-2"></td>
+                            <td class="border border-black text-center p-2 font-bold">စုစုပေါင်း</td>
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalsecondStaff) }}
+                            </td>
+
+                            @foreach (['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'] as $monthKey)
+                                <td class="border border-black text-center p-2 font-bold">
+                                    {{ en2mm($monthly_totals[$monthKey]) }}
+                                </td>
+                            @endforeach
+
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary2) }}</td>
+                        </tr>
+
+                        @php
+                            $total_salary3 = 0;
+                            $monthly_totals = array_fill_keys(
+                                ['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'],
+                                0,
+                            );
+                            $grouped_salaries = $third_salaries->groupBy(
+                                fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
+                            );
+                        @endphp
+
+                        @foreach ($grouped_salaries as $group)
+                            <tr>
+                                <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}</td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
+
+                                @php $row_salary = 0; @endphp
+
+                                @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
+                                    <td class="border border-black text-center p-2">
+                                        @php
+                                            $salary = $group->firstWhere(
+                                                fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
+                                            );
+                                        @endphp
+                                        @if ($salary)
+                                            {{ en2mm($salary->actual_salary) }}
+                                            @php
+                                                $row_salary += $salary->actual_salary;
+                                                $total_salary3 += $salary->actual_salary;
+                                                $monthly_totals[$num] += $salary->actual_salary;
+                                            @endphp
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
+                                @endforeach
+
+                                <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}</td>
+                            </tr>
+                        @endforeach
+
+                        {{-- Totals Row --}}
+                        <tr>
+                            <td class="border border-black text-center p-2"></td>
+                            <td class="border border-black text-center p-2 font-bold">စုစုပေါင်း</td>
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalthirdStaff) }}
+                            </td>
+
+                            @foreach (['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'] as $monthKey)
+                                <td class="border border-black text-center p-2 font-bold">
+                                    {{ en2mm($monthly_totals[$monthKey]) }}
+                                </td>
+                            @endforeach
+
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary3) }}</td>
+                        </tr>
+
+
+
+
+
+
+                        @php
+                            $total_salary4 = 0;
+                            $monthly_totals = array_fill_keys(
+                                ['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'],
+                                0,
+                            );
+                            $grouped_salaries = $fourth_salaries->groupBy(
+                                fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
+                            );
+                        @endphp
+
+                        @foreach ($grouped_salaries as $group)
+                            <tr>
+                                <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}</td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
+
+                                @php $row_salary = 0; @endphp
+
+                                @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
+                                    <td class="border border-black text-center p-2">
+                                        @php
+                                            $salary = $group->firstWhere(
+                                                fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
+                                            );
+                                        @endphp
+                                        @if ($salary)
+                                            {{ en2mm($salary->actual_salary) }}
+                                            @php
+                                                $row_salary += $salary->actual_salary;
+                                                $total_salary4 += $salary->actual_salary;
+                                                $monthly_totals[$num] += $salary->actual_salary;
+                                            @endphp
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
+                                @endforeach
+
+                                <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}</td>
+                            </tr>
+                        @endforeach
+
+
+                        <tr>
+                            <td class="border border-black text-center p-2"></td>
+                            <td class="border border-black text-center p-2 font-bold">စုစုပေါင်း</td>
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalfourthStaff) }}
+                            </td>
+
+                            @foreach (['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'] as $monthKey)
+                                <td class="border border-black text-center p-2 font-bold">
+                                    {{ en2mm($monthly_totals[$monthKey]) }}
+                                </td>
+                            @endforeach
+
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary4) }}</td>
+                        </tr>
+
+
+                      
+                        @php
+                            $total_salary5 = 0;
+                            $monthly_totals = array_fill_keys(
+                                ['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'],
+                                0,
+                            );
+                            $grouped_salaries = $five_salaries->groupBy(
+                                fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
+                            );
+                        @endphp
+
+                        @foreach ($grouped_salaries as $group)
+                            <tr>
+                                <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}</td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
+
+                                @php $row_salary = 0; @endphp
+
+                                @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
+                                    <td class="border border-black text-center p-2">
+                                        @php
+                                            $salary = $group->firstWhere(
+                                                fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
+                                            );
+                                        @endphp
+                                        @if ($salary)
+                                            {{ en2mm($salary->actual_salary) }}
+                                            @php
+                                                $row_salary += $salary->actual_salary;
+                                                $total_salary5 += $salary->actual_salary;
+                                                $monthly_totals[$num] += $salary->actual_salary;
+                                            @endphp
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
+                                @endforeach
+
+                                <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}</td>
+                            </tr>
+                        @endforeach
+
+
+                        <tr>
+                            <td class="border border-black text-center p-2"></td>
+                            <td class="border border-black text-center p-2 font-bold">စုစုပေါင်း</td>
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalfiveStaff) }}</td>
+
+                            @foreach (['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'] as $monthKey)
+                                <td class="border border-black text-center p-2 font-bold">
+                                    {{ en2mm($monthly_totals[$monthKey]) }}
+                                </td>
+                            @endforeach
+
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary5) }}</td>
+                        </tr>
+
+                        @php
+                            $total_salary6 = 0;
+                            $monthly_totals = array_fill_keys(
+                                ['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'],
+                                0,
+                            );
+                            $grouped_salaries = $six_salaries->groupBy(
+                                fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
+                            );
+                        @endphp
+
+                        @foreach ($grouped_salaries as $group)
+                            <tr>
+                                <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}</td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
+
+                                @php $row_salary = 0; @endphp
+
+                                @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
+                                    <td class="border border-black text-center p-2">
+                                        @php
+                                            $salary = $group->firstWhere(
+                                                fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
+                                            );
+                                        @endphp
+                                        @if ($salary)
+                                            {{ en2mm($salary->actual_salary) }}
+                                            @php
+                                                $row_salary += $salary->actual_salary;
+                                                $total_salary5 += $salary->actual_salary;
+                                                $monthly_totals[$num] += $salary->actual_salary;
+                                            @endphp
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
+                                @endforeach
+
+                                <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}</td>
+                            </tr>
+                        @endforeach
+
+
+                        <tr>
+                            <td class="border border-black text-center p-2"></td>
+                            <td class="border border-black text-center p-2 font-bold">စုစုပေါင်း</td>
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalsixStaff) }}</td>
+
+                            @foreach (['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'] as $monthKey)
+                                <td class="border border-black text-center p-2 font-bold">
+                                    {{ en2mm($monthly_totals[$monthKey]) }}
+                                </td>
+                            @endforeach
+
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary6) }}</td>
+                        </tr>
+
+                      
+                    @php
+                    // Initialize totals
+                    $totalOfficerStaff = 0;
+                    $totalOfficerSalary = 0;
+                    
+                    // Initialize monthly totals with zero for each month (04 to 03)
+                    $monthly_totals = array_fill_keys(
+                        ['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'],
+                        0,
+                    );
+                    
+                    // Add all staff totals for all months
+                    $totalOfficerStaff +=
+                        $totalfirstStaff +
+                        $totalsecondStaff +
+                        $totalthirdStaff +
+                        $totalfourthStaff +
+                        $totalfiveStaff +
+                        $totalsixStaff;
+                    
+                    // Add all salary totals for all months
+                    $totalOfficerSalary +=
+                        $total_salary1 +
+                        $total_salary2 +
+                        $total_salary3 +
+                        $total_salary4 +
+                        $total_salary5 +
+                        $total_salary6;
+                    
+                        $grouped_salaries = $first_salaries->merge($second_salaries)
+    ->merge($third_salaries)
+    ->merge($fourth_salaries)
+    ->merge($five_salaries)
+    ->merge($six_salaries)
+    ->groupBy(fn($salary) => $salary->staff->id . '-' . $salary->rank->id);
+
+                    
+                  
+                    foreach ($grouped_salaries as $group) {
+                        foreach (['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'] as $num) {
+
                             $salary = $group->firstWhere(
                                 fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
                             );
+                    
+                            if ($salary) {
+                                $monthly_totals[$num] += $salary->actual_salary;
+                            }
+                        }
+                    }
+                    @endphp
+                    
+                    <tr>
+                        <td class="border border-black text-center p-2"></td>
+                        <td class="border border-black text-center p-2 font-bold">အရာထမ်း</td>
+                    
+                       
+                        <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalOfficerStaff) }}</td>
+                    
+                                             @foreach (['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'] as $monthKey)
+                            <td class="border border-black text-center p-2 font-bold">
+                               
+                                {{ en2mm($monthly_totals[$monthKey]) }}
+                            </td>
+                        @endforeach
+                        <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalOfficerSalary) }}</td>
+                    </tr>
+                    
+                
+
+
+                        
+                        @php
+                            $total_salary7 = 0;
+                            $monthly_totals = array_fill_keys(
+                                ['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'],
+                                0,
+                            );
+                            $grouped_salaries = $seven_salaries->groupBy(
+                                fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
+                            );
                         @endphp
-                        @if ($salary)
-                            {{ en2mm($salary->actual_salary) }}
-                            @php
-                                $row_salary += $salary->actual_salary;
-                                $total_salary11 += $salary->actual_salary;
-                            @endphp
-                        @else
-                            -
-                        @endif
-                    </td>
-                @endforeach
 
-                <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}</td>
-            </tr>
-        @endforeach
+                        @foreach ($grouped_salaries as $group)
+                            <tr>
+                                <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}</td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
 
-        <tr>
-            <td class="border border-black text-center p-2"></td>
-            <td class="border border-black text-center p-2 font-bold"></td>
-            <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalelevenStaff) }}</td>
+                                @php $row_salary = 0; @endphp
 
-            @for ($i = 0; $i < 12; $i++)
-                <td class="border border-black text-center p-2"></td>
-            @endfor
+                                @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
+                                    <td class="border border-black text-center p-2">
+                                        @php
+                                            $salary = $group->firstWhere(
+                                                fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
+                                            );
+                                        @endphp
+                                        @if ($salary)
+                                            {{ en2mm($salary->actual_salary) }}
+                                            @php
+                                                $row_salary += $salary->actual_salary;
+                                                $total_salary7 += $salary->actual_salary;
+                                                $monthly_totals[$num] += $salary->actual_salary;
+                                            @endphp
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
+                                @endforeach
 
-            <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary11) }}</td>
+                                <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}</td>
+                            </tr>
+                        @endforeach
 
-        </tr>
 
-        @php
+                        <tr>
+                            <td class="border border-black text-center p-2"></td>
+                            <td class="border border-black text-center p-2 font-bold">စုစုပေါင်း</td>
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalsevenStaff) }}
+                            </td>
+
+                            @foreach (['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'] as $monthKey)
+                                <td class="border border-black text-center p-2 font-bold">
+                                    {{ en2mm($monthly_totals[$monthKey]) }}
+                                </td>
+                            @endforeach
+
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary7) }}</td>
+                        </tr>
+
+                     
+                        @php
+                            $total_salary8 = 0;
+                            $monthly_totals = array_fill_keys(
+                                ['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'],
+                                0,
+                            );
+                            $grouped_salaries = $eight_salaries->groupBy(
+                                fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
+                            );
+                        @endphp
+
+                        @foreach ($grouped_salaries as $group)
+                            <tr>
+                                <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}
+                                </td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
+
+                                @php $row_salary = 0; @endphp
+
+                                @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
+                                    <td class="border border-black text-center p-2">
+                                        @php
+                                            $salary = $group->firstWhere(
+                                                fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
+                                            );
+                                        @endphp
+                                        @if ($salary)
+                                            {{ en2mm($salary->actual_salary) }}
+                                            @php
+                                                $row_salary += $salary->actual_salary;
+                                                $total_salary8 += $salary->actual_salary;
+                                                $monthly_totals[$num] += $salary->actual_salary;
+                                            @endphp
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
+                                @endforeach
+
+                                <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}
+                                </td>
+                            </tr>
+                        @endforeach
+
+
+                        <tr>
+                            <td class="border border-black text-center p-2"></td>
+                            <td class="border border-black text-center p-2 font-bold">စုစုပေါင်း</td>
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($totaleightStaff) }}
+                            </td>
+
+                            @foreach (['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'] as $monthKey)
+                                <td class="border border-black text-center p-2 font-bold">
+                                    {{ en2mm($monthly_totals[$monthKey]) }}
+                                </td>
+                            @endforeach
+
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary8) }}</td>
+                        </tr>
+
+                     
+                        @php
+                            $total_salary9 = 0;
+                            $monthly_totals = array_fill_keys(
+                                ['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'],
+                                0,
+                            );
+                            $grouped_salaries = $nine_salaries->groupBy(
+                                fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
+                            );
+                        @endphp
+
+                        @foreach ($grouped_salaries as $group)
+                            <tr>
+                                <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}
+                                </td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
+
+                                @php $row_salary = 0; @endphp
+
+                                @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
+                                    <td class="border border-black text-center p-2">
+                                        @php
+                                            $salary = $group->firstWhere(
+                                                fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
+                                            );
+                                        @endphp
+                                        @if ($salary)
+                                            {{ en2mm($salary->actual_salary) }}
+                                            @php
+                                                $row_salary += $salary->actual_salary;
+                                                $total_salary9 += $salary->actual_salary;
+                                                $monthly_totals[$num] += $salary->actual_salary;
+                                            @endphp
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
+                                @endforeach
+
+                                <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}
+                                </td>
+                            </tr>
+                        @endforeach
+
+
+                        <tr>
+                            <td class="border border-black text-center p-2"></td>
+                            <td class="border border-black text-center p-2 font-bold">စုစုပေါင်း</td>
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalnineStaff) }}
+                            </td>
+
+                            @foreach (['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'] as $monthKey)
+                                <td class="border border-black text-center p-2 font-bold">
+                                    {{ en2mm($monthly_totals[$monthKey]) }}
+                                </td>
+                            @endforeach
+
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary9) }}</td>
+                        </tr>
+
+                     
+
+                        @php
+                            $total_salary10 = 0;
+                            $monthly_totals = array_fill_keys(
+                                ['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'],
+                                0,
+                            );
+                            $grouped_salaries = $ten_salaries->groupBy(
+                                fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
+                            );
+                        @endphp
+
+                        @foreach ($grouped_salaries as $group)
+                            <tr>
+                                <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}
+                                </td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
+
+                                @php $row_salary = 0; @endphp
+
+                                @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
+                                    <td class="border border-black text-center p-2">
+                                        @php
+                                            $salary = $group->firstWhere(
+                                                fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
+                                            );
+                                        @endphp
+                                        @if ($salary)
+                                            {{ en2mm($salary->actual_salary) }}
+                                            @php
+                                                $row_salary += $salary->actual_salary;
+                                                $total_salary10 += $salary->actual_salary;
+                                                $monthly_totals[$num] += $salary->actual_salary;
+                                            @endphp
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
+                                @endforeach
+
+                                <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}
+                                </td>
+                            </tr>
+                        @endforeach
+
+
+                        <tr>
+                            <td class="border border-black text-center p-2"></td>
+                            <td class="border border-black text-center p-2 font-bold">စုစုပေါင်း</td>
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($totaltenStaff) }}</td>
+
+                            @foreach (['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'] as $monthKey)
+                                <td class="border border-black text-center p-2 font-bold">
+                                    {{ en2mm($monthly_totals[$monthKey]) }}
+                                </td>
+                            @endforeach
+
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary10) }}
+                            </td>
+                        </tr>
+
+                       
+
+                        @php
+                            $total_salary11 = 0;
+                            $monthly_totals = array_fill_keys(
+                                ['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'],
+                                0,
+                            );
+                            $grouped_salaries = $eleven_salaries->groupBy(
+                                fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
+                            );
+                        @endphp
+
+                        @foreach ($grouped_salaries as $group)
+                            <tr>
+                                <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}
+                                </td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
+
+                                @php $row_salary = 0; @endphp
+
+                                @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
+                                    <td class="border border-black text-center p-2">
+                                        @php
+                                            $salary = $group->firstWhere(
+                                                fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
+                                            );
+                                        @endphp
+                                        @if ($salary)
+                                            {{ en2mm($salary->actual_salary) }}
+                                            @php
+                                                $row_salary += $salary->actual_salary;
+                                                $total_salary11 += $salary->actual_salary;
+                                                $monthly_totals[$num] += $salary->actual_salary;
+                                            @endphp
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
+                                @endforeach
+
+                                <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}
+                                </td>
+                            </tr>
+                        @endforeach
+
+
+                        <tr>
+                            <td class="border border-black text-center p-2"></td>
+                            <td class="border border-black text-center p-2 font-bold">စုစုပေါင်း</td>
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalelevenStaff) }}
+                            </td>
+
+                            @foreach (['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'] as $monthKey)
+                                <td class="border border-black text-center p-2 font-bold">
+                                    {{ en2mm($monthly_totals[$monthKey]) }}
+                                </td>
+                            @endforeach
+
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary11) }}
+                            </td>
+                        </tr>
+
+                        {{-- @php
             $total_salary12 = 0;
             $grouped_salaries = $twelve_salaries->groupBy(
                 fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
@@ -684,9 +835,71 @@
 
             <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary12) }}</td>
 
-        </tr>
+        </tr> --}}
 
-        @php
+                        @php
+                            $total_salary12 = 0;
+                            $monthly_totals = array_fill_keys(
+                                ['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'],
+                                0,
+                            );
+                            $grouped_salaries = $twelve_salaries->groupBy(
+                                fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
+                            );
+                        @endphp
+
+                        @foreach ($grouped_salaries as $group)
+                            <tr>
+                                <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}
+                                </td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
+
+                                @php $row_salary = 0; @endphp
+
+                                @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
+                                    <td class="border border-black text-center p-2">
+                                        @php
+                                            $salary = $group->firstWhere(
+                                                fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
+                                            );
+                                        @endphp
+                                        @if ($salary)
+                                            {{ en2mm($salary->actual_salary) }}
+                                            @php
+                                                $row_salary += $salary->actual_salary;
+                                                $total_salary12 += $salary->actual_salary;
+                                                $monthly_totals[$num] += $salary->actual_salary;
+                                            @endphp
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
+                                @endforeach
+
+                                <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}
+                                </td>
+                            </tr>
+                        @endforeach
+
+
+                        <tr>
+                            <td class="border border-black text-center p-2"></td>
+                            <td class="border border-black text-center p-2 font-bold">စုစုပေါင်း</td>
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($totaltwelveStaff) }}
+                            </td>
+
+                            @foreach (['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'] as $monthKey)
+                                <td class="border border-black text-center p-2 font-bold">
+                                    {{ en2mm($monthly_totals[$monthKey]) }}
+                                </td>
+                            @endforeach
+
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary12) }}
+                            </td>
+                        </tr>
+
+                        {{-- @php
         $total_salary13 = 0;
         $grouped_salaries = $thirteen_salaries->groupBy(
             fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
@@ -722,9 +935,9 @@
 
             <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}</td>
         </tr>
-    @endforeach
+    @endforeach --}}
 
-    <tr>
+                        {{-- <tr>
         <td class="border border-black text-center p-2"></td>
         <td class="border border-black text-center p-2 font-bold"></td>
         <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalthirteenStaff) }}</td>
@@ -735,10 +948,72 @@
 
         <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary13) }}</td>
 
-    </tr>
+    </tr> --}}
+                        @php
+                            $total_salary13 = 0;
+                            $monthly_totals = array_fill_keys(
+                                ['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'],
+                                0,
+                            );
+                            $grouped_salaries = $thirteen_salaries->groupBy(
+                                fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
+                            );
+                        @endphp
+
+                        @foreach ($grouped_salaries as $group)
+                            <tr>
+                                <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}
+                                </td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}
+                                </td>
+
+                                @php $row_salary = 0; @endphp
+
+                                @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
+                                    <td class="border border-black text-center p-2">
+                                        @php
+                                            $salary = $group->firstWhere(
+                                                fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
+                                            );
+                                        @endphp
+                                        @if ($salary)
+                                            {{ en2mm($salary->actual_salary) }}
+                                            @php
+                                                $row_salary += $salary->actual_salary;
+                                                $total_salary13 += $salary->actual_salary;
+                                                $monthly_totals[$num] += $salary->actual_salary;
+                                            @endphp
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
+                                @endforeach
+
+                                <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}
+                                </td>
+                            </tr>
+                        @endforeach
 
 
-    @php
+                        <tr>
+                            <td class="border border-black text-center p-2"></td>
+                            <td class="border border-black text-center p-2 font-bold">စုစုပေါင်း</td>
+                            <td class="border border-black text-center p-2 font-bold">
+                                {{ en2mm($totalthirteenStaff) }}</td>
+
+                            @foreach (['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'] as $monthKey)
+                                <td class="border border-black text-center p-2 font-bold">
+                                    {{ en2mm($monthly_totals[$monthKey]) }}
+                                </td>
+                            @endforeach
+
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary13) }}
+                            </td>
+                        </tr>
+
+
+                        {{-- @php
         $total_salary14 = 0;
         $grouped_salaries = $fourthteen_salaries->groupBy(
             fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
@@ -787,472 +1062,702 @@
 
         <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary14) }}</td>
 
-    </tr>
+    </tr> --}}
 
-    @php
-        $total_salary15 = 0;
-        $grouped_salaries = $fifthteen_salaries->groupBy(
-            fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
-        );
-    @endphp
-
-    @foreach ($grouped_salaries as $group)
-        <tr>
-            <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
-            <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}</td>
-            <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
-
-            @php $row_salary = 0; @endphp
-
-            @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
-                <td class="border border-black text-center p-2">
-                    @php
-                        $salary = $group->firstWhere(
-                            fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
-                        );
-                    @endphp
-                    @if ($salary)
-                        {{ en2mm($salary->actual_salary) }}
                         @php
-                            $row_salary += $salary->actual_salary;
-                            $total_salary15 += $salary->actual_salary;
+                            $total_salary14 = 0;
+                            $monthly_totals = array_fill_keys(
+                                ['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'],
+                                0,
+                            );
+                            $grouped_salaries = $fourthteen_salaries->groupBy(
+                                fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
+                            );
                         @endphp
-                    @else
-                        -
+
+                        @foreach ($grouped_salaries as $group)
+                            <tr>
+                                <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}
+                                </td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}
+                                </td>
+
+                                @php $row_salary = 0; @endphp
+
+                                @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
+                                    <td class="border border-black text-center p-2">
+                                        @php
+                                            $salary = $group->firstWhere(
+                                                fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
+                                            );
+                                        @endphp
+                                        @if ($salary)
+                                            {{ en2mm($salary->actual_salary) }}
+                                            @php
+                                                $row_salary += $salary->actual_salary;
+                                                $total_salary14 += $salary->actual_salary;
+                                                $monthly_totals[$num] += $salary->actual_salary;
+                                            @endphp
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
+                                @endforeach
+
+                                <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}
+                                </td>
+                            </tr>
+                        @endforeach
+
+
+                        <tr>
+                            <td class="border border-black text-center p-2"></td>
+                            <td class="border border-black text-center p-2 font-bold">စုစုပေါင်း</td>
+                            <td class="border border-black text-center p-2 font-bold">
+                                {{ en2mm($totalfourthteenStaff) }}</td>
+
+                            @foreach (['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'] as $monthKey)
+                                <td class="border border-black text-center p-2 font-bold">
+                                    {{ en2mm($monthly_totals[$monthKey]) }}
+                                </td>
+                            @endforeach
+
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary14) }}
+                            </td>
+                        </tr>
+
+
+
+                        @php
+                            $total_salary15 = 0;
+                            $monthly_totals = array_fill_keys(
+                                ['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'],
+                                0,
+                            );
+                            $grouped_salaries = $fifthteen_salaries->groupBy(
+                                fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
+                            );
+                        @endphp
+
+                        @foreach ($grouped_salaries as $group)
+                            <tr>
+                                <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}
+                                </td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}
+                                </td>
+
+                                @php $row_salary = 0; @endphp
+
+                                @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
+                                    <td class="border border-black text-center p-2">
+                                        @php
+                                            $salary = $group->firstWhere(
+                                                fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
+                                            );
+                                        @endphp
+                                        @if ($salary)
+                                            {{ en2mm($salary->actual_salary) }}
+                                            @php
+                                                $row_salary += $salary->actual_salary;
+                                                $total_salary15 += $salary->actual_salary;
+                                                $monthly_totals[$num] += $salary->actual_salary;
+                                            @endphp
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
+                                @endforeach
+
+                                <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}
+                                </td>
+                            </tr>
+                        @endforeach
+
+
+                        <tr>
+                            <td class="border border-black text-center p-2"></td>
+                            <td class="border border-black text-center p-2 font-bold">စုစုပေါင်း</td>
+                            <td class="border border-black text-center p-2 font-bold">
+                                {{ en2mm($totalfifthteenStaff) }}</td>
+
+                            @foreach (['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'] as $monthKey)
+                                <td class="border border-black text-center p-2 font-bold">
+                                    {{ en2mm($monthly_totals[$monthKey]) }}
+                                </td>
+                            @endforeach
+
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary15) }}
+                            </td>
+                        </tr>
+
+
+
+                        @php
+                            $total_salary16 = 0;
+                            $monthly_totals = array_fill_keys(
+                                ['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'],
+                                0,
+                            );
+                            $grouped_salaries = $sixteen_salaries->groupBy(
+                                fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
+                            );
+                        @endphp
+
+                        @foreach ($grouped_salaries as $group)
+                            <tr>
+                                <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}
+                                </td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}
+                                </td>
+
+                                @php $row_salary = 0; @endphp
+
+                                @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
+                                    <td class="border border-black text-center p-2">
+                                        @php
+                                            $salary = $group->firstWhere(
+                                                fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
+                                            );
+                                        @endphp
+                                        @if ($salary)
+                                            {{ en2mm($salary->actual_salary) }}
+                                            @php
+                                                $row_salary += $salary->actual_salary;
+                                                $total_salary16 += $salary->actual_salary;
+                                                $monthly_totals[$num] += $salary->actual_salary;
+                                            @endphp
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
+                                @endforeach
+
+                                <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}
+                                </td>
+                            </tr>
+                        @endforeach
+
+
+                        <tr>
+                            <td class="border border-black text-center p-2"></td>
+                            <td class="border border-black text-center p-2 font-bold">စုစုပေါင်း</td>
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalsixteenStaff) }}
+                            </td>
+
+                            @foreach (['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'] as $monthKey)
+                                <td class="border border-black text-center p-2 font-bold">
+                                    {{ en2mm($monthly_totals[$monthKey]) }}
+                                </td>
+                            @endforeach
+
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary16) }}
+                            </td>
+                        </tr>
+
+
+
+
+
+                        @php
+                            $total_salary17 = 0;
+                            $monthly_totals = array_fill_keys(
+                                ['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'],
+                                0,
+                            );
+                            $grouped_salaries = $seventeen_salaries->groupBy(
+                                fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
+                            );
+                        @endphp
+
+                        @foreach ($grouped_salaries as $group)
+                            <tr>
+                                <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}
+                                </td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}
+                                </td>
+
+                                @php $row_salary = 0; @endphp
+
+                                @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
+                                    <td class="border border-black text-center p-2">
+                                        @php
+                                            $salary = $group->firstWhere(
+                                                fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
+                                            );
+                                        @endphp
+                                        @if ($salary)
+                                            {{ en2mm($salary->actual_salary) }}
+                                            @php
+                                                $row_salary += $salary->actual_salary;
+                                                $total_salary17 += $salary->actual_salary;
+                                                $monthly_totals[$num] += $salary->actual_salary;
+                                            @endphp
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
+                                @endforeach
+
+                                <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}
+                                </td>
+                            </tr>
+                        @endforeach
+
+
+                        <tr>
+                            <td class="border border-black text-center p-2"></td>
+                            <td class="border border-black text-center p-2 font-bold">စုစုပေါင်း</td>
+                            <td class="border border-black text-center p-2 font-bold">
+                                {{ en2mm($totalseventeenStaff) }}</td>
+
+                            @foreach (['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'] as $monthKey)
+                                <td class="border border-black text-center p-2 font-bold">
+                                    {{ en2mm($monthly_totals[$monthKey]) }}
+                                </td>
+                            @endforeach
+
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary17) }}
+                            </td>
+                        </tr>
+
+
+
+                        @php
+                            $total_salary18 = 0;
+                            $monthly_totals = array_fill_keys(
+                                ['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'],
+                                0,
+                            );
+                            $grouped_salaries = $eighteen_salaries->groupBy(
+                                fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
+                            );
+                        @endphp
+
+                        @foreach ($grouped_salaries as $group)
+                            <tr>
+                                <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}
+                                </td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}
+                                </td>
+
+                                @php $row_salary = 0; @endphp
+
+                                @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
+                                    <td class="border border-black text-center p-2">
+                                        @php
+                                            $salary = $group->firstWhere(
+                                                fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
+                                            );
+                                        @endphp
+                                        @if ($salary)
+                                            {{ en2mm($salary->actual_salary) }}
+                                            @php
+                                                $row_salary += $salary->actual_salary;
+                                                $total_salary18 += $salary->actual_salary;
+                                                $monthly_totals[$num] += $salary->actual_salary;
+                                            @endphp
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
+                                @endforeach
+
+                                <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}
+                                </td>
+                            </tr>
+                        @endforeach
+
+
+                        <tr>
+                            <td class="border border-black text-center p-2"></td>
+                            <td class="border border-black text-center p-2 font-bold">စုစုပေါင်း</td>
+                            <td class="border border-black text-center p-2 font-bold">
+                                {{ en2mm($totaleighteenStaff) }}</td>
+
+                            @foreach (['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'] as $monthKey)
+                                <td class="border border-black text-center p-2 font-bold">
+                                    {{ en2mm($monthly_totals[$monthKey]) }}
+                                </td>
+                            @endforeach
+
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary18) }}
+                            </td>
+                        </tr>
+
+
+
+                        @php
+                            $total_salary19 = 0;
+                            $monthly_totals = array_fill_keys(
+                                ['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'],
+                                0,
+                            );
+                            $grouped_salaries = $nineteen_salaries->groupBy(
+                                fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
+                            );
+                        @endphp
+
+                        @foreach ($grouped_salaries as $group)
+                            <tr>
+                                <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}
+                                </td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}
+                                </td>
+
+                                @php $row_salary = 0; @endphp
+
+                                @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
+                                    <td class="border border-black text-center p-2">
+                                        @php
+                                            $salary = $group->firstWhere(
+                                                fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
+                                            );
+                                        @endphp
+                                        @if ($salary)
+                                            {{ en2mm($salary->actual_salary) }}
+                                            @php
+                                                $row_salary += $salary->actual_salary;
+                                                $total_salary19 += $salary->actual_salary;
+                                                $monthly_totals[$num] += $salary->actual_salary;
+                                            @endphp
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
+                                @endforeach
+
+                                <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}
+                                </td>
+                            </tr>
+                        @endforeach
+
+
+                        <tr>
+                            <td class="border border-black text-center p-2"></td>
+                            <td class="border border-black text-center p-2 font-bold">စုစုပေါင်း</td>
+                            <td class="border border-black text-center p-2 font-bold">
+                                {{ en2mm($totalnineteenStaff) }}</td>
+
+                            @foreach (['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'] as $monthKey)
+                                <td class="border border-black text-center p-2 font-bold">
+                                    {{ en2mm($monthly_totals[$monthKey]) }}
+                                </td>
+                            @endforeach
+
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary19) }}
+                            </td>
+                        </tr>
+
+
+
+                        @php
+                            $total_salary20 = 0;
+                            $monthly_totals = array_fill_keys(
+                                ['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'],
+                                0,
+                            );
+                            $grouped_salaries = $twenty_salaries->groupBy(
+                                fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
+                            );
+                        @endphp
+
+                        @foreach ($grouped_salaries as $group)
+                            <tr>
+                                <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}
+                                </td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}
+                                </td>
+
+                                @php $row_salary = 0; @endphp
+
+                                @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
+                                    <td class="border border-black text-center p-2">
+                                        @php
+                                            $salary = $group->firstWhere(
+                                                fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
+                                            );
+                                        @endphp
+                                        @if ($salary)
+                                            {{ en2mm($salary->actual_salary) }}
+                                            @php
+                                                $row_salary += $salary->actual_salary;
+                                                $total_salary20 += $salary->actual_salary;
+                                                $monthly_totals[$num] += $salary->actual_salary;
+                                            @endphp
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
+                                @endforeach
+
+                                <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}
+                                </td>
+                            </tr>
+                        @endforeach
+
+
+                        <tr>
+                            <td class="border border-black text-center p-2"></td>
+                            <td class="border border-black text-center p-2 font-bold">စုစုပေါင်း</td>
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($totaltwentyStaff) }}
+                            </td>
+
+                            @foreach (['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'] as $monthKey)
+                                <td class="border border-black text-center p-2 font-bold">
+                                    {{ en2mm($monthly_totals[$monthKey]) }}
+                                </td>
+                            @endforeach
+
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary20) }}
+                            </td>
+                        </tr>
+
+
+                        @php
+                            $total_salary21 = 0;
+                            $monthly_totals = array_fill_keys(
+                                ['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'],
+                                0,
+                            );
+                            $grouped_salaries = $twentyone_salaries->groupBy(
+                                fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
+                            );
+                        @endphp
+
+                        @foreach ($grouped_salaries as $group)
+                            <tr>
+                                <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}
+                                </td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}
+                                </td>
+
+                                @php $row_salary = 0; @endphp
+
+                                @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
+                                    <td class="border border-black text-center p-2">
+                                        @php
+                                            $salary = $group->firstWhere(
+                                                fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
+                                            );
+                                        @endphp
+                                        @if ($salary)
+                                            {{ en2mm($salary->actual_salary) }}
+                                            @php
+                                                $row_salary += $salary->actual_salary;
+                                                $total_salary21 += $salary->actual_salary;
+                                                $monthly_totals[$num] += $salary->actual_salary;
+                                            @endphp
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
+                                @endforeach
+
+                                <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}
+                                </td>
+                            </tr>
+                        @endforeach
+
+
+                        <tr>
+                            <td class="border border-black text-center p-2"></td>
+                            <td class="border border-black text-center p-2 font-bold">စုစုပေါင်း</td>
+                            <td class="border border-black text-center p-2 font-bold">
+                                {{ en2mm($totaltwentyoneStaff) }}</td>
+
+                            @foreach (['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'] as $monthKey)
+                                <td class="border border-black text-center p-2 font-bold">
+                                    {{ en2mm($monthly_totals[$monthKey]) }}
+                                </td>
+                            @endforeach
+
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary21) }}
+                            </td>
+                        </tr>
+
+                     
+
+                        @php
+                            $total_salary22 = 0;
+                            $monthly_totals = array_fill_keys(
+                                ['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'],
+                                0,
+                            );
+                            $grouped_salaries = $twentytwo_salaries->groupBy(
+                                fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
+                            );
+                        @endphp
+
+                        @foreach ($grouped_salaries as $group)
+                            <tr>
+                                <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}
+                                </td>
+                                <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}
+                                </td>
+
+                                @php $row_salary = 0; @endphp
+
+                                @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
+                                    <td class="border border-black text-center p-2">
+                                        @php
+                                            $salary = $group->firstWhere(
+                                                fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
+                                            );
+                                        @endphp
+                                        @if ($salary)
+                                            {{ en2mm($salary->actual_salary) }}
+                                            @php
+                                                $row_salary += $salary->actual_salary;
+                                                $total_salary22 += $salary->actual_salary;
+                                                $monthly_totals[$num] += $salary->actual_salary;
+                                            @endphp
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
+                                @endforeach
+
+                                <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}
+                                </td>
+                            </tr>
+                        @endforeach
+
+
+                        <tr>
+                            <td class="border border-black text-center p-2"></td>
+                            <td class="border border-black text-center p-2 font-bold">စုစုပေါင်း</td>
+                            <td class="border border-black text-center p-2 font-bold">
+                                {{ en2mm($totaltwentytwoStaff) }}</td>
+
+                            @foreach (['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'] as $monthKey)
+                                <td class="border border-black text-center p-2 font-bold">
+                                    {{ en2mm($monthly_totals[$monthKey]) }}
+                                </td>
+                            @endforeach
+
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary22) }}
+                            </td>
+                        </tr>
+
+                       
+                        @php
+                        // Initialize totals
+                        $totalEmployeeStaff = 0;
+                        $totalEmployeeSalary = 0;
+                        
+                        // Initialize monthly totals with zero for each month (04 to 03)
+                        $monthly_totals = array_fill_keys(
+                            ['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'],
+                            0,
+                        );
+                        $totalEmployeeStaff +=
+                            $totalsevenStaff +
+                            $totaleightStaff +
+                            $totalnineStaff +
+                            $totaltenStaff +
+                            $totalelevenStaff +
+                             +$totaltwelveStaff + $totalthirteenStaff + $totalfourthteenStaff+$totalfifthteenStaff+$totalsixteenStaff+$totalseventeenStaff+$totaleighteenStaff+$totalnineteenStaff+$totaltwentyStaff+$totaltwentyoneStaff+$totaltwentytwoStaff;
+                        
+                        // Add all salary totals for all months
+                        $totalEmployeeSalary +=
+                            $total_salary7 +
+                            $total_salary8 +
+                            $total_salary9 +
+                            $total_salary10 +
+                            $total_salary11 +
+                            $total_salary12+$total_salary13+$total_salary14+$total_salary15+$total_salary16+$total_salary17+$total_salary18+$total_salary19+$total_salary20+$total_salary21+$total_salary22;
+                        
+                            $grouped_salaries = $seven_salaries->merge($eight_salaries) ->merge($nine_salaries)->merge($ten_salaries)->merge($eleven_salaries)->merge($twelve_salaries)->merge($thirteen_salaries)->merge($fourthteen_salaries)->merge($fifthteen_salaries)->merge($sixteen_salaries)->merge($seventeen_salaries)->merge($eighteen_salaries)->merge($nineteen_salaries)->merge($twenty_salaries)->merge($twentyone_salaries)->merge($twentytwo_salaries)->groupBy(fn($salary) => $salary->staff->id . '-' . $salary->rank->id);
+                      
+                        foreach ($grouped_salaries as $group) {
+                            foreach (['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'] as $num) {
+    
+                                $salary = $group->firstWhere(
+                                    fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
+                                );
+                        
+                                if ($salary) {
+                                    $monthly_totals[$num] += $salary->actual_salary;
+                                }
+                            }
+                        }
+                        @endphp
+                        
+                        <tr>
+                            <td class="border border-black text-center p-2"></td>
+                            <td class="border border-black text-center p-2 font-bold">အမှုထမ်း</td>
+                        
+                           
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalEmployeeStaff) }}</td>
+                        
+                                                 @foreach (['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'] as $monthKey)
+                                <td class="border border-black text-center p-2 font-bold">
+                                   
+                                    {{ en2mm($monthly_totals[$monthKey]) }}
+                                </td>
+                            @endforeach
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalEmployeeSalary) }}</td>
+                        </tr>
+
+                        @php
+                            $totalFinalStaff = 0;
+                            $totalFinalSalary = 0;
+                        @endphp
+
+                        @php
+                            $totalFinalStaff += $totalOfficerStaff + $totalEmployeeStaff;
+                            $totalFinalSalary += $totalOfficerSalary + $totalEmployeeSalary;
+
+                            $monthly_totals = array_fill_keys(
+                            ['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'],
+                            0,
+                        );
+                        
+                        
+                            $grouped_salaries =  $first_salaries->merge($second_salaries)->merge($third_salaries)->merge($fourth_salaries)->merge($five_salaries)->merge($six_salaries)->merge($seven_salaries)->merge($eight_salaries) ->merge($nine_salaries)->merge($ten_salaries)->merge($eleven_salaries)->merge($twelve_salaries)->merge($thirteen_salaries)->merge($fourthteen_salaries)->merge($fifthteen_salaries)->merge($sixteen_salaries)->merge($seventeen_salaries)->merge($eighteen_salaries)->merge($nineteen_salaries)->merge($twenty_salaries)->merge($twentyone_salaries)->merge($twentytwo_salaries)->groupBy(fn($salary) => $salary->staff->id . '-' . $salary->rank->id);
+                      
+                        foreach ($grouped_salaries as $group) {
+                            foreach (['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'] as $num) {
+    
+                                $salary = $group->firstWhere(
+                                    fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
+                                );
+                        
+                                if ($salary) {
+                                    $monthly_totals[$num] += $salary->actual_salary;
+                                }
+                            }
+                        }
+
+
+
+                        @endphp
+
+                        <tr>
+                            <td class="border border-black text-center p-2"></td>
+                            <td class="border border-black text-center p-2 font-bold">စုစုပေါင်း(အမှုထမ်း+အရာထမ်း)</td>
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalFinalStaff) }}
+                            </td>
+
+                            @foreach (['04', '05', '06', '07', '08', '09', '10', '11', '12', '01', '02', '03'] as $monthKey)
+                                <td class="border border-black text-center p-2 font-bold">
+                                    {{ en2mm($monthly_totals[$monthKey]) }}
+                                </td>
+                            @endforeach
+
+                            <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalFinalSalary) }}
+                            </td>
+                        </tr>
                     @endif
-                </td>
-            @endforeach
-
-            <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}</td>
-        </tr>
-    @endforeach
-
-    <tr>
-        <td class="border border-black text-center p-2"></td>
-        <td class="border border-black text-center p-2 font-bold"></td>
-        <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalfifthteenStaff) }}</td>
-
-        @for ($i = 0; $i < 12; $i++)
-            <td class="border border-black text-center p-2"></td>
-        @endfor
-
-        <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary15) }}</td>
-
-    </tr>
-
-    @php
-    $total_salary16 = 0;
-    $grouped_salaries = $sixteen_salaries->groupBy(
-        fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
-    );
-@endphp
-
-@foreach ($grouped_salaries as $group)
-    <tr>
-        <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
-        <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}</td>
-        <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
-
-        @php $row_salary = 0; @endphp
-
-        @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
-            <td class="border border-black text-center p-2">
-                @php
-                    $salary = $group->firstWhere(
-                        fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
-                    );
-                @endphp
-                @if ($salary)
-                    {{ en2mm($salary->actual_salary) }}
-                    @php
-                        $row_salary += $salary->actual_salary;
-                        $total_salary16 += $salary->actual_salary;
-                    @endphp
-                @else
-                    -
-                @endif
-            </td>
-        @endforeach
-
-        <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}</td>
-    </tr>
-@endforeach
-
-<tr>
-    <td class="border border-black text-center p-2"></td>
-    <td class="border border-black text-center p-2 font-bold"></td>
-    <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalsixteenStaff) }}</td>
-
-    @for ($i = 0; $i < 12; $i++)
-        <td class="border border-black text-center p-2"></td>
-    @endfor
-
-    <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary16) }}</td>
-
-</tr>
-
-
-@php
-    $total_salary17 = 0;
-    $grouped_salaries = $seventeen_salaries->groupBy(
-        fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
-    );
-@endphp
-
-@foreach ($grouped_salaries as $group)
-    <tr>
-        <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
-        <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}</td>
-        <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
-
-        @php $row_salary = 0; @endphp
-
-        @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
-            <td class="border border-black text-center p-2">
-                @php
-                    $salary = $group->firstWhere(
-                        fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
-                    );
-                @endphp
-                @if ($salary)
-                    {{ en2mm($salary->actual_salary) }}
-                    @php
-                        $row_salary += $salary->actual_salary;
-                        $total_salary17 += $salary->actual_salary;
-                    @endphp
-                @else
-                    -
-                @endif
-            </td>
-        @endforeach
-
-        <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}</td>
-    </tr>
-@endforeach
-
-<tr>
-    <td class="border border-black text-center p-2"></td>
-    <td class="border border-black text-center p-2 font-bold"></td>
-    <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalseventeenStaff) }}</td>
-
-    @for ($i = 0; $i < 12; $i++)
-        <td class="border border-black text-center p-2"></td>
-    @endfor
-
-    <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary17) }}</td>
-
-</tr>
-
-@php
-    $total_salary18 = 0;
-    $grouped_salaries = $eighteen_salaries->groupBy(
-        fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
-    );
-@endphp
-
-@foreach ($grouped_salaries as $group)
-    <tr>
-        <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
-        <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}</td>
-        <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
-
-        @php $row_salary = 0; @endphp
-
-        @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
-            <td class="border border-black text-center p-2">
-                @php
-                    $salary = $group->firstWhere(
-                        fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
-                    );
-                @endphp
-                @if ($salary)
-                    {{ en2mm($salary->actual_salary) }}
-                    @php
-                        $row_salary += $salary->actual_salary;
-                        $total_salary18 += $salary->actual_salary;
-                    @endphp
-                @else
-                    -
-                @endif
-            </td>
-        @endforeach
-
-        <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}</td>
-    </tr>
-@endforeach
-
-<tr>
-    <td class="border border-black text-center p-2"></td>
-    <td class="border border-black text-center p-2 font-bold"></td>
-    <td class="border border-black text-center p-2 font-bold">{{ en2mm($totaleighteenStaff) }}</td>
-
-    @for ($i = 0; $i < 12; $i++)
-        <td class="border border-black text-center p-2"></td>
-    @endfor
-
-    <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary18) }}</td>
-
-</tr>
-
-@php
-    $total_salary19 = 0;
-    $grouped_salaries = $nineteen_salaries->groupBy(
-        fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
-    );
-@endphp
-
-@foreach ($grouped_salaries as $group)
-    <tr>
-        <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
-        <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}</td>
-        <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
-
-        @php $row_salary = 0; @endphp
-
-        @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
-            <td class="border border-black text-center p-2">
-                @php
-                    $salary = $group->firstWhere(
-                        fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
-                    );
-                @endphp
-                @if ($salary)
-                    {{ en2mm($salary->actual_salary) }}
-                    @php
-                        $row_salary += $salary->actual_salary;
-                        $total_salary19 += $salary->actual_salary;
-                    @endphp
-                @else
-                    -
-                @endif
-            </td>
-        @endforeach
-
-        <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}</td>
-    </tr>
-@endforeach
-
-<tr>
-    <td class="border border-black text-center p-2"></td>
-    <td class="border border-black text-center p-2 font-bold"></td>
-    <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalnineteenStaff) }}</td>
-
-    @for ($i = 0; $i < 12; $i++)
-        <td class="border border-black text-center p-2"></td>
-    @endfor
-
-    <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary19) }}</td>
-
-</tr>
-
-@php
-    $total_salary20 = 0;
-    $grouped_salaries = $twenty_salaries->groupBy(
-        fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
-    );
-@endphp
-
-@foreach ($grouped_salaries as $group)
-    <tr>
-        <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
-        <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}</td>
-        <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
-
-        @php $row_salary = 0; @endphp
-
-        @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
-            <td class="border border-black text-center p-2">
-                @php
-                    $salary = $group->firstWhere(
-                        fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
-                    );
-                @endphp
-                @if ($salary)
-                    {{ en2mm($salary->actual_salary) }}
-                    @php
-                        $row_salary += $salary->actual_salary;
-                        $total_salary20 += $salary->actual_salary;
-                    @endphp
-                @else
-                    -
-                @endif
-            </td>
-        @endforeach
-
-        <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}</td>
-    </tr>
-@endforeach
-
-<tr>
-    <td class="border border-black text-center p-2"></td>
-    <td class="border border-black text-center p-2 font-bold"></td>
-    <td class="border border-black text-center p-2 font-bold">{{ en2mm($totaltwentyStaff) }}</td>
-
-    @for ($i = 0; $i < 12; $i++)
-        <td class="border border-black text-center p-2"></td>
-    @endfor
-
-    <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary20) }}</td>
-
-</tr>
-
-@php
-    $total_salary21 = 0;
-    $grouped_salaries = $twentyone_salaries->groupBy(
-        fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
-    );
-@endphp
-
-@foreach ($grouped_salaries as $group)
-    <tr>
-        <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
-        <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}</td>
-        <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
-
-        @php $row_salary = 0; @endphp
-
-        @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
-            <td class="border border-black text-center p-2">
-                @php
-                    $salary = $group->firstWhere(
-                        fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
-                    );
-                @endphp
-                @if ($salary)
-                    {{ en2mm($salary->actual_salary) }}
-                    @php
-                        $row_salary += $salary->actual_salary;
-                        $total_salary21 += $salary->actual_salary;
-                    @endphp
-                @else
-                    -
-                @endif
-            </td>
-        @endforeach
-
-        <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}</td>
-    </tr>
-@endforeach
-
-<tr>
-    <td class="border border-black text-center p-2"></td>
-    <td class="border border-black text-center p-2 font-bold"></td>
-    <td class="border border-black text-center p-2 font-bold">{{ en2mm($totaltwentyoneStaff) }}</td>
-
-    @for ($i = 0; $i < 12; $i++)
-        <td class="border border-black text-center p-2"></td>
-    @endfor
-
-    <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary21) }}</td>
-
-</tr>
-
-@php
-    $total_salary22 = 0;
-    $grouped_salaries = $twentytwo_salaries->groupBy(
-        fn($salary) => $salary->staff->id . '-' . $salary->rank->id,
-    );
-@endphp
-
-@foreach ($grouped_salaries as $group)
-    <tr>
-        <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
-        <td class="border border-black text-center p-2">{{ $group->first()->staff->name }}</td>
-        <td class="border border-black text-center p-2">{{ $group->first()->rank->name }}</td>
-
-        @php $row_salary = 0; @endphp
-
-        @foreach (['04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December', '01' => 'January', '02' => 'February', '03' => 'March'] as $num => $month)
-            <td class="border border-black text-center p-2">
-                @php
-                    $salary = $group->firstWhere(
-                        fn($s) => \Carbon\Carbon::parse($s->salary_month)->format('m') === $num,
-                    );
-                @endphp
-                @if ($salary)
-                    {{ en2mm($salary->actual_salary) }}
-                    @php
-                        $row_salary += $salary->actual_salary;
-                        $total_salary21 += $salary->actual_salary;
-                    @endphp
-                @else
-                    -
-                @endif
-            </td>
-        @endforeach
-
-        <td class="border border-black text-center p-2 font-bold">{{ en2mm($row_salary) }}</td>
-    </tr>
-@endforeach
-
-<tr>
-    <td class="border border-black text-center p-2"></td>
-    <td class="border border-black text-center p-2 font-bold"></td>
-    <td class="border border-black text-center p-2 font-bold">{{ en2mm($totaltwentytwoStaff) }}</td>
-
-    @for ($i = 0; $i < 12; $i++)
-        <td class="border border-black text-center p-2"></td>
-    @endfor
-
-    <td class="border border-black text-center p-2 font-bold">{{ en2mm($total_salary22) }}</td>
-
-</tr>
-
-@php
-$totalEmployeeStaff = 0;
-$totalEmployeeSalary = 0;
-@endphp
-
-@php
-$totalEmployeeStaff +=
-    $totalsevenStaff +
-    $totaleightStaff +
-    $totalnineStaff +
-    $totaltenStaff +
-    $totalelevenStaff +
-    $totaltwelveStaff+$totalthirteenStaff+$totalfourthteenStaff+$totalfifthteenStaff+$totalsixteenStaff+$totalseventeenStaff+$totaleighteenStaff+$totalnineteenStaff+$totaltwentyStaff+$totaltwentyoneStaff+$totaltwentytwoStaff;
-$totalEmployeeSalary +=
-    $total_salary7 +
-    $total_salary8 +
-    $total_salary9 +
-    $total_salary10 +
-    $total_salary11 +
-    $total_salary12+$total_salary13+$total_salary14+$total_salary15+$total_salary16+$total_salary17+$total_salary18+$total_salary19+$total_salary20+$total_salary21+$total_salary22;
-@endphp
-
-<tr>
-<td class="border border-black text-center p-2"></td>
-<td class="border border-black text-center p-2 font-bold">အမှုထမ်း</td>
-<td class="border border-black text-center p-2 font-bold">{{ en2mm($totalEmployeeStaff) }}</td>
-
-@for ($i = 0; $i < 12; $i++)
-    <td class="border border-black text-center p-2"></td>
-@endfor
-
-<td class="border border-black text-center p-2 font-bold">{{ en2mm($totalEmployeeSalary) }}</td>
-</tr>
-
-@php
-$totalFinalStaff  = 0;
-$totalFinalSalary  = 0;
-@endphp
-
-@php
-$totalFinalStaff += $totalOfficerStaff + $totalEmployeeStaff;
-$totalFinalSalary += $totalOfficerSalary + $totalEmployeeSalary;
-@endphp
-
-<tr>
-    <td class="border border-black text-center p-2"></td>
-    <td class="border border-black text-center p-2 font-bold">စုစုပေါင်း(အမှုထမ်း+အရာထမ်း)</td>
-    <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalFinalStaff) }}</td>
-    
-    @for ($i = 0; $i < 12; $i++)
-        <td class="border border-black text-center p-2"></td>
-    @endfor
-    
-    <td class="border border-black text-center p-2 font-bold">{{ en2mm($totalFinalSalary) }}</td>
-</tr>
 
                 </tbody>
             </table>

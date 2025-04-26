@@ -160,7 +160,7 @@
             <div class="flex justify-between mt-2">
                 <div class="w-1/2">
                     <label
-                        class="block font-semibold">ချက်လက်မှတ်ကို...............ဘဏ်ရှိစာရင်းအမှတ်...........သို့ပို့ပေးပါရန်<br>‌ေမတ္တာရပ်ခံအပ်ပါသည်</label>
+                        class="block font-semibold">ချက်လက်မှတ်ကို...............ဘဏ်ရှိစာရင်းအမှတ်...........သို့ပို့ပေးပါရန်<br>‌မေတ္တာရပ်ခံအပ်ပါသည်</label>
 
                 </div>
                 <div class="w-1/2 pl-4">

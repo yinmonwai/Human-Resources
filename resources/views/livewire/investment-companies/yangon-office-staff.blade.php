@@ -11,8 +11,6 @@
             </h2>
 
             <input type="month" wire:model.live="selectedMonth" class="mb-4">
-
-
             <table class="md:w-full text-sm">
                 <thead>
                     <tr>
@@ -131,25 +129,36 @@
                          <tr class="font-bold">
                             <td class="border border-black text-center p-2"></td>
                             <td class="border border-black text-left p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
+                          
+                            <td class="border border-black text-right p-2">
+                                @foreach($first_payscales as $payscale)
+                                {{en2mm($payscale->staff->count())}}
+                                @endforeach
+                            </td>
+                           
+                            <td class="border border-black text-right p-2"> {{ en2mm($firstcount1)}}</td>
+                            <td class="border border-black text-right p-2">{{en2mm($firstcount2)}}</td>
+                            <td class="border border-black text-right p-2">{{en2mm($firstcount3)}}</td>
+                            <td class="border border-black text-right p-2">{{en2mm($firstcount4)}}</td>
+                            <td class="border border-black text-right p-2">{{en2mm($firstcount5)}}
+                            </td>
+                            <td class="border border-black text-right p-2">{{en2mm($firstcount6)}}</td>
+                            <td class="border border-black text-right p-2">{{en2mm($firstcount7)}}</td>
+                            <td class="border border-black text-right p-2">{{en2mm($firstcount8)}}</td>
+                            <td class="border border-black text-right p-2">{{en2mm($firstcount9)}}</td>
+                            <td class="border border-black text-right p-2">{{en2mm($firstcount10)}}</td>
+                            <td class="border border-black text-right p-2">{{en2mm($firstcount11)}}</td>
+                            <td class="border border-black text-right p-2">{{en2mm($firstcount12)}}</td>
+                            <td class="border border-black text-right p-2">{{en2mm($firstcount13)}}</td>
+                            <td class="border border-black text-right p-2">{{en2mm($firstcount14)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($firstcount15)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($first_payscales->sum(fn($scale) => $scale->staff->count())+$firstcount1+$firstcount2+$firstcount3+$firstcount4+$firstcount5+$firstcount6+$firstcount7+$firstcount8+$firstcount9+$firstcount10+$firstcount11+$firstcount12+$firstcount13+$firstcount14+$firstcount15) }}</td>
                             <td class="border border-black text-right p-2"></td>
                         </tr> 
+
+
+
+                        
                         @php
                             $totalsecondsalary = 0;
                             $totalho2 = 0;
@@ -230,30 +239,38 @@
                                 <td class="border border-black text-right p-2">{{ en2mm($totalsecondsalary) }}</td>
                                 <td class="border border-black text-right p-2"></td>
                             </tr>
+                            
                         @endforeach
 
-                        <tr class="font-bold">
+                         <tr class="font-bold">
                             <td class="border border-black text-center p-2"></td>
                             <td class="border border-black text-left p-2"></td>
+                          
+                            <td class="border border-black text-right p-2">
+                                @foreach($second_payscales as $payscale)
+                                {{en2mm($payscale->staff->count())}}
+                                @endforeach
+                            </td>
+                         
+                            <td class="border border-black text-right p-2">{{en2mm($secondcount1)}}</td>
+                            <td class="border border-black text-right p-2">{{en2mm($secondcount2)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($secondcount3)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($secondcount4)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($secondcount5)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($secondcount6)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($secondcount7)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($secondcount8)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($secondcount9)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($secondcount10)}}</td>
+                            <td class="border border-black text-right p-2">{{en2mm($secondcount11)}}</td>
+                            <td class="border border-black text-right p-2">{{en2mm($secondcount12)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($secondcount13)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($secondcount14)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($secondcount15)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($second_payscales->sum(fn($scale) => $scale->staff->count())+$secondcount1+$secondcount2+$secondcount3+$secondcount4+$secondcount5+$secondcount6+$secondcount7+$secondcount8+$secondcount9+$secondcount10+$secondcount11+$secondcount12+$secondcount13+$secondcount14+$secondcount15)}}</td>
                             <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                        </tr>
+                        </tr> 
+                        
 
 
                         @php
@@ -341,23 +358,25 @@
                         <tr class="font-bold">
                             <td class="border border-black text-center p-2"></td>
                             <td class="border border-black text-left p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
+                            <td class="border border-black text-right p-2">@foreach($third_payscales as $payscale)
+                                {{en2mm($payscale->staff->count())}}
+                                @endforeach</td>
+                            <td class="border border-black text-right p-2">{{en2mm($thirdcount1)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($thirdcount2)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($thirdcount3)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($thirdcount4)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($thirdcount5)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($thirdcount6)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($thirdcount7)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($thirdcount8)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($thirdcount9)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($thirdcount10)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($thirdcount11)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($thirdcount12)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($thirdcount13)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($thirdcount14)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($thirdcount15)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($third_payscales->sum(fn($scale) => $scale->staff->count())+$thirdcount1+$thirdcount2+$thirdcount3+$thirdcount4+$thirdcount5+$thirdcount6+$thirdcount7+$thirdcount8+$thirdcount9+$thirdcount10+$thirdcount11+$thirdcount12+$thirdcount13+$thirdcount14+$thirdcount15)}}</td>
                             <td class="border border-black text-right p-2"></td>
                         </tr>
 
@@ -446,23 +465,25 @@
                         <tr class="font-bold">
                             <td class="border border-black text-center p-2"></td>
                             <td class="border border-black text-left p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
+                            <td class="border border-black text-right p-2">@foreach($fourth_payscales as $payscale)
+                                {{en2mm($payscale->staff->count())}}
+                                @endforeach</td>
+                            <td class="border border-black text-right p-2">{{en2mm($fourthcount1)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($fourthcount2)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($fourthcount3)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($fourthcount4)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($fourthcount5)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($fourthcount6)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($fourthcount7)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($fourthcount8)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($fourthcount9)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($fourthcount10)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($fourthcount11)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($fourthcount12)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($fourthcount13)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($fourthcount14)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($fourthcount15)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($fourth_payscales->sum(fn($scale) => $scale->staff->count())+$fourthcount1+$fourthcount2+$fourthcount3+$fourthcount4+$fourthcount5+$fourthcount6+$fourthcount7+$fourthcount8+$fourthcount9+$fourthcount10+$fourthcount11+$fourthcount12+$fourthcount13+$fourthcount14+$fourthcount15)}}</td>
                             <td class="border border-black text-right p-2"></td>
                         </tr>
 
@@ -551,23 +572,26 @@
                         <tr class="font-bold">
                             <td class="border border-black text-center p-2"></td>
                             <td class="border border-black text-left p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
+                            <td class="border border-black text-right p-2">
+                                @foreach($five_payscales as $payscale)
+                                {{en2mm($payscale->staff->count())}}
+                                @endforeach</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($fivecount1)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($fivecount2)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($fivecount3)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($fivecount4)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($fivecount5)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($fivecount6)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($fivecount7)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($fivecount8)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($fivecount9)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($fivecount10)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($fivecount11)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($fivecount12)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($fivecount13)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($fivecount14)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($fivecount15)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($five_payscales->sum(fn($scale) => $scale->staff->count())+$fivecount1+$fivecount2+$fivecount3+$fivecount4+$fivecount5+$fivecount6+$fivecount7+$fivecount8+$fivecount9+$fivecount10+$fivecount11+$fivecount12+$fivecount13+$fivecount14+$fivecount15)}}</td>
                             <td class="border border-black text-right p-2"></td>
                         </tr>
 
@@ -655,26 +679,29 @@
                         <tr class="font-bold">
                             <td class="border border-black text-center p-2"></td>
                             <td class="border border-black text-left p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
+                            <td class="border border-black text-right p-2">@foreach($six_payscales as $payscale)
+                                {{en2mm($payscale->staff->count())}}
+                                @endforeach</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sixcount1)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sixcount2)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sixcount3)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sixcount4)}}</td>
+                            <td class="border border-black text-right p-2">{{en2mm($sixcount5)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sixcount6)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sixcount7)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sixcount8)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sixcount9)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sixcount10)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sixcount11)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sixcount12)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sixcount13)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sixcount14)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sixcount15)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($six_payscales->sum(fn($scale) => $scale->staff->count())+$sixcount1+$sixcount2+$sixcount3+$sixcount4+$sixcount5+$sixcount6+$sixcount7+$sixcount8+$sixcount9+$sixcount10+$sixcount11+$sixcount12+$sixcount13+$sixcount14+$fivecount15)}}</td>
                             <td class="border border-black text-right p-2"></td>
                         </tr>
-
+                    
+                     
                         @php
                             $finaltotalho = 0;
                             $finaltotalyangon = 0;
@@ -779,7 +806,7 @@
 
                         <tr>
                             <td class="border border-black text-center p-2"></td>
-                            <td class="border border-black text-left p-2">အရာထမ်းစုစုပေါင်း</td>
+                            <td class="border border-black text-left p-2"></td>
                             <td class="border border-black text-right p-2">{{ en2mm($finaltotalho) }}</td>
                             <td class="border border-black text-right p-2"> {{ en2mm($finaltotalyangon) }}</td>
                             <td class="border border-black text-right p-2">{{ en2mm($finaltotalnpt) }}</td>
@@ -797,6 +824,30 @@
                             <td class="border border-black text-right p-2">{{ en2mm($finaltotalrakhine) }}</td>
                             <td class="border border-black text-right p-2"> {{ en2mm($finaltotalchin) }}</td>
                             <td class="border border-black text-right p-2">{{ en2mm($finalOfficer) }}</td>
+                            <td class="border border-black text-right p-2"></td>
+                        </tr>
+
+
+                        <tr class="font-bold">
+                            <td class="border border-black text-center p-2"></td>
+                            <td class="border border-black text-left p-2">စုစုပေါင်းအရာထမ်း</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($first_payscales->sum(fn($scale) => $scale->staff->count())+$second_payscales->sum(fn($scale) => $scale->staff->count())+$third_payscales->sum(fn($scale) => $scale->staff->count())+$fourth_payscales->sum(fn($scale) => $scale->staff->count())+$five_payscales->sum(fn($scale) => $scale->staff->count())+$six_payscales->sum(fn($scale) => $scale->staff->count()))}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($firstcount1+$secondcount1+$thirdcount1+$fourthcount1+$fivecount1+$sixcount1)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($firstcount2+$secondcount2+$thirdcount2+$fourthcount2+$fivecount2+$sixcount2)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($firstcount3+$secondcount3+$thirdcount3+$fourthcount3+$fivecount3+$sixcount3)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($firstcount4+$secondcount4+$thirdcount4+$fourthcount4+$fivecount4+$sixcount4)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($firstcount5+$secondcount5+$thirdcount5+$fourthcount5+$fivecount5+$sixcount5)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($firstcount6+$secondcount6+$thirdcount6+$fourthcount6+$fivecount6+$sixcount6)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($firstcount7+$secondcount7+$thirdcount7+$fourthcount7+$fivecount7+$sixcount7)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($firstcount8+$secondcount8+$thirdcount8+$fourthcount8+$fivecount8+$sixcount8)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($firstcount9+$secondcount9+$thirdcount9+$fourthcount9+$fivecount9+$sixcount9)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($firstcount10+$secondcount10+$thirdcount10+$fourthcount10+$fivecount10+$sixcount10)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($firstcount11+$secondcount11+$thirdcount11+$fourthcount11+$fivecount11+$sixcount11)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($firstcount12+$secondcount12+$thirdcount12+$fourthcount12+$fivecount12+$sixcount12)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($firstcount13+$secondcount13+$thirdcount13+$fourthcount13+$fivecount13+$sixcount13)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($firstcount14+$secondcount14+$thirdcount14+$fourthcount14+$fivecount14+$sixcount14)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($firstcount15+$secondcount15+$thirdcount15+$fourthcount15+$fivecount15+$sixcount15)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($first_payscales->sum(fn($scale) => $scale->staff->count())+$second_payscales->sum(fn($scale) => $scale->staff->count())+$third_payscales->sum(fn($scale) => $scale->staff->count())+$fourth_payscales->sum(fn($scale) => $scale->staff->count())+$five_payscales->sum(fn($scale) => $scale->staff->count())+$six_payscales->sum(fn($scale) => $scale->staff->count())+$firstcount1+$secondcount1+$thirdcount1+$fourthcount1+$fivecount1+$sixcount1+$firstcount2+$secondcount2+$thirdcount2+$fourthcount2+$fivecount2+$sixcount2+$firstcount3+$secondcount3+$thirdcount3+$fourthcount3+$fivecount3+$sixcount3+$firstcount4+$secondcount4+$thirdcount4+$fourthcount4+$fivecount4+$sixcount4+$firstcount5+$secondcount5+$thirdcount5+$fourthcount5+$fivecount5+$sixcount5+$firstcount6+$secondcount6+$thirdcount6+$fourthcount6+$fivecount6+$sixcount6+$firstcount7+$secondcount7+$thirdcount7+$fourthcount7+$fivecount7+$sixcount7+$firstcount8+$secondcount8+$thirdcount8+$fourthcount8+$fivecount8+$sixcount8+$firstcount9+$secondcount9+$thirdcount9+$fourthcount9+$fivecount9+$sixcount9+$firstcount10+$secondcount10+$thirdcount10+$fourthcount10+$fivecount10+$sixcount10+$firstcount11+$secondcount11+$thirdcount11+$fourthcount11+$fivecount11+$sixcount11+$firstcount12+$secondcount12+$thirdcount12+$fourthcount12+$fivecount12+$sixcount12+$firstcount13+$secondcount13+$thirdcount13+$fourthcount13+$fivecount13+$sixcount13+$firstcount14+$secondcount14+$thirdcount14+$fourthcount14+$fivecount14+$sixcount14+$firstcount15+$secondcount15+$thirdcount15+$fourthcount15+$fivecount15+$sixcount15)}}</td>
                             <td class="border border-black text-right p-2"></td>
                         </tr>
 
@@ -886,23 +937,27 @@
                         <tr class="font-bold">
                             <td class="border border-black text-center p-2"></td>
                             <td class="border border-black text-left p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
+                            <td class="border border-black text-right p-2">
+                                @foreach($seven_payscales as $seven_payscale)
+                                {{en2mm($seven_payscale->staff->count())}}
+                                @endforeach
+                            </td>
+                            <td class="border border-black text-right p-2">{{en2mm($sevencount1)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sevencount2)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sevencount3)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sevencount4)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sevencount5)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sevencount6)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sevencount7)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sevencount8)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sevencount9)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sevencount10)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sevencount11)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sevencount12)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sevencount13)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sevencount14)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sevencount15)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($seven_payscales->sum(fn($scale) => $scale->staff->count())+$sevencount1+$sevencount2+$sevencount3+$sevencount4+$sevencount5+$sevencount6+$sevencount7+$sevencount8+$sevencount9+$sevencount10+$sevencount11+$sevencount12+$sevencount13+$sevencount14+$sevencount15) }}</td>
                             <td class="border border-black text-right p-2"></td>
                         </tr>
 
@@ -991,23 +1046,25 @@
                         <tr class="font-bold">
                             <td class="border border-black text-center p-2"></td>
                             <td class="border border-black text-left p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
+                            <td class="border border-black text-right p-2"> @foreach($eight_payscales as $eight_payscale)
+                                {{en2mm($eight_payscale->staff->count())}}
+                                @endforeach</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($eightcount1)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($eightcount2)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($eightcount3)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($eightcount4)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($eightcount5)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($eightcount6)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($eightcount7)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($eightcount8)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($eightcount9)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($eightcount10)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($eightcount11)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($eightcount12)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($eightcount13)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($eightcount14)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($eightcount15)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($eight_payscales->sum(fn($scale) => $scale->staff->count())+$eightcount1+$eightcount2+$eightcount3+$eightcount4+$eightcount5+$eightcount6+$eightcount7+$eightcount8+$eightcount9+$eightcount10+$eightcount11+$eightcount12+$eightcount13+$eightcount14+$eightcount15) }}</td>
                             <td class="border border-black text-right p-2"></td>
                         </tr>
 
@@ -1096,23 +1153,25 @@
                         <tr class="font-bold">
                             <td class="border border-black text-center p-2"></td>
                             <td class="border border-black text-left p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
+                            <td class="border border-black text-right p-2">@foreach($nine_payscales as $nine_payscale)
+                                {{en2mm($nine_payscale->staff->count())}}
+                                @endforeach</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($ninecount1)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($ninecount2)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($ninecount3)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($ninecount4)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($ninecount5)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($ninecount6)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($ninecount7)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($ninecount8)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($ninecount9)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($ninecount10)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($ninecount11)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($ninecount12)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($ninecount13)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($ninecount14)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($ninecount15)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($nine_payscales->sum(fn($scale) => $scale->staff->count())+$ninecount1+$ninecount2+$ninecount3+$ninecount4+$ninecount5+$ninecount6+$ninecount7+$ninecount8+$ninecount9+$ninecount10+$ninecount11+$ninecount12+$ninecount13+$ninecount14+$ninecount15) }}</td>
                             <td class="border border-black text-right p-2"></td>
                         </tr>
 
@@ -1201,23 +1260,25 @@
                         <tr class="font-bold">
                             <td class="border border-black text-center p-2"></td>
                             <td class="border border-black text-left p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
+                            <td class="border border-black text-right p-2">@foreach($ten_payscales as $ten_payscale)
+                                {{en2mm($ten_payscale->staff->count())}}
+                                @endforeach</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($tencount1)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($tencount2)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($tencount3)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($tencount4)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($tencount5)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($tencount6)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($tencount7)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($tencount8)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($tencount9)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($tencount10)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($tencount11)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($tencount12)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($tencount13)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($tencount14)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($tencount15)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($ten_payscales->sum(fn($scale) => $scale->staff->count())+$tencount1+$tencount2+$tencount3+$tencount4+$tencount5+$tencount6+$tencount7+$tencount8+$tencount9+$tencount10+$tencount11+$tencount12+$tencount13+$tencount14+$tencount15) }}</td>
                             <td class="border border-black text-right p-2"></td>
                         </tr>
 
@@ -1306,23 +1367,25 @@
                         <tr class="font-bold">
                             <td class="border border-black text-center p-2"></td>
                             <td class="border border-black text-left p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
+                            <td class="border border-black text-right p-2">@foreach($eleven_payscales as $eleven_payscale)
+                                {{en2mm($eleven_payscale->staff->count())}}
+                                @endforeach</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($elevencount1)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($elevencount2)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($elevencount3)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($elevencount4)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($elevencount5)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($elevencount6)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($elevencount7)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($elevencount8)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($elevencount9)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($elevencount10)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($elevencount11)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($elevencount12)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($elevencount13)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($elevencount14)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($elevencount15)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($eleven_payscales->sum(fn($scale) => $scale->staff->count())+$elevencount1+$elevencount2+$elevencount3+$elevencount4+$elevencount5+$elevencount6+$elevencount7+$elevencount8+$elevencount9+$elevencount10+$elevencount11+$elevencount12+$elevencount13+$elevencount14+$elevencount15) }}</td>
                             <td class="border border-black text-right p-2"></td>
                         </tr>
 
@@ -1410,23 +1473,25 @@
                         <tr class="font-bold">
                             <td class="border border-black text-center p-2"></td>
                             <td class="border border-black text-left p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
+                            <td class="border border-black text-right p-2">@foreach($twelve_payscales as $twelve_payscale)
+                                {{en2mm($twelve_payscale->staff->count())}}
+                                @endforeach</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($twelvecount1)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($twelvecount2)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($twelvecount3)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($twelvecount4)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($twelvecount5)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($twelvecount6)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($twelvecount7)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($twelvecount8)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($twelvecount9)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($twelvecount10)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($twelvecount11)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($twelvecount12)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($twelvecount13)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($twelvecount14)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($twelvecount15)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($twelve_payscales->sum(fn($scale) => $scale->staff->count())+$twelvecount1+$twelvecount2+$twelvecount3+$twelvecount4+$twelvecount5+$twelvecount6+$twelvecount7+$twelvecount8+$twelvecount9+$twelvecount10+$twelvecount11+$twelvecount12+$twelvecount13+$twelvecount14+$twelvecount15) }}</td>
                             <td class="border border-black text-right p-2"></td>
                         </tr>
 
@@ -1549,7 +1614,7 @@
 
                         <tr>
                             <td class="border border-black text-center p-2"></td>
-                            <td class="border border-black text-left p-2">အမှုထမ်းစုစုပေါင်း</td>
+                            <td class="border border-black text-left p-2"></td>
                             <td class="border border-black text-right p-2">{{ en2mm($finalEmployeeho) }}</td>
                             <td class="border border-black text-right p-2"> {{ en2mm($finalEmployeeyangon) }}</td>
                             <td class="border border-black text-right p-2">{{ en2mm($finalEmployeenpt) }}</td>
@@ -1568,6 +1633,31 @@
                             <td class="border border-black text-right p-2">{{ en2mm($finalEmployeerakhine) }}</td>
                             <td class="border border-black text-right p-2"> {{ en2mm($finalEmployeechin) }}</td>
                             <td class="border border-black text-right p-2">{{ en2mm($finalEmployee) }}</td>
+                            <td class="border border-black text-right p-2"></td>
+                        </tr>
+
+                        <tr>
+                            <td class="border border-black text-center p-2"></td>
+                            <td class="border border-black text-left p-2">စုစုပေါင်းအမှုထမ်း</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($seven_payscales->sum(fn($scale) => $scale->staff->count())+$eight_payscales->sum(fn($scale) => $scale->staff->count())+$nine_payscales->sum(fn($scale) => $scale->staff->count())+$ten_payscales->sum(fn($scale) => $scale->staff->count())+$eleven_payscales->sum(fn($scale) => $scale->staff->count())+$twelve_payscales->sum(fn($scale) => $scale->staff->count()))}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sevencount1+$eightcount1+$ninecount1+$tencount1+$elevencount1+$twelvecount1)}} </td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sevencount2+$eightcount2+$ninecount2+$tencount2+$elevencount2+$twelvecount2)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sevencount3+$eightcount3+$ninecount3+$tencount3+$elevencount3+$twelvecount3)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sevencount4+$eightcount4+$ninecount4+$tencount4+$elevencount4+$twelvecount4)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sevencount5+$eightcount5+$ninecount5+$tencount5+$elevencount5+$twelvecount5)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sevencount6+$eightcount6+$ninecount6+$tencount6+$elevencount6+$twelvecount6)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sevencount7+$eightcount7+$ninecount7+$tencount7+$elevencount7+$twelvecount7)}}</td>
+                            <td class="border border-black text-right p-2">
+                                {{ en2mm($sevencount8+$eightcount8+$ninecount8+$tencount8+$elevencount8+$twelvecount8)}}
+                            </td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sevencount9+$eightcount9+$ninecount9+$tencount9+$elevencount9+$twelvecount9)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sevencount10+$eightcount10+$ninecount10+$tencount10+$elevencount10+$twelvecount10)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sevencount11+$eightcount11+$ninecount11+$tencount11+$elevencount11+$twelvecount11)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sevencount12+$eightcount12+$ninecount12+$tencount12+$elevencount12+$twelvecount12)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sevencount13+$eightcount13+$ninecount13+$tencount13+$elevencount13+$twelvecount13)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sevencount14+$eightcount14+$ninecount14+$tencount14+$elevencount14+$twelvecount14)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($sevencount15+$eightcount15+$ninecount15+$tencount15+$elevencount15+$twelvecount15)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($seven_payscales->sum(fn($scale) => $scale->staff->count())+$eight_payscales->sum(fn($scale) => $scale->staff->count())+$nine_payscales->sum(fn($scale) => $scale->staff->count())+$ten_payscales->sum(fn($scale) => $scale->staff->count())+$eleven_payscales->sum(fn($scale) => $scale->staff->count())+$twelve_payscales->sum(fn($scale) => $scale->staff->count())+$sevencount1+$eightcount1+$ninecount1+$tencount1+$elevencount1+$twelvecount1+$sevencount2+$eightcount2+$ninecount2+$tencount2+$elevencount2+$twelvecount2+$sevencount3+$eightcount3+$ninecount3+$tencount3+$elevencount3+$twelvecount3+$sevencount4+$eightcount4+$ninecount4+$tencount4+$elevencount4+$twelvecount4+$sevencount5+$eightcount5+$ninecount5+$tencount5+$elevencount5+$twelvecount5+$sevencount6+$eightcount6+$ninecount6+$tencount6+$elevencount6+$twelvecount6+$sevencount7+$eightcount7+$ninecount7+$tencount7+$elevencount7+$twelvecount7+$sevencount8+$eightcount8+$ninecount8+$tencount8+$elevencount8+$twelvecount8+$sevencount9+$eightcount9+$ninecount9+$tencount9+$elevencount9+$twelvecount9+$sevencount10+$eightcount10+$ninecount10+$tencount10+$elevencount10+$twelvecount10+$sevencount11+$eightcount11+$ninecount11+$tencount11+$elevencount11+$twelvecount11+$sevencount12+$eightcount12+$ninecount12+$tencount12+$elevencount12+$twelvecount12+$sevencount13+$eightcount13+$ninecount13+$tencount13+$elevencount13+$twelvecount13+$sevencount14+$eightcount14+$ninecount14+$tencount14+$elevencount14+$twelvecount14+$sevencount15+$eightcount15+$ninecount15+$tencount15+$elevencount15+$twelvecount15)}}</td>
                             <td class="border border-black text-right p-2"></td>
                         </tr>
 
@@ -1632,7 +1722,7 @@
 
                         <tr>
                             <td class="border border-black text-center p-2"></td>
-                            <td class="border border-black text-left p-2">စုစုပေါင်း</td>
+                            <td class="border border-black text-left p-2"></td>
                             <td class="border border-black text-right p-2">{{ en2mm($totalho) }}</td>
                             <td class="border border-black text-right p-2"> {{ en2mm($totalyangon) }}</td>
                             <td class="border border-black text-right p-2">{{ en2mm($totalnpt) }}</td>
@@ -1650,6 +1740,29 @@
                             <td class="border border-black text-right p-2">{{ en2mm($totalrakhine) }}</td>
                             <td class="border border-black text-right p-2"> {{ en2mm($totalchin) }}</td>
                             <td class="border border-black text-right p-2">{{ en2mm($total) }}</td>
+                            <td class="border border-black text-right p-2"></td>
+                        </tr>
+                        <tr>
+                            <td class="border border-black text-center p-2"></td>
+                            <td class="border border-black text-left p-2">စုစုပေါင်း</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($first_payscales->sum(fn($scale) => $scale->staff->count())+$second_payscales->sum(fn($scale) => $scale->staff->count())+$third_payscales->sum(fn($scale) => $scale->staff->count())+$fourth_payscales->sum(fn($scale) => $scale->staff->count())+$five_payscales->sum(fn($scale) => $scale->staff->count())+$six_payscales->sum(fn($scale) => $scale->staff->count())+$seven_payscales->sum(fn($scale) => $scale->staff->count())+$eight_payscales->sum(fn($scale) => $scale->staff->count())+$nine_payscales->sum(fn($scale) => $scale->staff->count())+$ten_payscales->sum(fn($scale) => $scale->staff->count())+$eleven_payscales->sum(fn($scale) => $scale->staff->count())+$twelve_payscales->sum(fn($scale) => $scale->staff->count()))}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($firstcount1+$secondcount1+$thirdcount1+$fourthcount1+$fivecount1+$sixcount1+$sevencount1+$eightcount1+$ninecount1+$tencount1+$elevencount1+$twelvecount1)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($firstcount2+$secondcount2+$thirdcount2+$fourthcount2+$fivecount2+$sixcount2+$sevencount2+$eightcount2+$ninecount2+$tencount2+$elevencount2+$twelvecount2)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($firstcount3+$secondcount3+$thirdcount3+$fourthcount3+$fivecount3+$sixcount3+$sevencount3+$eightcount3+$ninecount3+$tencount3+$elevencount3+$twelvecount3)}}</td>
+                            <td class="border border-black text-right p-2">{{en2mm($firstcount4+$secondcount4+$thirdcount4+$fourthcount4+$fivecount4+$sixcount4+$sevencount4+$eightcount4+$ninecount4+$tencount4+$elevencount4+$twelvecount4)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($firstcount5+$secondcount5+$thirdcount5+$fourthcount5+$fivecount5+$sixcount5+$sevencount5+$eightcount5+$ninecount5+$tencount5+$elevencount5+$twelvecount5)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($firstcount6+$secondcount6+$thirdcount6+$fourthcount6+$fivecount6+$sixcount6+$sevencount6+$eightcount6+$ninecount6+$tencount6+$elevencount6+$twelvecount6)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($firstcount7+$secondcount7+$thirdcount7+$fourthcount7+$fivecount7+$sixcount7+$sevencount7+$eightcount7+$ninecount7+$tencount7+$elevencount7+$twelvecount7)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($firstcount8+$secondcount8+$thirdcount8+$fourthcount8+$fivecount8+$sixcount8+$sevencount8+$eightcount8+$ninecount8+$tencount8+$elevencount8+$twelvecount8)}}
+                            </td>
+                            <td class="border border-black text-right p-2">{{ en2mm($firstcount9+$secondcount9+$thirdcount9+$fourthcount9+$fivecount9+$sixcount9+$sevencount9+$eightcount9+$ninecount9+$tencount9+$elevencount9+$twelvecount9)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($firstcount10+$secondcount10+$thirdcount10+$fourthcount10+$fivecount10+$sixcount10+$sevencount10+$eightcount10+$ninecount10+$tencount10+$elevencount10+$twelvecount10)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($firstcount11+$secondcount11+$thirdcount11+$fourthcount11+$fivecount11+$sixcount11+$sevencount11+$eightcount11+$ninecount11+$tencount11+$elevencount11+$twelvecount11)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($firstcount12+$secondcount12+$thirdcount12+$fourthcount12+$fivecount12+$sixcount12+$sevencount12+$eightcount12+$ninecount12+$tencount12+$elevencount12+$twelvecount12)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($firstcount13+$secondcount13+$thirdcount13+$fourthcount13+$fivecount13+$sixcount13+$sevencount13+$eightcount13+$ninecount13+$tencount13+$elevencount13+$twelvecount13)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($firstcount14+$secondcount14+$thirdcount14+$fourthcount14+$fivecount14+$sixcount14+$sevencount14+$eightcount14+$ninecount14+$tencount14+$elevencount14+$twelvecount14)}}</td>
+                            <td class="border border-black text-right p-2"> {{ en2mm($firstcount15+$secondcount15+$thirdcount15+$fourthcount15+$fivecount15+$sixcount15+$sevencount15+$eightcount15+$ninecount15+$tencount15+$elevencount15+$twelvecount15)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($first_payscales->sum(fn($scale) => $scale->staff->count())+$second_payscales->sum(fn($scale) => $scale->staff->count())+$third_payscales->sum(fn($scale) => $scale->staff->count())+$fourth_payscales->sum(fn($scale) => $scale->staff->count())+$five_payscales->sum(fn($scale) => $scale->staff->count())+$six_payscales->sum(fn($scale) => $scale->staff->count())+$firstcount1+$secondcount1+$thirdcount1+$fourthcount1+$fivecount1+$sixcount1+$firstcount2+$secondcount2+$thirdcount2+$fourthcount2+$fivecount2+$sixcount2+$firstcount3+$secondcount3+$thirdcount3+$fourthcount3+$fivecount3+$sixcount3+$firstcount4+$secondcount4+$thirdcount4+$fourthcount4+$fivecount4+$sixcount4+$firstcount5+$secondcount5+$thirdcount5+$fourthcount5+$fivecount5+$sixcount5+$firstcount6+$secondcount6+$thirdcount6+$fourthcount6+$fivecount6+$sixcount6+$firstcount7+$secondcount7+$thirdcount7+$fourthcount7+$fivecount7+$sixcount7+$firstcount8+$secondcount8+$thirdcount8+$fourthcount8+$fivecount8+$sixcount8+$firstcount9+$secondcount9+$thirdcount9+$fourthcount9+$fivecount9+$sixcount9+$firstcount10+$secondcount10+$thirdcount10+$fourthcount10+$fivecount10+$sixcount10+$firstcount11+$secondcount11+$thirdcount11+$fourthcount11+$fivecount11+$sixcount11+$firstcount12+$secondcount12+$thirdcount12+$fourthcount12+$fivecount12+$sixcount12+$firstcount13+$secondcount13+$thirdcount13+$fourthcount13+$fivecount13+$sixcount13+$firstcount14+$secondcount14+$thirdcount14+$fourthcount14+$fivecount14+$sixcount14+$firstcount15+$secondcount15+$thirdcount15+$fourthcount15+$fivecount15+$sixcount15+$seven_payscales->sum(fn($scale) => $scale->staff->count())+$eight_payscales->sum(fn($scale) => $scale->staff->count())+$nine_payscales->sum(fn($scale) => $scale->staff->count())+$ten_payscales->sum(fn($scale) => $scale->staff->count())+$eleven_payscales->sum(fn($scale) => $scale->staff->count())+$twelve_payscales->sum(fn($scale) => $scale->staff->count())+$sevencount1+$eightcount1+$ninecount1+$tencount1+$elevencount1+$twelvecount1+$sevencount2+$eightcount2+$ninecount2+$tencount2+$elevencount2+$twelvecount2+$sevencount3+$eightcount3+$ninecount3+$tencount3+$elevencount3+$twelvecount3+$sevencount4+$eightcount4+$ninecount4+$tencount4+$elevencount4+$twelvecount4+$sevencount5+$eightcount5+$ninecount5+$tencount5+$elevencount5+$twelvecount5+$sevencount6+$eightcount6+$ninecount6+$tencount6+$elevencount6+$twelvecount6+$sevencount7+$eightcount7+$ninecount7+$tencount7+$elevencount7+$twelvecount7+$sevencount8+$eightcount8+$ninecount8+$tencount8+$elevencount8+$twelvecount8+$sevencount9+$eightcount9+$ninecount9+$tencount9+$elevencount9+$twelvecount9+$sevencount10+$eightcount10+$ninecount10+$tencount10+$elevencount10+$twelvecount10+$sevencount11+$eightcount11+$ninecount11+$tencount11+$elevencount11+$twelvecount11+$sevencount12+$eightcount12+$ninecount12+$tencount12+$elevencount12+$twelvecount12+$sevencount13+$eightcount13+$ninecount13+$tencount13+$elevencount13+$twelvecount13+$sevencount14+$eightcount14+$ninecount14+$tencount14+$elevencount14+$twelvecount14+$sevencount15+$eightcount15+$ninecount15+$tencount15+$elevencount15+$twelvecount15)}}</td>
                             <td class="border border-black text-right p-2"></td>
                         </tr>
 
@@ -1737,23 +1850,27 @@
                         <tr>
                             <td class="border border-black text-center p-2"></td>
                             <td class="border border-black text-left p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
-                            <td class="border border-black text-right p-2"></td>
+                            <td class="border border-black text-right p-2">
+                                @foreach($thirteen_payscales as $thirteen_payscale)
+                                {{ en2mm($thirteen_payscale->staff->count())}}
+                                @endforeach
+                            </td>
+                            <td class="border border-black text-right p-2">{{ en2mm($thirteencount1)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($thirteencount2)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($thirteencount3)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($thirteencount4)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($thirteencount5)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($thirteencount6)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($thirteencount7)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($thirteencount8)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($thirteencount9)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($thirteencount10)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($thirteencount11)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($thirteencount12)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($thirteencount13)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($thirteencount14)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($thirteencount15)}}</td>
+                            <td class="border border-black text-right p-2">{{ en2mm($thirteen_payscales->sum(fn($scale) => $scale->staff->count())+$thirteencount1+$thirteencount2+$thirteencount3+$thirteencount4+$thirteencount5+$thirteencount6+$thirteencount7+$thirteencount8+$thirteencount9+$thirteencount10+$thirteencount11+$thirteencount12+$thirteencount13+$thirteencount14+$thirteencount15) }}</td>
                             <td class="border border-black text-right p-2"></td>
                         </tr>
 

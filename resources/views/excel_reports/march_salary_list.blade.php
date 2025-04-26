@@ -82,217 +82,154 @@
             </tr>
         </thead>
         <tbody>
-            @if ($selectedMonth)
-                   
+            @if($selectedMonth)
             @foreach ($staff->salaries as $salary)
-            @php
-            if (
-                $salary->previous_salary_before_promotion &&
-                $salary->previous_salary_before_promotion_day
-            ) {
-                $daysInMonth = \Carbon\Carbon::parse($salary->salary_month)->daysInMonth;
-                $actualPromotionRate = number_format(
-                    floatval(
-                        ($salary->previous_salary_before_promotion *
-                            $salary->previous_salary_before_promotion_day) /
-                            $daysInMonth,
-                    ),
-                    2,
-                    '.',
-                    '',
-                );
+@php
+if ($salary->previous_salary_before_promotion && $salary->previous_salary_before_promotion_day) {
+    $daysInMonth = \Carbon\Carbon::parse($salary->salary_month)->daysInMonth;
+    $actualPromotionRate = number_format(
+        floatval(($salary->previous_salary_before_promotion * $salary->previous_salary_before_promotion_day) / $daysInMonth),
+        2, '.', ''
+    );
+    [$pointFront, $pointBack] = explode('.', $actualPromotionRate);
+} else {
+    $pointFront = $pointBack = 0;
+}
 
-                [$pointFront, $pointBack] = explode('.', $actualPromotionRate);
-            } else {
-                $pointFront = $pointBack = null;
-            }
-        @endphp
 
-            @php
-            if (
-                $salary->current_salary &&
-                $salary->current_salary_day
-            ) {
-                $daysInMonth = \Carbon\Carbon::parse($salary->salary_month)->daysInMonth;
-                $actualSalaryRate = number_format(
-                    floatval(
-                        ($salary->current_salary *
-                            $salary->current_salary_day) /
-                            $daysInMonth,
-                    ),
-                    2,
-                    '.',
-                    '',
-                );
+@endphp
 
-                [$pointFront2, $pointBack2] = explode('.', $actualSalaryRate);
-            } else {
-                $pointFront2 = $pointBack2 = null;
-            }
-        @endphp
-            @php
-            if (
-                $salary->current_salary &&
-                $salary->current_salary_day
-            ) {
-                $daysInMonth = \Carbon\Carbon::parse($salary->salary_month)->daysInMonth;
-                $actualSalaryRate = number_format(
-                    floatval(
-                        ($salary->current_salary *
-                            $salary->current_salary_day) /
-                            $daysInMonth,
-                    ),
-                    2,
-                    '.',
-                    '',
-                );
+@if ($selectedMonth)
+<tr>
+    <td>၁</td>
+    <td class="border border-black text-left p-2">
+        {{ formatDMYmm($salary->before_promotion_from_date) }} မှ<br>
+        {{ formatDMYmm($salary->before_promotion_to_date) }} ထိ<br>
+        ({{ en2mm($salary->previous_salary_before_promotion_day) }}) ရက်
+    </td>
+    <td>{{ en2mm($salary->previous_salary_before_promotion) }}</td>
+    <td>{{ en2mm($pointFront) }}</td>
+    <td>{{ en2mm($pointBack) }}</td>
+    <td></td>
+    <td>{{ en2mm($salary->actual_salary) }}</td>
+    <td></td>
 
-                [$pointFront3, $pointBack3] = explode('.', $actualSalaryRate);
-            } else {
-                $pointFront3 = $pointBack3 = null;
-            }
-        @endphp
+    @php
+    $totalSalary = number_format($salary->total_salary ?? 0, 2, '.', '');
 
-         @php
-       $totalactualSalary = 0;
-          @endphp
-           @php
-         $totalactualSalary += $salary->actual_salary;
-            @endphp
-                <tr>
-                    <td>၁</td>
+    
+    $pointFront4 = '0';
+    $pointBack4 = '00';
 
-                    <td>
-                        {{ formatDMYmm($salary->before_promotion_from_date) }} မှ<br>
-                        {{ formatDMYmm($salary->before_promotion_to_date) }} ထိ<br>
-                        ({{ en2mm($salary->previous_salary_before_promotion_day) }})
-                        ရက်
-                    </td>
-                    <td>
-                        {{ en2mm($salary->previous_salary_before_promotion) }}
-                    </td>
+    if (strpos($totalSalary, '.') !== false) {
+        [$pointFront4, $pointBack4] = explode('.', $totalSalary);
+    }
+@endphp
+    <td>
+      {{ en2mm($pointFront4 - $salary->actual_salary)}}
+    </td>
+    <td>
+        {{ en2mm($pointBack4)}}
+    </td>
+</tr>
+@endif
 
-                   
+@if ($selectedMonth)
+<tr>
+    <td>၁</td>
+    <td class="border border-black text-left p-2">
+        {{ formatDMYmm($salary->before_increment_from_date) }} မှ<br>
+        {{ formatDMYmm($salary->before_increment_to_date) }} ထိ<br>
+        ({{ en2mm($salary->previous_salary_before_increment_day) }}) ရက်
+    </td>
+    <td>
+        {{ en2mm($salary->previous_salary_before_increment) }}
+    </td>
 
-                    <td>
-                        {{ en2mm($pointFront) }}
-                    </td>
-                    <td>
-                        {{ en2mm($pointBack) }}
-                    </td>
+    @php
+        if ($salary->previous_salary_before_increment && $salary->previous_salary_before_increment_day) {
+            $daysInMonth = \Carbon\Carbon::parse($salary->salary_month)->daysInMonth;
+            $actualIncrementRate = number_format(
+                floatval(($salary->previous_salary_before_increment * $salary->previous_salary_before_increment_day) / $daysInMonth),
+                2, '.', ''
+            );
+            [$pointFront2, $pointBack2] = explode('.', $actualIncrementRate);
+        } else {
+            $pointFront2 = $pointBack2 = 0;
+        }
+    @endphp
 
-                    <td></td>
-                    <td>
-                        {{ en2mm($salary->actual_salary) }}
-                    </td>
-                    <td></td>
-                    <td>
-                        {{ en2mm($pointFront+$pointFront2+$pointFront3 - $salary->actual_salary) }}
-                    </td>
-                    <td>{{en2mm($pointBack+$pointBack2+$pointBack3)}}</td>
-                </tr>
+    <td>{{ en2mm($pointFront2) }}</td>
+    <td>{{ en2mm($pointBack2) }}</td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>
+        
+    </td>
+    <td>
+      
+    </td>
+</tr>
+@endif
 
-                <tr>
-                    <td>၁</td>
+<tr>
+    <td>၂</td>
+    <td class="border border-black text-left p-2">
+        {{ formatDMYmm($salary->current_salary_from_date) }} မှ<br>
+        {{ formatDMYmm($salary->current_salary_to_date) }} ထိ<br>
+        ({{ en2mm($salary->current_salary_day) }}) ရက်
+    </td>
+    <td>{{ en2mm($salary->current_salary) }}</td>
+    @php
+    if ($salary->current_salary && $salary->current_salary_day) {
+        $daysInMonth = \Carbon\Carbon::parse($salary->salary_month)->daysInMonth;
+        $actualCurrentSalaryRate = number_format(
+            floatval(($salary->current_salary * $salary->current_salary_day) / $daysInMonth),
+            2, '.', ''
+        );
+        [$pointFront3, $pointBack3] = explode('.', $actualCurrentSalaryRate);
+    } else {
+        $pointFront3 = $pointBack3 = 0;
+    }
+@endphp
+   
+    <td>{{en2mm($pointFront3)}}</td>
+    <td>{{en2mm($pointBack3)}}</td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
 
-                    <td>
-                        {{ formatDMYmm($salary->before_increment_from_date) }} မှ<br>
-                        {{ formatDMYmm($salary->before_increment_to_date) }} ထိ<br>
-                        ({{ en2mm($salary->previous_salary_before_increment_day) }})
-                        ရက်
-                    </td>
-                    <td>
-                        {{ en2mm($salary->previous_salary_before_increment) }}
-                    </td>
+</tr>
+@php
+$totaldifferenceFront =0;
+$totaldifferenceBack = 0;
+@endphp
+@php
+$totaldifferenceFront +=$pointFront4 - $salary->actual_salary;
+$totaldifferenceBack += $pointBack4;
+@endphp
+<tr>
+    <td></td>
+    <td class="border border-black text-left p-2">
+       
+    </td>
+    <td></td>
+    <td>{{en2mm($pointFront4)}}</td>
+    <td>{{en2mm($pointBack4)}}</td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td> {{en2mm($totaldifferenceFront)}}</td>
+    <td>{{en2mm($totaldifferenceBack)}}</td>
+</tr> 
 
-                    @php
-                        if (
-                            $salary->previous_salary_before_increment &&
-                            $salary->previous_salary_before_increment_day
-                        ) {
-                            $daysInMonth = \Carbon\Carbon::parse($salary->salary_month)->daysInMonth;
-                            $actualIncrementRate = number_format(
-                                floatval(
-                                    ($salary->previous_salary_before_increment *
-                                        $salary->previous_salary_before_increment_day) /
-                                        $daysInMonth,
-                                ),
-                                2,
-                                '.',
-                                '',
-                            );
 
-                            [$pointFront2, $pointBack2] = explode('.', $actualIncrementRate);
-                        } else {
-                            $pointFront2 = $pointBack2 = null;
-                        }
-                    @endphp
+@endforeach
+@endif
 
-                    <td>
-                        {{ en2mm($pointFront2) }}
-                    </td>
-                    <td>
-                        {{ en2mm($pointBack2) }}
-                    </td>
-
-                    <td></td>
-                    <td>
-                        {{ en2mm($salary->actual_salary) }}
-                    </td>
-                  
-                    <td></td>
-                    <td>
-                        {{ en2mm($pointFront+$pointFront2+$pointFront3 - $totalactualSalary) }}</td>
-                    <td>{{en2mm($pointBack+$pointBack2+$pointBack3)}}</td>
-                </tr>
-                <tr>
-                    <td>၂</td>
-
-                    <td>
-                        {{ formatDMYmm($salary->current_salary_from_date) }} မှ<br>
-                        {{ formatDMYmm($salary->current_salary_to_date) }} ထိ<br>
-                        ({{ en2mm($salary->current_salary_day) }})ရက်
-                    </td>
-                    <td>
-                        {{ en2mm($salary->current_salary) }}
-                    </td>
-                    <td>
-
-                        {{ en2mm($pointFront3) }}
-                    </td>
-                    <td>{{en2mm($pointBack3)}}</td>
-                    <td></td>
-                    <td>
-                    </td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-                <tr>
-                    <td></td>
-
-                    <td>
-
-                    </td>
-                    <td>
-
-                    </td>
-                    <td>
-
-                        {{ en2mm($pointFront+$pointFront2+$pointFront3) }} 
-                    </td>
-                   
-                    <td>{{en2mm($pointBack+$pointBack2+$pointBack3)}}</td>
-                    <td></td>
-                   
-                    <td>{{ en2mm($totalactualSalary) }}
-                    </td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-            @endforeach
-        @endif
         </tbody>
     </table>
 </body>

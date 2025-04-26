@@ -121,7 +121,6 @@ public function render()
         'staff' => $staff,
         'total_salary' => $this->total_salary,
         'total_addition' => $this->total_addition,
-        // 'tax_relief_20_percent' => $this->getTaxRelief20Percent(),
         'tax_relief_20_percent' => $this->tax_relief_20_percent ?? 0,
     ]);
 }

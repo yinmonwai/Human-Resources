@@ -52,7 +52,7 @@
     <div class="flex justify-between w-full mb-4">
         <label for="name" class="md:w-1/3 text-left">တစ်နှစ်တာအတွင်းဝင်‌ငွေစုစုပေါင်း</label>
         <label class="md:w-1/3 text-left">=</label>
-        <label class="md:w-full">{{ $total_salary }}</label>
+        <label class="md:w-full">{{ en2mm($total_salary) }}</label>
     </div>
     @else
     <div class="flex justify-between w-full mb-4">

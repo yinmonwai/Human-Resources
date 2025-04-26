@@ -22,7 +22,7 @@
                         
                         <td class="md:w-2/5">စတင်ထမ်းဆောင်သည့်နေ့</td>
                         <td class="md:w-5">-</td>
-                        <td class="md:w-3/5">{{ en2mm($staff->government_staff_started_date) }}</td>
+                        <td class="md:w-3/5">{{formatDMYmm($staff->government_staff_started_date) }}</td>
                     </tr>
                     <tr class="flex justify-between">
                         <td class="md:w-2/5">ရုံးမိန့်</td>
