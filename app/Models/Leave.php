@@ -12,7 +12,7 @@ class Leave extends Model
 
     public function staff()
     {
-        return $this->belongsTo(Staff::class);
+        return $this->belongsTo(Staff::class, 'staff_id');
         
     }
     public function currentDivision()

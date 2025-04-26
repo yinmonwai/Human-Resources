@@ -15,14 +15,17 @@ class NoSalaryLeave extends Component
 {
     public $From, $To;
     public $salaryPerDay = [];
+    public $staff_id;
     public $leaves = [];
 
     public function go_excel()
     {
-        $leaves = Leave::where('leave_type_id', 5)->with('staff');
+        $leavesQuery = Leave::where('leave_type_id', 5)
+        ->where('staff_id', $this->staff_id)
+        ->with('staff');
 
         if (!empty($this->From) && !empty($this->To)) {
-            $leaves = $leaves->where(function ($query) {
+            $leavesQuery = $leavesQuery->where(function ($query) {
                 $query->whereBetween('from_date', [$this->From, $this->To])
                     ->orWhereBetween('to_date', [$this->From, $this->To])
                     ->orWhere(function ($query) {
@@ -32,7 +35,7 @@ class NoSalaryLeave extends Component
             });
         }
 
-        $this->leaves = $leaves->get();
+        $this->leaves = $leavesQuery->get();
         foreach ($this->leaves as $leave) {
             $fromDate = \Carbon\Carbon::parse($leave->from_date);
             $toDate = \Carbon\Carbon::parse($leave->to_date);
@@ -45,16 +48,21 @@ class NoSalaryLeave extends Component
         return Excel::download(new F13($this->leaves, $this->From, $this->To, $this->salaryPerDay), 'F13.xlsx');
     }
 
-    public function mount()
+    public function mount($staff_id)
     {
-        $this->leaves = Leave::where('leave_type_id', 5)->with('staff')->get();
+        $this->staff_id = $staff_id;
+        $this->leaves = Leave::where('leave_type_id', 5)
+        ->where('staff_id', $staff_id)
+        ->with('staff')->get();
     }
     public function render()
     {
-        $leaves = Leave::where('leave_type_id', 5)->with('staff');
+        $leavesQuery = Leave::where('leave_type_id', 5)
+        ->where('staff_id', $this->staff_id)
+        ->with('staff');
 
         if (!empty($this->From) && !empty($this->To)) {
-            $leaves = $leaves->where(function ($query) {
+            $leavesQuery = $leavesQuery->where(function ($query) {
                 $query->whereBetween('from_date', [
                     $this->From,
                     $this->To
@@ -70,7 +78,7 @@ class NoSalaryLeave extends Component
             });
         }
 
-        $this->leaves = $leaves->get();
+        $this->leaves = $leavesQuery->get();
         foreach ($this->leaves as $leave) {
             $fromDate = \Carbon\Carbon::parse($leave->from_date);
             $toDate = \Carbon\Carbon::parse($leave->to_date);
@@ -79,6 +87,7 @@ class NoSalaryLeave extends Component
             $this->salaryPerDay = $leave->staff?->current_salary / $dayInMonth * $dateDifference;
         }
 
+        
         return view('livewire.investment-companies.no-salary-leave', [
             'leaves' => $this->leaves,
             'From' => $this->From,

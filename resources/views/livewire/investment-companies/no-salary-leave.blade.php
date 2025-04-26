@@ -9,8 +9,9 @@
                     <p class="mt-3">မှ</p>
                 <x-date-select wire:model.live='To' id="To" :value="$To" />
                 </div>
-
+                
                 @foreach($leaves as $leave)
+                
                 <div class="flex justify-between w-full mb-2">
                     <label for="name" class="md:w-5"> </label>
                     <label for="name" class="md:w-1/3">အမည်</label>
