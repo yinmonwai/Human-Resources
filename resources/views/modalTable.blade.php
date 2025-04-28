@@ -12,7 +12,7 @@
             </button>
         </div>
     @endif
-    {{-- <div class="font-arial text-md uppercase text-white bg-green-700 py-3 px-6 font-semibold flex flex-row justify-between items-center">
+    <div class="font-arial text-md uppercase text-white bg-green-700 py-3 px-6 font-semibold flex flex-row justify-between items-center">
         {{ $title }}
         @if($data_values?->retire_type_id == null)
             <div class="flex flex-row gap-3">
@@ -25,7 +25,7 @@
                 </button>
             </div>
         @endif
-    </div> --}}
+    </div>
     <table class="w-full text-sm text-gray-500 dark:text-gray-400">
         @if (!$data_values)
             <tbody>

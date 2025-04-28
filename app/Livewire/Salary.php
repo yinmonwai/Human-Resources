@@ -565,18 +565,18 @@ public function updateActualCurrentSalary(){
     }
    
     public $staff_id;
-//     public function mount($staff_id)
-// {
-//     $this->staff_id = $staff_id;
-//     $this->staffId = $this->staff_id;
-//     $staff = Staff::find($this->staffId);
-//     $this->currentRankId = $staff->current_rank_id;
-//     $this->ranks = Rank::all();
-//     $this->currentDivisionId = $staff->current_division_id;
-//     $this->divisions = Division::all();
+    public function mount($staff_id)
+{
+    $this->staff_id = $staff_id;
+    $this->staffId = $this->staff_id;
+    $staff = Staff::find($this->staffId);
+    $this->currentRankId = $staff->current_rank_id;
+    $this->ranks = Rank::all();
+    $this->currentDivisionId = $staff->current_division_id;
+    $this->divisions = Division::all();
     
    
-// }\
+}
 
 public $staffs,$staff,$currentRankName;
     public function render()
@@ -586,7 +586,6 @@ public $staffs,$staff,$currentRankName;
     $this->staff = Staff::find($this->staff_id);
     $this->ranks = Rank::all();
 
-    // $currentRankId = $staff->current_rank_id;
     $this->currentRankName = $staff->currentRank->name?? "";
 
     $this->divisions = Division::all();

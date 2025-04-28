@@ -13,6 +13,9 @@ class LastPayCertificate extends Model
         return $this->belongsTo(Staff::class);
     }
 
+    public function salaries(){
+        return $this->hasMany(Salary::class);
+    }
     public function FromDivision(){
         return $this->belongsTo(Division::class , 'from_division_id' , 'id');
     }
@@ -21,10 +24,4 @@ class LastPayCertificate extends Model
     public function ToDivision(){
         return $this->belongsTo(Division::class , 'to_division_id' , 'id');
     }
-
-
-    
-
-    
-
 }

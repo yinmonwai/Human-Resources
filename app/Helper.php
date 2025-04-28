@@ -40,6 +40,13 @@ if (! function_exists('en2mm')) {
     }
 }
 
+if (! function_exists('getDayInMonth')) {
+    function getDayInMonth($content)
+    {
+        return (int) date('m', strtotime($content));
+    }
+}
+
 
 
 

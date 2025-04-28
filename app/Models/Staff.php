@@ -125,7 +125,10 @@ class Staff extends Model
     }
 
 
-
+    public function payUpToDate()
+    {
+        return $this->hasMany(LastPayCertificate::class);
+    }
     public function nrc_region_id()
     {
         return $this->belongsTo(NrcRegionId::class);

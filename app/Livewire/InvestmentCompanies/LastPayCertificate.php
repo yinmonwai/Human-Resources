@@ -5,6 +5,7 @@ namespace App\Livewire\InvestmentCompanies;
 use App\Livewire\Division;
 use App\Models\Division as ModelsDivision;
 use App\Models\LastPayCertificate as ModelsLastPayCertificate;
+use App\Models\Salary;
 use App\Models\Staff;
 use Carbon\Carbon;
 use Livewire\Component;
@@ -20,7 +21,7 @@ class LastPayCertificate extends Component
     public $certificate ;
     public $salaries ;
 
-    
+    public $actualAmount,$actualaddition;
     
     // form 
 
@@ -49,66 +50,127 @@ class LastPayCertificate extends Component
      {
         
         $staffs = Staff::get();
-
+        $actual = $this->acturalGetSalary(); 
+        $addition = $this->addition();
+        $year = $this->year();
         if($this->to_division_id){
             $this->toDivisionName = ModelsDivision::findOrFail($this->to_division_id)->name;
         }
-
         
        return view('livewire.investment-companies.last-pay-certificate',[ 
         'staffs' => $staffs,
+        'year' => $year
     ]);
      }
 
+    public function year(){
+       if ($this->paid_up_to_date) {
+          $date = Carbon::parse($this->paid_up_to_date);
+          $dates = [];
+          for ($i=0; $i < 11; $i++) { 
+              $dates[] = $date->subMonthsNoOverflow(1)->format('Y-m');
+          }
+          return array_reverse($dates);
+       }
+       return null;
+    }
 
+    public $actual_current_salary = []; 
+    public $addition = []; 
+    public function acturalGetSalary()
+    {
+        if (!$this->staff || !$this->paid_up_to_date) {
+            $this->actual_current_salary = [];
+            return;
+        }
+    
+        $months = $this->year(); 
+        $currentSalaries = Salary::where('staff_id', $this->staff->id)->get();
+    
+        $salaryMap = [];
+        foreach ($currentSalaries as $salary) {
+            $salaryMonth = Carbon::parse($salary->salary_month)->format('Y-m');
+            $salaryMonthDays = Carbon::parse($salary->salary_month)->daysInMonth;
+            $calculatedSalary = ($salary->current_salary_day * $salary->current_salary) / $salaryMonthDays;
+            $salaryMap[$salaryMonth] = number_format(floatval($calculatedSalary), 2, '.', '');
+        }
+    
+        $salaries = [];
+        foreach ($months as $month) {
+            if (isset($salaryMap[$month])) {
+                $salaries[$month] = $salaryMap[$month];
+            } else {
+                $salaries[$month] = null; 
+            }
+        }
+    
+        $this->actual_current_salary = $salaries;
+    }
+    public function addition()
+    {
+        if (!$this->staff || !$this->paid_up_to_date) {
+            $this->addition = [];
+            return;
+        }
+    
+        $months = $this->year(); 
+        $currentSalaries = Salary::where('staff_id', $this->staff->id)->get();
+        $salaryMap = [];
+        foreach ($currentSalaries as $salary) {
+            $salaryMonth = Carbon::parse($salary->salary_month)->format('Y-m');
+            $salaryMap[$salaryMonth] = $salary->addition;
+        }
+
+        $additons = [];
+        foreach ($months as $month) {
+            if (isset($salaryMap[$month])) {
+                $additons[$month] = $salaryMap[$month];
+            } else {
+                $additons[$month] = null; 
+            }
+        }
+    
+        $this->addition = $additons;
+    }
      public function changeCurrentPage($val){
         $this->currentPage = $val;
      }
-
-
      public function mount($staff_id , $cert_id = null ){
         $this->divisions = ModelsDivision::all();
-        $this->staff = Staff::findOrFail($staff_id);
+        // $this->staff = Staff::findOrFail($staff_id);
+        $this->staff = Staff::with('payUpToDate')->find($staff_id);
         if($cert_id){
             $this->certificate = ModelsLastPayCertificate::findOrFail($cert_id);
         }else{
             $this->to_division_id = ModelsDivision::first()->id;
 
         }
-
-
-
-
         if($this->certificate){
-
-
-            
-            $this->ordered_date = $this->certificate->ordered_date;
+            $this->ordered_date = Carbon::parse($this->certificate->ordered_date)->format('Y-m-d');
             $this->order_no = $this->certificate->order_no;
-            $this->paid_up_to_date = $this->certificate->paid_up_to_date;
+            $this->paid_up_to_date = Carbon::parse($this->certificate->paid_up_to_date)->format('Y-m-d');
             $this->amount = $this->certificate->amount;
-            
             $this->to_division_id = $this->certificate->to_division_id;
-            $this->transfer_date = $this->certificate->transfer_date;
-
-
-
-
+            $this->transfer_date = Carbon::parse($this->certificate->transfer_date)->format('Y-m-d');
+            
+            $daysofMonth = Carbon::parse($this->paid_up_to_date)->daysInMonth;
+            $day = (int) date('d', strtotime($this->paid_up_to_date));
+            $this->actualAmount = number_format(($this->certificate->amount / $daysofMonth) * $day, 2, '.', '');
+            
+            $this->actualaddition = Salary::where('staff_id', $staff_id)
+            ->where('salary_month', "=", $this->paid_up_to_date)
+            ->sum('addition');
         }
 
+        
+
         $lastPosting  =  $this->staff->postings->last();
-        // dd($lastPosting->from_date, $lastPosting->to_date);
         $this->salaries =  $this->staff->salaries()
     ->whereBetween('salary_month', [$lastPosting?->from_date, $lastPosting?->to_date])
     ->get();
-    // dd($this->salaries);
-
      }
 
-     public function submitForm(){
-
-
-        
+     public function submitForm(){        
         ModelsLastPayCertificate::updateOrCreate(
             
             [
@@ -128,5 +190,11 @@ class LastPayCertificate extends Component
             'order_no' => $this->order_no 
             
         ]);
+
+        if ($this->certificate) {
+            $this->dispatch('alert', ['message' => 'Certificate updated successfully!']);
+        } else {
+            $this->dispatch('alert', ['message' => 'Certificate created successfully!']);
+        }
      }
 }
