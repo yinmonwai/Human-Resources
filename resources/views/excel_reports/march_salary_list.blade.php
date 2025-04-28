@@ -213,7 +213,7 @@ $totaldifferenceBack += $pointBack4;
 @endphp
 <tr>
     <td></td>
-    <td class="border border-black text-left p-2">
+    <td>
        
     </td>
     <td></td>

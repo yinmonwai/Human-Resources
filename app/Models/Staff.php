@@ -355,14 +355,7 @@ class Staff extends Model
         $previousRankId = $this->promotion?->last()?->previous_rank_id;
 
         $previousBasicPayScale = Rank::where('id', $previousRankId)->first()?->payscale->increment;
-
-
     }
-
-
-
-
-
     public function salaries()
     {
         return $this->hasMany(Salary::class);

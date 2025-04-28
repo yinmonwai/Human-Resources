@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,127 +7,168 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title>Finance Salary List</title>
     <style type="text/css">
-        page{
-            background: white;
-        }
-
-        page[size="A4"] {
-            width: 210mm;
-            height: 297mm;
-        }
-
-        @media print {
-            body, page {
-                margin: 0;
-                box-shadow: 0;
-            }
-        }
-
         body {
-           font-family: 'pyidaungsu', sans-serif !important;
+            font-family: 'pyidaungsu', sans-serif !important;
             font-size: 13px;
         }
-        .container {
-            display: flex;
-            justify-content: center;
-            width: 100%;
-            height: 83vh;
-            overflow-y: auto;
-        }
-        .content {
-            width: 100%;
-            padding: 16px;
-            box-sizing: border-box;
-        }
-
-        .title {
+        h1 {
             font-weight: bold;
             text-align: center;
-            font-size: 14px;
-            margin-bottom: 12px;
-        }
-        input[type="number"] {
-            display: block;
-            margin: 0 auto;
-            padding: 4px;
-            font-size: 14px;
+            font-size: 0.875rem;
+            margin-bottom: 1rem; 
         }
         table {
             width: 100%;
-            margin-top: 20px;
             border-collapse: collapse;
+            font-size: 0.875rem; 
         }
-
         th, td {
             border: 1px solid black;
-            padding: 8px;
+            padding: 0.5rem;
             text-align: center;
-            font-size: 14px;
         }
-
         th {
             background-color: #f0f0f0;
+        }
+        .text-left {
+            text-align: left;
+        }
+        .text-right {
+            text-align: right;
+        }
+        .font-bold {
             font-weight: bold;
         }
-        th[rowspan="2"] {
-            vertical-align: middle;
+        .form-group {
+            margin-bottom: 1rem;
         }
-        td.text-left {
-            text-align: left;
-            padding: 4px;
+        select, input[type="month"] {
+            padding: 0.5rem;
+            font-size: 14px;
         }
     </style>
 </head>
 <body>
-    <page size="A4">
+    <table class="">
+        <tr>
+            <th colspan="11" style="font-weight:bold;">
+                {{ en2mm($selectedFinancialYear) }} ခု၊ ဘဏ္ဍာရေးနှစ်လစာ  
+            </th> 
+        </tr>
+    </table>
+    <table>
+        <thead>
+            <tr>
+                <th rowspan="2">စဥ်</th>
+                <th rowspan="2">လအမည်</th>
+                <th rowspan="2">လက်ရှိလစာနှုန်း</th>
+                <th rowspan="2">ထောက်ပံ့ကြေး</th>
+                <th rowspan="2">အသက်အာမခံ<br>ဖြတ်တောက်ငွေ</th>
+                <th colspan="2">ခွင့်</th>
+                <th rowspan="2">ဝင်‌ငွေခွန်<br>ဖြတ်တောက်ငွေ</th>
+                <th rowspan="2">၂လစာချေးငွေ</th>
+                <th rowspan="2">အသားတင်လစာ</th>
+                <th rowspan="2">မှတ်ချက်</th>
+            </tr>
+            <tr>
+                <th>လုပ်သက်ခွင့်</th>
+                <th>လစာမဲ့ခွင့်</th>
+            </tr>
+        </thead>
+        <tbody>
+            @php
+            $months = [
+                '04' => '4',  // April
+                '05' => '5',  // May
+                '06' => '6',  // June
+                '07' => '7',  // July
+                '08' => '8',  // August
+                '09' => '9',  // September
+                '10' => '10', // October
+                '11' => '11', // November
+                '12' => '12', // December
+                '01' => '1',  // January
+                '02' => '2',  // February
+                '03' => '3',  // March
+            ];
+        
+            $baseYear = now()->year;
+            if ($selectedFinancialYear) {
+                $baseYear = (int) substr($selectedFinancialYear, 0, 4);
+            }
+        @endphp
+        @php
+            $count = 1;
+        @endphp
+            @foreach ($months as $num => $monthName)
+                @php
+                    $displayYear = ($num >= '04') ? $baseYear : $baseYear + 1;
+                    $key = $displayYear . '-' . $num;
+                    $salary = $salariesByMonth[$key] ?? null;
+                @endphp
+        
+                <tr>
+                    <td>{{ en2mm($count++) }}</td>
+                    <td>
+                        {{ en2mm($monthName) }} / {{ en2mm($displayYear) }}
+                    </td>
+        
+                    <td>
+                        {{ en2mm($salary->current_salary ?? 0) }}
+                    </td>
+                    <td>
+                        {{ en2mm($salary->addition ?? 0) }}
+                    </td>
+                    <td>
+                        {{ en2mm($salary->deduction_insurance ?? 0) }}
+                    </td>
+                    <td>
+                        {{ en2mm($salary->seniority_deduction ?? 0) }}
+                    </td>
+                    <td>
+                        {{ en2mm($salary->unleave_deduction ?? 0) }}
+                    </td>
+                    <td>
+                        {{ en2mm($salary->deduction_tax ?? 0) }}
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            @endforeach
 
-        <div class="container">
-            <div class="content">
-                <h2 class="title">{{ $startYr }} - {{ $endYr }} ဘဏ္ဍာရေးနှစ်အတွက် လစာငွေထုတ်ယူမည့် စာရင်း</h2>
-                <input type="number" min="2005" step="1" wire:model.live="endYr" />
-                <table>
-                    <thead>
-                        <tr>
-                            <th rowspan="2">စဥ်</th>
-                            <th rowspan="2">လအမည်</th>
-                            <th rowspan="2">လက်ရှိလစာနှုန်း</th>
-                            <th rowspan="2">ထောက်ပံ့ကြေး</th>
-                            <th rowspan="2">အသက်အာမခံ<br>ဖြတ်တောက်ငွေ</th>
-                            <th colspan="2">ခွင့်</th>
-                            <th rowspan="2">ဝင်‌ငွေခွန်<br>ဖြတ်တောက်ငွေ</th>
-                            <th rowspan="2">၂လစာချေးငွေ</th>
-                            <th rowspan="2">အသားတင် လစာ</th>
-                            <th rowspan="2">မှတ်ချက်</th>
-                        </tr>
-                        <tr>
-                            <th>လုပ်သက်ခွင့်</th>
-                            <th>လစာမဲ့ခွင့်</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @php $count = 0; @endphp
-                        @foreach ([$startYr, $endYr] as $year)
-                            @foreach (financeYear()[$loop->index] as $month)
-                                <tr>
-                                    <td>{{ en2mm(++$count) }}</td>
-                                    <td>{{ en2mm($month) . '/' . en2mm($year) }}</td>
-                                    <td>{{ en2mm(_getSalary($month, $year)) }}</td>
-                                    <td>{{ en2mm(getAddition($month, $year)) }}</td>
-                                    <td>{{ en2mm(getDeductionInsurance($month, $year)) }}</td>
-                                    <td>{{ en2mm(getLeveTypeone($month, $year)) }}</td>
-                                    <td>{{ en2mm(getLeveTypeTwo($month, $year)) }}</td>
-                                    <td class="text-left">{{ en2mm(getDeductionTax($month, $year)) }}</td>
-                                    <td class="text-left">{{ en2mm(get2monthDeduction($month, $year)) }}</td>
-                                    <td class="text-left">{{ en2mm(getNetActualSalary($month, $year)) }}</td>
-                                    <td class="text-left"></td>
-                                </tr>
-                            @endforeach
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-    </page>
+            <tr>
+                <td></td>
+                <td>
+                   စုစုပေါင်း
+                </td>
+        
+                <td>
+                   
+                </td>
+                <td>
+                    
+                </td>
+                <td>
+                  
+                </td>
+                <td>
+                   
+                </td>
+                <td>
+                  
+                </td>
+                <td>
+                 
+                </td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+        
+        </tbody>
+    </table>
 </body>
 </html>
+
+

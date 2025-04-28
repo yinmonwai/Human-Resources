@@ -28,6 +28,8 @@ class Salary extends Component
     public $deduction_tax = null;
     public $deduction_insurance = null;
     public $deduction = null;
+    public $seniority_deduction = null;
+    public $unleave_deduction = null;
     public $total_salary = null;
     public $message = null;
     public $status,$rank, $difference,$salary;
@@ -299,7 +301,7 @@ public function updatedDeduction($value)
 
 public function calculateTotalSalary()
 {
-    if($this->actual_current_salary||$this->actual_promition_rate||$this->actual_before_increment_rate||$this->addition_education||$this->addition_ration||$this->addition||$this->deduction_tax|| $this->deduction_insurance||$this->deduction){
+    if($this->actual_current_salary||$this->actual_promition_rate||$this->actual_before_increment_rate||$this->addition_education||$this->addition_ration||$this->addition||$this->deduction_tax|| $this->deduction_insurance||$this->deduction||$this->seniority_deduction||$this->unleave_deduction){
         
     
     $totalAdditions = floatval($this->actual_current_salary ?? null) 
@@ -311,7 +313,7 @@ public function calculateTotalSalary()
     
     $totalDeductions = floatval($this->deduction_tax ?? null)
                     + floatval($this->deduction_insurance ?? null)
-                    + floatval($this->deduction ?? null);
+                    + floatval($this->deduction ?? null)+ floatval($this->seniority_deduction ?? null)+ floatval($this->unleave_deduction);
     
     $this->total_salary = number_format($totalAdditions - $totalDeductions, 2, '.', '');
 }
@@ -341,6 +343,8 @@ public function updateActualCurrentSalary(){
             'deduction',
             'deduction_insurance',
             'deduction_tax',
+            'seniority_deduction',
+            'unleave_deduction',
             'actual_salary',
             'division_id',
             'current_salary_from_date',
@@ -384,6 +388,8 @@ public function updateActualCurrentSalary(){
             'deduction' => $this->deduction,
             'deduction_insurance' => $this->deduction_insurance,
             'deduction_tax' => $this->deduction_tax,
+            'seniority_deduction' => $this->seniority_deduction,
+            'unleave-deduction' => $this->unleave_deduction,
             'actual_salary' => $this->actual_salary,
             'division_id' => $this->currentDivisionId ,
             'current_salary_from_date' => $this->current_salary_from_date,
@@ -416,6 +422,8 @@ public function updateActualCurrentSalary(){
             'deduction',
             'deduction_insurance',
             'deduction_tax',
+            'seniority_deduction',
+            'unleave_deduction',
             'actual_salary',
             'division_id',
             'current_salary_from_date',
@@ -457,6 +465,8 @@ public function updateActualCurrentSalary(){
         $this->deduction = $salary->deduction;
         $this->deduction_insurance = $salary->deduction_insurance;
         $this->deduction_tax = $salary->deduction_tax;
+        $this->seniority_deduction = $salary->seniority_deduction;
+        $this->unleave_deduction = $salary->unleave_deduction;
         $this->actual_salary = $salary->actual_salary;
         $this->division_id = $salary->currentDivisionId;
         $this->current_salary_from_date = $salary->current_salary_from_date;
@@ -496,6 +506,8 @@ public function updateActualCurrentSalary(){
         $this->deduction = $salary->deduction;
         $this->deduction_insurance = $salary->deduction_insurance;
         $this->deduction_tax = $salary->deduction_tax;
+        $this->seniority_deduction = $salary->seniority_deduction;
+        $this->unleave_deduction = $salary->unleave_deduction;
         $this->actual_salary = $salary->actual_salary;
         $this->division_id = $salary->currentDivisionId;
         $this->current_salary_from_date = $salary->current_salary_from_date;
@@ -531,6 +543,8 @@ public function updateActualCurrentSalary(){
             'deduction' => $this->deduction,
             'deduction_insurance' => $this->deduction_insurance,
             'deduction_tax' => $this->deduction_tax,
+            'seniority_deduction' => $this->seniority_deduction,
+            'unleave_deduction' => $this->unleave_deduction,
             'actual_salary' => $this->actual_salary,
             'division_id' => $this->currentDivisionId,
             'current_salary_from_date' => $this->current_salary_from_date,

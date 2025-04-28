@@ -12,7 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('salaries', function (Blueprint $table) {
-            //
+            $table->float('seniority_deduction', 10,2)->nullable();
+            $table->float('unleave_deduction', 10,2)->nullable();
         });
     }
 

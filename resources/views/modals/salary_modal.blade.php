@@ -343,6 +343,28 @@
                             <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span>
                         @enderror
                     </div>
+
+                    <div class="mb-4">
+                        <label for="seniority_deduction"
+                            class="block mb-1 text-gray-600 dark:text-green-500 font-arial">လုပ်သက်ခွင့်ဖြတ်တောက်ငွေ
+                           </label>
+                        <input type="number" step="0.01" wire:model.live="seniority_deduction" id="seniority_deduction"
+                            class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
+                        @error('seniority_deduction')
+                            <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="unleave_deduction"
+                            class="block mb-1 text-gray-600 dark:text-green-500 font-arial">လစာမဲ့ခွင့်ဖြတ်တောက်ငွေ
+                            </label>
+                        <input type="number" step="0.01" wire:model.live="unleave_deduction" id="unleave_deduction"
+                            class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
+                        @error('unleave_deduction')
+                            <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span>
+                        @enderror
+                    </div>
                 </div>
 
                 <div class="flex gap-5 mb-4">

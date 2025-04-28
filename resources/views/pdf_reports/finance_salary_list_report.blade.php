@@ -21,7 +21,6 @@
                 box-shadow: 0;
             }
         }
-
         body {
            font-family: 'pyidaungsu', sans-serif !important;
             font-size: 13px;
