@@ -1432,7 +1432,7 @@ class StaffDetail extends Component
            
         // }
         if ($rq == true) {
-            $this->staff_status_id = 5;
+            $this->staff_status_id = 3;
         }
         $this->displayAlertBox = true;
         
@@ -1444,6 +1444,7 @@ class StaffDetail extends Component
         if (!$this->staff_id) {
             return;
         }
+
 
         $staff = Staff::find($this->staff_id);
 
@@ -1469,7 +1470,14 @@ class StaffDetail extends Component
 
         $this->reset('request_attach');
         $this->displayAlertBox = false;
-        return $this->redirectRoute('staff', ['status' => 3], navigate: true);
+
+        if($status == 4){
+            return $this->redirectRoute('staff', ['status' => 4], navigate: true);
+
+        }else{
+            return $this->redirectRoute('staff', ['status' => 3], navigate: true);
+
+        }
     }
 
 
