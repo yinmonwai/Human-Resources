@@ -36,24 +36,23 @@
             </div>
         </div>
         <br>
-
+{{-- @dd($_nrc_front) --}}
+        {{-- @dd($nrc_front, $nrc_back,$nrc_sign_id, $nrc_signs, $nrc_code, $current_address_township_or_town_id, $current_address_region_id); --}}
         <div class="grid grid-cols-2 gap-4">
             <!-- NRC Front Section -->
             <div class="flex flex-col">
                 <div class="mb-4">
-                    {{-- @dd($nrc_front) --}}
-
                     <label for="nrc_front" class="cursor-pointer">
-                        @if ($nrc_front )
-                            <div class="border-gray-400 rounded-md w-48 h-36 border-2 flex flex-row justify-center items-center">
-                                <img src="{{ asset('storage/upload/' . $nrc_front) }}"
-                                    class="w-48 h-36 border-2 border-gray-400 rounded-md hover:opacity-50">
-                            </div>
+                        @if (!str_starts_with($nrc_front, 'staffs') && $_nrc_front == null)
+                        <div class="border-gray-400 rounded-md w-48 h-36 border-2 flex flex-row justify-center items-center">
+                            <img src="{{ $nrc_front ? $nrc_front->temporaryUrl() : asset('img/img.png') }}"
+                                class="w-48 h-36 hover:opacity-50">
+                        </div>  
                         @else
-                            <div class="border-gray-400 rounded-md w-48 h-36 border-2 flex flex-row justify-center items-center">
-                                <img src="{{ $nrc_front ? $nrc_front->temporaryUrl() : asset('img/img.png') }}"
-                                    class="w-48 h-36 hover:opacity-50">
-                            </div>
+                        <div class="border-gray-400 rounded-md w-48 h-36 border-2 flex flex-row justify-center items-center">
+                            <img src="{{ asset('storage/upload/' . $_nrc_front) }}"
+                                class="w-48 h-36 border-2 border-gray-400 rounded-md hover:opacity-50">
+                        </div>
                         @endif
                     </label>
                 </div>
@@ -68,16 +67,16 @@
             <div class="flex flex-col">
                 <div class="mb-4">
                     <label for="nrc_back" class="cursor-pointer">
-                        @if ($nrc_back == null)
-                            <div class="border-gray-400 rounded-md w-48 h-36 border-2 ">
-                                <img src="{{ asset('storage/upload/' . $nrc_back) }}"
-                                    class="w-48 h-36 border-2 border-gray-400 rounded-md hover:opacity-50">
-                            </div>
+                        @if (!str_starts_with($nrc_back, 'staffs') && $_nrc_back == null)
+                        <div class="border-gray-400 rounded-md w-48 h-36 border-2 flex flex-row justify-center items-center">
+                            <img src="{{ $nrc_back ? $nrc_back->temporaryUrl() : asset('img/img.png') }}"
+                                class="w-48 h-36 hover:opacity-50">
+                        </div>
                         @else
-                            <div class="border-gray-400 rounded-md w-48 h-36 border-2 flex flex-row justify-center items-center">
-                                <img src="{{ $nrc_back ? $nrc_back->temporaryUrl() : asset('img/img.png') }}"
-                                    class="w-48 h-36 hover:opacity-50">
-                            </div>
+                        <div class="border-gray-400 rounded-md w-48 h-36 border-2 ">
+                            <img src="{{ asset('storage/upload/' . $_nrc_back) }}"
+                                class="w-48 h-36 border-2 border-gray-400 rounded-md hover:opacity-50">
+                        </div>
                         @endif
                     </label>
                 </div>
@@ -138,10 +137,6 @@
         <x-input-error class="mt-2" :messages="$errors->get('phone')" />
     </div>
 
-    <x-primary-button
-    wire:click='submit' class="mt-4"
-    >
-        {{$staff ? 'Update' : 'Save'}}
-    </x-primary-button >
+    <x-primary-button wire:click='submit' class="mt-4">{{$staff ? 'Update' : 'Save'}}</x-primary-button >
     </div>
 </div>

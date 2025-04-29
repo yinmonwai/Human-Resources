@@ -25,6 +25,7 @@ class LabourDetails extends Component
     public $nrc_township_code_id, $nrc_township_codes;
     public $nrc_sign_id, $nrc_signs, $nrc_code;
     public $nrc_front, $nrc_back;
+    public $_nrc_front, $_nrc_back;
     public $staff_nrc_front, $staff_nrc_back;
     public $regions;
     public $townships;
@@ -79,8 +80,8 @@ class LabourDetails extends Component
                 'nrc_township_code_id' => $this->nrc_township_code_id,
                 'nrc_sign_id' => $this->nrc_sign_id,
                 'nrc_code' => $this->nrc_code,
-                'nrc_front' => $this->nrc_front,
-                'nrc_back' => $this->nrc_back,
+                'nrc_front' => $this->nrc_front ?? $this->_nrc_front,
+                'nrc_back' => $this->nrc_back ?? $this->_nrc_back,
                 'payscale_id' => 13,
                 'current_rank_id' => 23,
                 'current_division_id' => $this->staff?->current_division_id ??  auth()->user()->division_id,
@@ -119,8 +120,8 @@ class LabourDetails extends Component
             $this->nrc_township_code_id = $this->staff->nrc_township_code_id;
             $this->nrc_sign_id = $this->staff->nrc_sign_id;
             $this->nrc_code = $this->staff->nrc_code;
-            $this->nrc_front = $this->staff->nrc_front;
-            $this->nrc_back = $this->staff->nrc_back;
+            $this->_nrc_front = $this->staff->nrc_front;
+            $this->_nrc_back = $this->staff->nrc_back;
             $this->phone = $this->staff->phone;
             $this->current_address_street = $this->staff->current_address_street;
             $this->current_address_ward = $this->staff->current_address_ward;
