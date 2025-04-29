@@ -1161,7 +1161,7 @@ class StaffDetail extends Component
 
 
         $_status = $this->staff_status_id;
-        if ($_status == 3 || $_status == 4) {
+        if ($_status == 3 ) {
             return $this->commentStaff();
         }
         $rules = $this->validate_rules();
@@ -1399,7 +1399,7 @@ class StaffDetail extends Component
         $this->loadStaffData($staff->id);
         $this->message = 'Saved Successfully';
         if ($_status != null) {
-            if ($_status == 5 || $_status == 3 || $_status == 4 || ($_status == 2 && Auth::user()->role_id != 2)) {
+            if ($_status == 5 || $_status == 3 ||  ($_status == 2 && Auth::user()->role_id != 2)) {
                 $message = match ($_status) {
                     2 => 'Submitted Successfully',
                     5 => 'Approved Successfully',

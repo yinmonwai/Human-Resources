@@ -31,7 +31,7 @@
                 <x-input-error class="mt-2" :messages="$errors->get('nrc_sign_id')" />
             </div>
             <div class="w-full">
-                <x-text-input wire:model="nrc_code" id="nrc_code" placeholder="Code" name="nrc_code" type="number" class="mt-3 block w-full" required/>
+                <x-text-input wire:model="nrc_code" id="nrc_code burmese_number" placeholder="Code" name="nrc_code" type="text" class="mt-3 block w-full" required/>
                 <x-input-error class="mt-2" :messages="$errors->get('nrc_code')" />
             </div>
         </div>
@@ -41,28 +41,47 @@
             <!-- NRC Front Section -->
             <div class="flex flex-col">
                 <div class="mb-4">
-                    @if ( $nrc_front)
-                        <img src="{{ route('file', $nrc_front) }}" class="w-40 h-40 rounded-md border-2 border-gray-400">
-                    @else
-                        <img src="{{ $nrc_front ? $nrc_front->temporaryUrl() : asset('img/img.png') }}" class="w-40 h-40 rounded-md border-2 border-gray-400">
-                    @endif
+                    <label for="nrc_front" class="cursor-pointer">
+                        @if ($staff_nrc_front && $nrc_front == null)
+                            <div class="border-gray-400 rounded-md w-48 h-36 border-2 flex flex-row justify-center items-center">
+                                <img src="{{ asset('storage/upload/' . $staff_nrc_front) }}"
+                                    class="w-48 h-36 border-2 border-gray-400 rounded-md hover:opacity-50">
+                            </div>
+                        @else
+                            <div class="border-gray-400 rounded-md w-48 h-36 border-2 flex flex-row justify-center items-center">
+                                <img src="{{ $nrc_front ? $nrc_front->temporaryUrl() : asset('img/img.png') }}"
+                                    class="w-48 h-36 hover:opacity-50">
+                            </div>
+                        @endif
+                    </label>
                 </div>
-                <x-input-label for="nrc_front" :value="__('နိုင်ငံသားစိစစ်ရေးကတ်ပြား (အရှေ့ဘက်)')"/>
-                <x-input-file wire:model='nrc_front' id="nrc_front" accept=".jpg, .jpeg, .png" name="nrc_front" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none placeholder-gray-400 mt-1 font-arial bg-white border-gray-300" />
+                <x-input-label for="nrc_front" :value="__('နိုင်ငံသားစိစစ်ရေးကတ်ပြား (အရှေ့ဘက်)')" />
+
+                <input wire:model='nrc_front' id="nrc_front" accept=".jpg, .jpeg, .png" name="nrc_front"
+                    type="file" class="hidden" />
                 <x-input-error class="mt-1" :messages="$errors->get('nrc_front')" />
             </div>
 
             <!-- NRC Back Section -->
             <div class="flex flex-col">
                 <div class="mb-4">
-                    @if ( $nrc_back)
-                        <img src="{{ route('file', $nrc_back) }}" class="w-40 h-40 rounded-md border-2 border-gray-400">
-                    @else
-                        <img src="{{ $nrc_back ? $nrc_back->temporaryUrl() : asset('img/img.png') }}" class="w-40 h-40 rounded-md border-2 border-gray-400">
-                    @endif
+                    <label for="nrc_back" class="cursor-pointer">
+                        @if ($staff_nrc_back && $nrc_back == null)
+                            <div class="border-gray-400 rounded-md w-48 h-36 border-2 ">
+                                <img src="{{ asset('storage/upload/' . $staff_nrc_back) }}"
+                                    class="w-48 h-36 border-2 border-gray-400 rounded-md hover:opacity-50">
+                            </div>
+                        @else
+                            <div class="border-gray-400 rounded-md w-48 h-36 border-2 flex flex-row justify-center items-center">
+                                <img src="{{ $nrc_back ? $nrc_back->temporaryUrl() : asset('img/img.png') }}"
+                                    class="w-48 h-36 hover:opacity-50">
+                            </div>
+                        @endif
+                    </label>
                 </div>
-                <x-input-label for="nrc_back" :value="__('နိုင်ငံသားစိစစ်ရေးကတ်ပြား (အနောက်ဘက်)')"/>
-                <input wire:model='nrc_back' id="nrc_back" accept=".jpg, .jpeg, .png" name="nrc_back" type="file" class="block w-full text-sm border rounded-lg cursor-pointer text-gray-700 focus:outline-none placeholder-gray-400 mt-1 font-arial bg-white border-gray-300" />
+                <x-input-label for="nrc_back" :value="__('နိုင်ငံသားစိစစ်ရေးကတ်ပြား (အနောက်ဘက်)')" />
+                <input wire:model='nrc_back' id="nrc_back" accept=".jpg, .jpeg, .png" name="nrc_back"
+                    type="file" class="hidden" />
                 <x-input-error class="mt-1" :messages="$errors->get('nrc_back')" />
             </div>
         </div>
@@ -123,4 +142,10 @@
         {{$staff ? 'Update' : 'Save'}}
     </x-primary-button >
     </div>
+
+    <script>
+        document.getElementById('burmese_number').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^\u1000-\u109F\s]/g, '');
+        })
+    </script>
 </div> 

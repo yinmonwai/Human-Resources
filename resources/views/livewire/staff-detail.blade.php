@@ -143,9 +143,8 @@
                         @break
                         @case(4)
                         @if(auth()->user()->role_id != 2 && auth()->user()->role_id != 1)
-                        <x-primary-button wire:click="setStaffStatus({{$staff->status_id }})"
-                            wire:loading.attr="disabled"> Save </x-primary-button>
-                        {{-- <x-confirm-button confirm-status="{{$staff->status_id}}"> Save</x-confirm-button> --}}
+                        <x-primary-button wire:click="setStaffStatus({{$staff->status_id}})"
+                            wire:loading.attr="disabled"> Save</x-primary-button>
                         @endif
                         <x-confirm-button confirm-status="2"> Submit </x-confrm-button>
                         @break

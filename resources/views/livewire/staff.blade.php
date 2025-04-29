@@ -5,7 +5,7 @@
          @if (!(Auth::user()->role_id == 1 || Auth::user()->role_id == 2 || Auth::user()->role_id == 3 || Auth::user()->role_id == 5))      
            <a href="{{ route('staff', ['status' => 1]) }}" wire:navigate wire:ignore
             class="{{ $status == 1 ? 'bg-yellow-400' : 'bg-green-500' }} text-white hover:bg-yellow-400 font-semibold py-2 px-4 rounded-md shadow-lg transition duration-300 ease-in-out">
-            အချက်အFက်အကြမ်းစာရင်း  {{-- {{saveDraft}} --}}
+            အချက်အလက်အကြမ်းစာရင်း  {{-- {{saveDraft}} --}}
             <span class="inline-flex items-center justify-center px-2 py-1 text-white bg-blue-700 rounded-full">
                 {{ $saveDraftCount }}
             </span>
