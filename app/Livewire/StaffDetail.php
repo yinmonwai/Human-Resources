@@ -1441,6 +1441,7 @@ class StaffDetail extends Component
 
     public function submitCondition($status = null)
     {
+        // dd($status);
         if (!$this->staff_id) {
             return;
         }
@@ -1471,13 +1472,18 @@ class StaffDetail extends Component
         $this->reset('request_attach');
         $this->displayAlertBox = false;
 
-        if($status == 4){
-            return $this->redirectRoute('staff', ['status' => 4], navigate: true);
+        // if($status == 4){
+        //     return $this->redirectRoute('staff', ['status' => 4], navigate: true);
 
-        }else{
-            return $this->redirectRoute('staff', ['status' => 3], navigate: true);
+        // }else if($status == 5){
+        //     return $this->redirectRoute('staff', ['status' => 5], navigate: true);
 
-        }
+        // }else{
+        //     return $this->redirectRoute('staff', ['status' => 3], navigate: true);
+
+        // }
+     return $this->redirectRoute('staff', ['status' => $status], navigate: true);
+
     }
 
 
