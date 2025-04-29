@@ -31,7 +31,7 @@
                 <x-input-error class="mt-2" :messages="$errors->get('nrc_sign_id')" />
             </div>
             <div class="w-full">
-                <x-text-input wire:model="nrc_code" id="nrc_code burmese_number" placeholder="Code" name="nrc_code" type="text" class="mt-3 block w-full" required/>
+                <x-nrc-input wire:model="nrc_code" id="nrc_code" name="nrc_code" placeholder="Code" type="text" class="mt-3 block w-full" required />
                 <x-input-error class="mt-2" :messages="$errors->get('nrc_code')" />
             </div>
         </div>
@@ -44,7 +44,7 @@
                     {{-- @dd($nrc_front) --}}
 
                     <label for="nrc_front" class="cursor-pointer">
-                        @if ($nrc_front)
+                        @if ($nrc_front )
                             <div class="border-gray-400 rounded-md w-48 h-36 border-2 flex flex-row justify-center items-center">
                                 <img src="{{ asset('storage/upload/' . $nrc_front) }}"
                                     class="w-48 h-36 border-2 border-gray-400 rounded-md hover:opacity-50">
@@ -68,7 +68,7 @@
             <div class="flex flex-col">
                 <div class="mb-4">
                     <label for="nrc_back" class="cursor-pointer">
-                        @if ($nrc_back)
+                        @if ($nrc_back == null)
                             <div class="border-gray-400 rounded-md w-48 h-36 border-2 ">
                                 <img src="{{ asset('storage/upload/' . $nrc_back) }}"
                                     class="w-48 h-36 border-2 border-gray-400 rounded-md hover:opacity-50">
@@ -144,10 +144,4 @@
         {{$staff ? 'Update' : 'Save'}}
     </x-primary-button >
     </div>
-
-    <script>
-        document.getElementById('burmese_number').addEventListener('input', function(e) {
-            this.value = this.value.replace(/[^\u1000-\u109F\s]/g, '');
-        })
-    </script>
 </div>

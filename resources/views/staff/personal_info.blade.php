@@ -161,7 +161,7 @@
                     name="nrc_sign_id" class="block w-20 mt-1" required />
                 <x-input-error class="mt-2" :messages="$errors->get('nrc_sign_id')" />
                 <div class="w-40">
-                    <x-text-input wire:model="nrc_code" id="nrc_code" placeholder="Code" name="nrc_code"
+                    <x-nrc-input wire:model="nrc_code" id="nrc_code" placeholder="Code" name="nrc_code"
                         type="text" class="block w-full mt-1" required />
                 </div>
                 <x-input-error class="mt-2" :messages="$errors->get('nrc_code')" />
