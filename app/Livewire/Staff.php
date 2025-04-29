@@ -29,6 +29,7 @@ class Staff extends Component
         public$selectedRetireType,$selectedPensionType = null;
         // public $retire_type;
         public $retire_type_filter = false;
+        public $displayAlertBox;
 
     public $retire_type;
     public $modal_title;
@@ -276,6 +277,8 @@ class Staff extends Component
         $this->selectedComment = null;
         $this->message = 'Request Approved Successfully!';
         $this->displayAlertBox = true;
+        return $this->redirectRoute('staff', ['status' => 4], navigate: true);
+
         
     }
 
