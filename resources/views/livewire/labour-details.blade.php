@@ -9,10 +9,10 @@
     </div>
     <div class="mt-4">
         <x-input-label for="မွေးသက္ကရာဇ်" :value="__('မွေးသက္ကရာဇ်')" />
-       
+
             <x-date-select id="dob" name="dob" wire:model.live="dob" class="mt-2 block w-full" />
-       
-        
+
+
         <x-input-error class="mt-2" :messages="$errors->get('dob')" />
     </div>
     <div class="col-span-4 mt-4">
@@ -41,10 +41,12 @@
             <!-- NRC Front Section -->
             <div class="flex flex-col">
                 <div class="mb-4">
+                    {{-- @dd($nrc_front) --}}
+
                     <label for="nrc_front" class="cursor-pointer">
-                        @if ($staff_nrc_front && $nrc_front == null)
+                        @if ($nrc_front)
                             <div class="border-gray-400 rounded-md w-48 h-36 border-2 flex flex-row justify-center items-center">
-                                <img src="{{ asset('storage/upload/' . $staff_nrc_front) }}"
+                                <img src="{{ asset('storage/upload/' . $nrc_front) }}"
                                     class="w-48 h-36 border-2 border-gray-400 rounded-md hover:opacity-50">
                             </div>
                         @else
@@ -66,9 +68,9 @@
             <div class="flex flex-col">
                 <div class="mb-4">
                     <label for="nrc_back" class="cursor-pointer">
-                        @if ($staff_nrc_back && $nrc_back == null)
+                        @if ($nrc_back)
                             <div class="border-gray-400 rounded-md w-48 h-36 border-2 ">
-                                <img src="{{ asset('storage/upload/' . $staff_nrc_back) }}"
+                                <img src="{{ asset('storage/upload/' . $nrc_back) }}"
                                     class="w-48 h-36 border-2 border-gray-400 rounded-md hover:opacity-50">
                             </div>
                         @else
@@ -136,7 +138,7 @@
         <x-input-error class="mt-2" :messages="$errors->get('phone')" />
     </div>
 
-    <x-primary-button 
+    <x-primary-button
     wire:click='submit' class="mt-4"
     >
         {{$staff ? 'Update' : 'Save'}}
@@ -148,4 +150,4 @@
             this.value = this.value.replace(/[^\u1000-\u109F\s]/g, '');
         })
     </script>
-</div> 
+</div>
