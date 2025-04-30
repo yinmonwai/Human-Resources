@@ -21,7 +21,7 @@ class LastPayCertificate extends Component
     public $certificate ;
     public $salaries ;
 
-    public $actualAmount,$actualaddition;
+    public $actualAmount,$actualaddition,$actualTax, $actualgratuity;
     
     // form 
 
@@ -52,6 +52,8 @@ class LastPayCertificate extends Component
         $staffs = Staff::get();
         $actual = $this->acturalGetSalary(); 
         $addition = $this->addition();
+        $tax = $this->deduction_tax();
+        $gratuity = $this->gratuity();
         $year = $this->year();
         if($this->to_division_id){
             $this->toDivisionName = ModelsDivision::findOrFail($this->to_division_id)->name;
@@ -77,6 +79,8 @@ class LastPayCertificate extends Component
 
     public $actual_current_salary = []; 
     public $addition = []; 
+    public $tax = [];
+    public $gratuity = [];
     public function acturalGetSalary()
     {
         if (!$this->staff || !$this->paid_up_to_date) {
@@ -105,6 +109,55 @@ class LastPayCertificate extends Component
         }
     
         $this->actual_current_salary = $salaries;
+    }
+
+    public function gratuity(){
+        if (!$this->staff || !$this->paid_up_to_date) {
+            $this->gratuity = [];
+            return;
+        }
+    
+        $months = $this->year(); 
+        $currentSalaries = Salary::where('staff_id', $this->staff->id)->get();
+        $salaryMap = [];
+        foreach ($currentSalaries as $salary) {
+            $salaryMonth = Carbon::parse($salary->salary_month)->format('Y-m');
+            $salaryMap[$salaryMonth] = $salary->deduction_insurance;
+        }
+
+        $gratuities = [];
+        foreach ($months as $month) {
+            if (isset($salaryMap[$month])) {
+                $gratuities[$month] = $salaryMap[$month];
+            } else {
+                $gratuities[$month] = null; 
+            }
+        }
+        $this->gratuity = $gratuities;
+    }
+    public function deduction_tax(){
+        if (!$this->staff || !$this->paid_up_to_date) {
+            $this->tax = [];
+            return;
+        }
+    
+        $months = $this->year(); 
+        $currentSalaries = Salary::where('staff_id', $this->staff->id)->get();
+        $salaryMap = [];
+        foreach ($currentSalaries as $salary) {
+            $salaryMonth = Carbon::parse($salary->salary_month)->format('Y-m');
+            $salaryMap[$salaryMonth] = $salary->deduction_tax;
+        }
+
+        $taxs = [];
+        foreach ($months as $month) {
+            if (isset($salaryMap[$month])) {
+                $taxs[$month] = $salaryMap[$month];
+            } else {
+                $taxs[$month] = null; 
+            }
+        }
+        $this->tax = $taxs;
     }
     public function addition()
     {
@@ -157,9 +210,21 @@ class LastPayCertificate extends Component
             $day = (int) date('d', strtotime($this->paid_up_to_date));
             $this->actualAmount = number_format(($this->certificate->amount / $daysofMonth) * $day, 2, '.', '');
             
-            $this->actualaddition = Salary::where('staff_id', $staff_id)
-            ->where('salary_month', "=", $this->paid_up_to_date)
-            ->sum('addition');
+            $this->actualaddition = number_format(Salary::where('staff_id', $staff_id)
+            ->whereYear('salary_month', '=', Carbon::parse($this->paid_up_to_date)->year)
+            ->whereMonth('salary_month', '=', Carbon::parse($this->paid_up_to_date)->month)
+            ->sum('addition'), 2, '.', ',');
+
+            $this->actualTax = number_format(Salary::where('staff_id', $staff_id)
+            ->whereYear('salary_month', '=', Carbon::parse($this->paid_up_to_date)->year)
+            ->whereMonth('salary_month', '=', Carbon::parse($this->paid_up_to_date)->month)
+            ->sum('deduction_tax'), 2, '.', ',');
+
+            $this->actualgratuity = number_format(Salary::where('staff_id', $staff_id)
+            ->whereYear('salary_month', '=', Carbon::parse($this->paid_up_to_date)->year)
+            ->whereMonth('salary_month', '=', Carbon::parse($this->paid_up_to_date)->month)
+            ->sum('deduction_insurance'), 2, '.', ',');
+            
         }
 
         

@@ -389,7 +389,7 @@ public function updateActualCurrentSalary(){
             'deduction_insurance' => $this->deduction_insurance,
             'deduction_tax' => $this->deduction_tax,
             'seniority_deduction' => $this->seniority_deduction,
-            'unleave-deduction' => $this->unleave_deduction,
+            'unleave_deduction' => $this->unleave_deduction,
             'actual_salary' => $this->actual_salary,
             'division_id' => $this->currentDivisionId ,
             'current_salary_from_date' => $this->current_salary_from_date,
@@ -588,8 +588,6 @@ public function updateActualCurrentSalary(){
     $this->ranks = Rank::all();
     $this->currentDivisionId = $staff->current_division_id;
     $this->divisions = Division::all();
-    
-   
 }
 
 public $staffs,$staff,$currentRankName;

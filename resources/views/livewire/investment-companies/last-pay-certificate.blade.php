@@ -54,7 +54,7 @@
             <div class="mb-4">
                 <p><strong>2.</strong> He has been paid up to-
                     {{-- till to date  --}}
-                    {{ en2mm($staff->payUpToDate->last()?->paid_up_to_date) ?? '_________' }}
+                    {{ en2mm($paid_up_to_date) ?? '_________' }}
                     {{-- {{en2mm($paid_up_to_date) ?? '_________'}} --}}
                     <br> at the following rates:
                 </p>
@@ -116,11 +116,7 @@
 
                     {{ en2mm($staff->payUpToDate->last()?->paid_up_to_date) }}
                     ထိ
-                    {{ toMMText(
-                        $staff->salaries->last()?->current_salary ?? '',
-                        // 574638
-                        // 80000000
-                    ) ?? '_' }}
+                    {{ en2mm($actualaddition ?? '-') }}
                     အားထုတ်ပေးပြီးဖြစ်ပါသည်
                     <br>
                 </p>
@@ -302,29 +298,30 @@
                                 @foreach ($addition as $month => $additions)
                                 <div class="text-lg text-center mb-2">{{ en2mm($additions ?? '-') }}</div>
                                 @endforeach
-                                <div class="text-lg text-center mb-2">{{ en2mm($actualaddition->addition ?? '-') }}</div>
+                                <div class="text-lg text-center mb-2">{{ en2mm($actualaddition ?? '-') }}</div>
                             </td>
-                                @foreach ($salaries as $salary)
-                                
-                                <td>
-                                    {{ $salary->addition }}
-                                </td>
-                                <td>
-                                    {{ $salary->deduction_insurance }}
-
-                                </td>
-                                <td>
-                                    I D K
-                                </td>
-                                <td>
-                                    {{ $salary->deduction_tax }}
-
-                                </td>
-                                <td>
-                                    {{ $salary->remark }}
-
-                                </td>
+                            <td class="border border-gray-300 p-2">
+                                @foreach ($gratuity as $month => $gratuities)
+                                <div class="text-lg text-center mb-2">{{ en2mm($gratuities ?? '-') }}</div>
                                 @endforeach
+                                <div class="text-lg text-center mb-2">{{ en2mm($actualgratuity ?? '-') }}</div>
+                            </td>
+                            <td class="border border-gray-300 p-2">
+                                
+                            </td>
+                            <td class="border border-gray-300 p-2">
+                                @foreach ($tax as $month => $taxs)
+                                <div class="text-lg text-center mb-2">{{ en2mm($taxs ?? '-') }}</div>
+                                @endforeach
+                                <div class="text-lg text-center mb-2">{{ en2mm($actualTax ?? '-') }}</div>
+                            </td>
+
+                            <td class="border border-gray-300 p-2">
+                                @foreach ($year as $y)
+                                <div class="text-lg text-center mb-2">-</div>
+                                @endforeach
+                                <div class="text-md text-center mb-2">{{ en2mm($staff->payUpToDate->last()?->paid_up_to_date) ?? '_________' }} အထိလစာပေးပြီး</div>
+                            </td>
                             </tr>
                        
                     </tbody>
