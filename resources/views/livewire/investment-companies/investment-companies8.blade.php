@@ -7,7 +7,7 @@
             <br><br>
 
             
-            <!-- <input type="month" wire:model.live='filterRange'> -->
+            <input type="month" wire:model.live='filterRange'>
             
             <div class="w-full mb-4">
                 <h1 class="font-semibold text-base mb-2 text-center">

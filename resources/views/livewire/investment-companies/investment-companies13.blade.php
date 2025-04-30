@@ -61,7 +61,6 @@
                 </thead>
                 <tbody>
                     @php $serialNumber = 1; @endphp
-
                     @foreach ($staffs as $staff)
                         <tr>
                             <td class="border border-black p-2 text-center">{{ en2mm($serialNumber++) }}</td>

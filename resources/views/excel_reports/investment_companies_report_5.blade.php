@@ -44,9 +44,9 @@
                     <tr>
                         <td>၁</td>
                         <td>အမြဲတမ်းအတွင်းဝန်</td>
-                        <td>၀</td>
-                        <td>၀</td>
-                        <td>၀</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
                     </tr>
 
 
@@ -78,23 +78,29 @@
                                 @endif
                             </td>
                             <td>{{ en2mm($payscale->allowed_qty) }}</td>
-                            <td>{{ en2mm($payscale->staff->count()) }}</td>
+                            @php
+                            $staffcount=$payscale->staff->count()
+                            @endphp
+                            <td>{{ $staffcount ? en2mm($staffcount):'-'}}</td>
+                            @php
+                            $staffVacancy =$payscale->staff->count() - $payscale->allowed_qty
+                            @endphp
                             <td>
-                                {{ en2mm($payscale->staff->count() - $payscale->allowed_qty) }}</td>
+                               {{ $staffVacancy ? en2mm($staffVacancy):'-'}}</td>
                         </tr>
                     @endforeach
 
                     <tr>
                         <td colspan="2" style="font-weight: bold;">စုစုပေါင်း
                         </td>
+
                         <td style="font-weight:bold;">
-                            {{ en2mm($totalAllowedQty) }}</td>
+                            {{ $totalAllowedQty ? en2mm($totalAllowedQty) : '-' }}</td>
                         <td style="font-weight:bold;">
-                            {{ en2mm($totalStaffCount) }}</td>
+                            {{ $totalStaffCount ? en2mm($totalStaffCount) : '-' }}</td>
                         <td style="font-weight:bold;">
                             {{ en2mm($totalStaffCount - $totalAllowedQty) }}</td>
                     </tr>
-
                 </tbody>
             </table>
         </div>

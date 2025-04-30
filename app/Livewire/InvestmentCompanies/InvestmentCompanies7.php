@@ -334,29 +334,31 @@ class InvestmentCompanies7 extends Component
         $previousMonthDate = Carbon::createFromDate($this->year, $this->month)->subMonth();
         $this->previousYear = $previousMonthDate->year;
         $this->previousMonth = $previousMonthDate->month;
-        $high_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))
-            ->where(function ($query) use ($previousMonthDate) {
-                $query->where(function ($subQuery) use ($previousMonthDate) {
-                    // Active and status hasn't changed during the previous month
-                    $subQuery
-                        ->where('status_changed_at', '<=', $previousMonthDate->endOfMonth()) // Status was set before this month
-                        ->where('previous_active_status', '1');
-                });
-            })
-            ->whereYear('created_at', '<=', $year)
-            ->whereMonth('created_at', '<=', $this->previousMonth) // To ensure they were active during the previous month
-            ->count();
+        $high_staffs = Staff::whereHas('currentRank', fn($q) => 
+        $q->where('staff_type_id', 1)
+    )->where(function ($query) use ($previousMonthDate) {
+        $query->where(function ($subQuery) use ($previousMonthDate) {
+            // Active and status hasn't changed during the previous month
+            $subQuery
+                ->where('join_date', '<=', $previousMonthDate->endOfMonth())
+                ->where('previous_active_status', '1');
+        });
+    })
+    ->whereYear('join_date', '<=', $previousMonthDate->year)
+    ->whereMonth('join_date', '<=', $previousMonthDate->month) // Ensures they joined on or before the previous month
+    ->count();
+
         $low_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', [2, 3]))
             ->where(function ($query) use ($previousMonthDate) {
                 $query->where(function ($subQuery) use ($previousMonthDate) {
                     // Active and status hasn't changed during the previous month
                     $subQuery
-                        ->where('status_changed_at', '<=', $previousMonthDate->endOfMonth()) // Status was set before this month
+                        ->where('join_date', '<=', $previousMonthDate->endOfMonth()) // Status was set before this month
                         ->where('previous_active_status', '1');
                 });
             })
-            ->whereYear('created_at', '<=', $year)
-            ->whereMonth('created_at', '<=', $this->previousMonth) // To ensure they were active during the previous month
+            ->whereYear('join_date', '<=', $year)
+            ->whereMonth('join_date', '<=', $this->previousMonth) // To ensure they were active during the previous month
             ->count();
         $query = Staff::query();
         $high_reduced_staffs = Staff::whereNotNull('retire_type_id')

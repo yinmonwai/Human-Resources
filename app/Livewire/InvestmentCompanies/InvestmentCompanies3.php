@@ -14,7 +14,6 @@ class InvestmentCompanies3 extends Component
 {
 
     // public $selected
-
     public $year, $month, $filterRange;
     public $ranks;
     public $previousYear, $previousMonthDate, $previousMonth;

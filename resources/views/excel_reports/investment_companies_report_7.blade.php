@@ -130,72 +130,238 @@
                             <th style="font-weight:bold;">ပေါင်း</th>
                         </tr>
                     </thead>
+                    
                     <tbody class="md:w-auto">
                         <tr>
-                            <td>၁</td>
-                            <td>ရင်းနှီးမြှပ်နှံမှုနှင့်<br>ကုမ္ပဏီများ<br>ညွှန်ကြားမှု<br>ဦးစီးဌာန</td>
-                            <td>{{ en2mm($high_staffs) }}</td>
-                            <td>{{ en2mm($low_staffs) }}</td>
-                            <td>{{ en2mm($high_staffs + $low_staffs) }}</td>
-                            <td>{{ en2mm($high_reduced_staffs->where('retire_type_id', 1)->count()) }}</td>
-                            <td>{{ en2mm($low_reduced_staffs->where('retire_type_id', 1)->count()) }}</td>
-                            <td>{{ en2mm($high_reduced_staffs->where('retire_type_id', 2)->count()) }}</td>
-                            <td>{{ en2mm($low_reduced_staffs->where('retire_type_id', 2)->count()) }}</td>
-                            <td>{{ en2mm($high_reduced_staffs->where('retire_type_id', 4)->count()) }}</td>
-                            <td>{{ en2mm($low_reduced_staffs->where('retire_type_id', 4)->count()) }}</td>
-                            <td>{{ en2mm($high_reduced_staffs->where('retire_type_id', 5)->count()) }}</td>
-                            <td>{{ en2mm($low_reduced_staffs->where('retire_type_id', 5)->count()) }}</td>
-                            <td>{{ en2mm($total_reduced_staffs->count()) }}</td>
-                            <td>{{ en2mm($high_new_staffs) }}</td>
-                            <td>{{ en2mm($low_new_staffs) }}</td>
-                            <td>{{ en2mm($total_new_staffs) }}</td>
-                            <td>{{ en2mm($high_leave_staffs) }}</td>
-                            <td>{{ en2mm($low_leave_staffs) }}</td>
-                            <td>{{ en2mm($total_leave_staffs) }}</td>
-                            <td>{{ en2mm($high_transfer_staffs) }}</td>
-                            <td>{{ en2mm($low_transfer_staffs) }}</td>
-                            <td>{{ en2mm($total_transfer_staffs) }}</td>
-                            <td>{{ en2mm($high_left_staffs) }}</td>
-                            <td>{{ en2mm($low_left_staffs) }}</td>
-                            <td>{{ en2mm($total_left_staffs) }}</td>
+                            @php
+                            $count=1;
+                            @endphp
+                            <td>{{en2mm(++$count)}}</td>
+                            <td>
+                                ရင်းနှီးမြှုပ်နှံမှုနှင့်<br>ကုမ္ပဏီများ<br>ညွှန်ကြားမှုဦးစီးဌာန</td>
+                                @php
+                                $highstaff1 =$high_staffs
+                                @endphp
+                            <td>{{ $highstaff1 ? en2mm($highstaff1):'-'}}</td>
+                            @php
+                            $lowstaff1 =$low_staffs
+                            @endphp
+                            <td>{{ $lowstaff1 ? en2mm($lowstaff1) : '-'}}</td>
+                            @php
+                            $totalhighlowstaff1 =$high_staffs + $low_staffs
+                            @endphp
+                            <td>{{ $totalhighlowstaff1 ? en2mm($totalhighlowstaff1) : '-'}}
+                            </td>
+                            @php
+                            $highreducedstaff1 =$high_reduced_staffs->where('retire_type_id', 1)->count()
+                            @endphp
+                            <td>
+                                {{ $highreducedstaff1 ? en2mm($highreducedstaff1) : '-'}}</td>
+                                @php
+                                $lowreducedstaff1=$low_reduced_staffs->where('retire_type_id', 1)->count()
+                                @endphp
+                            <td>
+                                {{ $lowreducedstaff1 ? en2mm($lowreducedstaff1):'-'}}</td>
+                                @php
+                                $highreducedstaff2=$high_reduced_staffs->where('retire_type_id', 2)->count()
+                                @endphp
+                            <td>
+                                {{ $highreducedstaff2 ? en2mm($highreducedstaff2):'-'}}</td>
+                                @php
+                                $lowreducedstaff2=$low_reduced_staffs->where('retire_type_id', 2)->count()
+                                @endphp
+                            <td>
+                               {{ $lowreducedstaff2 ? en2mm($lowreducedstaff2):'-'}}</td>
+                               @php
+                               $highreducedstaff3 =$high_reduced_staffs->where('retire_type_id', 4)->count()
+                               @endphp
+                            <td>
+                               {{ $highreducedstaff3 ? en2mm($highreducedstaff3):'-'}}</td>
+                               @php
+                               $lowreducedstaff3 =$low_reduced_staffs->where('retire_type_id', 4)->count()
+                               @endphp
+                            <td>
+                                {{ $lowreducedstaff3 ? en2mm($lowreducedstaff3) : '-'}}</td>
+                                @php
+                                $highreducedstaff4 =$high_reduced_staffs->where('retire_type_id', 5)->count()
+                                @endphp
+                            <td>
+                               {{ $highreducedstaff4 ? en2mm($highreducedstaff4):'-'}}</td>
+                               @php
+                               $lowreducedstaff4=$low_reduced_staffs->where('retire_type_id', 5)->count()
+                               @endphp
+                            <td>
+                                {{ $lowreducedstaff4 ? en2mm($lowreducedstaff4):'-'}}</td>
+                                @php
+                                $totalreducedstaff=$total_reduced_staffs->count()
+                                @endphp
+                            <td>
+                                {{ $totalreducedstaff ? en2mm($totalreducedstaff):'-'}}</td>
+                                @php
+                                $highnewstaff=$high_new_staffs
+                                @endphp
+                            <td>{{ $highnewstaff ? en2mm($highnewstaff):'-'}}</td>
+                            @php
+                            $lownewstaff=$low_new_staffs
+                            @endphp
+                            <td>{{ $lownewstaff ? en2mm($lownewstaff):'-'}}</td>
+                            @php
+                            $totalnewstaff=$total_new_staffs
+                            @endphp
+                            <td>{{ $totalnewstaff ? en2mm($totalnewstaff):'-'}}</td>
+                            @php
+                            $highleavestaff=$high_leave_staffs
+                            @endphp
+                            <td>{{ $highleavestaff ? en2mm($highleavestaff):'-'}}</td>
+                            @php
+                            $lowleavestaff=$low_leave_staffs
+                            @endphp
+                            <td>{{ $lowleavestaff ? en2mm($lowleavestaff):'-'}}</td>
+                            @php
+                            $totalleavestaff=$total_leave_staffs
+                            @endphp
+                            <td>{{ $totalleavestaff ? en2mm($totalleavestaff):'-'}}</td>
+                            @php
+                            $hightransferstaff=$high_transfer_staffs
+                            @endphp
+                            <td>{{ $hightransferstaff ? en2mm($hightransferstaff):'-'}}</td>
+                            @php
+                            $lowtransferstaff=$low_transfer_staffs
+                            @endphp
+                            <td>{{ $lowtransferstaff ? en2mm($lowtransferstaff): '-'}}</td>
+                            @php
+                            $totaltransferstaff=$total_transfer_staffs
+                            @endphp
+                            <td>{{ $totaltransferstaff ? en2mm($totaltransferstaff) :'-'}}
+                            </td>
+                            @php
+                            $highleftstaff=$high_left_staffs
+                            @endphp
+                            <td>{{ $highleftstaff ? en2mm($highleftstaff):'-'}}</td>
+                            @php
+                            $lowleftstaff=$low_left_staffs
+                            @endphp
+                            <td>{{ $lowleftstaff ? en2mm($lowleftstaff):'-'}}</td>
+                            @php
+                            $totalleftstaff=$total_left_staffs
+                            @endphp
+                            <td>{{ $totalleftstaff ? en2mm($totalleftstaff) : '-'}}</td>
                         </tr>
-                        <tr>
-                            <td style="font-weight:bold;"></td>
-                            <td style="font-weight:bold;"></td>
-                            <td style="font-weight:bold;">{{ en2mm($high_staffs) }}</td>
-                            <td style="font-weight:bold;">{{ en2mm($low_staffs) }}</td>
-                            <td style="font-weight:bold;">{{ en2mm($high_staffs + $low_staffs) }}</td>
-                            <td style="font-weight:bold;">{{ en2mm($high_reduced_staffs->where('retire_type_id', 1)->count()) }}</td>
-                            <td style="font-weight:bold;">{{ en2mm($low_reduced_staffs->where('retire_type_id', 1)->count()) }}</td>
-                            <td style="font-weight:bold;">{{ en2mm($high_reduced_staffs->where('retire_type_id', 2)->count()) }}</td>
-                            <td style="font-weight:bold;">{{ en2mm($low_reduced_staffs->where('retire_type_id', 2)->count()) }}</td>
-                            <td style="font-weight:bold;">{{ en2mm($high_reduced_staffs->where('retire_type_id', 4)->count()) }}</td>
-                            <td style="font-weight:bold;">{{ en2mm($low_reduced_staffs->where('retire_type_id', 4)->count()) }}</td>
-                            <td style="font-weight:bold;">{{ en2mm($high_reduced_staffs->where('retire_type_id', 5)->count()) }}</td>
-                            <td style="font-weight:bold;">{{ en2mm($low_reduced_staffs->where('retire_type_id', 5)->count()) }}</td>
-                            <td style="font-weight:bold;">{{ en2mm($total_reduced_staffs->count()) }}</td>
-                            <td style="font-weight:bold;">{{ en2mm($high_new_staffs) }}</td>
-                            <td style="font-weight:bold;">{{ en2mm($low_new_staffs) }}</td>
-                            <td style="font-weight:bold;">{{ en2mm($total_new_staffs) }}</td>
-                            <td style="font-weight:bold;">{{ en2mm($high_leave_staffs) }}</td>
-                            <td style="font-weight:bold;">{{ en2mm($low_leave_staffs) }}</td>
-                            <td style="font-weight:bold;">{{ en2mm($total_leave_staffs) }}</td>
-                            <td style="font-weight:bold;">{{ en2mm($high_transfer_staffs) }}</td>
-                            <td style="font-weight:bold;">{{ en2mm($low_transfer_staffs) }}</td>
-                            <td style="font-weight:bold;">{{ en2mm($total_transfer_staffs) }}</td>
-                            <td style="font-weight:bold;">{{ en2mm($high_left_staffs) }}</td>
-                            <td style="font-weight:bold;">{{ en2mm($low_left_staffs) }}</td>
-                            <td style="font-weight:bold;">{{ en2mm($total_left_staffs) }}</td>
+                        <tr class="font-bold">
+
+                            <td></td>
+                            <td></td>
+                            @php
+                            $highstaff2 =$high_staffs
+                            @endphp
+                            <td>{{ $highstaff2 ? en2mm($highstaff2) : '-'}}</td>
+                            @php
+                            $lowstaff2 =$low_staffs
+                            @endphp
+                            <td>{{ $lowstaff2 ? en2mm($lowstaff2):'-'}}</td>
+                            @php
+                            $highlowstaff2=$high_staffs + $low_staffs
+                            @endphp
+                            <td>
+                               {{ $highlowstaff2 ? en2mm($highlowstaff2) : '-'}}</td>
+                               @php
+                               $totalhighreducedstaff1=$high_reduced_staffs->where('retire_type_id', 1)->count()
+                               @endphp
+                            <td>
+                               {{ $totalhighreducedstaff1 ? en2mm($totalhighreducedstaff1):'-'}}</td>
+                               @php
+                               $totallowreducedstaff1=$low_reduced_staffs->where('retire_type_id', 1)->count()
+                               @endphp
+                            <td>
+                               {{ $totallowreducedstaff1 ? en2mm($totallowreducedstaff1):'-'}}</td>
+                               @php
+                               $totalhighreducedstaff2 =$high_reduced_staffs->where('retire_type_id', 2)->count()
+                               @endphp
+                            <td>
+                                {{ $totalhighreducedstaff2 ? en2mm($totalhighreducedstaff2):'-'}}</td>
+                                @php
+                                $totallowreducedstaff2=$low_reduced_staffs->where('retire_type_id', 2)->count()
+                                @endphp
+                            <td>
+                                {{ $totallowreducedstaff2 ? en2mm($totallowreducedstaff2) : '-'}}</td>
+                                @php
+                                $totalhighreducedstaff3=$high_reduced_staffs->where('retire_type_id', 4)->count()
+                                @endphp
+                            <td>
+                                {{ $totalhighreducedstaff3 ? en2mm($totalhighreducedstaff3): '-'}}</td>
+                                @php
+                                $totallowreducedstaff3=$low_reduced_staffs->where('retire_type_id', 4)->count()
+                                @endphp
+                            <td>
+                                {{ $totallowreducedstaff3 ? en2mm($totallowreducedstaff3):'-'}}</td>
+                                @php
+                                $totalhighreducedstaff4 =$high_reduced_staffs->where('retire_type_id', 5)->count()
+                                @endphp
+                            <td>
+                               {{ $totalhighreducedstaff4 ? en2mm($totalhighreducedstaff4):'-'}}</td>
+                               @php
+                               $totallowreducedstaff4=$low_reduced_staffs->where('retire_type_id', 5)->count()
+                               @endphp
+                            <td>
+                               {{ $totallowreducedstaff4 ? en2mm($totallowreducedstaff4):'-'}}</td>
+                               @php
+                               $totalreducedstaff2=$total_reduced_staffs->count()
+                               @endphp
+                            <td>
+                                {{ $totalreducedstaff2 ? en2mm($totalreducedstaff2):'-' }}</td>
+                                @php
+                                $totalhighnewstaff=$high_new_staffs
+                                @endphp
+                            <td>{{ $totalhighnewstaff ? en2mm($totalhighnewstaff):'-'}}</td>
+                            @php
+                                $totallownewstaff=$low_new_staffs
+                            @endphp
+                            <td>{{ $totallownewstaff ? en2mm($totallownewstaff):'-'}}</td>
+                            @php
+                            $totalnewstaff2=$total_new_staffs
+                            @endphp
+                            <td>{{ $totalnewstaff2 ? en2mm($totalnewstaff2):'-'}}</td>
+                            @php
+                            $totalhighleavestaff=$high_leave_staffs
+                            @endphp
+                            <td>{{ $totalhighleavestaff ? en2mm($totalhighleavestaff):'-'}}</td>
+                            @php
+                            $totallowleavestaff=$low_leave_staffs
+                            @endphp
+                            <td>{{ $totallowleavestaff ? en2mm($totallowleavestaff):'-'}}</td>
+                            @php
+                                $totalleavestaff2=$total_leave_staffs
+                            @endphp
+                            <td>{{ $totalleavestaff2 ? en2mm($totalleavestaff2):'-'}}</td>
+                            @php
+                            $totalhightransferstaff=$high_transfer_staffs
+                            @endphp
+                            <td>{{ $totalhightransferstaff ? en2mm($totalhightransferstaff) : '-'}}
+                            </td>
+                            @php
+                            $totallowtransferstaff=$low_transfer_staffs
+                            @endphp
+                            <td>{{ $totallowtransferstaff ? en2mm($totallowtransferstaff):'-'}}</td>
+                            @php
+                            $totaltransferstaff2=$totalhightransferstaff+$totallowtransferstaff
+                            @endphp
+                            <td>{{ $totaltransferstaff2 ? en2mm($totaltransferstaff2) : '-'}}
+                            </td>
+                            @php
+                            $totalhighleftstaff=$high_left_staffs
+                            @endphp
+                            <td>{{ $totalhighleftstaff ? en2mm($totalhighleftstaff):'-'}}</td>
+                            @php
+                            $totallowleftstaff=$low_left_staffs
+                            @endphp
+                            <td>{{ $totallowleftstaff ? en2mm($totallowleftstaff):'-'}}</td>
+                            @php
+                            $totalleftstaff2=$total_left_staffs
+                            @endphp
+                            <td>{{ $totalleftstaff2 ? en2mm($totalleftstaff2):'-'}}</td>
                         </tr>
                     </tbody>
                 </table>
-                {{-- <table>
-                    <tr>
-                        <th colspan="26" rowspan="2" style="font-size:13px;">
-                            ရှင်းလင်းချက်။ &nbsp; ၂၀၂၄ ခုနှစ်၊ ဖေဖော်ဝါရီလအတွင်း ပြည်ထောင်စုဝန်ကြီးရုံးမှ ဦးစီးအရာရှိ ၁ ဦး  ပြောင်းရွှေ့ရောက်ရှိလာခြင်း၊ ပြည်ထောင်စုဝန်ကြီးရုံးသို့ ဦးစီးအရာရှိ ၁ ဦး ပြောင်းရွှေ့ သွားခြင်း၊ ဒုတိယဦးစီးမှူး ၁ ဦးနှင့် အကြီးတန်းစာရေး ၁ ဦး နုတ်ထွက်ခဲ့ခြင်းတို့ဖြစ်ပါသည်။
-                        </th>
-                    </tr>
-                </table> --}}
             </div>
         </div>
 

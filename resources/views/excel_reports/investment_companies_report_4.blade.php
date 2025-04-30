@@ -96,54 +96,65 @@
                             <th style="font-weight:bold;">လစ်လပ်အင်အား</th>
                         </tr>
                     </thead>
-                    <tbody class="text-center h-8 p-2">
+                    <tbody>
                         @foreach ($first_payscales as $payscale)
-                            <tr>
-                                <td class="border border-black p-2">{{en2mm(++$count)}}</td>
-                                <td class="border border-black p-2">{{$payscale->name}}</td>
-                                <td class="border border-black p-2">{{en2mm($payscale->allowed_qty)}}</td>
-                                <td class="border border-black p-2">{{en2mm($payscale->staff->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm( $payscale->staff->count()  - $payscale->allowed_qty)}}</td>
-                            </tr>
-                        @endforeach
                         <tr>
-                            <td class="border border-black p-2 " style="font-weight:bold;" colspan="2">{{$first_payscales[0]->staff_type->name}}ပေါင်း</td>
-                            <td class="border border-black p-2 " style="font-weight:bold;">{{ en2mm($first_payscales->sum('allowed_qty')) }}</td>
-                            <td class="border border-black p-2 " style="font-weight:bold;">{{ en2mm($first_payscales->sum(fn($scale) => $scale->staff->count())) }}</td>
-                            <td class="border border-black p-2 " style="font-weight:bold;">{{ en2mm((
+                            <td>{{ en2mm(++$count) }}</td>
+                            <td>{{$payscale->name}}</td>
+                            <td>{{en2mm($payscale->allowed_qty)}}</td>
+                            @php
+                            $firststaffcount1=$payscale->staff->count()
+                            @endphp
+                            <td>{{ $firststaffcount1 ? en2mm($firststaffcount1):'-'}}</td>
+                            @php
+                            $firsttotalstaff1=$payscale->staff->count()  - $payscale->allowed_qty
                                 
-                           $first_payscales->sum(fn($scale) => $scale->staff->count())  - $first_payscales->sum('allowed_qty')
-                            )) }}</td>
+                            @endphp
+                            <td>{{ $firsttotalstaff1 ? en2mm($firsttotalstaff1):'-'}}</td>
                         </tr>
+                    @endforeach
+                    <tr>
+                        <td colspan="2">{{$first_payscales[0]->staff_type->name}}ပေါင်း</td>
+                        <td>{{ en2mm($first_payscales->sum('allowed_qty')) }}</td>
+                        @php
+                        $firstpayscalestaffcount1=$first_payscales->sum(fn($scale) => $scale->staff->count())
+                        @endphp
+                        <td>{{ $firstpayscalestaffcount1 ? en2mm($firstpayscalestaffcount1):'-'}}</td>
+                        <td>{{ en2mm((
+                       $first_payscales->sum(fn($scale) => $scale->staff->count())  - $first_payscales->sum('allowed_qty')
+                        )) }}</td>
+                    </tr>
 
-                        @foreach ($second_payscales as $payscale)
-                            <tr>
-                                <td class="border border-black p-2">{{en2mm(++$count)}}</td>
-                                <td class="border border-black p-2">{{$payscale->name}}</td>
-                                <td class="border border-black p-2">{{en2mm($payscale->allowed_qty)}}</td>
-                                <td class="border border-black p-2">{{en2mm($payscale->staff->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm( 
-                                    
-                                    $payscale->staff->count() - $payscale->allowed_qty 
-                                    )}}</td>
-                            </tr>
-                        @endforeach
+                    @foreach ($second_payscales as $payscale)
                         <tr>
-                            <td class="border border-black p-2" colspan="2" style="font-weight:bold;">{{$second_payscales[0]->staff_type->name}}ပေါင်း</td>
-                            <td class="border border-black p-2" style="font-weight:bold;">{{ en2mm($second_payscales->sum('allowed_qty')) }}</td>
-                            <td class="border border-black p-2" style="font-weight:bold;">{{ en2mm($second_payscales->sum(fn($scale) => $scale->staff->count())) }}</td>
-                            <td class="border border-black p-2" style="font-weight:bold;">{{ en2mm(
-                                 $second_payscales->sum(fn($scale) => $scale->staff->count() ) - $second_payscales->sum('allowed_qty')
-                                ) }}</td>
+                            <td>{{ en2mm(++$count) }}</td>
+                            <td>{{$payscale->name}}</td>
+                            <td>{{en2mm($payscale->allowed_qty)}}</td>
+                            @php
+                                $secondstaffcount=$payscale->staff->count()
+                            @endphp
+                            <td>{{ $secondstaffcount ? en2mm($secondstaffcount) : '-'}}</td>
+                            <td>{{en2mm( 
+                                
+                                $secondstaffcount- $payscale->allowed_qty 
+                                )}}</td>
                         </tr>
+                    @endforeach
+                    <tr>
+                        <td colspan="2">{{$second_payscales[0]->staff_type->name}}ပေါင်း</td>
+                        <td>{{ en2mm($second_payscales->sum('allowed_qty')) }}</td>
+                        <td>{{ en2mm($second_payscales->sum(fn($scale) => $scale->staff->count())) }}</td>
+                        <td>{{ en2mm(
+                             $second_payscales->sum(fn($scale) => $scale->staff->count() ) - $second_payscales->sum('allowed_qty')
+                            ) }}</td>
+                    </tr>
 
-                        <tr>
-                            <td class="border border-black p-2" colspan="2" style="font-weight:bold;">ပေါင်း</td>
-                            <td class="border border-black p-2" style="font-weight:bold;">{{ en2mm($second_payscales->sum('allowed_qty') + $first_payscales->sum('allowed_qty')) }}</td>
-                            <td class="border border-black p-2" style="font-weight:bold;">{{ en2mm($second_payscales->sum(fn($scale) => $scale->staff->count()) + $first_payscales->sum(fn($scale) => $scale->staff->count())) }}</td>
-                            <td class="border border-black p-2" style="font-weight:bold;">{{ en2mm($second_payscales->sum(fn($scale) => $scale->staff->count() ) - $second_payscales->sum('allowed_qty') + $first_payscales->sum(fn($scale) => $scale->staff->count() ) - $first_payscales->sum('allowed_qty')) }}</td>
-                        </tr>
-
+                    <tr>
+                        <td colspan="2">ပေါင်း</td>
+                        <td>{{ en2mm($second_payscales->sum('allowed_qty') + $first_payscales->sum('allowed_qty')) }}</td>
+                        <td>{{ en2mm($second_payscales->sum(fn($scale) => $scale->staff->count()) + $first_payscales->sum(fn($scale) => $scale->staff->count())) }}</td>
+                        <td>{{ en2mm($second_payscales->sum(fn($scale) => $scale->staff->count() ) - $second_payscales->sum('allowed_qty') + $first_payscales->sum(fn($scale) => $scale->staff->count() ) - $first_payscales->sum('allowed_qty')) }}</td>
+                    </tr>
 
                     </tbody>
                 </table>
