@@ -87,7 +87,7 @@ class InvestmentCompanies14 extends Component
             echo $pdf->output();
         }, 'investment_companies_pdf_14.pdf');
     }
-    public function go_excel() 
+    public function go_excel()
     {
         return Excel::download(new PA14(
     ), 'PA14.xlsx');
@@ -100,7 +100,7 @@ class InvestmentCompanies14 extends Component
 $section = $phpWord->addSection([
     'orientation' => 'landscape', // Set orientation to landscape
     'pageSizeW' => \PhpOffice\PhpWord\Shared\Converter::inchToTwip(14),
-    'pageSizeH' => \PhpOffice\PhpWord\Shared\Converter::inchToTwip(8.5), 
+    'pageSizeH' => \PhpOffice\PhpWord\Shared\Converter::inchToTwip(8.5),
     'marginTop' => \PhpOffice\PhpWord\Shared\Converter::pointToTwip(72), // Margin top in points (e.g., 1 inch = 72 points)
     'marginLeft' => \PhpOffice\PhpWord\Shared\Converter::pointToTwip(72), // Margin left
     'marginRight' => \PhpOffice\PhpWord\Shared\Converter::pointToTwip(72), // Margin right
@@ -110,7 +110,7 @@ $section = $phpWord->addSection([
    $phpWord->addTitleStyle(1, ['bold' => true, 'size' => 16], ['alignment' => 'center']);
         $section->addTitle('ဝန်ကြီးဌာန၊ရင်းနှီးမြှုပ်နှံမှုနှင့် နိုင်ငံခြားစီးပွားဆက်သွယ်ရေးဝန်ကြီးဌာန', 1);
         $section->addTitle('ရင်နှီးမြှုပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာနရှိ(ရုံးချုပ်)၏ ဖွဲ့စည်းပုံ၊ခန့်အပ် ပို/လို အင်အားစာရင်း', 1);
- 
+
    $table = $section->addTable(['borderSize' => 10, 'borderColor' => '000000', 'cellMargin' => 60]);
    $table->addRow();
    $table->addCell(1000)->addText("စဥ်", ['bold' => true]);
@@ -167,7 +167,7 @@ $section = $phpWord->addSection([
     $table->addCell(1000)->addText('ဖွဲ့', ['alignment' => 'center']);
     $table->addCell(1000)->addText('ခန့်', ['alignment' => 'center']);
     $table->addCell(1000)->addText('ပို/လို', ['alignment' => 'center']);
-                       
+
     $yinn_1 = Rank::whereHas('staffs', function($query){
         return $query->where('current_division_id', 1);
     });
@@ -218,7 +218,7 @@ $section = $phpWord->addSection([
 
     $ranks = Rank::get();
     foreach ($ranks as $index => $rank) {
-        
+
     $count_si_man = $si_man->where('id', $rank->id)->count();
     $count_yinn_1 = $yinn_1->where('id', $rank->id)->count();
     $count_yinn_2 = $yinn_2->where('id', $rank->id)->count();
@@ -233,70 +233,70 @@ $section = $phpWord->addSection([
     $count_total = $total->where('id', $rank->id)->count();
 
         $table->addRow();
-        $table->addCell(1000)->addText($index + 1);  
-        $table->addCell(4000)->addText($rank->name);  
-        $table->addCell(1000)->addText(en2mm($rank->allowed_qty));  
-        $table->addCell(1000)->addText(en2mm($count_si_man));  
-        $table->addCell(1000)->addText(en2mm($rank->allowed_qty - $rank->count_si_man)); 
-        $table->addCell(1000)->addText(en2mm($rank->allowed_qty));  
-        $table->addCell(1000)->addText(en2mm($count_yinn_1) ); 
-        $table->addCell(1000)->addText(en2mm($rank->allowed_qty - $count_yinn_1)); 
-        $table->addCell(1000)->addText(en2mm($rank->allowed_qty));  
-        $table->addCell(1000)->addText(en2mm($count_yinn_2));  
-        $table->addCell(1000)->addText(en2mm($rank->allowed_qty - $count_yinn_2));  
-        $table->addCell(1000)->addText(en2mm($rank->allowed_qty)); 
-        $table->addCell(1000)->addText(en2mm($count_yinn_3));  
-        $table->addCell(1000)->addText(en2mm($rank->allowed_qty - $count_yinn_3));  
-        $table->addCell(1000)->addText(en2mm($rank->allowed_qty)); 
-        $table->addCell(1000)->addText(en2mm($count_yinn_4));  
-        $table->addCell(1000)->addText(en2mm($rank->allowed_qty - $count_yinn_4));  
-        $table->addCell(1000)->addText(en2mm($rank->allowed_qty));  
-        $table->addCell(1000)->addText(en2mm($count_mu_warda));  
-        $table->addCell(1000)->addText(en2mm($rank->allowed_qty - $count_mu_warda) );  
-        $table->addCell(1000)->addText(en2mm($rank->allowed_qty));  
-        $table->addCell(1000)->addText(en2mm($count_yinn_mhyint_tin));  
-        $table->addCell(1000)->addText(en2mm($rank->allowed_qty - $count_yinn_mhyint_tin));  
-        $table->addCell(1000)->addText(en2mm($rank->allowed_qty));  
-        $table->addCell(1000)->addText(en2mm($count_yinn_kyee_kyat) );  
-        $table->addCell(1000)->addText(en2mm($rank->allowed_qty - $count_yinn_kyee_kyat));  
-        $table->addCell(1000)->addText( en2mm($rank->allowed_qty)); 
-        $table->addCell(1000)->addText(en2mm($count_si_man_kaine)); 
-        $table->addCell(1000)->addText(en2mm($rank->allowed_qty - $count_si_man_kaine)); 
-        $table->addCell(1000)->addText(en2mm($rank->allowed_qty));  
-        $table->addCell(1000)->addText(en2mm($count_company));  
-        $table->addCell(1000)->addText(en2mm($rank->allowed_qty - $count_company));  
-        $table->addCell(1000)->addText( en2mm($rank->allowed_qty));  
-        $table->addCell(1000)->addText(en2mm($count_hr));  
-        $table->addCell(1000)->addText(en2mm($rank->allowed_qty - $count_hr));  
-        $table->addCell(1000)->addText(en2mm($rank->allowed_qty));  
-        $table->addCell(1000)->addText(en2mm($count_total));  
-        $table->addCell(1000)->addText(en2mm($rank->allowed_qty - $count_total));  
-        
+        $table->addCell(1000)->addText($index + 1);
+        $table->addCell(4000)->addText($rank->name);
+        $table->addCell(1000)->addText(en2mm($rank->allowed_qty));
+        $table->addCell(1000)->addText(en2mm($count_si_man));
+        $table->addCell(1000)->addText(en2mm($rank->allowed_qty - $rank->count_si_man));
+        $table->addCell(1000)->addText(en2mm($rank->allowed_qty));
+        $table->addCell(1000)->addText(en2mm($count_yinn_1) );
+        $table->addCell(1000)->addText(en2mm($rank->allowed_qty - $count_yinn_1));
+        $table->addCell(1000)->addText(en2mm($rank->allowed_qty));
+        $table->addCell(1000)->addText(en2mm($count_yinn_2));
+        $table->addCell(1000)->addText(en2mm($rank->allowed_qty - $count_yinn_2));
+        $table->addCell(1000)->addText(en2mm($rank->allowed_qty));
+        $table->addCell(1000)->addText(en2mm($count_yinn_3));
+        $table->addCell(1000)->addText(en2mm($rank->allowed_qty - $count_yinn_3));
+        $table->addCell(1000)->addText(en2mm($rank->allowed_qty));
+        $table->addCell(1000)->addText(en2mm($count_yinn_4));
+        $table->addCell(1000)->addText(en2mm($rank->allowed_qty - $count_yinn_4));
+        $table->addCell(1000)->addText(en2mm($rank->allowed_qty));
+        $table->addCell(1000)->addText(en2mm($count_mu_warda));
+        $table->addCell(1000)->addText(en2mm($rank->allowed_qty - $count_mu_warda) );
+        $table->addCell(1000)->addText(en2mm($rank->allowed_qty));
+        $table->addCell(1000)->addText(en2mm($count_yinn_mhyint_tin));
+        $table->addCell(1000)->addText(en2mm($rank->allowed_qty - $count_yinn_mhyint_tin));
+        $table->addCell(1000)->addText(en2mm($rank->allowed_qty));
+        $table->addCell(1000)->addText(en2mm($count_yinn_kyee_kyat) );
+        $table->addCell(1000)->addText(en2mm($rank->allowed_qty - $count_yinn_kyee_kyat));
+        $table->addCell(1000)->addText( en2mm($rank->allowed_qty));
+        $table->addCell(1000)->addText(en2mm($count_si_man_kaine));
+        $table->addCell(1000)->addText(en2mm($rank->allowed_qty - $count_si_man_kaine));
+        $table->addCell(1000)->addText(en2mm($rank->allowed_qty));
+        $table->addCell(1000)->addText(en2mm($count_company));
+        $table->addCell(1000)->addText(en2mm($rank->allowed_qty - $count_company));
+        $table->addCell(1000)->addText( en2mm($rank->allowed_qty));
+        $table->addCell(1000)->addText(en2mm($count_hr));
+        $table->addCell(1000)->addText(en2mm($rank->allowed_qty - $count_hr));
+        $table->addCell(1000)->addText(en2mm($rank->allowed_qty));
+        $table->addCell(1000)->addText(en2mm($count_total));
+        $table->addCell(1000)->addText(en2mm($rank->allowed_qty - $count_total));
+
     }
-   
+
     $divisions = [
-        'yinn_1' => 1, 
-        'yinn_2' => 2, 
-        'yinn_3' => 3, 
-        'yinn_4' => 4, 
-        'si_man' => 11, 
-        'mu_warda' => 8, 
-        'yinn_mhyint_tin' => 7, 
-        'yinn_kyee_kyat' => 5, 
-        'si_man_kaine' => 6, 
-        'company' => 9, 
+        'yinn_1' => 1,
+        'yinn_2' => 2,
+        'yinn_3' => 3,
+        'yinn_4' => 4,
+        'si_man' => 11,
+        'mu_warda' => 8,
+        'yinn_mhyint_tin' => 7,
+        'yinn_kyee_kyat' => 5,
+        'si_man_kaine' => 6,
+        'company' => 9,
         'hr' => 10,
         'total'=>11
     ];
-    
+
     $divisionData = [];
-    
+
     foreach ($divisions as $key => $divisionId) {
         $divisionData[$key] = Rank::whereHas('staffs', function($query) use ($divisionId) {
             return $query->where('current_division_id', $divisionId);
         })->get();
     }
-    
+
     $totalDivision = array_fill_keys(array_keys($divisions), ['allowed' => 0, 'count' => 0]);
 
 foreach ($ranks as $rank) {
@@ -312,7 +312,7 @@ foreach ($divisions as $divisionName => $divisionId) {
     $table->addCell(1000)->addText(en2mm($totalDivision[$divisionName]['allowed']));
     $table->addCell(1000)->addText(en2mm($totalDivision[$divisionName]['count']));
     $table->addCell(1000)->addText(en2mm($totalDivision[$divisionName]['allowed'] - $totalDivision[$divisionName]['count']));
-   
+
 }
     $temp_file = storage_path('investment_companies_report.docx');
     $writer = IOFactory::createWriter($phpWord, 'Word2007');

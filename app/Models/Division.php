@@ -37,7 +37,7 @@ class Division extends Model
     public function difficultyLevel()
     {
         return $this->belongsTo(DifficultyLevel::class);
-        
+
     }
 
     public function leaveCount($division, $YearMonth)
@@ -70,7 +70,7 @@ class Division extends Model
 {
     return $this->hasMany(Leave::class, 'current_division_id');
 }
-    
+
     public function divisions(){
         return $this->hasMany(DivisionRank::class);
     }
@@ -79,7 +79,12 @@ class Division extends Model
         return $this->hasMany(Salary::class);
     }
 
-    
-   
+    public function divisionRanks(){
+        return $this->hasMany(DivisionRank::class);
+
+    }
+
+
+
 }
 

@@ -9,16 +9,41 @@
             <br>
             <div class="flex justify-around my-3">
                 <div class=" w-96 mr-6">
-                    <x-select placeholder="ပညာအရည်အချင်း" class="block w-full mt-1" property="education_id"
-                        :values="$educations" />
+
+                    {{-- <x-select placeholder="" class="block w-full mt-1" property=""
+                        :values="$" /> --}}
+                        <select wire:model.live="education_id" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="" style="color: grey;">ပညာအရည်အချင်း</option>
+                            @foreach ($educations as $education)
+                                <option value="{{ $education->id }}">{{ $education->name }}</option>
+                            @endforeach
+                        </select>
                 </div>
                 <div class="w-96 mr-6">
-                    <x-select placeholder="ပညာအရည်အချင်းအမျိုးအစား" class="block w-full mt-1"
-                        property="education_type_id" :values="$education_types" />
+                    {{-- <x-select placeholder="" class="block w-full mt-1"
+                        property="" :values="$" /> --}}
+                        <select wire:model.live="education_type_id" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="" style="color: grey;">ပညာအရည်အချင်းအမျိုးအစား</option>
+                            @foreach ($education_types as $education_type)
+                                <option value="{{ $education_type->id }}">{{ $education_type->name }}</option>
+                            @endforeach
+                        </select>
+
+
                 </div>
                 <div class="w-96 mr-6">
-                    <x-select placeholder="ပညာအရည်အချင်းအုပ်စု" class="block w-full mt-1" property="education_group_id"
-                        :values="$education_groups" />
+
+                    <select wire:model.live="education_group_id" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                        <option value="" style="color: grey;">ပညာအရည်အချင်းအုပ်စု</option>
+                        @foreach ($education_groups as $education_group)
+                            <option value="{{ $education_group->id }}">{{ $education_group->name }}</option>
+                        @endforeach
+                    </select>
+
+
+
+                    {{-- <x-select placeholder="" class="block w-full mt-1" property=""
+                        :values="$" /> --}}
                 </div>
             </div>
 

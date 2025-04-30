@@ -5,9 +5,11 @@
             <x-primary-button type="button" wire:click="go_excel()">Excel</x-primary-button>
             {{-- <x-primary-button type="button" wire:click="go_word()">WORD</x-primary-button> --}}
             <br><br>
-            <h1 class="font-semibold text-base mb-2 text-center">ရင်နှီးမြှုပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန</h1>
-            <h1 class="font-semibold text-base mb-2 text-center">တိုင်းဒေသကြီး/ပြည်နယ် ညွှန်ကြားရေးမှူးရုံးများ၏ ဖွဲ့ခန့်ပိုလို အင်အားစာရင်း</h1>
-           
+            <h1 class="font-semibold text-base mb-2 text-center">ရင်နှီးမြှုပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန
+            </h1>
+            <h1 class="font-semibold text-base mb-2 text-center">တိုင်းဒေသကြီး/ပြည်နယ် ညွှန်ကြားရေးမှူးရုံးများ၏
+                ဖွဲ့ခန့်ပိုလို အင်အားစာရင်း</h1>
+
             <table class="md:w-full">
                 <thead>
                     <tr>
@@ -126,57 +128,91 @@
                         @php
                             $total_allowed_quantity_by_rank = $rank->allowed_qty * 15;
                         @endphp
-                         <tr>
+                        <tr>
                             <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
                             <td class="border border-black text-center p-2">{{ $rank->name }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($rank->ranks ? $rank->ranks->where('division_id', 23)->first()?->allowed_qty ?? $rank->allowed_qty : $rank->allowed_qty) }}</td>
+
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($rank->ranks->where('division_id', 12)->first()?->allowed_qty) }}
+                            </td>
                             <td class="border border-black text-center p-2">{{ en2mm($count_yangon) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($count_yangon - $rank->allowed_qty ) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($rank->ranks ? $rank->ranks->where('division_id', 26)->first()?->allowed_qty ?? $rank->allowed_qty : $rank->allowed_qty) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($count_yangon - $rank->getDivisionRankById(12)?->allowed_qty) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($rank->ranks->where('division_id', 13)->first()?->allowed_qty) }}</td>
                             <td class="border border-black text-center p-2">{{ en2mm($count_nay_pyi_thaw) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($count_nay_pyi_thaw - $rank->allowed_qty) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($rank->ranks ? $rank->ranks->where('division_id', 20)->first()?->allowed_qty ?? $rank->allowed_qty : $rank->allowed_qty) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($count_nay_pyi_thaw - $rank->getDivisionRankById(13)?->allowed_qty ) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($rank->ranks->where('division_id', 14)->first()?->allowed_qty) }}</td>
                             <td class="border border-black text-center p-2">{{ en2mm($count_mandalay) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($count_mandalay - $rank->allowed_qty) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($rank->ranks ? $rank->ranks->where('division_id', 24)->first()?->allowed_qty ?? $rank->allowed_qty : $rank->allowed_qty) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($count_mandalay - $rank->getDivisionRankById(14)?->allowed_qty ) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($rank->ranks->where('division_id', 15)->first()?->allowed_qty) }}</td>
                             <td class="border border-black text-center p-2">{{ en2mm($count_shan) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($count_shan - $rank->allowed_qty) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($rank->ranks ? $rank->ranks->where('division_id', 21)->first()?->allowed_qty ?? $rank->allowed_qty : $rank->allowed_qty) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($count_shan - $rank->getDivisionRankById(15)?->allowed_qty) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($rank->ranks->where('division_id', 16)->first()?->allowed_qty) }}</td>
                             <td class="border border-black text-center p-2">{{ en2mm($count_mon) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($count_mon - $rank->allowed_qty) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($rank->ranks ? $rank->ranks->where('division_id', 25)->first()?->allowed_qty ?? $rank->allowed_qty : $rank->allowed_qty) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($count_mon - $rank->getDivisionRankById(16)?->allowed_qty ) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($rank->ranks->where('division_id', 17)->first()?->allowed_qty) }}</td>
                             <td class="border border-black text-center p-2">{{ en2mm($count_aya) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($count_aya - $rank->allowed_qty) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($rank->ranks ? $rank->ranks->where('division_id', 16)->first()?->allowed_qty ?? $rank->allowed_qty : $rank->allowed_qty) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($count_aya - $rank->getDivisionRankById(17)?->allowed_qty ) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($rank->ranks->where('division_id', 18)->first()?->allowed_qty) }}</td>
                             <td class="border border-black text-center p-2">{{ en2mm($count_sagaing) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($count_sagaing - $rank->allowed_qty) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($rank->ranks ? $rank->ranks->where('division_id', 17)->first()?->allowed_qty ?? $rank->allowed_qty : $rank->allowed_qty) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($count_sagaing - $rank->getDivisionRankById(18)?->allowed_qty ) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($rank->ranks->where('division_id', 19)->first()?->allowed_qty) }}</td>
                             <td class="border border-black text-center p-2">{{ en2mm($count_tanindaryi) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($count_tanindaryi - $rank->allowed_qty) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($rank->ranks ? $rank->ranks->where('division_id', 14)->first()?->allowed_qty ?? $rank->allowed_qty : $rank->allowed_qty) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($count_tanindaryi - $rank->getDivisionRankById(19)?->allowed_qty) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($rank->ranks->where('division_id', 20)->first()?->allowed_qty) }}</td>
                             <td class="border border-black text-center p-2">{{ en2mm($count_kayin) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($count_kayin - $rank->allowed_qty) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($rank->ranks ? $rank->ranks->where('division_id', 18)->first()?->allowed_qty ?? $rank->allowed_qty : $rank->allowed_qty) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($count_kayin - $rank->getDivisionRankById(20)?->allowed_qty) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($rank->ranks->where('division_id', 21)->first()?->allowed_qty) }}</td>
                             <td class="border border-black text-center p-2">{{ en2mm($count_bago) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($count_bago - $rank->allowed_qty) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($rank->ranks ? $rank->ranks->where('division_id', 19)->first()?->allowed_qty ?? $rank->allowed_qty : $rank->allowed_qty) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($count_bago - $rank->getDivisionRankById(21)?->allowed_qty) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($rank->ranks->where('division_id', 22)->first()?->allowed_qty) }}</td>
                             <td class="border border-black text-center p-2">{{ en2mm($count_magway) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($count_magway - $rank->allowed_qty) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($rank->ranks ? $rank->ranks->where('division_id', 13)->first()?->allowed_qty ?? $rank->allowed_qty : $rank->allowed_qty) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($count_magway - $rank->getDivisionRankById(22)?->allowed_qty) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($rank->ranks->where('division_id', 23)->first()?->allowed_qty) }}</td>
                             <td class="border border-black text-center p-2">{{ en2mm($count_kayah) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($count_kayah - $rank->allowed_qty) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($rank->ranks ? $rank->ranks->where('division_id', 12)->first()?->allowed_qty ?? $rank->allowed_qty : $rank->allowed_qty) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($count_kayah - $rank->getDivisionRankById(23)?->allowed_qty) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($rank->ranks->where('division_id', 24)->first()?->allowed_qty) }}</td>
                             <td class="border border-black text-center p-2">{{ en2mm($count_kachin) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($count_kachin - $rank->allowed_qty) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($rank->ranks ? $rank->ranks->where('division_id', 22)->first()?->allowed_qty ?? $rank->allowed_qty : $rank->allowed_qty) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($count_kachin - $rank->getDivisionRankById(24)?->allowed_qty) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($rank->ranks->where('division_id', 25)->first()?->allowed_qty) }}</td>
                             <td class="border border-black text-center p-2">{{ en2mm($count_rakhine) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($count_rakhine - $rank->allowed_qty) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($rank->ranks ? $rank->ranks->where('division_id', 15)->first()?->allowed_qty ?? $rank->allowed_qty : $rank->allowed_qty) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($count_rakhine - $rank->getDivisionRankById(25)?->allowed_qty) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($rank->ranks->where('division_id', 26)->first()?->allowed_qty) }}</td>
                             <td class="border border-black text-center p-2">{{ en2mm($count_chin) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($count_chin - $rank->allowed_qty) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($total_allowed_quantity_by_rank) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($count_chin - $rank->getDivisionRankById(26)?->allowed_qty) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($rank->getRankByDivRange(12,26)->sum('allowed_qty')) }}</td>
                             <td class="border border-black text-center p-2">{{ en2mm($count_total) }}</td>
-                            <td class="border border-black text-center p-2">{{ en2mm($count_total - $total_allowed_quantity_by_rank) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ en2mm($count_total - $rank->getRankByDivRange(12,26)->sum('allowed_qty')) }}</td>
                         </tr>
                         @php
                             $total_allowed_qty += $rank->allowed_qty;
@@ -202,54 +238,70 @@
                     <tr class="font-bold">
                         <td class="border border-black text-center p-2"></td>
                         <td class="border border-black text-center p-2">စုစုပေါင်း</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_allowed_qty) }}</td>
+                        <td class="border border-black text-center p-2">{{ en2mm(getTotalAllowQtyByDivId(12)) }}</td>
                         <td class="border border-black text-center p-2">{{ en2mm($total_yangon) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_yangon - $total_allowed_qty) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_allowed_qty) }}</td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($total_yangon -getTotalAllowQtyByDivId(12)) }}</td>
+                        <td class="border border-black text-center p-2">{{ en2mm(getTotalAllowQtyByDivId(13)) }}</td>
                         <td class="border border-black text-center p-2">{{ en2mm($total_nay_pyi_thaw) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_nay_pyi_thaw - $total_allowed_qty) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_allowed_qty) }}</td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($total_nay_pyi_thaw -getTotalAllowQtyByDivId(13)) }}</td>
+                        <td class="border border-black text-center p-2">{{ en2mm(getTotalAllowQtyByDivId(14)) }}</td>
                         <td class="border border-black text-center p-2">{{ en2mm($total_mandalay) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_mandalay - $total_allowed_qty) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_allowed_qty) }}</td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($total_mandalay -getTotalAllowQtyByDivId(14)) }}</td>
+                        <td class="border border-black text-center p-2">{{ en2mm(getTotalAllowQtyByDivId(15)) }}</td>
                         <td class="border border-black text-center p-2">{{ en2mm($total_shan) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_shan - $total_allowed_qty) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_allowed_qty) }}</td>
+                        <td class="border border-black text-center p-2">{{ en2mm($total_shan -getTotalAllowQtyByDivId(15)) }}
+                        </td>
+                        <td class="border border-black text-center p-2">{{ en2mm(getTotalAllowQtyByDivId(16)) }}</td>
                         <td class="border border-black text-center p-2">{{ en2mm($total_mon) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_mon - $total_allowed_qty) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_allowed_qty) }}</td>
+                        <td class="border border-black text-center p-2">{{ en2mm($total_mon -getTotalAllowQtyByDivId(16)) }}
+                        </td>
+                        <td class="border border-black text-center p-2">{{ en2mm(getTotalAllowQtyByDivId(17)) }}</td>
                         <td class="border border-black text-center p-2">{{ en2mm($total_aya) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_aya - $total_allowed_qty) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_allowed_qty) }}</td>
+                        <td class="border border-black text-center p-2">{{ en2mm($total_aya -getTotalAllowQtyByDivId(17)) }}
+                        </td>
+                        <td class="border border-black text-center p-2">{{ en2mm(getTotalAllowQtyByDivId(18)) }}</td>
                         <td class="border border-black text-center p-2">{{ en2mm($total_sagaing) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_sagaing - $total_allowed_qty) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_allowed_qty) }}</td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($total_sagaing -getTotalAllowQtyByDivId(18)) }}</td>
+                        <td class="border border-black text-center p-2">{{ en2mm(getTotalAllowQtyByDivId(19)) }}</td>
                         <td class="border border-black text-center p-2">{{ en2mm($total_tanindaryi) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_tanindaryi - $total_allowed_qty) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_allowed_qty) }}</td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($total_tanindaryi -getTotalAllowQtyByDivId(19)) }}</td>
+                        <td class="border border-black text-center p-2">{{ en2mm(getTotalAllowQtyByDivId(20)) }}</td>
                         <td class="border border-black text-center p-2">{{ en2mm($total_kayin) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_kayin - $total_allowed_qty) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_allowed_qty) }}</td>
+                        <td class="border border-black text-center p-2">{{ en2mm($total_kayin -getTotalAllowQtyByDivId(20)) }}
+                        </td>
+                        <td class="border border-black text-center p-2">{{ en2mm(getTotalAllowQtyByDivId(21)) }}</td>
                         <td class="border border-black text-center p-2">{{ en2mm($total_bago) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_bago - $total_allowed_qty) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_allowed_qty) }}</td>
+                        <td class="border border-black text-center p-2">{{ en2mm($total_bago -getTotalAllowQtyByDivId(21)) }}
+                        </td>
+                        <td class="border border-black text-center p-2">{{ en2mm(getTotalAllowQtyByDivId(22)) }}</td>
                         <td class="border border-black text-center p-2">{{ en2mm($total_magway) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_magway - $total_allowed_qty) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_allowed_qty) }}</td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($total_magway -getTotalAllowQtyByDivId(22)) }}</td>
+                        <td class="border border-black text-center p-2">{{ en2mm(getTotalAllowQtyByDivId(23)) }}</td>
                         <td class="border border-black text-center p-2">{{ en2mm($total_kayah) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_kayah - $total_allowed_qty) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_allowed_qty) }}</td>
+                        <td class="border border-black text-center p-2">{{ en2mm($total_kayah -getTotalAllowQtyByDivId(23)) }}
+                        </td>
+                        <td class="border border-black text-center p-2">{{ en2mm(getTotalAllowQtyByDivId(24)) }}</td>
                         <td class="border border-black text-center p-2">{{ en2mm($total_kachin) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_kachin - $total_allowed_qty) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_allowed_qty) }}</td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($total_kachin -getTotalAllowQtyByDivId(24)) }}</td>
+                        <td class="border border-black text-center p-2">{{ en2mm(getTotalAllowQtyByDivId(25)) }}</td>
                         <td class="border border-black text-center p-2">{{ en2mm($total_rakhine) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_rakhine - $total_allowed_qty) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_allowed_qty) }}</td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($total_rakhine -getTotalAllowQtyByDivId(25)) }}</td>
+                        <td class="border border-black text-center p-2">{{ en2mm(getTotalAllowQtyByDivId(26)) }}</td>
                         <td class="border border-black text-center p-2">{{ en2mm($total_chin) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_chin - $total_allowed_qty) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($_total_allowed_qty) }}</td>
+                        <td class="border border-black text-center p-2">{{ en2mm($total_chin -getTotalAllowQtyByDivId(26)) }}
+                        </td>
+                        <td class="border border-black text-center p-2">{{ en2mm(getTotalAllowQtyByDivIdRange(12,26)) }}</td>
                         <td class="border border-black text-center p-2">{{ en2mm($total_all) }}</td>
-                        <td class="border border-black text-center p-2">{{ en2mm($total_all - $_total_allowed_qty) }}</td>
+                        <td class="border border-black text-center p-2">{{ en2mm($total_all - getTotalAllowQtyByDivIdRange(12,26)) }}
+                        </td>
                     </tr>
                 </tbody>
             </table>

@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class StaffEducation extends Model
 {
     use HasFactory;
-   
+
     public function education(){
         return $this->belongsTo(Education::class);
     }

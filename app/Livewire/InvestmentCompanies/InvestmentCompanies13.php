@@ -94,7 +94,7 @@ class InvestmentCompanies13 extends Component
     $table->addCell(2800)->addText('ပညာအရည်အချင်း', ['bold' => true],['alignment'=>'center','spaceBefore'=>100]);
     $table->addCell(2000)->addText('နိုင်ငံ', ['bold' => true],['alignment'=>'center','spaceBefore'=>100]);
     $table->addCell(1500)->addText('မှတ်ချက်', ['bold' => true],['alignment'=>'center','spaceBefore'=>100]);
-    $serialNumber = 1; 
+    $serialNumber = 1;
 
 
     foreach ($staffs as $staff) {
@@ -111,12 +111,14 @@ class InvestmentCompanies13 extends Component
 
         // Add Education and Major
         $table->addCell(2800)->addText($staff->staff_educations->isNotEmpty()
-        ? $staff->staff_educations->pluck('education.name')->filter()->implode(', ')
+        ? $staff->refresh()->staff_educations->pluck('education.name')->filter()->implode(', ')
         : null);
 
         // Add Country
         $table->addCell(2000)->addText($staff->abroads->isNotEmpty()
-        ? $staff->abroads->pluck('country.name')->filter()->implode('၊ ')
+        ? $staff->refresh()->abroads->flatMap(function ($abroad) {
+            return $abroad->countries->pluck('name');
+        })->implode('၊ ')
         : null );
         $table->addCell(1500)->addText('');
     }
@@ -127,6 +129,8 @@ class InvestmentCompanies13 extends Component
 }
 public function render()
 {
+
+
     $staffs = Staff::where('current_rank_id', '!=', 23)
         ->whereNull('retire_type_id')
         ->whereNull('retire_date')
@@ -141,10 +145,18 @@ public function render()
                 $q->where('education_type_id', $this->education_type_id)
             )
         )
-        ->when($this->education_id, fn($query) =>
-            $query->whereHas('staff_educations', fn($q) =>
-                $q->where('education_id', $this->education_id)
-            )
+        ->when($this->education_id, function($query) {
+
+            $currentSelectedEducation = Education::find($this->education_id);
+            $this->education_group_id  = $currentSelectedEducation->education_group_id;
+            $this->education_type_id = $currentSelectedEducation->education_type_id ;
+
+          return   $query->whereHas('staff_educations', fn($q) =>
+            $q->where('education_id', $this->education_id)
+        );
+        }
+
+
         )
         ->with([
             'current_rank',
@@ -152,7 +164,9 @@ public function render()
             'abroads.countries'
         ])
         ->distinct()
-        ->get(); 
+        ->get();
+
+
 
     return view('livewire.investment-companies.investment-companies13', [
         'staffs' => $staffs,

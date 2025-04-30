@@ -105,5 +105,16 @@ public function isDicaAll(){
         return $this->hasMany(DivisionRank::class);
     }
 
+    public function getDivisionRankById($id){
+        return $this->ranks()->where('division_id',$id)->get()->first();
+    }
+
+    public function getRankByDivRange($start , $end){
+        return $this->ranks()->whereBetween('division_id',[$start , $end])->get();
+
+    }
+
+
+
 
 }
