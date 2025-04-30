@@ -286,8 +286,6 @@ foreach ($items as $item) {
 
 }
 
-            // DivisionRank::create($items);
-
     }
 }
 

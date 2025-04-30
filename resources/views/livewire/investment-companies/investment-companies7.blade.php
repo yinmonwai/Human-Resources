@@ -66,82 +66,226 @@
                                 <td class="border border-black text-center p-2">{{en2mm(++$count)}}</td>
                                 <td class="border border-black text-center p-2">
                                     ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန</td>
-                                <td class="border border-black text-center p-2">{{ en2mm($high_staffs) }}</td>
-                                <td class="border border-black text-center p-2">{{ en2mm($low_staffs) }}</td>
-                                <td class="border border-black text-center p-2">{{ en2mm($high_staffs + $low_staffs) }}
+                                    @php
+                                    $highstaff1 =$high_staffs
+                                    @endphp
+                                <td class="border border-black text-center p-2">{{ $highstaff1 ? en2mm($highstaff1):'-'}}</td>
+                                @php
+                                $lowstaff1 =$low_staffs
+                                @endphp
+                                <td class="border border-black text-center p-2">{{ $lowstaff1 ? en2mm($lowstaff1) : '-'}}</td>
+                                @php
+                                $totalhighlowstaff1 =$high_staffs + $low_staffs
+                                @endphp
+                                <td class="border border-black text-center p-2">{{ $totalhighlowstaff1 ? en2mm($totalhighlowstaff1) : '-'}}
                                 </td>
+                                @php
+                                $highreducedstaff1 =$high_reduced_staffs->where('retire_type_id', 1)->count()
+                                @endphp
                                 <td class="border border-black text-center p-2">
-                                    {{ en2mm($high_reduced_staffs->where('retire_type_id', 1)->count()) }}</td>
+                                    {{ $highreducedstaff1 ? en2mm($highreducedstaff1) : '-'}}</td>
+                                    @php
+                                    $lowreducedstaff1=$low_reduced_staffs->where('retire_type_id', 1)->count()
+                                    @endphp
                                 <td class="border border-black text-center p-2">
-                                    {{ en2mm($low_reduced_staffs->where('retire_type_id', 1)->count()) }}</td>
+                                    {{ $lowreducedstaff1 ? en2mm($lowreducedstaff1):'-'}}</td>
+                                    @php
+                                    $highreducedstaff2=$high_reduced_staffs->where('retire_type_id', 2)->count()
+                                    @endphp
                                 <td class="border border-black text-center p-2">
-                                    {{ en2mm($high_reduced_staffs->where('retire_type_id', 2)->count()) }}</td>
+                                    {{ $highreducedstaff2 ? en2mm($highreducedstaff2):'-'}}</td>
+                                    @php
+                                    $lowreducedstaff2=$low_reduced_staffs->where('retire_type_id', 2)->count()
+                                    @endphp
                                 <td class="border border-black text-center p-2">
-                                    {{ en2mm($low_reduced_staffs->where('retire_type_id', 2)->count()) }}</td>
+                                   {{ $lowreducedstaff2 ? en2mm($lowreducedstaff2):'-'}}</td>
+                                   @php
+                                   $highreducedstaff3 =$high_reduced_staffs->where('retire_type_id', 4)->count()
+                                   @endphp
                                 <td class="border border-black text-center p-2">
-                                    {{ en2mm($high_reduced_staffs->where('retire_type_id', 4)->count()) }}</td>
+                                   {{ $highreducedstaff3 ? en2mm($highreducedstaff3):'-'}}</td>
+                                   @php
+                                   $lowreducedstaff3 =$low_reduced_staffs->where('retire_type_id', 4)->count()
+                                   @endphp
                                 <td class="border border-black text-center p-2">
-                                    {{ en2mm($low_reduced_staffs->where('retire_type_id', 4)->count()) }}</td>
+                                    {{ $lowreducedstaff3 ? en2mm($lowreducedstaff3) : '-'}}</td>
+                                    @php
+                                    $highreducedstaff4 =$high_reduced_staffs->where('retire_type_id', 5)->count()
+                                    @endphp
                                 <td class="border border-black text-center p-2">
-                                    {{ en2mm($high_reduced_staffs->where('retire_type_id', 5)->count()) }}</td>
+                                   {{ $highreducedstaff4 ? en2mm($highreducedstaff4):'-'}}</td>
+                                   @php
+                                   $lowreducedstaff4=$low_reduced_staffs->where('retire_type_id', 5)->count()
+                                   @endphp
                                 <td class="border border-black text-center p-2">
-                                    {{ en2mm($low_reduced_staffs->where('retire_type_id', 5)->count()) }}</td>
+                                    {{ $lowreducedstaff4 ? en2mm($lowreducedstaff4):'-'}}</td>
+                                    @php
+                                    $totalreducedstaff=$total_reduced_staffs->count()
+                                    @endphp
                                 <td class="border border-black text-center p-2">
-                                    {{ en2mm($total_reduced_staffs->count()) }}</td>
-                                <td class="border border-black text-center p-2">{{ en2mm($high_new_staffs) }}</td>
-                                <td class="border border-black text-center p-2">{{ en2mm($low_new_staffs) }}</td>
-                                <td class="border border-black text-center p-2">{{ en2mm($total_new_staffs) }}</td>
-                                <td class="border border-black text-center p-2">{{ en2mm($high_leave_staffs) }}</td>
-                                <td class="border border-black text-center p-2">{{ en2mm($low_leave_staffs) }}</td>
-                                <td class="border border-black text-center p-2">{{ en2mm($total_leave_staffs) }}</td>
-                                <td class="border border-black text-center p-2">{{ en2mm($high_transfer_staffs) }}</td>
-                                <td class="border border-black text-center p-2">{{ en2mm($low_transfer_staffs) }}</td>
-                                <td class="border border-black text-center p-2">{{ en2mm($total_transfer_staffs) }}
+                                    {{ $totalreducedstaff ? en2mm($totalreducedstaff):'-'}}</td>
+                                    @php
+                                    $highnewstaff=$high_new_staffs
+                                    @endphp
+                                <td class="border border-black text-center p-2">{{ $highnewstaff ? en2mm($highnewstaff):'-'}}</td>
+                                @php
+                                $lownewstaff=$low_new_staffs
+                                @endphp
+                                <td class="border border-black text-center p-2">{{ $lownewstaff ? en2mm($lownewstaff):'-'}}</td>
+                                @php
+                                $totalnewstaff=$total_new_staffs
+                                @endphp
+                                <td class="border border-black text-center p-2">{{ $totalnewstaff ? en2mm($totalnewstaff):'-'}}</td>
+                                @php
+                                $highleavestaff=$high_leave_staffs
+                                @endphp
+                                <td class="border border-black text-center p-2">{{ $highleavestaff ? en2mm($highleavestaff):'-'}}</td>
+                                @php
+                                $lowleavestaff=$low_leave_staffs
+                                @endphp
+                                <td class="border border-black text-center p-2">{{ $lowleavestaff ? en2mm($lowleavestaff):'-'}}</td>
+                                @php
+                                $totalleavestaff=$total_leave_staffs
+                                @endphp
+                                <td class="border border-black text-center p-2">{{ $totalleavestaff ? en2mm($totalleavestaff):'-'}}</td>
+                                @php
+                                $hightransferstaff=$high_transfer_staffs
+                                @endphp
+                                <td class="border border-black text-center p-2">{{ $hightransferstaff ? en2mm($hightransferstaff):'-'}}</td>
+                                @php
+                                $lowtransferstaff=$low_transfer_staffs
+                                @endphp
+                                <td class="border border-black text-center p-2">{{ $lowtransferstaff ? en2mm($lowtransferstaff): '-'}}</td>
+                                @php
+                                $totaltransferstaff=$total_transfer_staffs
+                                @endphp
+                                <td class="border border-black text-center p-2">{{ $totaltransferstaff ? en2mm($totaltransferstaff) :'-'}}
                                 </td>
-                                <td class="border border-black text-center p-2">{{ en2mm($high_left_staffs) }}</td>
-                                <td class="border border-black text-center p-2">{{ en2mm($low_left_staffs) }}</td>
-                                <td class="border border-black text-center p-2">{{ en2mm($total_left_staffs) }}</td>
+                                @php
+                                $highleftstaff=$high_left_staffs
+                                @endphp
+                                <td class="border border-black text-center p-2">{{ $highleftstaff ? en2mm($highleftstaff):'-'}}</td>
+                                @php
+                                $lowleftstaff=$low_left_staffs
+                                @endphp
+                                <td class="border border-black text-center p-2">{{ $lowleftstaff ? en2mm($lowleftstaff):'-'}}</td>
+                                @php
+                                $totalleftstaff=$total_left_staffs
+                                @endphp
+                                <td class="border border-black text-center p-2">{{ $totalleftstaff ? en2mm($totalleftstaff) : '-'}}</td>
                             </tr>
                             <tr class="font-bold">
 
                                 <td class="border border-black text-center p-2"></td>
                                 <td class="border border-black text-center p-2"></td>
-                                <td class="border border-black text-center p-2">{{ en2mm($high_staffs) }}</td>
-                                <td class="border border-black text-center p-2">{{ en2mm($low_staffs) }}</td>
+                                @php
+                                $highstaff2 =$high_staffs
+                                @endphp
+                                <td class="border border-black text-center p-2">{{ $highstaff2 ? en2mm($highstaff2) : '-'}}</td>
+                                @php
+                                $lowstaff2 =$low_staffs
+                                @endphp
+                                <td class="border border-black text-center p-2">{{ $lowstaff2 ? en2mm($lowstaff2):'-'}}</td>
+                                @php
+                                $highlowstaff2=$high_staffs + $low_staffs
+                                @endphp
                                 <td class="border border-black text-center p-2">
-                                    {{ en2mm($high_staffs + $low_staffs) }}</td>
+                                   {{ $highlowstaff2 ? en2mm($highlowstaff2) : '-'}}</td>
+                                   @php
+                                   $totalhighreducedstaff1=$high_reduced_staffs->where('retire_type_id', 1)->count()
+                                   @endphp
                                 <td class="border border-black text-center p-2">
-                                    {{ en2mm($high_reduced_staffs->where('retire_type_id', 1)->count()) }}</td>
+                                   {{ $totalhighreducedstaff1 ? en2mm($totalhighreducedstaff1):'-'}}</td>
+                                   @php
+                                   $totallowreducedstaff1=$low_reduced_staffs->where('retire_type_id', 1)->count()
+                                   @endphp
                                 <td class="border border-black text-center p-2">
-                                    {{ en2mm($low_reduced_staffs->where('retire_type_id', 1)->count()) }}</td>
+                                   {{ $totallowreducedstaff1 ? en2mm($totallowreducedstaff1):'-'}}</td>
+                                   @php
+                                   $totalhighreducedstaff2 =$high_reduced_staffs->where('retire_type_id', 2)->count()
+                                   @endphp
                                 <td class="border border-black text-center p-2">
-                                    {{ en2mm($high_reduced_staffs->where('retire_type_id', 2)->count()) }}</td>
+                                    {{ $totalhighreducedstaff2 ? en2mm($totalhighreducedstaff2):'-'}}</td>
+                                    @php
+                                    $totallowreducedstaff2=$low_reduced_staffs->where('retire_type_id', 2)->count()
+                                    @endphp
                                 <td class="border border-black text-center p-2">
-                                    {{ en2mm($low_reduced_staffs->where('retire_type_id', 2)->count()) }}</td>
+                                    {{ $totallowreducedstaff2 ? en2mm($totallowreducedstaff2) : '-'}}</td>
+                                    @php
+                                    $totalhighreducedstaff3=$high_reduced_staffs->where('retire_type_id', 4)->count()
+                                    @endphp
                                 <td class="border border-black text-center p-2">
-                                    {{ en2mm($high_reduced_staffs->where('retire_type_id', 4)->count()) }}</td>
+                                    {{ $totalhighreducedstaff3 ? en2mm($totalhighreducedstaff3): '-'}}</td>
+                                    @php
+                                    $totallowreducedstaff3=$low_reduced_staffs->where('retire_type_id', 4)->count()
+                                    @endphp
                                 <td class="border border-black text-center p-2">
-                                    {{ en2mm($low_reduced_staffs->where('retire_type_id', 4)->count()) }}</td>
+                                    {{ $totallowreducedstaff3 ? en2mm($totallowreducedstaff3):'-'}}</td>
+                                    @php
+                                    $totalhighreducedstaff4 =$high_reduced_staffs->where('retire_type_id', 5)->count()
+                                    @endphp
                                 <td class="border border-black text-center p-2">
-                                    {{ en2mm($high_reduced_staffs->where('retire_type_id', 5)->count()) }}</td>
+                                   {{ $totalhighreducedstaff4 ? en2mm($totalhighreducedstaff4):'-'}}</td>
+                                   @php
+                                   $totallowreducedstaff4=$low_reduced_staffs->where('retire_type_id', 5)->count()
+                                   @endphp
                                 <td class="border border-black text-center p-2">
-                                    {{ en2mm($low_reduced_staffs->where('retire_type_id', 5)->count()) }}</td>
+                                   {{ $totallowreducedstaff4 ? en2mm($totallowreducedstaff4):'-'}}</td>
+                                   @php
+                                   $totalreducedstaff2=$total_reduced_staffs->count()
+                                   @endphp
                                 <td class="border border-black text-center p-2">
-                                    {{ en2mm($total_reduced_staffs->count()) }}</td>
-                                <td class="border border-black text-center p-2">{{ en2mm($high_new_staffs) }}</td>
-                                <td class="border border-black text-center p-2">{{ en2mm($low_new_staffs) }}</td>
-                                <td class="border border-black text-center p-2">{{ en2mm($total_new_staffs) }}</td>
-                                <td class="border border-black text-center p-2">{{ en2mm($high_leave_staffs) }}</td>
-                                <td class="border border-black text-center p-2">{{ en2mm($low_leave_staffs) }}</td>
-                                <td class="border border-black text-center p-2">{{ en2mm($total_leave_staffs) }}</td>
-                                <td class="border border-black text-center p-2">{{ en2mm($high_transfer_staffs) }}
+                                    {{ $totalreducedstaff2 ? en2mm($totalreducedstaff2):'-' }}</td>
+                                    @php
+                                    $totalhighnewstaff=$high_new_staffs
+                                    @endphp
+                                <td class="border border-black text-center p-2">{{ $totalhighnewstaff ? en2mm($totalhighnewstaff):'-'}}</td>
+                                @php
+                                    $totallownewstaff=$low_new_staffs
+                                @endphp
+                                <td class="border border-black text-center p-2">{{ $totallownewstaff ? en2mm($totallownewstaff):'-'}}</td>
+                                @php
+                                $totalnewstaff2=$total_new_staffs
+                                @endphp
+                                <td class="border border-black text-center p-2">{{ $totalnewstaff2 ? en2mm($totalnewstaff2):'-'}}</td>
+                                @php
+                                $totalhighleavestaff=$high_leave_staffs
+                                @endphp
+                                <td class="border border-black text-center p-2">{{ $totalhighleavestaff ? en2mm($totalhighleavestaff):'-'}}</td>
+                                @php
+                                $totallowleavestaff=$low_leave_staffs
+                                @endphp
+                                <td class="border border-black text-center p-2">{{ $totallowleavestaff ? en2mm($totallowleavestaff):'-'}}</td>
+                                @php
+                                    $totalleavestaff2=$total_leave_staffs
+                                @endphp
+                                <td class="border border-black text-center p-2">{{ $totalleavestaff2 ? en2mm($totalleavestaff2):'-'}}</td>
+                                @php
+                                $totalhightransferstaff=$high_transfer_staffs
+                                @endphp
+                                <td class="border border-black text-center p-2">{{ $totalhightransferstaff ? en2mm($totalhightransferstaff) : '-'}}
                                 </td>
-                                <td class="border border-black text-center p-2">{{ en2mm($low_transfer_staffs) }}</td>
-                                <td class="border border-black text-center p-2">{{ en2mm($total_transfer_staffs) }}
+                                @php
+                                $totallowtransferstaff=$low_transfer_staffs
+                                @endphp
+                                <td class="border border-black text-center p-2">{{ $totallowtransferstaff ? en2mm($totallowtransferstaff):'-'}}</td>
+                                @php
+                                $totaltransferstaff2=$totalhightransferstaff+$totallowtransferstaff
+                                @endphp
+                                <td class="border border-black text-center p-2">{{ $totaltransferstaff2 ? en2mm($totaltransferstaff2) : '-'}}
                                 </td>
-                                <td class="border border-black text-center p-2">{{ en2mm($high_left_staffs) }}</td>
-                                <td class="border border-black text-center p-2">{{ en2mm($low_left_staffs) }}</td>
-                                <td class="border border-black text-center p-2">{{ en2mm($total_left_staffs) }}</td>
+                                @php
+                                $totalhighleftstaff=$high_left_staffs
+                                @endphp
+                                <td class="border border-black text-center p-2">{{ $totalhighleftstaff ? en2mm($totalhighleftstaff):'-'}}</td>
+                                @php
+                                $totallowleftstaff=$low_left_staffs
+                                @endphp
+                                <td class="border border-black text-center p-2">{{ $totallowleftstaff ? en2mm($totallowleftstaff):'-'}}</td>
+                                @php
+                                $totalleftstaff2=$total_left_staffs
+                                @endphp
+                                <td class="border border-black text-center p-2">{{ $totalleftstaff2 ? en2mm($totalleftstaff2):'-'}}</td>
                             </tr>
                         </tbody>
                     </table>

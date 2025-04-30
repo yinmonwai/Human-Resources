@@ -232,7 +232,7 @@ class InvestmentCompanies8 extends Component
         $first_ranks = Rank::where('staff_type_id', 1)->whereNotIn('id', [1, 2])
             ->withCount([
                 'staffs' => function ($query) {
-                    $query->where('current_division_id', '26')->where('current_address_region_id', '1');
+                    $query->where('current_division_id', '13');
                 }
             ])
             ->get();
@@ -240,7 +240,7 @@ class InvestmentCompanies8 extends Component
         $second_ranks = Rank::where('staff_type_id', 2)->whereNotIn('id', [1, 2])
             ->withCount([
                 'staffs' => function ($query) {
-                    $query->where('current_division_id', '26')->where('current_address_region_id', '1');
+                    $query->where('current_division_id', '13');
                 }
             ])
             ->get();

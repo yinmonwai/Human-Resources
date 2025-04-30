@@ -1,63 +1,4 @@
 
-    {{-- <style type="text/css">
-        page{
-            background: white;
-        }
-
-        page[size="A4"] {
-            width: 210mm;
-            height: 297mm;
-        }
-
-        @media print {
-            body, page {
-                margin: 0;
-                box-shadow: 0;
-            }
-        }
-
-        body {
-           font-family: 'pyidaungsu', sans-serif !important;
-            font-size: 13px;
-        }
-
-
-        .container {
-            width: 100%;
-            margin-bottom: 1rem;
-        }
-
-        .title {
-            font-weight: bold;
-            font-size: 1rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .table-container {
-            width: 100%;
-            border-radius: 0.5rem;
-            overflow: hidden;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        th, td {
-            border: 1px solid black;
-            padding: 0.5rem;
-            text-align: center;
-        }
-
-        th {
-            font-weight: bold;
-        }
-
-        thead th {
-            vertical-align: middle;
-        }
-    </style> --}}
 
         <div class="">
             <div class="">
@@ -151,8 +92,7 @@
                             <th style="font-weight:bold;">မ</th>
                             <th style="font-weight:bold;">ကျား</th>
                             <th style="font-weight:bold;">မ</th>
-                            {{-- <th>ကျား</th>
-                            <th>မ</th> --}}
+                           
                         </tr>
                     </thead>
                     <tbody class="text-center h-8 p-2">
@@ -197,8 +137,1691 @@
                         </tr>
 
                         @foreach ($first_payscales as $payscale)
+                                <tr>
+                                    <td>{{ en2mm(++$count) }}</td>
+                                    <td>{{ $payscale->name }}</td>
+                                    <td>{{ en2mm($payscale->staff->count()) }}</td>
+                                    @php
+                                        $kachincount1 = $kachin_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>
+                                        {{ $kachincount1 ? en2mm($kachincount1) : '-' }}</td>
+                                    @php
+                                        $kachincount2 = $kachin_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>
+                                        {{ $kachincount2 ? en2mm($kachincount2) : '-' }}</td>
+
+
+                                    @php
+                                        $kayahcount1 = $kayah_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $kayahcount1 ? en2mm($kayahcount1) : '-' }}
+                                    </td>
+                                    @php
+                                        $kayahcount2 = $kayah_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $kayahcount2 ? en2mm($kayahcount2) : '-' }}
+                                    </td>
+                                    @php
+                                        $kayincount1 = $kayin_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $kayincount1 ? en2mm($kayincount1) : '-' }}
+                                    </td>
+                                    @php
+                                        $kayincount2 = $kayin_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $kayincount2 ? en2mm($kayincount2) : '-' }}
+                                    </td>
+                                    @php
+                                        $chincount1 = $chin_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $chincount1 ? en2mm($chincount1) : '-' }}
+                                    </td>
+                                    @php
+                                        $chincount2 = $chin_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $chincount2 ? en2mm($chincount2) : '-' }}
+                                    </td>
+                                    @php
+                                        $moncount1 = $mon_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $moncount1 ? en2mm($moncount1) : '-' }}
+                                    </td>
+                                    @php
+                                        $moncount2 = $mon_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $moncount2 ? en2mm($moncount2) : '-' }}
+                                    </td>
+                                    @php
+                                        $rakhinecount1 = $rakhine_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>
+                                        {{ $rakhinecount1 ? en2mm($rakhinecount1) : '-' }}</td>
+                                    @php
+                                        $rakhinecount2 = $rakhine_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>
+                                        {{ $rakhinecount2 ? en2mm($rakhinecount2) : '-' }}</td>
+                                    @php
+                                        $shancount1 = $shan_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $shancount1 ? en2mm($shancount1) : '-' }}
+                                    </td>
+                                    @php
+                                        $shancount2 = $shan_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $shancount2 ? en2mm($shancount2) : '-' }}
+                                    </td>
+                                    @php
+                                        $sagaingcount1 = $sagaing_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>
+                                        {{ $sagaingcount1 ? en2mm($sagaingcount1) : '-' }}</td>
+                                    @php
+                                        $sagaingcount2 = $sagaing_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>
+                                        {{ $sagaingcount2 ? en2mm($sagaingcount2) : '-' }}</td>
+                                    @php
+                                        $mdycount1 = $mdy_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $mdycount1 ? en2mm($mdycount1) : '-' }}
+                                    </td>
+                                    @php
+                                        $mdycount2 = $mdy_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $mdycount2 ? en2mm($mdycount2) : '-' }}
+                                    </td>
+                                    @php
+                                        $nptcount1 = $npt_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $nptcount1 ? en2mm($nptcount1) : '-' }}
+                                    </td>
+                                    @php
+                                        $nptcount2 = $npt_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $nptcount2 ? en2mm($nptcount2) : '-' }}
+                                    </td>
+                                    @php
+                                        $ygncount1 = $ygn_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $ygncount1 ? en2mm($ygncount1) : '-' }}
+                                    </td>
+                                    @php
+                                        $ygncount2 = $ygn_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $ygncount2 ? en2mm($ygncount2) : '-' }}
+                                    </td>
+                                    @php
+                                        $headcount1 = $head_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $headcount1 ? en2mm($headcount1) : '-' }}
+                                    </td>
+                                    @php
+                                        $headcount2 = $head_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $headcount2 ? en2mm($headcount2) : '-' }}
+                                    </td>
+                                    @php
+                                        $magcount1 = $mag_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $magcount1 ? en2mm($magcount1) : '-' }}
+                                    </td>
+                                    @php
+                                        $magcount2 = $mag_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $magcount2 ? en2mm($magcount2) : '-' }}
+                                    </td>
+                                    @php
+                                        $pagucount1 = $pagu_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $pagucount1 ? en2mm($pagucount1) : '-' }}
+                                    </td>
+                                    @php
+                                        $pagucount2 = $pagu_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $pagucount2 ? en2mm($pagucount2) : '-' }}
+                                    </td>
+                                    @php
+                                        $tntycount1 = $tnty_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $tntycount1 ? en2mm($tntycount1) : '-' }}
+                                    </td>
+                                    @php
+                                        $tntycount2 = $tnty_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $tntycount2 ? en2mm($tntycount2) : '-' }}
+                                    </td>
+                                    @php
+                                        $ayacount1 = $aya_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $ayacount1 ? en2mm($ayacount1) : '-' }}
+                                    </td>
+                                    @php
+                                        $ayacount2 = $aya_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $ayacount2 ? en2mm($ayacount2) : '-' }}
+                                    </td>
+                                    @php
+                                        $total_staffscount1 = $total_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                     @php
+                                     $total_staffscount2 = $total_staffs
+                                         ->where('gender_id', 2)
+                                         ->where('payscale_id', $payscale->id)
+                                         ->count();
+                                 @endphp
+                                    <td>
+                                       {{ $total_staffscount1+$total_staffscount2 ? en2mm($total_staffscount1+$total_staffscount2) : '-'}}</td>
+                                   
+                                    {{-- <td>
+                                        {{ $total_staffscount2 ? en2mm($total_staffscount2) : '-' }}</td> --}}
+                                </tr>
+                            @endforeach
                             <tr>
-                                <td>{{en2mm(++$count)}}</td>
+                                <td colspan="2">
+                                    {{ $first_payscales[0]->staff_type->name }}ပေါင်း</td>
+                                <td>
+                                    {{ en2mm($first_payscales->sum(fn($scale) => $scale->staff->count())) }}</td>
+                                @php
+                                    $firstkachincount1 = $kachin_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firstkachincount1 ? en2mm($firstkachincount1) : '-' }}
+                                </td>
+                                @php
+                                    $firstkachincount2 = $kachin_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firstkachincount2 ? en2mm($firstkachincount2) : '-' }}
+                                </td>
+                                @php
+                                    $firstkayahcount1 = $kayah_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firstkayahcount1 ? en2mm($firstkayahcount1) : '-' }}
+                                </td>
+                                @php
+                                    $firstkayahcount2 = $kayah_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firstkayahcount2 ? en2mm($firstkayahcount2) : '-' }}
+                                </td>
+                                @php
+                                    $firstkayincount1 = $kayin_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firstkayincount1 ? en2mm($firskayincount1) : '-' }}
+                                </td>
+                                @php
+                                    $firstkayincount2 = $kayin_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firstkayincount2 ? en2mm($firstkayincount2) : '-' }}
+                                </td>
+                                @php
+                                    $firstchincount1 = $chin_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firstchincount1 ? en2mm($firstchincount1) : '-' }}
+                                </td>
+                                @php
+                                    $firstchincount2 = $chin_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firstchincount2 ? en2mm($firstchincount2) : '-' }}
+                                </td>
+                                @php
+                                    $firstmoncount1 = $mon_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firstmoncount1 ? en2mm($firstmoncount1) : '-' }}
+                                </td>
+                                @php
+                                    $firstmoncount2 = $mon_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firstmoncount2 ? en2mm($firstmoncount2) : '-' }}
+                                </td>
+                                @php
+                                    $firstrakhinecount1 = $rakhine_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firstrakhinecount1 ? en2mm($firstrakhinecount1) : '-' }}
+                                </td>
+                                @php
+                                    $firstrakhinecount2 = $rakhine_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firstrakhinecount2 ? en2mm($firstrakhinecount2) : '-' }}
+                                </td>
+                                @php
+                                    $firstshancount1 = $shan_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firstshancount1 ? en2mm($firstshancount1) : '-' }}
+                                </td>
+                                @php
+                                    $firstshancount2 = $shan_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firstshancount2 ? en2mm($firstshancount2) : '-' }}
+                                </td>
+                                @php
+                                    $firstsagaingcount1 = $sagaing_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firstsagaingcount1 ? en2mm($firstsagaingcount1) : '-' }}
+                                </td>
+                                @php
+                                    $firstsagaingcount2 = $sagaing_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firstsagaingcount2 ? en2mm($firstsagaingcount2) : '-' }}
+                                </td>
+                                @php
+                                    $firstmdycount1 = $mdy_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firstmdycount1 ? en2mm($firstmdycount1) : '-' }}
+                                </td>
+                                @php
+                                    $firstmdycount2 = $mdy_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firstmdycount2 ? en2mm($firstmdycount2) : '-' }}
+                                </td>
+                                @php
+                                    $firstnptcount1 = $npt_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firstnptcount1 ? en2mm($firstnptcount1) : '-' }}
+                                </td>
+                                @php
+                                    $firstnptcount2 = $npt_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firstnptcount2 ? en2mm($firstnptcount2) : '-' }}
+                                </td>
+                                @php
+                                    $firstygncount1 = $ygn_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firstygncount1 ? en2mm($firstygncount1) : '-' }}
+                                </td>
+                                @php
+                                    $firstygncount2 = $ygn_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firstygncount2 ? en2mm($firstygncount2) : '-' }}
+                                </td>
+                                @php
+                                    $firstheadcount1 = $head_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firstheadcount1 ? en2mm($firstheadcount1) : '-' }}
+                                </td>
+                                @php
+                                    $firstheadcount2 = $head_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firstheadcount2 ? en2mm($firstheadcount2) : '-' }}
+                                </td>
+                                @php
+                                    $firstmagcount1 = $mag_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firstmagcount1 ? en2mm($firstmagcount1) : '-' }}
+                                </td>
+                                @php
+                                    $firstmagcount2 = $mag_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firstmagcount2 ? en2mm($firstmagcount2) : '-' }}
+                                </td>
+                                @php
+                                    $firstpagucount1 = $pagu_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firstpagucount1 ? en2mm($firstpagucount1) : '-' }}
+                                </td>
+                                @php
+                                    $firstpagucount2 = $pagu_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firstpagucount2 ? en2mm($firstpagucount2) : '-' }}
+                                </td>
+                                @php
+                                    $firsttntycount1 = $tnty_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firsttntycount1 ? en2mm($firsttntycount1) : '-' }}
+                                </td>
+                                @php
+                                    $firsttntycount2 = $tnty_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firsttntycount2 ? en2mm($firsttntycount2) : '-' }}
+                                </td>
+                                @php
+                                    $firstayacount1 = $aya_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firstayacount1 ? en2mm($firstayacount1) : '-' }}
+                                </td>
+                                @php
+                                    $firstayacount2 = $aya_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $firstayacount2 ? en2mm($firstayacount2) : '-' }}
+                                </td>
+                                @php
+                                    $firsttotalstaff1 = $total_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                  @php
+                                  $firsttotalstaff2 = $total_staffs
+                                      ->where('gender_id', 2)
+                                      ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                      ->count();
+                              @endphp
+                                <td>
+                                    {{ $firsttotalstaff1+$firsttotalstaff2 ? en2mm($firsttotalstaff1+$firsttotalstaff2) : '-' }}
+                                </td>
+                              
+                                {{-- <td>
+                                    {{ $firsttotalstaff2 ? en2mm($firsttotalstaff2) : '-' }}
+                                </td> --}}
+                            </tr>
+
+
+
+
+
+
+
+
+
+                            @foreach ($second_payscales as $payscale)
+                                <tr>
+                                    <td>{{ en2mm(++$count) }}</td>
+                                    <td>{{ $payscale->name }}</td>
+                                    <td>{{ en2mm($payscale->staff->count()) }}</td>
+                                    @php
+                                        $kachincount1 = $kachin_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>
+                                        {{ $kachincount1 ? en2mm($kachincount1) : '-' }}</td>
+                                    @php
+                                        $kachincount2 = $kachin_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>
+                                        {{ $kachincount2 ? en2mm($kachincount2) : '-' }}</td>
+
+
+                                    @php
+                                        $kayahcount1 = $kayah_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $kayahcount1 ? en2mm($kayahcount1) : '-' }}
+                                    </td>
+                                    @php
+                                        $kayahcount2 = $kayah_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $kayahcount2 ? en2mm($kayahcount2) : '-' }}
+                                    </td>
+                                    @php
+                                        $kayincount1 = $kayin_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $kayincount1 ? en2mm($kayincount1) : '-' }}
+                                    </td>
+                                    @php
+                                        $kayincount2 = $kayin_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $kayincount2 ? en2mm($kayincount2) : '-' }}
+                                    </td>
+                                    @php
+                                        $chincount1 = $chin_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $chincount1 ? en2mm($chincount1) : '-' }}
+                                    </td>
+                                    @php
+                                        $chincount2 = $chin_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $chincount2 ? en2mm($chincount2) : '-' }}
+                                    </td>
+                                    @php
+                                        $moncount1 = $mon_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $moncount1 ? en2mm($moncount1) : '-' }}
+                                    </td>
+                                    @php
+                                        $moncount2 = $mon_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $moncount2 ? en2mm($moncount2) : '-' }}
+                                    </td>
+                                    @php
+                                        $rakhinecount1 = $rakhine_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>
+                                        {{ $rakhinecount1 ? en2mm($rakhinecount1) : '-' }}</td>
+                                    @php
+                                        $rakhinecount2 = $rakhine_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>
+                                        {{ $rakhinecount2 ? en2mm($rakhinecount2) : '-' }}</td>
+                                    @php
+                                        $shancount1 = $shan_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $shancount1 ? en2mm($shancount1) : '-' }}
+                                    </td>
+                                    @php
+                                        $shancount2 = $shan_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $shancount2 ? en2mm($shancount2) : '-' }}
+                                    </td>
+                                    @php
+                                        $sagaingcount1 = $sagaing_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>
+                                        {{ $sagaingcount1 ? en2mm($sagaingcount1) : '-' }}</td>
+                                    @php
+                                        $sagaingcount2 = $sagaing_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>
+                                        {{ $sagaingcount2 ? en2mm($sagaingcount2) : '-' }}</td>
+                                    @php
+                                        $mdycount1 = $mdy_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $mdycount1 ? en2mm($mdycount1) : '-' }}
+                                    </td>
+                                    @php
+                                        $mdycount2 = $mdy_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $mdycount2 ? en2mm($mdycount2) : '-' }}
+                                    </td>
+                                    @php
+                                        $nptcount1 = $npt_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $nptcount1 ? en2mm($nptcount1) : '-' }}
+                                    </td>
+                                    @php
+                                        $nptcount2 = $npt_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $nptcount2 ? en2mm($nptcount2) : '-' }}
+                                    </td>
+                                    @php
+                                        $ygncount1 = $ygn_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $ygncount1 ? en2mm($ygncount1) : '-' }}
+                                    </td>
+                                    @php
+                                        $ygncount2 = $ygn_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $ygncount2 ? en2mm($ygncount2) : '-' }}
+                                    </td>
+                                    @php
+                                        $headcount1 = $head_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $headcount1 ? en2mm($headcount1) : '-' }}
+                                    </td>
+                                    @php
+                                        $headcount2 = $head_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $headcount2 ? en2mm($headcount2) : '-' }}
+                                    </td>
+                                    @php
+                                        $magcount1 = $mag_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $magcount1 ? en2mm($magcount1) : '-' }}
+                                    </td>
+                                    @php
+                                        $magcount2 = $mag_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $magcount2 ? en2mm($magcount2) : '-' }}
+                                    </td>
+                                    @php
+                                        $pagucount1 = $pagu_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $pagucount1 ? en2mm($pagucount1) : '-' }}
+                                    </td>
+                                    @php
+                                        $pagucount2 = $pagu_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $pagucount2 ? en2mm($pagucount2) : '-' }}
+                                    </td>
+                                    @php
+                                        $tntycount1 = $tnty_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $tntycount1 ? en2mm($tntycount1) : '-' }}
+                                    </td>
+                                    @php
+                                        $tntycount2 = $tnty_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $tntycount2 ? en2mm($tntycount2) : '-' }}
+                                    </td>
+                                    @php
+                                        $ayacount1 = $aya_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $ayacount1 ? en2mm($ayacount1) : '-' }}
+                                    </td>
+                                    @php
+                                        $ayacount2 = $aya_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td>{{ $ayacount2 ? en2mm($ayacount2) : '-' }}
+                                    </td>
+                                    @php
+                                        $total_staffscount1 = $total_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    @php
+                                    $total_staffscount2 = $total_staffs
+                                        ->where('gender_id', 2)
+                                        ->where('payscale_id', $payscale->id)
+                                        ->count();
+                                @endphp
+                                    <td>
+                                        {{ $total_staffscount1+$total_staffscount2 ? en2mm($total_staffscount1+$total_staffscount2):'-'}}</td>
+                                    
+                                    {{-- <td>
+                                        {{ $total_staffscount2 ? en2mm($total_staffscount2) : '-' }}</td> --}}
+                                </tr>
+                            @endforeach
+                            <tr>
+                                <td colspan="2">
+                                    {{ $second_payscales[0]->staff_type->name }}ပေါင်း</td>
+                                <td>
+                                    {{ en2mm($second_payscales->sum(fn($scale) => $scale->staff->count())) }}</td>
+                                @php
+                                    $secondkachincount1 = $kachin_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondkachincount1 ? en2mm($secondkachincount1) : '-' }}
+                                </td>
+                                @php
+                                    $secondkachincount2 = $kachin_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondkachincount2 ? en2mm($secondkachincount2) : '-' }}
+                                </td>
+                                @php
+                                    $secondkayahcount1 = $kayah_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondkayahcount1 ? en2mm($secondkayahcount1) : '-' }}
+                                </td>
+                                @php
+                                    $secondkayahcount2 = $kayah_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondkayahcount2 ? en2mm($secondkayahcount2) : '-' }}
+                                </td>
+                                @php
+                                    $secondkayincount1 = $kayin_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondkayincount1 ? en2mm($firskayincount1) : '-' }}
+                                </td>
+                                @php
+                                    $secondkayincount2 = $kayin_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondkayincount2 ? en2mm($secondkayincount2) : '-' }}
+                                </td>
+                                @php
+                                    $secondchincount1 = $chin_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondchincount1 ? en2mm($secondchincount1) : '-' }}
+                                </td>
+                                @php
+                                    $secondchincount2 = $chin_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondchincount2 ? en2mm($secondchincount2) : '-' }}
+                                </td>
+                                @php
+                                    $secondmoncount1 = $mon_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondmoncount1 ? en2mm($secondmoncount1) : '-' }}
+                                </td>
+                                @php
+                                    $secondmoncount2 = $mon_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondmoncount2 ? en2mm($secondmoncount2) : '-' }}
+                                </td>
+                                @php
+                                    $secondrakhinecount1 = $rakhine_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondrakhinecount1 ? en2mm($secondrakhinecount1) : '-' }}
+                                </td>
+                                @php
+                                    $secondrakhinecount2 = $rakhine_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondrakhinecount2 ? en2mm($secondrakhinecount2) : '-' }}
+                                </td>
+                                @php
+                                    $secondshancount1 = $shan_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondshancount1 ? en2mm($secondshancount1) : '-' }}
+                                </td>
+                                @php
+                                    $secondshancount2 = $shan_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondshancount2 ? en2mm($secondshancount2) : '-' }}
+                                </td>
+                                @php
+                                    $secondsagaingcount1 = $sagaing_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondsagaingcount1 ? en2mm($secondsagaingcount1) : '-' }}
+                                </td>
+                                @php
+                                    $secondsagaingcount2 = $sagaing_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondsagaingcount2 ? en2mm($secondsagaingcount2) : '-' }}
+                                </td>
+                                @php
+                                    $secondmdycount1 = $mdy_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondmdycount1 ? en2mm($secondmdycount1) : '-' }}
+                                </td>
+                                @php
+                                    $secondmdycount2 = $mdy_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondmdycount2 ? en2mm($secondmdycount2) : '-' }}
+                                </td>
+                                @php
+                                    $secondnptcount1 = $npt_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondnptcount1 ? en2mm($secondnptcount1) : '-' }}
+                                </td>
+                                @php
+                                    $secondnptcount2 = $npt_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondnptcount2 ? en2mm($secondnptcount2) : '-' }}
+                                </td>
+                                @php
+                                    $secondygncount1 = $ygn_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondygncount1 ? en2mm($secondygncount1) : '-' }}
+                                </td>
+                                @php
+                                    $secondygncount2 = $ygn_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondygncount2 ? en2mm($secondygncount2) : '-' }}
+                                </td>
+                                @php
+                                    $secondheadcount1 = $head_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondheadcount1 ? en2mm($secondheadcount1) : '-' }}
+                                </td>
+                                @php
+                                    $secondheadcount2 = $head_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondheadcount2 ? en2mm($secondheadcount2) : '-' }}
+                                </td>
+                                @php
+                                    $secondmagcount1 = $mag_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondmagcount1 ? en2mm($secondmagcount1) : '-' }}
+                                </td>
+                                @php
+                                    $secondmagcount2 = $mag_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondmagcount2 ? en2mm($secondmagcount2) : '-' }}
+                                </td>
+                                @php
+                                    $secondpagucount1 = $pagu_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondpagucount1 ? en2mm($secondpagucount1) : '-' }}
+                                </td>
+                                @php
+                                    $secondpagucount2 = $pagu_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondpagucount2 ? en2mm($secondpagucount2) : '-' }}
+                                </td>
+                                @php
+                                    $secondtntycount1 = $tnty_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondtntycount1 ? en2mm($secondtntycount1) : '-' }}
+                                </td>
+                                @php
+                                    $secondtntycount2 = $tnty_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondtntycount2 ? en2mm($secondtntycount2) : '-' }}
+                                </td>
+                                @php
+                                    $secondayacount1 = $aya_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondayacount1 ? en2mm($secondayacount1) : '-' }}
+                                </td>
+                                @php
+                                    $secondayacount2 = $aya_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $secondayacount2 ? en2mm($secondayacount2) : '-' }}
+                                </td>
+                                @php
+                                    $secondtotalstaff1 = $total_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                 @php
+                                 $secondtotalstaff2 = $total_staffs
+                                     ->where('gender_id', 2)
+                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                     ->count();
+                             @endphp
+                                <td>
+                                    {{ $secondtotalstaff1+$secondtotalstaff2 ? en2mm($secondtotalstaff1+$secondtotalstaff2):'-' }}
+                                </td>
+                               
+                                {{-- <td>
+                                    {{ $secondtotalstaff2 ? en2mm($secondtotalstaff2) : '-' }}
+                                </td> --}}
+                            </tr>
+                            <tr>
+                                <td colspan="2">ပေါင်း</td>
+                                <td>
+                                    {{ en2mm($second_payscales->sum(fn($scale) => $scale->staff->count()) + $first_payscales->sum(fn($scale) => $scale->staff->count())) }}
+                                </td>
+                                @php
+                                    $totalkachinecount1 =
+                                        $kachin_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $kachin_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totalkachinecount1 ? en2mm($totalkachinecount1) : '-' }}
+                                </td>
+                                @php
+                                    $totalkachinecount2 =
+                                        $kachin_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $kachin_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totalkachinecount2 ? en2mm($totalkachinecount2) : '-' }}
+                                </td>
+                                @php
+                                    $totalkayahcount1 =
+                                        $kayah_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $kayah_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totalkayahcount1 ? en2mm($totalkayahcount1) : '-' }}
+                                </td>
+                                @php
+                                    $totalkayahcount2 =
+                                        $kayah_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $kayah_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totalkayahcount2 ? en2mm($totalkayahcount2) : '-' }}
+                                </td>
+                                @php
+                                    $totalkayincount1 =
+                                        $kayin_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $kayin_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totalkayincount1 ? en2mm($totalkayincount1) : '-' }}
+                                </td>
+                                @php
+                                    $totalkayincount2 =
+                                        $kayin_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $kayin_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totalkayincount2 ? en2mm($totalkayincount2) : '-' }}
+                                </td>
+                                @php
+                                    $totalchincount1 =
+                                        $chin_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $chin_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totalchincount1 ? en2mm($totalchincount1) : '-' }}
+                                </td>
+                                @php
+                                    $totalchincount2 =
+                                        $chin_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $chin_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totalchincount2 ? en2mm($totalchincount2) : '-' }}
+                                </td>
+                                @php
+                                    $totalmoncount1 =
+                                        $mon_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $mon_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totalmoncount1 ? en2mm($totalmoncount1) : '-' }}
+                                </td>
+                                @php
+                                    $totalmoncount2 =
+                                        $mon_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $mon_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totalmoncount2 ? en2mm($totalmoncount2) : '-' }}
+                                </td>
+                                @php
+                                    $totalrakhinecount1 =
+                                        $rakhine_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $rakhine_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totalrakhinecount1 ? en2mm($totalrakhinecount1) : '-' }}
+                                </td>
+                                @php
+                                    $totalrakinecount2 =
+                                        $rakhine_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $rakhine_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totalrakinecount2 ? en2mm($totalrakinecount2) : '-' }}
+                                </td>
+                                @php
+                                    $totalshancount1 =
+                                        $shan_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $shan_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totalshancount1 ? en2mm($totalshancount1) : '-' }}
+                                </td>
+                                @php
+                                    $totalshancount2 =
+                                        $shan_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $shan_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totalshancount2 ? en2mm($totalshancount2) : '-' }}
+                                </td>
+                                @php
+                                    $totalsagaingcount1 =
+                                        $sagaing_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $sagaing_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totalsagaingcount1 ? en2mm($totalsagaingcount1) : '-' }}
+                                </td>
+                                @php
+                                    $totalsagaingcount2 =
+                                        $sagaing_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $sagaing_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totalsagaingcount2 ? en2mm($totalsagaingcount2) : '-' }}
+                                </td>
+                                @php
+                                    $totalmdycount1 =
+                                        $mdy_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $mdy_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totalmdycount1 ? en2mm($totalmdycount1) : '-' }}
+                                </td>
+                                @php
+                                    $totalmdycount2 =
+                                        $mdy_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $mdy_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totalmdycount2 ? en2mm($totalmdycount2) : '-' }}
+                                </td>
+                                @php
+                                    $totalnptcount1 =
+                                        $npt_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $npt_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totalnptcount1 ? en2mm($totalnptcount1) : '-' }}
+                                </td>
+                                @php
+                                    $totalnptcount2 =
+                                        $npt_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $npt_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totalnptcount2 ? en2mm($totalnptcount2) : '-' }}
+                                </td>
+                                @php
+                                    $totalygncount1 =
+                                        $ygn_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $ygn_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totalygncount1 ? en2mm($totalygncount1) : '-' }}
+                                </td>
+                                @php
+                                    $totalygncount2 =
+                                        $ygn_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $ygn_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totalygncount2 ? en2mm($totalygncount2) : '-' }}
+                                </td>
+                                @php
+                                    $totalheadcount1 =
+                                        $head_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $head_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totalheadcount1 ? en2mm($totalheadcount1) : '-' }}
+                                </td>
+                                @php
+                                    $totalheadcount2 =
+                                        $head_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $head_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totalheadcount2 ? en2mm($totalheadcount2) : '-' }}
+                                </td>
+                                @php
+                                    $totalmagcount1 =
+                                        $mag_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $mag_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totalmagcount1 ? en2mm($totalmagcount1) : '-' }}
+                                </td>
+                                @php
+                                    $totalmagcount2 =
+                                        $mag_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $mag_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totalmagcount2 ? en2mm($totalmagcount2) : '-' }}
+                                </td>
+                                @php
+                                    $totalpagucount1 =
+                                        $pagu_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $pagu_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totalpagucount1 ? en2mm($totalpagucount1) : '-' }}
+                                </td>
+                                @php
+                                    $totalpagucount2 =
+                                        $pagu_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $pagu_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totalpagucount2 ? en2mm($totalpagucount2) : '-' }}
+                                </td>
+                                @php
+                                    $totaltntycount1 =
+                                        $tnty_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $tnty_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totaltntycount1 ? en2mm($totaltntycount1) : '-' }}
+                                </td>
+                                @php
+                                    $totaltntycount2 =
+                                        $tnty_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $tnty_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totaltntycount2 ? en2mm($totaltntycount2) : '-' }}
+                                </td>
+                                @php
+                                    $totalayacount1 =
+                                        $aya_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $aya_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totalayacount1 ? en2mm($totalayacount1) : '-' }}
+                                </td>
+                                @php
+                                    $totalayacount2 =
+                                        $aya_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $aya_staffs
+                                            ->where('gender_id', 2)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                <td>
+                                    {{ $totalayacount2 ? en2mm($totalayacount2) : '-' }}
+                                </td>
+                                @php
+                                    $totalstaffcount1 =
+                                        $total_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                            ->count() +
+                                        $total_staffs
+                                            ->where('gender_id', 1)
+                                            ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                            ->count();
+                                @endphp
+                                 @php
+                                 $totalstaffcount2 =
+                                     $total_staffs
+                                         ->where('gender_id', 2)
+                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                         ->count() +
+                                     $total_staffs
+                                         ->where('gender_id', 2)
+                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                         ->count();
+                             @endphp
+                                <td>
+                                    {{ $totalstaffcount1+$totalstaffcount2 ? en2mm($totalstaffcount1+$totalstaffcount2) : '-'}}
+                                </td>
+                               
+                                {{-- <td>
+                                    {{ $totalstaffcount2 ? en2mm($totalstaffcount2) : '-' }}
+                                </td> --}}
+                            </tr>
+
+                            {{-- @foreach ($third_payscales as $payscale)
+                            <tr>
+                                <td></td>
                                 <td>{{$payscale->name}}</td>
                                 <td>{{en2mm($payscale->allowed_qty)}}</td>
                                 <td>{{en2mm($kachin_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
@@ -233,617 +1856,322 @@
                                 <td>{{en2mm($tnty_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
                                 <td>{{en2mm($aya_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
                                 <td>{{en2mm($aya_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($payscale->allowed_qty)}}</td>
-                                {{-- <td>{{en2mm($total_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($total_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td> --}}
+                                <td>{{en2mm($total_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
+                                <td>{{en2mm($total_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
                             </tr>
-                        @endforeach
-                        <tr>
-                            <td class="border border-black  font-semibold"></td>
-                            <td style="font-weight:bold;">{{$first_payscales[0]->staff_type->name}}ပေါင်း</td>
-                            <td style="font-weight:bold;">{{ en2mm($first_payscales->sum('allowed_qty')) }}</td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($kachin_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($kachin_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($kayah_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($kayah_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($kayin_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($kayin_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($chin_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($chin_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td>
-                                {{ en2mm($mon_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($mon_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($rakhine_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($rakhine_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($shan_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($shan_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($sagaing_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($sagaing_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($mdy_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($mdy_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($npt_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($npt_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($ygn_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($ygn_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($head_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($head_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($mag_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($mag_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($pagu_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($pagu_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($tnty_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($tnty_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($aya_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($aya_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">{{ en2mm($first_payscales->sum('allowed_qty')) }}</td>
-                            {{-- <td style="font-weight:bold;">
-                                {{ en2mm($total_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($total_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td> --}}
-                        </tr>
-
-                        @foreach ($second_payscales as $payscale)
+                        @endforeach --}}
                             <tr>
-                                <td>{{en2mm(++$count)}}</td>
-                                <td>{{$payscale->name}}</td>
-                                <td>{{en2mm($payscale->allowed_qty)}}</td>
-                                <td>{{en2mm($kachin_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($kachin_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($kayah_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($kayah_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($kayin_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($kayin_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($chin_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($chin_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($mon_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($mon_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($rakhine_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($rakhine_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($shan_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($shan_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($sagaing_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($sagaing_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($mdy_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($mdy_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($npt_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($npt_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($ygn_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($ygn_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($head_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($head_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($mag_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($mag_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($pagu_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($pagu_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($tnty_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($tnty_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($aya_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($aya_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($payscale->allowed_qty)}}</td>
-                                {{-- <td>{{en2mm($total_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td>{{en2mm($total_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td> --}}
+                                <td colspan="2">
+                                    {{ $third_payscales[0]->staff_type->name }}</td>
+                                <td>
+                                    {{ en2mm($third_payscales->sum(fn($scale) => $scale->staff->count())) }}</td>
+                                @php
+                                    $thirdkachincount1 = $kachin_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdkachincount1 ? en2mm($thirdkachincount1) : '-' }}
+                                </td>
+                                @php
+                                    $thirdkachincount2 = $kachin_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdkachincount2 ? en2mm($thirdkachincount2) : '-' }}
+                                </td>
+                                @php
+                                    $thirdkayahcount1 = $kayah_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdkayahcount1 ? en2mm($thirdkayahcount1) : '-' }}
+                                </td>
+                                @php
+                                    $thirdkayahcount2 = $kayah_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdkayahcount2 ? en2mm($thirdkayahcount2) : '-' }}
+                                </td>
+                                @php
+                                    $thirdkayincount1 = $kayin_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdkayincount1 ? en2mm($thirdkayincount1) : '-' }}
+                                </td>
+                                @php
+                                    $thirdkayincount2 = $kayin_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdkayincount2 ? en2mm($thirdkayincount2) : '-' }}
+                                </td>
+                                @php
+                                    $thirdchincount1 = $chin_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdchincount1 ? en2mm($thirdchincount1) : '-' }}
+                                </td>
+                                @php
+                                    $thirdchincount2 = $chin_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdchincount2 ? en2mm($thirdchincount2) : '-' }}
+                                </td>
+                                @php
+                                    $thirdmoncount1 = $mon_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdmoncount1 ? en2mm($thirdmoncount) : '-' }}
+                                </td>
+                                @php
+                                    $thirdmoncount2 = $mon_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdmoncount2 ? en2mm($thirdmoncount2) : '-' }}
+                                </td>
+                                @php
+                                    $thirdrakhinecount1 = $rakhine_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdrakhinecount1 ? en2mm($thirdrakhinecount1) : '-' }}
+                                </td>
+                                @php
+                                    $thirdrakhinecount2 = $rakhine_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdrakhinecount2 ? en2mm($thirdrakhinecount2) : '-' }}
+                                </td>
+                                @php
+                                    $thirdshancount1 = $shan_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdshancount1 ? en2mm($thirdshancount1) : '-' }}
+                                </td>
+                                @php
+                                    $thirdshancount2 = $shan_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdshancount2 ? en2mm($thirdshancount2) : '-' }}
+                                </td>
+                                @php
+                                    $thirdsagaingcount1 = $sagaing_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdsagaingcount1 ? en2mm($thirdsagaingcount1) : '-' }}
+                                </td>
+                                @php
+                                    $thirdsagaingcount2 = $sagaing_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdsagaingcount2 ? en2mm($thirdsagaingcount2) : '-' }}
+                                </td>
+                                @php
+                                    $thirdmdycount1 = $mdy_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdmdycount1 ? en2mm($thirdmdycount1) : '-' }}
+                                </td>
+                                @php
+                                    $thirdmdycount2 = $mdy_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdmdycount2 ? en2mm($thirdmdycount2) : '-' }}
+                                </td>
+                                @php
+                                    $thirdnptcount1 = $npt_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdnptcount1 ? en2mm($thirdnptcount1) : '-' }}
+                                </td>
+                                @php
+                                    $thirdnptcount2 = $npt_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdnptcount2 ? en2mm($thirdnptcount2) : '-' }}
+                                </td>
+                                @php
+                                    $thirdygncount1 = $ygn_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdygncount1 ? en2mm($thirdygncount1) : '-' }}
+                                </td>
+                                @php
+                                    $thirdygncount2 = $ygn_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdygncount2 ? en2mm($thirdygncount2) : '-' }}
+                                </td>
+                                @php
+                                    $thirdheadcount1 = $head_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdheadcount1 ? en2mm($thirdheadcount1) : '-' }}
+                                </td>
+                                @php
+                                    $thirdheadcount2 = $head_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdheadcount2 ? en2mm($thirdheadcount2) : '-' }}
+                                </td>
+                                @php
+                                    $thirdmagcount1 = $mag_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdmagcount1 ? en2mm($thirdmagcount1) : '-' }}
+                                </td>
+                                @php
+                                    $thirdmagcount2 = $mag_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdmagcount2 ? en2mm($thirdmagcount2) : '-' }}
+                                </td>
+                                @php
+                                    $thirdpagucount1 = $pagu_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdpagucount1 ? en2mm($thirdpagucount1) : '-' }}
+                                </td>
+                                @php
+                                    $thirdpagucount2 = $pagu_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdpagucount2 ? en2mm($thirdpagucount2) : '-' }}
+                                </td>
+                                @php
+                                    $thirdtntycount1 = $tnty_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdtntycount1 ? en2mm($thirdtntycount1) : '-' }}
+                                </td>
+                                @php
+                                    $thirdtntycount2 = $tnty_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdtntycount2 ? en2mm($thirdtntycount2) : '-' }}
+                                </td>
+                                @php
+                                    $thirdayacount1 = $aya_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdayacount1 ? en2mm($thirdayacount1) : '-' }}
+                                </td>
+                                @php
+                                    $thirdayacount2 = $aya_staffs
+                                        ->where('gender_id', 2)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                <td>
+                                    {{ $thirdayacount2 ? en2mm($thirdayacount2) : '-' }}
+                                </td>
+                                @php
+                                    $thirdtotalstaffcount1 = $total_staffs
+                                        ->where('gender_id', 1)
+                                        ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                        ->count();
+                                @endphp
+                                 @php
+                                 $thirdtotalstaffcount2 = $total_staffs
+                                     ->where('gender_id', 2)
+                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                     ->count();
+                             @endphp
+                                <td>
+                                    {{ $thirdtotalstaffcount1+$thirdtotalstaffcount2 ? en2mm($thirdtotalstaffcount1+$thirdtotalstaffcount2): '-' }}
+                                </td>
+                               
+                              
                             </tr>
-                        @endforeach
-                        <tr>
-                            <td style="font-weight:bold;"></td>
-                            <td style="font-weight:bold;">{{$second_payscales[0]->staff_type->name}}ပေါင်း</td>
-                            <td style="font-weight:bold;">{{ en2mm($second_payscales->sum('allowed_qty')) }}</td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($kachin_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($kachin_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($kayah_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($kayah_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($kayin_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($kayin_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($chin_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($chin_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($mon_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($mon_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($rakhine_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($rakhine_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($shan_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($shan_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($sagaing_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($sagaing_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($mdy_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($mdy_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($npt_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($npt_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($ygn_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($ygn_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($head_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($head_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($mag_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($mag_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($pagu_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($pagu_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($tnty_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($tnty_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($aya_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($aya_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">{{ en2mm($second_payscales->sum('allowed_qty')) }}</td>
-                            {{-- <td style="font-weight:bold;">
-                                {{ en2mm($total_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;">
-                                {{ en2mm($total_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()) }}
-                            </td> --}}
-                        </tr>
 
-                        <tr>
-                            <td  style="font-weight:bold;" class="border border-black p-2 font-semibold"></td>
-                            <td  style="font-weight:bold;" class="border border-black p-2 font-semibold" >ပေါင်း</td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">{{ en2mm($second_payscales->sum('allowed_qty') + $first_payscales->sum('allowed_qty')) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($kachin_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count() + $kachin_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($kachin_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count() + $kachin_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($kayah_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                +
-                                $kayah_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                ) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($kayah_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                +
-                                $kayah_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                ) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($kayin_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                +
-                                $kayin_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                ) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($kayin_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                +
-                                $kayin_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                ) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($chin_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                +
-                                $chin_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                ) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm(
-                                    $chin_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                    +
-                                    $chin_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                    ) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm(
-                                    $mon_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                    +
-                                    $mon_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                    ) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm(
-                                    $mon_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                    +
-                                    $mon_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                    ) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm(
-                                    $rakhine_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                    +
-                                    $rakhine_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                    ) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm(
-                                    $rakhine_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                    +
-                                    $rakhine_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                    ) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm(
-                                    $shan_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                    +
-                                    $shan_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                    ) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm(
-                                    $shan_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                    +
-                                    $shan_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                    ) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm(
-                                    $sagaing_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                    +
-                                    $sagaing_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                    ) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm(
-                                    $sagaing_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                    +
-                                    $sagaing_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                    ) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm(
-                                    $mdy_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                    +
-                                    $mdy_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                    ) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm(
-                                    $mdy_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                    +
-                                    $mdy_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                    ) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm(
-                                    $npt_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                    +
-                                    $npt_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                    ) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm(
-                                    $npt_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                    +
-                                    $npt_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                    ) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm(
-                                    $ygn_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                    +
-                                    $ygn_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                    ) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm(
-                                    $ygn_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                    +
-                                    $ygn_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                    ) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm(
-                                    $head_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                    +
-                                    $head_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                    ) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm(
-                                    $head_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                    +
-                                    $head_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                    ) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm(
-                                    $mag_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                    +
-                                    $mag_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                    ) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm(
-                                    $mag_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                    +
-                                    $mag_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                    ) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm(
-                                    $pagu_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                    +
-                                    $pagu_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                    ) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm(
-                                    $pagu_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                    +
-                                    $pagu_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                    ) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm(
-                                    $tnty_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                    +
-                                    $tnty_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                    ) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm(
-                                    $tnty_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                    +
-                                    $tnty_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                    ) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm(
-                                    $aya_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                    +
-                                    $aya_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                    ) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm(
-                                    $aya_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                    +
-                                    $aya_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                    ) }}
-                            </td>
-                           
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm(
-                                    $second_payscales->sum('allowed_qty') + $first_payscales->sum('allowed_qty')
-                                    ) }}
-                            </td>
-                            {{--  <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm(
-                                    $total_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                    +
-                                    $total_staffs->where('gender_id', 1)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                    ) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm(
-                                    $total_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()
-                                    +
-                                    $total_staffs->where('gender_id', 2)->whereIn('payscale_id', $first_payscales->pluck('id'))->count()
-                                    ) }}
-                            </td> --}}
-                        </tr>
-
-                        <tr>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold" ></td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold" >{{$third_payscales[0]->staff_type->name}}</td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">{{ en2mm($third_payscales->sum('allowed_qty')) }}</td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($kachin_staffs->where('gender_id', 1)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($kachin_staffs->where('gender_id', 2)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($kayah_staffs->where('gender_id', 1)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($kayah_staffs->where('gender_id', 2)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($kayin_staffs->where('gender_id', 1)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($kayin_staffs->where('gender_id', 2)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($chin_staffs->where('gender_id', 1)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($chin_staffs->where('gender_id', 2)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($mon_staffs->where('gender_id', 1)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($mon_staffs->where('gender_id', 2)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($rakhine_staffs->where('gender_id', 1)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($rakhine_staffs->where('gender_id', 2)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($shan_staffs->where('gender_id', 1)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($shan_staffs->where('gender_id', 2)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($sagaing_staffs->where('gender_id', 1)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($sagaing_staffs->where('gender_id', 2)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($mdy_staffs->where('gender_id', 1)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($mdy_staffs->where('gender_id', 2)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($npt_staffs->where('gender_id', 1)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($npt_staffs->where('gender_id', 2)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($ygn_staffs->where('gender_id', 1)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($ygn_staffs->where('gender_id', 2)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($head_staffs->where('gender_id', 1)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($head_staffs->where('gender_id', 2)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($mag_staffs->where('gender_id', 1)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($mag_staffs->where('gender_id', 2)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($pagu_staffs->where('gender_id', 1)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($pagu_staffs->where('gender_id', 2)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($tnty_staffs->where('gender_id', 1)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($tnty_staffs->where('gender_id', 2)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($aya_staffs->where('gender_id', 1)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($aya_staffs->where('gender_id', 2)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">{{ en2mm($third_payscales->sum('allowed_qty')) }}</td>
-                            {{-- <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($total_staffs->where('gender_id', 1)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td>
-                            <td style="font-weight:bold;" class="border border-black p-2 font-semibold">
-                                {{ en2mm($total_staffs->where('gender_id', 2)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()) }}
-                            </td> --}}
-                        </tr>
 
                     </tbody>
                 </table>

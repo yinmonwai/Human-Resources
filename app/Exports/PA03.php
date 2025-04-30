@@ -40,11 +40,13 @@ class PA03 implements  FromView ,WithStyles
 
         $this->previousYear = $previousMonthDate->year;
         $this->previousMonth = $previousMonthDate->month;
+        $first_ranks = Rank::where('staff_type_id', 1)->where('is_dica', 1)->get();
+        $second_ranks = Rank::where('staff_type_id', 2)->where('is_dica', 1)->get();
         $count=0;
         $data = [
             'count'=>$count,
-            'first_ranks' => Rank::where('staff_type_id', 1)->where('is_dica', true)->get(),
-            'second_ranks' => Rank::where('staff_type_id', 2)->where('is_dica', true)->get(),
+             'first_ranks' => $first_ranks,
+             'second_ranks' => $second_ranks,
             'year' => $this->year,
             'month' => $this->month,
         ];

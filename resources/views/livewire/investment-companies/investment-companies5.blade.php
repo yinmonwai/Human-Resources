@@ -29,9 +29,9 @@
                             <tr>
                                 <td class="border border-black p-2">၁</td>
                                 <td class="border border-black p-2">အမြဲတမ်းအတွင်းဝန်</td>
-                                <td class="border border-black p-2">၀</td>
-                                <td class="border border-black p-2">၀</td>
-                                <td class="border border-black p-2">၀</td>
+                                <td class="border border-black p-2">-</td>
+                                <td class="border border-black p-2">-</td>
+                                <td class="border border-black p-2">-</td>
                             </tr>
 
 
@@ -63,19 +63,26 @@
                                         @endif
                                     </td>
                                     <td class="border border-black p-2">{{ en2mm($payscale->allowed_qty) }}</td>
-                                    <td class="border border-black p-2">{{ en2mm($payscale->staff->count()) }}</td>
+                                    @php
+                                    $staffcount=$payscale->staff->count()
+                                    @endphp
+                                    <td class="border border-black p-2">{{ $staffcount ? en2mm($staffcount):'-'}}</td>
+                                    @php
+                                    $staffVacancy =$payscale->staff->count() - $payscale->allowed_qty
+                                    @endphp
                                     <td class="border border-black p-2">
-                                        {{ en2mm($payscale->staff->count() - $payscale->allowed_qty) }}</td>
+                                       {{ $staffVacancy ? en2mm($staffVacancy):'-'}}</td>
                                 </tr>
                             @endforeach
 
                             <tr>
                                 <td colspan="2" style="font-weight: bold;" class="border border-black p-2">စုစုပေါင်း
                                 </td>
+
                                 <td style="font-weight:bold;" class="border border-black p-2">
-                                    {{ en2mm($totalAllowedQty) }}</td>
+                                    {{ $totalAllowedQty ? en2mm($totalAllowedQty) : '-' }}</td>
                                 <td style="font-weight:bold;" class="border border-black p-2">
-                                    {{ en2mm($totalStaffCount) }}</td>
+                                    {{ $totalStaffCount ? en2mm($totalStaffCount) : '-' }}</td>
                                 <td style="font-weight:bold;" class="border border-black p-2">
                                     {{ en2mm($totalStaffCount - $totalAllowedQty) }}</td>
                             </tr>
