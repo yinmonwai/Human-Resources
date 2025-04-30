@@ -1,20 +1,30 @@
-<aside id="side_bar" class="left-0 z-40 w-auto {{isset($header) ? 'h-[83vh]' : 'h-[90vh]'}}">
+<aside id="side_bar" class="transition-[width] duration-700 ease-in-out left-0 z-40 overflow-hidden
+           {{ $collapsed ? 'w-32' : 'w-64' }} {{ isset($header) ? 'h-[83vh]' : 'h-[100vh]' }}">
     <div class="overflow-y-auto py-5 px-3 h-full bg-green-700 border-r border-gray-200">
-        <button class="space-y-2" wire:click="toggleNav">
-            <i class="fa-solid fa-bars size-[2.3rem] text-yellow-300 group-hover:text-yellow-500"></i>
-        </button>
-        @if ($collapsed)
-        <ul class="space-y-2">
-            {{-- <li>
-                <livewire:side-nav-button label="ဒက်ရှ်ဘုတ်"
-                    icon='
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-5 text-yellow-300 group-hover:text-yellow-500">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0 0 13.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 0 1-.75.75H9a.75.75 0 0 1-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 0 1-2.25 2.25H6.75A2.25 2.25 0 0 1 4.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 0 1 1.927-.184" />
-                        </svg>
-                    '
-                    route_name="dashboard" count="" />
-            </li> --}}
-
+            <div class="relative py-3 sm:max-w-xl mx-auto">
+                <nav>
+                    <button class="text-gray-500 w-10 h-10 relative focus:outline-none bg-white bg-opacity-25 rounded-md" wire:click="toggleNav">
+                        <span class="sr-only">Open main menu</span>
+                        <div class="block w-5 absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                            <span aria-hidden="true"
+                                class="block absolute h-0.5 w-5 bg-yellow-300 transform transition duration-500 ease-in-out
+                                {{ !$collapsed ? 'rotate-45' : '-translate-y-1.5' }}">
+                            </span>
+                            <span aria-hidden="true"
+                                class="block absolute h-0.5 w-5 bg-yellow-300 transform transition duration-500 ease-in-out
+                                {{ !$collapsed ? 'opacity-0' : '' }}">
+                            </span>
+                            <span aria-hidden="true"
+                                class="block absolute h-0.5 w-5 bg-yellow-300 transform transition duration-500 ease-in-out
+                                {{ !$collapsed ? '-rotate-45' : 'translate-y-1.5' }}">
+                            </span>
+                        </div>                        
+                    </button>
+                </nav>
+            </div>
+        {{-- </button> --}}
+        @if (!$collapsed)
+        <ul class="space-y-2 w">
             @if(isSuperAdmin() || isHRAdmin() || isHRRD())
             <li>
                 <livewire:side-nav-drop-down label="အပြင်အဆင်များ"
@@ -102,7 +112,6 @@
                     route_name="labour"
                     count="" />
             </li>
-
             @if(isAdmins())
             <li>
                 @php
@@ -144,8 +153,6 @@
                 ];
 
                 }
-
-
                 if (isSuperAdmin()) {
                 $lists =  $lists = [
                 ['group'=>'', 'route_name' => 'report', 'name' => 'ဝန်ထမ်းရေးရာ'],
@@ -176,15 +183,6 @@
             @endif
 
             @if(isSuperAdmin())
-            {{-- <li>
-                <livewire:side-nav-drop-down label="အသုံးပြုသူများ"
-                    icon='
-                        <i class="fa-solid fa-users size-2 text-yellow-300 group-hover:text-yellow-500"></i>
-                    '
-                    :lists="[
-                        ['route_name' => 'user_create', 'name' => 'user_create'],
-                    ]"
-                /> --}}
                 <li>
                     <livewire:side-nav-button label="အသုံးပြုသူများ"
                         icon='
@@ -202,17 +200,7 @@
             @endif
         </ul>
         @else
-        <ul class="space-y-2">
-            {{-- <li>
-                <livewire:side-nav-button label=""
-                    icon='
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-5 text-yellow-300 group-hover:text-yellow-500">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0 0 13.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 0 1-.75.75H9a.75.75 0 0 1-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 0 1-2.25 2.25H6.75A2.25 2.25 0 0 1 4.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 0 1 1.927-.184" />
-                        </svg>
-                    '
-                    route_name="dashboard" count="" />
-            </li> --}}
-
+        <ul class="space-y-2 transition-all duration-300 ease-in-out">
             @if(isSuperAdmin() || isHRAdmin() || isHRRD())
             <li>
             <livewire:side-nav-drop-down 

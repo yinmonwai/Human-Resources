@@ -22,7 +22,7 @@
             </thead>
             <tbody>
                 @foreach ($reports as $index => $report)
-                    <tr class="{{ $loop->odd ? 'bg-gray-50' : 'bg-white' }}">
+                    <tr class="{{ $loop->odd ? 'bg-gray-50' : 'bg-white' }} hover:bg-[#dedede]">
                         <td class="px-4 py-2 border border-gray-200 text-sm text-gray-700">
                             {{ en2mm($index + 1) }}
                         </td>
@@ -34,7 +34,7 @@
                         </td>
                         <td class="px-4 py-2 border border-gray-200 text-sm">
                             <button
-                                class="bg-green-700 text-white px-3 py-1 rounded hover:bg-green-600 focus:outline-none"
+                                class="bg-green-700 text-white px-3 py-1 rounded hover:bg-green-500 focus:outline-none"
                                 wire:click="showReport({{ $report['id'] }})"
                             >
                                 Show
