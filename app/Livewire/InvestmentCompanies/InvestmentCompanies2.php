@@ -408,6 +408,9 @@ class InvestmentCompanies2 extends Component
 }
     public function render()
     {
+
+
+        
         $first_payscales = Payscale::where('staff_type_id', 1)->get();
         $second_payscales = Payscale::where('staff_type_id', 2)->get();
         $third_payscales=Payscale::where('staff_type_id',3)->get();

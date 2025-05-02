@@ -114,7 +114,7 @@
                         </tr>
                     @endforeach
                     <tr>
-                        <td colspan="2">{{$first_payscales[0]->staff_type->name}}ပေါင်း</td>
+                        <td colspan="2" style="font-weight:bold">{{$first_payscales[0]->staff_type->name}}ပေါင်း</td>
                         <td>{{ en2mm($first_payscales->sum('allowed_qty')) }}</td>
                         @php
                         $firstpayscalestaffcount1=$first_payscales->sum(fn($scale) => $scale->staff->count())
@@ -141,7 +141,7 @@
                         </tr>
                     @endforeach
                     <tr>
-                        <td colspan="2">{{$second_payscales[0]->staff_type->name}}ပေါင်း</td>
+                        <td colspan="2" style="font-weight:bold">{{$second_payscales[0]->staff_type->name}}ပေါင်း</td>
                         <td>{{ en2mm($second_payscales->sum('allowed_qty')) }}</td>
                         <td>{{ en2mm($second_payscales->sum(fn($scale) => $scale->staff->count())) }}</td>
                         <td>{{ en2mm(
@@ -150,7 +150,7 @@
                     </tr>
 
                     <tr>
-                        <td colspan="2">ပေါင်း</td>
+                        <td colspan="2" style="font-weight:bold">ပေါင်း</td>
                         <td>{{ en2mm($second_payscales->sum('allowed_qty') + $first_payscales->sum('allowed_qty')) }}</td>
                         <td>{{ en2mm($second_payscales->sum(fn($scale) => $scale->staff->count()) + $first_payscales->sum(fn($scale) => $scale->staff->count())) }}</td>
                         <td>{{ en2mm($second_payscales->sum(fn($scale) => $scale->staff->count() ) - $second_payscales->sum('allowed_qty') + $first_payscales->sum(fn($scale) => $scale->staff->count() ) - $first_payscales->sum('allowed_qty')) }}</td>

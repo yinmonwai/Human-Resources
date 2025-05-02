@@ -139,8 +139,6 @@
                                     @endphp
                                     <td class="border border-black p-2">
                                         {{ $kachincount2 ? en2mm($kachincount2) : '-' }}</td>
-
-
                                     @php
                                         $kayahcount1 = $kayah_staffs
                                             ->where('gender_id', 1)

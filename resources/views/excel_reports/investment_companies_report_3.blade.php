@@ -59,7 +59,7 @@
                     </tr>
                 @endforeach
                 <tr>
-                    <td colspan="3">{{ $first_ranks[0]->staff_type->name }}စုစုပေါင်း</td>
+                    <td colspan="3" style="font-weight: bold">{{ $first_ranks[0]->staff_type->name }}စုစုပေါင်း</td>
                     @php
                         $firsttotalAllowQty = $first_ranks->sum('allowed_qty');
                     @endphp
@@ -94,7 +94,7 @@
                     </tr>
                 @endforeach
                 <tr>
-                    <td colspan="3">{{ $second_ranks[0]->staff_type->name }}စုစုပေါင်း</td>
+                    <td colspan="3" style="font-weight: bold">{{ $second_ranks[0]->staff_type->name }}စုစုပေါင်း</td>
                     <td>{{ en2mm($second_ranks->sum('allowed_qty')) }}</td>
                     <td>{{ en2mm($second_ranks->sum(fn($rank) => $rank->StaffCountInRankByYear($year))) }}</td>
                     <td>{{ en2mm(-$second_ranks->sum('allowed_qty') + $second_ranks->sum(fn($rank) => $rank->StaffCountInRankByYear($year))) }}
@@ -102,7 +102,7 @@
                 </tr>
 
                 <tr>
-                    <td colspan="3">စုစုပေါင်း</td>
+                    <td colspan="3" style="font-weight: bold">စုစုပေါင်း</td>
                     <td>{{ en2mm($first_ranks->sum('allowed_qty') + $second_ranks->sum('allowed_qty')) }}</td>
                     <td>{{ en2mm($first_ranks->sum(fn($rank) => $rank->StaffCountInRankByYear($year)) + $second_ranks->sum(fn($rank) => $rank->StaffCountInRankByYear($year))) }}
                     </td>
