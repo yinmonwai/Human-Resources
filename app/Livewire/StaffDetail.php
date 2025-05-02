@@ -1161,7 +1161,13 @@ class StaffDetail extends Component
 
 
         $_status = $this->staff_status_id;
-        if ($_status == 3 ) {
+        // dd($_status);
+        if($_status ==4 && auth()->user()->role_id != 4){
+            return $this->commentStaff();
+
+        }
+        if ($_status == 3) {
+
             return $this->commentStaff();
         }
         $rules = $this->validate_rules();
