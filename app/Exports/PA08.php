@@ -41,43 +41,64 @@ class PA08 implements FromView ,WithStyles
     }
     public function view(): View
     {
-        [$year, $month] = explode('-', $this->filterRange);
+    //     [$year, $month] = explode('-', $this->filterRange);
 
 
 
 
-        $this->year = $year;
-        $this->month = $month;
+    //     $this->year = $year;
+    //     $this->month = $month;
 
-        $previousMonthDate = Carbon::createFromDate($this->year, $this->month)->subMonth();
+    //     $previousMonthDate = Carbon::createFromDate($this->year, $this->month)->subMonth();
 
-        $this->previousYear = $previousMonthDate->year;
-        $this->previousMonth = $previousMonthDate->month;
+    //     $this->previousYear = $previousMonthDate->year;
+    //     $this->previousMonth = $previousMonthDate->month;
 
 
-        $first_ranks = Rank::where('staff_type_id', 1)->whereNotIn('id', [1, 2])
-        ->withCount(['staffs' => function ($query) {
-            $query->where('current_division_id', '26')->where('current_address_region_id', '1');
-        }])
-        ->get();
+    //     $first_ranks = Rank::where('staff_type_id', 1)->whereNotIn('id', [1, 2])
+    //     ->withCount(['staffs' => function ($query) {
+    //         $query->where('current_division_id', '26')->where('current_address_region_id', '1');
+    //     }])
+    //     ->get();
 
-    $second_ranks = Rank::where('staff_type_id', 2)->whereNotIn('id', [1, 2])
-        ->withCount(['staffs' => function ($query) {
-            $query->where('current_division_id', '26')->where('current_address_region_id', '1');
-        }])
-        ->get();
+    // $second_ranks = Rank::where('staff_type_id', 2)->whereNotIn('id', [1, 2])
+    //     ->withCount(['staffs' => function ($query) {
+    //         $query->where('current_division_id', '26')->where('current_address_region_id', '1');
+    //     }])
+    //     ->get();
 
-    $first_second_ranks = Rank::whereIn('staff_type_id', [1, 2])->whereNotIn('id', [1, 2])
-        ->withCount(['staffs' => function ($query) {
-            $query->where('current_division_id', '26')->where('current_address_region_id', '1');
-        }])
-        ->get();
+    // $first_second_ranks = Rank::whereIn('staff_type_id', [1, 2])->whereNotIn('id', [1, 2])
+    //     ->withCount(['staffs' => function ($query) {
+    //         $query->where('current_division_id', '26')->where('current_address_region_id', '1');
+    //     }])
+    //     ->get();
 
-    $third_ranks = Rank::where('staff_type_id', 3)->whereNotIn('id', [1, 2])
-        ->withCount(['staffs' => function ($query) {
-            $query->where('current_division_id', '26')->where('current_address_region_id', '1');
-        }])
-        ->get();
+    // $third_ranks = Rank::where('staff_type_id', 3)->whereNotIn('id', [1, 2])
+    //     ->withCount(['staffs' => function ($query) {
+    //         $query->where('current_division_id', '26')->where('current_address_region_id', '1');
+    //     }])
+    //     ->get();
+
+    // $all_ranks = Rank::get();
+    [$year, $month] = explode('-', $this->filterRange);
+    $this->year = $year;
+    $this->month = $month;
+    $previousMonthDate = Carbon::createFromDate($this->year, $this->month)->subMonth();
+    $this->previousYear = $previousMonthDate->year;
+    $this->previousMonth = $previousMonthDate->month;
+    
+    $first_ranks = Rank::where('staff_type_id', 1)->get();
+
+
+
+    $second_ranks = Rank::where('staff_type_id',2)->get();
+$first_second_ranks = Rank::whereIn('staff_type_id', [1, 2])
+    ->withCount([
+        'staffs' => function ($query) {
+            $query->where('current_division_id', 13);
+        }
+    ])->get();
+
 
     $all_ranks = Rank::get();
 
@@ -85,7 +106,6 @@ class PA08 implements FromView ,WithStyles
             'first_ranks' => $first_ranks,
             'second_ranks' => $second_ranks,
             'first_second_ranks' => $first_second_ranks,
-            'third_ranks' => $third_ranks,
             'all_ranks' => $all_ranks,
             'year' => $this->year,
             'month' => $this->month,

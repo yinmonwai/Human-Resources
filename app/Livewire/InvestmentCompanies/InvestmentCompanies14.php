@@ -322,28 +322,29 @@ foreach ($divisions as $divisionName => $divisionId) {
 }
     public function render()
     {
-        $yinn_1 = Rank::where('is_dica',1)->whereHas('staffs', function($query){
+        $si_man =  Rank::where('is_dica',1)->whereHas('staffs', function($query){
             return $query->where('current_division_id', 1);
         });
 
-        $yinn_2 = Rank::where('is_dica',1)->whereHas('staffs', function($query){
+        $yinn_1 = Rank::where('is_dica',1)->whereHas('staffs', function($query){
             return $query->where('current_division_id', 2);
         });
 
-        $yinn_3 = Rank::where('is_dica',1)->whereHas('staffs', function($query){
+        $yinn_2 = Rank::where('is_dica',1)->whereHas('staffs', function($query){
             return $query->where('current_division_id', 3);
         });
 
-        $yinn_4 = Rank::where('is_dica',1)->whereHas('staffs', function($query){
+        $yinn_3 = Rank::where('is_dica',1)->whereHas('staffs', function($query){
             return $query->where('current_division_id', 4);
         });
 
-        $si_man =  Rank::where('is_dica',1)->whereHas('staffs', function($query){
-            return $query->where('current_division_id', 11);
+        $yinn_4 = Rank::where('is_dica',1)->whereHas('staffs', function($query){
+            return $query->where('current_division_id', 5);
         });
 
+        
         $mu_warda =  Rank::where('is_dica',1)->whereHas('staffs', function($query){
-            return $query->where('current_division_id', 8);
+            return $query->where('current_division_id', 6);
         });
 
         $yinn_mhyint_tin = Rank::where('is_dica',1)->whereHas('staffs', function($query){
@@ -351,27 +352,27 @@ foreach ($divisions as $divisionName => $divisionId) {
         });
 
         $yinn_kyee_kyat = Rank::where('is_dica',1)->whereHas('staffs', function($query){
-            return $query->where('current_division_id', 5);
+            return $query->where('current_division_id', 8);
         });
 
         $si_man_kaine = Rank::where('is_dica',1)->whereHas('staffs', function($query){
-            return $query->where('current_division_id', 6);
-        });
-
-        $company = Rank::where('is_dica',1)->whereHas('staffs', function($query){
             return $query->where('current_division_id', 9);
         });
 
-        $hr = Rank::where('is_dica',1)->whereHas('staffs', function($query){
+        $company = Rank::where('is_dica',1)->whereHas('staffs', function($query){
             return $query->where('current_division_id', 10);
         });
 
+        $hr = Rank::where('is_dica',1)->whereHas('staffs', function($query){
+            return $query->where('current_division_id', 11);
+        });
+
         $total = Rank::where('is_dica',1)->whereHas('staffs', function($query){
-            return $query->whereIn('current_division_id', [1, 2, 3, 4, 11, 8, 7, 5, 6, 9, 10]);
+            return $query->whereIn('current_division_id', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
         });
 
         // $ranks = Rank::where('is_dica',1)->whereIn('staff_type_id',[1,2])->get();
-        $ranks = Rank::where('is_dica',1)->whereIn('staff_type_id', [1, 2, 3])->get();
+        $ranks = Rank::where('is_dica',1)->whereIn('staff_type_id', [1, 2])->get();
 
         return view('livewire.investment-companies.investment-companies14',[
             'ranks' => $ranks,

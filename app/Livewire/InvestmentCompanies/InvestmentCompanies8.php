@@ -228,44 +228,22 @@ class InvestmentCompanies8 extends Component
         $previousMonthDate = Carbon::createFromDate($this->year, $this->month)->subMonth();
         $this->previousYear = $previousMonthDate->year;
         $this->previousMonth = $previousMonthDate->month;
+        
+        $first_ranks = Rank::where('staff_type_id', 1)->get();
+        $second_ranks = Rank::where('staff_type_id',2)->get();
+        $first_second_ranks = Rank::whereIn('staff_type_id', [1, 2])
+        ->withCount([
+            'staffs' => function ($query) {
+                $query->where('current_division_id', 13);
+            }
+        ])->get();
 
-        $first_ranks = Rank::where('staff_type_id', 1)->whereNotIn('id', [1, 2])
-            ->withCount([
-                'staffs' => function ($query) {
-                    $query->where('current_division_id', '13');
-                }
-            ])
-            ->get();
-
-        $second_ranks = Rank::where('staff_type_id', 2)->whereNotIn('id', [1, 2])
-            ->withCount([
-                'staffs' => function ($query) {
-                    $query->where('current_division_id', '13');
-                }
-            ])
-            ->get();
-
-        $first_second_ranks = Rank::whereIn('staff_type_id', [1, 2])->whereNotIn('id', [1, 2])
-            ->withCount([
-                'staffs' => function ($query) {
-                    $query->where('current_division_id', '26')->where('current_address_region_id', '1');
-                }
-            ])
-            ->get();
-
-        $third_ranks = Rank::where('staff_type_id', 3)->whereNotIn('id', [1, 2])
-            ->withCount([
-                'staffs' => function ($query) {
-                    $query->where('current_division_id', '26')->where('current_address_region_id', '1');
-                }
-            ])
-            ->get();
-
+   
         $all_ranks = Rank::get();
-
         return view('livewire.investment-companies.investment-companies8', [
             'first_ranks' => $first_ranks,
             'second_ranks' => $second_ranks,
+            'first_second_ranks' => $first_second_ranks,
             'all_ranks' => $all_ranks,
         ]);
     }

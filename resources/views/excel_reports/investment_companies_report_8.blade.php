@@ -126,67 +126,127 @@
                     <tbody>
                         <tr>
                             <td>၁</td>
-                            <td>ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများ<br>ညွှန်ကြားမှုဦးစီးဌာန</td>
+                            <td>ရင်းနှီးမြှပ်နှံမှုနှင့်<br>ကုမ္ပဏီများညွှန်ကြားမှု<br>ဦးစီးဌာန</td>
                             <td></td>
-                            <td></td>
-                            <td>{{ en2mm(($first_ranks->where('id', 1)->first())?->staffs->whereNotNull('spouse_name')->count()) }}</td>
-                            <td>{{ en2mm(($first_ranks->where('id', 2)->first())?->staffs->whereNotNull('spouse_name')->count()) }}</td>
-                            <td>{{ en2mm(($first_ranks->where('id', 3)->first())?->staffs->whereNotNull('spouse_name')->count()) }}</td>
-                            <td>{{ en2mm(($first_ranks->where('id', 4)->first())?->staffs->whereNotNull('spouse_name')->count()) }}</td>
-                            <td>{{ en2mm(($first_ranks->where('id', 5)->first())?->staffs->whereNotNull('spouse_name')->count()) }}</td>
-                            <td>{{ en2mm(($first_ranks->where('id', 6)->first())?->staffs->whereNotNull('spouse_name')->count()) }}</td>
-                            <td>
-                                {{ en2mm($first_ranks->sum(fn($rank) => $rank->staffs->whereNull('spouse_name')->where('gender_id', 1)->count())) }}
-                            </td>
-                            <td>
-                                {{ en2mm($first_ranks->sum(fn($rank) => $rank->staffs->whereNull('spouse_name')->where('gender_id', 2)->count())) }}
-                            </td>
-                            <td>{{ en2mm($second_ranks->sum(fn($rank) => $rank->staffs->whereNotNull('spouse_name')->count())) }}</td>
-                            <td>
-                                {{ en2mm($second_ranks->sum(fn($rank) => $rank->staffs->whereNull('spouse_name')->where('gender_id', 1)->count())) }}
-                            </td>
-                            <td>
-                                {{ en2mm($second_ranks->sum(fn($rank) => $rank->staffs->whereNull('spouse_name')->where('gender_id', 2)->count())) }}
-                            </td>
-                            <td>{{ en2mm($all_ranks->sum('staffs_count')) }}</td>
-                        </tr>
-                        <tr>
                             <td></td>
                             <td>-</td>
-                            <td></td>
-                            <td></td>
-                            <td>{{ en2mm(($first_ranks->where('id', 1)->first())?->staffs->whereNotNull('spouse_name')->count()) }}</td>
-                            <td>{{ en2mm(($first_ranks->where('id', 2)->first())?->staffs->whereNotNull('spouse_name')->count()) }}</td>
-                            <td>{{ en2mm(($first_ranks->where('id', 3)->first())?->staffs->whereNotNull('spouse_name')->count()) }}</td>
-                            <td>{{ en2mm(($first_ranks->where('id', 4)->first())?->staffs->whereNotNull('spouse_name')->count()) }}</td>
-                            <td>{{ en2mm(($first_ranks->where('id', 5)->first())?->staffs->whereNotNull('spouse_name')->count()) }}</td>
-                            <td>{{ en2mm(($first_ranks->where('id', 6)->first())?->staffs->whereNotNull('spouse_name')->count()) }}</td>
+                            <td>-</td>
+                            @php
+                            $firstcount3 =($first_ranks->where('id', 3)->first())->staffs->where('marital_status_id', 6)->where('current_division_id', 13)->count()
+                            @endphp
                             <td>
-                                {{ en2mm($first_ranks->sum(fn($rank) => $rank->staffs->whereNull('spouse_name')->where('gender_id', 1)->count())) }}
+                               {{ $firstcount3 ? en2mm($firstcount3) : '-'}}
                             </td>
+                            @php
+                            $firstcount4=($first_ranks->where('id', 4)->first())->staffs->where('marital_status_id', 6)->where('current_division_id', 13)->count()
+                            @endphp
                             <td>
-                                {{ en2mm($first_ranks->sum(fn($rank) => $rank->staffs->whereNull('spouse_name')->where('gender_id', 2)->count())) }}
+                                {{ $firstcount4 ? en2mm($firstcount4) : '-'}}
                             </td>
-                            <td>{{ en2mm($second_ranks->sum(fn($rank) => $rank->staffs->whereNotNull('spouse_name')->count())) }}</td>
+                            @php
+                            $firstcount5=($first_ranks->where('id', 5)->first())->staffs->where('marital_status_id',6)->where('current_division_id',13)->count()
+                            @endphp
+                            <td>{{ $firstcount5 ? en2mm($firstcount5):'-'}}</td>
+                            @php
+                            $firstcount6=($first_ranks->where('id', 6)->first())->staffs->where('marital_status_id',6)->where('current_division_id',13)->count()
+                            @endphp
+                            <td>{{ $firstcount6 ? en2mm($firstcount6):'-'}}</td>
+                            @php
+                            $totalfirstcount1=$first_ranks->sum(fn($rank) => $rank->staffs->where('marital_status_id',1)->where('current_division_id',13)->where('gender_id', 1)->count())
+                            @endphp
                             <td>
-                                {{ en2mm($second_ranks->sum(fn($rank) => $rank->staffs->whereNull('spouse_name')->where('gender_id', 1)->count())) }}
+                                {{ $totalfirstcount1 ? en2mm($totalfirstcount1) :'-'}}
                             </td>
+                            @php
+                            $totalfirstcount2 =$first_ranks->sum(fn($rank) => $rank->staffs->where('marital_status_id',1)->where('current_division_id',13)->where('gender_id', 2)->count())
+                            @endphp
                             <td>
-                                {{ en2mm($second_ranks->sum(fn($rank) => $rank->staffs->whereNull('spouse_name')->where('gender_id', 2)->count())) }}
+                                {{ $totalfirstcount2 ? en2mm($totalfirstcount2) : '-'}}
                             </td>
-                            <td>{{ en2mm($all_ranks->sum('staffs_count')) }}</td>
+                            @php
+                            $secondstaffcount1=$second_ranks->sum(fn($rank) => $rank->staffs->where('marital_status_id',6)->where('current_division_id',13)->count())
+                            @endphp
+                            <td>{{ $secondstaffcount1 ? en2mm($secondstaffcount1):'-'}}</td>
+                            @php
+                            $secondstaffcount2 =$second_ranks->sum(fn($rank) => $rank->staffs->where('marital_status_id',1)->where('current_division_id',13)->where('gender_id', 1)->count())
+                            @endphp
+                            <td>
+                                {{ $secondstaffcount2 ? en2mm($secondstaffcount2) : '-'}}
+                            </td>
+                            @php
+                            $secondstaffcount3 =$second_ranks->sum(fn($rank) => $rank->staffs->where('marital_status_id',2)->where('current_division_id',13)->where('gender_id', 2)->count())
+                            @endphp
+                            <td>
+                              {{ $secondstaffcount3 ? en2mm($secondstaffcount3) : '-'}}
+                            </td>
+                            @php
+                            $totalstaffcount=($first_ranks->where('id', 3)->first())->staffs->where('marital_status_id', 6)->where('current_division_id', 13)->count()+($first_ranks->where('id', 4)->first())->staffs->where('marital_status_id', 6)->where('current_division_id', 13)->count()+($first_ranks->where('id', 5)->first())->staffs->where('marital_status_id',6)->where('current_division_id',13)->count()+($first_ranks->where('id', 6)->first())->staffs->where('marital_status_id',6)->where('current_division_id',13)->count()+$first_ranks->sum(fn($rank) => $rank->staffs->where('marital_status_id',1)->where('current_division_id',13)->where('gender_id', 1)->count())+$first_ranks->sum(fn($rank) => $rank->staffs->where('marital_status_id',1)->where('current_division_id',13)->where('gender_id', 2)->count())+$second_ranks->sum(fn($rank) => $rank->staffs->where('marital_status_id',6)->where('current_division_id',13)->count())+$second_ranks->sum(fn($rank) => $rank->staffs->where('marital_status_id',1)->where('current_division_id',13)->where('gender_id', 1)->count())+$second_ranks->sum(fn($rank) => $rank->staffs->where('marital_status_id',2)->where('current_division_id',13)->where('gender_id', 2)->count())
+                            @endphp
+                            <td>{{ $totalstaffcount ? en2mm($totalstaffcount) : '-'}}</td>
                         </tr>
+                       
+                      <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>-</td>
+                        <td>-</td>
+                        @php
+                        $firstcount3 =($first_ranks->where('id', 3)->first())->staffs->where('marital_status_id', 6)->where('current_division_id', 13)->count()
+                        @endphp
+                        <td>
+                           {{ $firstcount3 ? en2mm($firstcount3) : '-'}}
+                        </td>
+                        @php
+                        $firstcount4=($first_ranks->where('id', 4)->first())->staffs->where('marital_status_id', 6)->where('current_division_id', 13)->count()
+                        @endphp
+                        <td>
+                            {{ $firstcount4 ? en2mm($firstcount4) : '-'}}
+                        </td>
+                        @php
+                        $firstcount5=($first_ranks->where('id', 5)->first())->staffs->where('marital_status_id',6)->where('current_division_id',13)->count()
+                        @endphp
+                        <td>{{ $firstcount5 ? en2mm($firstcount5):'-'}}</td>
+                        @php
+                        $firstcount6=($first_ranks->where('id', 6)->first())->staffs->where('marital_status_id',6)->where('current_division_id',13)->count()
+                        @endphp
+                        <td>{{ $firstcount6 ? en2mm($firstcount6):'-'}}</td>
+                        @php
+                        $totalfirstcount1=$first_ranks->sum(fn($rank) => $rank->staffs->where('marital_status_id',1)->where('current_division_id',13)->where('gender_id', 1)->count())
+                        @endphp
+                        <td>
+                            {{ $totalfirstcount1 ? en2mm($totalfirstcount1) :'-'}}
+                        </td>
+                        @php
+                        $totalfirstcount2 =$first_ranks->sum(fn($rank) => $rank->staffs->where('marital_status_id',1)->where('current_division_id',13)->where('gender_id', 2)->count())
+                        @endphp
+                        <td>
+                            {{ $totalfirstcount2 ? en2mm($totalfirstcount2) : '-'}}
+                        </td>
+                        @php
+                        $secondstaffcount1=$second_ranks->sum(fn($rank) => $rank->staffs->where('marital_status_id',6)->where('current_division_id',13)->count())
+                        @endphp
+                        <td>{{ $secondstaffcount1 ? en2mm($secondstaffcount1):'-'}}</td>
+                        @php
+                        $secondstaffcount2 =$second_ranks->sum(fn($rank) => $rank->staffs->where('marital_status_id',1)->where('current_division_id',13)->where('gender_id', 1)->count())
+                        @endphp
+                        <td>
+                            {{ $secondstaffcount2 ? en2mm($secondstaffcount2) : '-'}}
+                        </td>
+                        @php
+                        $secondstaffcount3 =$second_ranks->sum(fn($rank) => $rank->staffs->where('marital_status_id',2)->where('current_division_id',13)->where('gender_id', 2)->count())
+                        @endphp
+                        <td>
+                          {{ $secondstaffcount3 ? en2mm($secondstaffcount3) : '-'}}
+                        </td>
+                        @php
+                        $totalstaffcount=($first_ranks->where('id', 3)->first())->staffs->where('marital_status_id', 6)->where('current_division_id', 13)->count()+($first_ranks->where('id', 4)->first())->staffs->where('marital_status_id', 6)->where('current_division_id', 13)->count()+($first_ranks->where('id', 5)->first())->staffs->where('marital_status_id',6)->where('current_division_id',13)->count()+($first_ranks->where('id', 6)->first())->staffs->where('marital_status_id',6)->where('current_division_id',13)->count()+$first_ranks->sum(fn($rank) => $rank->staffs->where('marital_status_id',1)->where('current_division_id',13)->where('gender_id', 1)->count())+$first_ranks->sum(fn($rank) => $rank->staffs->where('marital_status_id',1)->where('current_division_id',13)->where('gender_id', 2)->count())+$second_ranks->sum(fn($rank) => $rank->staffs->where('marital_status_id',6)->where('current_division_id',13)->count())+$second_ranks->sum(fn($rank) => $rank->staffs->where('marital_status_id',1)->where('current_division_id',13)->where('gender_id', 1)->count())+$second_ranks->sum(fn($rank) => $rank->staffs->where('marital_status_id',2)->where('current_division_id',13)->where('gender_id', 2)->count())
+                        @endphp
+                        <td>{{ $totalstaffcount ? en2mm($totalstaffcount) : '-'}}</td>
+                    </tr>
                     </tbody>
                 </table>
-
-                {{-- <table>
-                    <tr>
-                        <th colspan="16" rowspan="2">
-                            မှတ်ချက်။ &nbsp; လစဥ်လဆန်း(၂)ရက်နေ့အရောက်ဝန်ကြီးရုံးသို့ပေးပို့ရန်။
-                        </th>
-                    </tr>
-                </table> --}}
-
                 <table>
                     <tr>
                         <th colspan="16" style="font-size: 13px; vertical-align: center; font-weight: bold;">
