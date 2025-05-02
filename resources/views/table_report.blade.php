@@ -18,7 +18,7 @@
                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6" />
                 </svg>
-                
+
             </button>
         </div>
     @endif
@@ -43,20 +43,20 @@
                 <x-select wire:model.live="{{ $selectedDivision }}" :values="$divisions" id="{{ $selectedDivision }}" class="w-52"
                     placeholder='ဌာနခွဲရွေးပါ'/>
             </div>
-        
+
             {{-- Rank --}}
             <div class="relative">
                 <x-select-nrc wire:model.live="{{ $selectedRank }}" :values="$ranks" id="{{ $selectedRank }}"
                     placeholder='ရာထူးရွေးပါ' />
             </div>
-        
+
             {{-- Retire Checkbox --}}
             <div class="relative flex items-center space-x-2">
                 <input type="checkbox" wire:model.live="retire_type_filter" id="retire_type_filter"
                     class="w-4 h-4 text-green-600 border-gray-300 rounded focus:ring-green-500">
                 <label for="retire_type_filter" class="text-sm text-white"> ပြုန်းတီး</label>
             </div>
-        
+
             {{-- Retire Type --}}
             @if ($retire_type_filter)
                 <div class="relative">
@@ -66,7 +66,7 @@
                     Selected Retire Type ID: {{ var_dump($selectedRetireType) }}
                 </div> --}}
             @endif
-        
+
             {{-- Pension Type --}}
             @if ($retire_type_filter && $selectedRetireType == 5)
             <div class="relative">
@@ -104,7 +104,7 @@
 
     <table class="w-full text-sm text-gray-500 dark:text-gray-400">
         @if(empty($data_values))
-       
+
             <tbody>
                 <tr
                     class="font-arial bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
@@ -115,7 +115,7 @@
             <thead
                 class="font-arial text-xs text-center text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-300">
                     <tr>
-                       
+
                         @if ($data_values === $salaries)
                             @foreach (array_slice($columns, 0, 5) as $col)
                                 <th scope="col" class="px-6 py-3">{{ $col }}</th>
@@ -124,7 +124,7 @@
                         @else
                             @foreach ($columns as $col)
                                 <th scope="col" class="px-6 py-3">{{ $col }}</th>
-                                
+
                             @endforeach
                         @endif
                     </tr>
@@ -139,10 +139,10 @@
                     <tr
                         class="font-arial bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
                         <td class="px-6 py-4 text-gray-500 dark:text-gray-300">{{ $index }}</td>
-     
+
                         @if($data_values !== $salaries)
                         @foreach ($column_vals as $val)
-                        
+
                             <td class="px-6 py-4 text-gray-500 dark:text-gray-300">
                                 @if ($val == 'status')
                                     {{ $value->$val == 1 ? 'Active' : 'Inactive' }}
@@ -159,7 +159,7 @@
                                 @endif
                             </td>
                         @endforeach
-                        @else  
+                        @else
                              {{-- @dd( $value->division_id)--}}
                                 <td class="px-6 py-4 text-gray-500 dark:text-gray-300">{{ $value->staff->name ? $value->staff->name : '-' }}</td>
                                 <td class="px-6 py-4 text-gray-500 dark:text-gray-300">{{ $value->rank->name ?? '-' }}</td>
@@ -177,21 +177,21 @@
                                             class="text-green-600 dark:text-green-500 hover:underline">Back</button>
                                     </div>
                                 @else
-        
-        
+
+
                                 @if ($data_values === $salaries || $data_values === $office_salary)
                                     <button type="button" wire:click='views_modal({{ $value->id }})'
-                                        class=" font-medium text-indigo-600 dark:text-indigo-500 hover:text-gray-400 mx-2 text-md"><i class="fa-solid fa-eye"></i></button> 
+                                        class=" font-medium text-indigo-600 dark:text-indigo-500 hover:text-gray-400 mx-2 text-md"><i class="fa-solid fa-eye"></i></button>
                             @endif
                             @if ($data_values !== $salaries && $data_values !== $office_salary)
                                 <button type="button" wire:click='open_report({{ $value->id }})'
                                  class="font-medium text-yellow-600 dark:text-yellow-500 hover:underline">Reports</button> |
                             @endif
                                     <button type="button" wire:click='edit_modal({{ $value->id }})'
-                                        class=" font-medium text-green-600 dark:text-green-500 hover:text-gray-400 mx-2 text-md"><i class="fa-solid fa-pen-to-square"></i></button> 
-                                    
+                                        class=" font-medium text-green-600 dark:text-green-500 hover:text-gray-400 mx-2 text-md"><i class="fa-solid fa-pen-to-square"></i></button>
+
                                     <!-- deleted remove button here -->
-                                   
+
                                     @if ($is_labour ?? false)
                                         <a class="font-arial text-green-600 dark:text-green-500 hover:underline"
                                             href={{ route('leaveCalendar', [$value->id]) }}>
@@ -206,7 +206,7 @@
                             @endif
                         </td>
                         @if ($title == 'ဝန်ထမ်း')
-                            
+
                             @if (Auth::user()->role_id == 1 || Auth::user()->role_id == 2 || Auth::user()->role_id == 3 || Auth::user()->role_id == 5)
                             <td>
                                 <a class="font-arial text-green-600 dark:text-green-500 hover:underline"
@@ -225,7 +225,7 @@
                                     href="{{ route('staff_salaries', [$value->id]) }}" wire:navigate>လစာ</a>
                                     </td>
     @endif
-                            
+
                         @endif
                         @if (
                             $value['comment'] != null &&
@@ -277,7 +277,7 @@
                             </td>
                         @elseif (
                             $value['comment'] == null &&
-                                ($value['status_id'] == 2 || $value['status_id'] == 3 || $value['status_id'] == 4 || $value['status_id'] == 5)|| 
+                                ($value['status_id'] == 2 || $value['status_id'] == 3 || $value['status_id'] == 4 || $value['status_id'] == 5)||
                                 (isset($is_labour) && $is_labour === true))
 
                             <td>
@@ -295,7 +295,7 @@
     <div class="px-6 py-3 bg-gray-100 dark:bg-gray-700">
         @if ($data_values && $data_values->count())
         {{ $data_values->links('pagination') }}
-   
+
     @endif
     </div>
     @if ($confirm_edit || $confirm_add)
@@ -312,7 +312,7 @@
     @endif
 </div>
 
-@else 
+@else
 @php
 redirect(route('staff','2'))
 @endphp

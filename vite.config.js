@@ -2,6 +2,12 @@ import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
 
 export default defineConfig({
+    server:{
+        headers:{
+            'Cache-Control':'no-store'
+        }
+
+    },
     plugins: [
         laravel({
             input: [
