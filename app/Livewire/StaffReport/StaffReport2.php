@@ -178,7 +178,7 @@ class StaffReport2 extends Component
         $this->pension_year = $pension_year;
         
         return view('livewire.staff-report.staff-report2', [
-            'ranks' => Rank::where('is_dica',1)->get(),
+            'ranks' => Rank::where('is_dica',1)->where('id', '!=', 23)->get(),
             'staffs' => $this->staffs,
             'pension' => $this->pension_year,
         ]);

@@ -137,8 +137,11 @@ class StaffReport1 extends Component
         $staffQuery->where('current_division_id', $this->divId);
     }
 
-    if (!is_null($this->rankId)) {
-        $staffQuery->where('current_rank_id', $this->rankId);
+
+    if ($this->rankId) {
+        $staffQuery->whereHas('currentRank', function ($query) {
+            $query->where('id', $this->rankId);
+        });
     }
 
     $staffQuery->withWhereHas('postings', function ($query) use ($year, $month) {
@@ -155,7 +158,7 @@ class StaffReport1 extends Component
         'staffs' => $this->staffs,
         'pension' => $this->pension_year,
         'divis' => Division::all(),
-        'ranks' => Rank::where('is_dica',1)->get(),
+        'ranks' => Rank::where('is_dica', 1)->where('id', '!=', 23)->get(),
         'year' => $year,
         'month' => $month,
         'rankId' => $this->rankId, 
