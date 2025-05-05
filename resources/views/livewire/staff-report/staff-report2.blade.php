@@ -20,16 +20,6 @@
                     </select>
                 </div>
 
-              
-                {{-- <div class="w-48">
-                    <select wire:model.live="deptId" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-                        <option value="" style="color: grey;">ဌာနခွဲများအားလုံး</option>
-                        @foreach ($depts as $dept)
-                            <option value="{{ $dept->id }}">{{ $dept->name }}</option>
-                        @endforeach
-                    </select>
-                </div> --}}
-
             </div>
 
             <div class="overflow-x-auto mt-7">
@@ -70,13 +60,17 @@
                                     {{dateDiffYMDWithoutDays($staff->government_staff_started_date, now())}}
                                 </td>
                                 <td class="px-4 py-2 text-center text-sm text-gray-600">
-                                    {{formatDMYmm($staff->postings->sortByDesc('from_date')
+                                    {{-- {{formatDMYmm($staff->postings->sortByDesc('from_date')
                                     ->slice(1, 1)
                                     ->first()?->from_date)}}
                                     <br>
-                                    {{dateDiffYMDWithoutDays(Carbon\Carbon::parse($staff->postings->sortByDesc('from_date')->first()?->from_date)->format('j-n-Y') , now())}}
+                                    {{dateDiffYMDWithoutDays(Carbon\Carbon::parse($staff->postings->sortByDesc('from_date')->first()?->from_date)->format('j-n-Y') , now())}} --}}
+                                    {{formatDMYmm($staff->current_rank_date)}}
+                                    <br>
+                                    {{dateDiffYMDWithoutDays($staff->current_rank_date, now())}}
+
                                 </td>
-                                <td class="px-4 py-2 text-center text-sm text-gray-600">{{$staff->current_division?->nick_name}}</td>
+                                <td class="px-4 py-2 text-center text-sm text-gray-600">{{$staff->current_division?->name}}</td>
                                 <td class="px-4 py-2 text-center text-sm text-gray-600">
                                     @foreach ($staff->staff_educations as  $key=>  $edu)
                                         <div class="mb-2">

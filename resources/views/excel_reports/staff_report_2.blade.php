@@ -37,57 +37,50 @@
                     </thead>
                     <tbody>
                         @foreach ($staffs as $staff)
-                        <tr style="border-bottom: 1px solid #e5e7eb;">
-                            <td style="padding: 8px 16px; text-align: center; font-size: 0.875rem; color: #000000; font-weight: normal;">
-                                {{en2mm($loop->index + 1)}}
-                            </td>
-                            <td style="padding: 8px 16px; text-align: center; font-size: 0.875rem; color: #000000; font-weight: normal;">
-                                {{$staff->name}}
-                            </td>
-                            <td style="padding: 8px 16px; text-align: center; font-size: 0.875rem; color: #000000; font-weight: normal;">
-                                {{$staff->current_rank?->name}}
-                            </td>
-                            <td style="padding: 8px 16px; text-align: center; font-size: 0.875rem; color: #000000; font-weight: normal;">
-                                {{en2mm($staff->nrc_region_id?->name . $staff->nrc_township_code?->name . $staff->nrc_sign?->name . $staff->nrc_code)}}
-                            </td>
-            
-                            <td style="padding: 8px 16px; text-align: center; font-size: 0.875rem; color: #000000; font-weight: normal;">
+                        <tr>
+                            <td>{{ en2mm($loop->index + 1)}}</td>
+                            <td>{{$staff->name}}</td>
+                            <td>{{$staff->currentRank?->name}}</td>
+                            <td>{{$staff->nrc_region_id?->name . $staff->nrc_township_code?->name . $staff->nrc_sign?->name .en2mm( $staff->nrc_code ) }}</td>
+                            
+                            <td>
                                 {{formatDMYmm($staff->dob)}}
                                 <br>
                                 {{dateDiffYMDWithoutDays($staff->dob, now())}}
                             </td>
-                            <td style="padding: 8px 16px; text-align: center; font-size: 0.875rem; color: #000000; font-weight: normal;">
-                            {{formatDMYmm($staff->government_staff_started_date)}}
-                                    <br>
-                                    {{dateDiffYMDWithoutDays($staff->government_staff_started_date, now())}}
+                            <td>
+                                {{formatDMYmm($staff->government_staff_started_date)}}
+                                <br>
+                                {{dateDiffYMDWithoutDays($staff->government_staff_started_date, now())}}
                             </td>
-                            <td style="padding: 8px 16px; text-align: center; font-size: 0.875rem; color: #000000; font-weight: normal;">
-                            {{formatDMYmm($staff->postings->sortByDesc('from_date')
-                                    ->slice(1, 1)
-                                    ->first()?->from_date)}}
-                                    <br>
-                                    {{dateDiffYMDWithoutDays(Carbon\Carbon::parse($staff->postings->sortByDesc('from_date')->first()?->from_date)->format('j-n-Y') , now())}}
+                            <td>
+                                {{-- {{formatDMYmm($staff->postings->sortByDesc('from_date')
+                                ->slice(1, 1)
+                                ->first()?->from_date)}}
+                                <br>
+                                {{dateDiffYMDWithoutDays(Carbon\Carbon::parse($staff->postings->sortByDesc('from_date')->first()?->from_date)->format('j-n-Y') , now())}} --}}
+                                {{formatDMYmm($staff->current_rank_date)}}
+                                <br>
+                                {{dateDiffYMDWithoutDays($staff->current_rank_date, now())}}
+
                             </td>
-                            <td style="white-space: normal; word-wrap: break-word; padding: 8px 16px; text-align: center; font-size: 0.875rem; color: #000000; font-weight: normal;">
-                                {{$staff->current_division?->nick_name}}
-                            </td>
-                            
-                            <td style="white-space: normal; word-wrap: break-word; padding: 8px 16px; text-align: center; font-size: 0.875rem; color: #000000; font-weight: normal;">
-                                @foreach ($staff->staff_educations as $key => $edu)
-                                    <div style="margin-bottom: 8px;">
+                            <td>{{$staff->current_division?->name}}</td>
+                            <td>
+                                @foreach ($staff->staff_educations as  $key=>  $edu)
+                                    <div class="mb-2">
                                         <span>{{ $edu->education?->name }}</span>
-                                        @if($key > 0)
+                                        @if($key > 0 ) 
                                         ,
-                                        @endif
+                                        @endif 
                                     </div>
                                 @endforeach
                             </td>
-                            <td style="padding: 8px 16px; text-align: center; font-size: 0.875rem; color: #000000; font-weight: normal;">
+                             <td>
                                 {{ formatDMYmm(Carbon\Carbon::parse($staff->dob)->addYears($pension)->format('d-m-Y')) }}
-                            </td>
-                            <td style="padding: 8px 16px; text-align: center; font-size: 0.875rem; color: #000000; font-weight: normal;"></td>
+                            </td> 
+                            
                         </tr>
-                        @endforeach
+                      @endforeach
                     </tbody>
                 </table>
             </div>

@@ -15,28 +15,24 @@ class PA15 implements FromView ,WithStyles
     /**
     * @return \Illuminate\Support\Collection
     */
-    // public function collection()
-    // {
-    //     return PA15::all();
-    // }
     public function view(): View
     {
         $divisions = [
-            'yangon' => 23,
-            'nay_pyi_thaw' => 26,
-            'mandalay' => 20,
-            'shan' => 24,
-            'mon' => 21,
-            'aya' => 25,
-            'sagaing' => 16,
-            'tanindaryi' => 17,
-            'kayin' => 14,
-            'bago' => 18,
-            'magway' => 19,
-            'kayah' => 13,
-            'kachin' => 12,
-            'rakhine' => 22,
-            'chin' => 15,
+            'yangon' => 12,
+            'nay_pyi_thaw' => 13,
+            'mandalay' => 14,
+            'shan' => 15,
+            'mon' => 16,
+            'aya' => 17,
+            'sagaing' => 18,
+            'tanindaryi' => 19,
+            'kayin' => 20,
+            'bago' => 21,
+            'magway' => 22,
+            'kayah' => 23,
+            'kachin' => 24,
+            'rakhine' => 25,
+            'chin' => 26,
         ];
     
         $data = [];

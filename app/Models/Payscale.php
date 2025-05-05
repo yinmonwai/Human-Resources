@@ -20,6 +20,12 @@ class Payscale extends Model
     public function staff(){
         return $this->hasMany(Staff::class);
     }
+    
+public function kachinStaffs()
+{
+    return $this->hasMany(Staff::class); // adjust model if needed
+}
+
   
 
 

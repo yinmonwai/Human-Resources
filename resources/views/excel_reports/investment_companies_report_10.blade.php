@@ -123,17 +123,47 @@
                 </tr>
                 <tr>
                     <td>၁</td>
-                    <td>ရင်းနှီးမြှပ်နှံမှုနှင့်<br>ကုမ္ပဏီများ<br>ညွှန်ကြားမှုဦးစီးဌာန</td>
-                    <td>{{ en2mm(($first_ranks->where('id', 1)->first())->allowed_qty) }}</td>
-                    <td>{{ en2mm(($first_ranks->where('id', 1)->first())->staffs->count()) }}</td>
-                    <td>{{ en2mm(($first_ranks->where('id', 1)->first())->allowed_qty - ($first_ranks->where('id', 1)->first())->staffs->count()) }}</td>
-                    <td>{{ en2mm(($first_ranks->where('id', 2)->first())->allowed_qty) }}</td>
-                    <td>{{ en2mm(($first_ranks->where('id', 2)->first())->staffs->count()) }}</td>
-                    <td>{{ en2mm(($first_ranks->where('id', 2)->first())->allowed_qty - ($first_ranks->where('id', 2)->first())->staffs->count()) }}</td>
-                    <td>{{ en2mm(($first_ranks->where('id', 3)->first())->allowed_qty) }}</td>
-                    <td>{{ en2mm(($first_ranks->where('id', 3)->first())->staffs->count()) }}</td>
-                    <td>{{ en2mm(($first_ranks->where('id', 3)->first())->allowed_qty - ($first_ranks->where('id', 3)->first())->staffs->count()) }}</td>
-                    <td>{{ en2mm(($first_ranks->where('id', 4)->first())->allowed_qty) }}</td>
+                    <td>ရင်းနှီးမြှုပ်နှံမှုနှင့်<br>ကုမ္ပဏီများ<br>ညွှန်ကြားမှုဦးစီးဌာန</td>
+                    @php
+                    $firstAllowQty=$first_ranks->where('id', 1)->first()->allowed_qty
+                    @endphp
+                    <td>{{$firstAllowQty ? en2mm($firstAllowQty):'-' }}</td>
+                    @php
+                    $firststaffcount1=$first_ranks->where('id', 1)->first()->staffs->count()
+                    @endphp
+                    <td>{{ $firststaffcount1 ? en2mm($firststaffcount1):'-' }}</td>
+                    @php
+                    $firstpolo=($first_ranks->where('id', 1)->first())->allowed_qty - ($first_ranks->where('id', 1)->first())->staffs->count()
+                    @endphp
+                    <td>{{ $firstpolo ? en2mm($firstpolo) :'-' }}</td>
+                    @php
+                    $secondAllowQty=($first_ranks->where('id', 2)->first())->allowed_qty
+                    @endphp
+                    <td>{{ $secondAllowQty ? en2mm($secondAllowQty):'-' }}</td>
+                    @php
+                    $secondstaffcount=($first_ranks->where('id', 2)->first())->staffs->count()
+                    @endphp
+                    <td>{{ $secondstaffcount ? en2mm($secondstaffcount):'-' }}</td>
+                    @php
+                    $secondpolo =($first_ranks->where('id', 2)->first())->allowed_qty - ($first_ranks->where('id', 2)->first())->staffs->count()
+                    @endphp
+                    <td>{{ $secondpolo ? en2mm($secondpolo) :'-' }}</td>
+                    @php
+                    $thirdAllowQty=($first_ranks->where('id', 3)->first())->allowed_qty
+                    @endphp
+                    <td>{{ $thirdAllowQty ? en2mm($thirdAllowQty) :'-'}}</td>
+                    @php
+                    $thirdstaffcount =($first_ranks->where('id', 3)->first())->staffs->count()
+                    @endphp
+                    <td>{{ $thirdstaffcount ? en2mm($thirdstaffcount) :'-' }}</td>
+                    @php
+                    $thirdpolo = ($first_ranks->where('id', 3)->first())->allowed_qty - ($first_ranks->where('id', 3)->first())->staffs->count()
+                    @endphp
+                    <td>{{ $thirdpolo ? en2mm($thirdpolo):'-' }}</td>
+                    @php
+                    $fourthAllowQty = ($first_ranks->where('id', 4)->first())->allowed_qty
+                    @endphp
+                    <td>{{$fourthAllowQty ? en2mm($fourthAllowQty) : '-' }}</td>
                     <td>{{ en2mm(($first_ranks->where('id', 4)->first())->staffs->count()) }}</td>
                     <td>{{ en2mm(($first_ranks->where('id', 4)->first())->allowed_qty - ($first_ranks->where('id', 4)->first())->staffs->count()) }}</td>
                     <td>{{ en2mm(($first_ranks->where('id', 5)->first())->allowed_qty) }}</td>
@@ -154,13 +184,31 @@
                 </tr>
                 <tr>
                     <td></td>
-                    <td style="font-weight: bold">စုစုပေါင်း</td>
-                    <td>{{ en2mm(($first_ranks->where('id', 1)->first())->allowed_qty) }}</td>
-                    <td>{{ en2mm(($first_ranks->where('id', 1)->first())->staffs->count()) }}</td>
-                    <td>{{ en2mm(($first_ranks->where('id', 1)->first())->allowed_qty - ($first_ranks->where('id', 1)->first())->staffs->count()) }}</td>
-                    <td>{{ en2mm(($first_ranks->where('id', 2)->first())->allowed_qty) }}</td>
-                    <td>{{ en2mm(($first_ranks->where('id', 2)->first())->staffs->count()) }}</td>
-                    <td>{{ en2mm(($first_ranks->where('id', 2)->first())->allowed_qty - ($first_ranks->where('id', 2)->first())->staffs->count()) }}</td>
+                    <td>စုစုပေါင်း</td>
+                    @php
+                    $totalfirstAllowQty =($first_ranks->where('id', 1)->first())->allowed_qty
+                    @endphp
+                    <td>{{$totalfirstAllowQty ? en2mm($totalfirstAllowQty):'-' }}</td>
+                    @php
+                    $totalfirststaffcount =($first_ranks->where('id', 1)->first())->staffs->count()
+                    @endphp
+                    <td>{{ $totalfirststaffcount ? en2mm($totalfirststaffcount):'-' }}</td>
+                    @php
+                    $totalfirstpolo =($first_ranks->where('id', 1)->first())->allowed_qty - ($first_ranks->where('id', 1)->first())->staffs->count()
+                    @endphp
+                    <td>{{ $totalfirstpolo ? en2mm($totalfirstpolo):'-' }}</td>
+                    @php
+                    $totalsecondAllowQty =($first_ranks->where('id', 2)->first())->allowed_qty
+                    @endphp
+                    <td>{{ $totalsecondAllowQty ? en2mm($totalsecondAllowQty):'-' }}</td>
+                    @php
+                    $totalsecondstaffcount =($first_ranks->where('id', 2)->first())->staffs->count()
+                    @endphp
+                    <td>{{ $totalsecondstaffcount ? en2mm($totalsecondstaffcount):'-' }}</td>
+                    @php
+                    $totalsecondpolo = ($first_ranks->where('id', 2)->first())->allowed_qty - ($first_ranks->where('id', 2)->first())->staffs->count()
+                    @endphp
+                    <td>{{ $totalsecondpolo ? en2mm($totalsecondpolo):'-' }}</td>
                     <td>{{ en2mm(($first_ranks->where('id', 3)->first())->allowed_qty) }}</td>
                     <td>{{ en2mm(($first_ranks->where('id', 3)->first())->staffs->count()) }}</td>
                     <td>{{ en2mm(($first_ranks->where('id', 3)->first())->allowed_qty - ($first_ranks->where('id', 3)->first())->staffs->count()) }}</td>
@@ -183,6 +231,7 @@
                     <td>{{ en2mm($all_ranks->sum('staffs_count')) }}</td>
                     <td>{{ en2mm(($all_ranks->sum('allowed_qty')) - $all_ranks->sum('staffs_count')) }}</td>
                 </tr>
+                    
             </tbody>
         </table>
 

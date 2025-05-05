@@ -14,4 +14,6 @@ class DivisionRank extends Model
     public function division(){
         return $this->belongsTo(Division::class);
     }
+    
+
 }

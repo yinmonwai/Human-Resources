@@ -37,6 +37,7 @@ class Rank extends Model
     }
 
 
+
     public function staffs()
     {
         return $this->hasMany(Staff::class, 'current_rank_id', 'id');

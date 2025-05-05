@@ -84,20 +84,23 @@
                         $total_all = 0;
                     @endphp
                     @foreach ($ranks as $rank)
-                                        @php
-                                            $count_si_man = $si_man->where('id', $rank->id)->count();
-                                            $count_yinn_1 = $yinn_1->where('id', $rank->id)->count();
-                                            $count_yinn_2 = $yinn_2->where('id', $rank->id)->count();
-                                            $count_yinn_3 = $yinn_3->where('id', $rank->id)->count();
-                                            $count_yinn_4 = $yinn_4->where('id', $rank->id)->count();
-                                            $count_mu_warda = $mu_warda->where('id', $rank->id)->count();
-                                            $count_yinn_mhyint_tin = $yinn_mhyint_tin->where('id', $rank->id)->count();
-                                            $count_yinn_kyee_kyat = $yinn_kyee_kyat->where('id', $rank->id)->count();
-                                            $count_si_man_kaine = $si_man_kaine->where('id', $rank->id)->count();
-                                            $count_company = $company->where('id', $rank->id)->count();
-                                            $count_hr = $hr->where('id', $rank->id)->count();
-                                            $count_total = $total->where('id', $rank->id)->count();
-                                        @endphp
+                                         @php
+                                        //  $count_si_man = $rank->payscale->staff->count();
+                                        $count_si_man = $rank->staffs->where('current_division_id', 1)->count();
+                                            // $count_yinn_1 = $yinn_1->where('id', $rank->id)->count();
+                                            $count_yinn_1=$rank->staffs->where('current_division_id', 2)->count();
+                                            $count_yinn_2 = $rank->staffs->where('current_division_id', 3)->count();
+                                            $count_yinn_3 = $rank->staffs->where('current_division_id', 4)->count();
+                                            $count_yinn_4 = $rank->staffs->where('current_division_id', 5)->count();
+                                            $count_mu_warda = $rank->staffs->where('current_division_id', 6)->count();
+                                            $count_yinn_mhyint_tin =$rank->staffs->where('current_division_id', 7)->count() ;
+                                            $count_yinn_kyee_kyat = $rank->staffs->where('current_division_id',8)->count();
+                                            // $count_si_man_kaine = $si_man_kaine->where('id', $rank->id)->count();
+                                            $count_si_man_kaine=$rank->staffs->where('current_division_id',9)->count();
+                                            $count_company =$rank->staffs->where('current_division_id',10)->count() ;
+                                            $count_hr =$rank->staffs->where('current_division_id',11)->count() ;
+                                            $count_total =$count_si_man+$count_yinn_1+$count_yinn_2+$count_yinn_3+$count_yinn_4+$count_mu_warda+$count_yinn_mhyint_tin+$count_yinn_kyee_kyat+$count_si_man_kaine+$count_company+$count_hr ;
+                                        @endphp 
                                         <tr>
 
                                             <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
@@ -106,12 +109,13 @@
                                              $firstAllowQty=$rank->getDivisionRankById(1)?->allowed_qty
                                              @endphp
                                             <td class="border border-black text-center p-2">{{ $firstAllowQty ? en2mm($firstAllowQty):'-'}}</td>
-                                            @php
-                                            $khantsiman=$count_si_man
-                                            @endphp
+                                               @php
+                                              $khantsiman=$count_si_man
+                                              @endphp 
+
                                             <td class="border border-black text-center p-2">{{ $khantsiman ? en2mm($khantsiman) : '-'}}</td>
                                             @php
-                                            $simanpolo=$rank->getDivisionRankById(1)?->allowed_qty -  $count_si_man 
+                                            $simanpolo=$rank->getDivisionRankById(1)?->allowed_qty -  $khantsiman 
                                             @endphp
                                             <td class="border border-black text-center p-2">{{ $simanpolo ? en2mm($simanpolo) :'-'}}
                                             </td>

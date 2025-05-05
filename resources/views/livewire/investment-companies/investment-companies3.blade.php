@@ -35,11 +35,11 @@
                                 <td class="border border-black p-2">{{$rank->payscale?->name}}</td>
                                 <td class="border border-black p-2">{{en2mm($rank->allowed_qty)}}</td>
                                 @php
-                                    $staffcount1=$rank->StaffCountInRankByYear($year)
+                                    $staffcount1=$rank->staffs->count()
                                 @endphp
                                 <td class="border border-black p-2">{{ $staffcount1 ? en2mm($staffcount1): '-'}}</td>
                                 @php
-                                $totalcount1=- $rank->allowed_qty + $rank->StaffCountInRankByYear($year)
+                                $totalcount1=- $rank->allowed_qty + $rank->staffs->count()
                                 @endphp
                                 <td class="border border-black p-2">{{ $totalcount1  ? en2mm($totalcount1) : '-'}}</td>
                             </tr>
@@ -51,10 +51,10 @@
                                 @endphp
                                 <td class="border border-black p-2 font-semibold">{{ $firsttotalAllowQty ? en2mm($firsttotalAllowQty) : '-'}}</td>
                                 @php
-                                $firsttotalStaff=$first_ranks->sum(fn($rank) => $rank->StaffCountInRankByYear($year))
+                                $firsttotalStaff=$first_ranks->sum(fn($rank) => $rank->staffs->count())
                                 @endphp
                                 <td class="border border-black p-2 font-semibold">{{ $firsttotalStaff ? en2mm($firsttotalStaff) : '-'}}</td>
-                                <td class="border border-black p-2 font-semibold">{{ en2mm( - $first_ranks->sum('allowed_qty') + $first_ranks->sum(fn($rank) => $rank->StaffCountInRankByYear($year))) }}</td>
+                                <td class="border border-black p-2 font-semibold">{{ en2mm( - $first_ranks->sum('allowed_qty') + $first_ranks->sum(fn($rank) => $rank->staffs->count())) }}</td>
                             </tr>
                             @foreach ($second_ranks as $rank)
                                 <tr>
@@ -63,12 +63,12 @@
                                     <td class="border border-black p-2">{{$rank->payscale?->name}}</td>
                                     <td class="border border-black p-2">{{en2mm($rank->allowed_qty)}}</td>
                                     @php
-                                    $staffcount2=$rank->StaffCountInRankByYear($year)
+                                    $staffcount2=$rank->staffs->count()
                                     @endphp
                                     <td class="border border-black p-2">{{ $staffcount2 ? en2mm($staffcount2) : '-'}}</td>
                                   
                                     @php
-                                    $result = -$rank->allowed_qty + $rank->StaffCountInRankByYear($year);
+                                    $result = -$rank->allowed_qty + $rank->staffs->count();
                                 @endphp
                                 
                                 <td class="border border-black p-2">
@@ -81,14 +81,14 @@
                             <tr>
                                 <td class="border border-black p-2 font-semibold" colspan="3">{{$second_ranks[0]->staff_type->name}}စုစုပေါင်း</td>
                                 <td class="border border-black p-2 font-semibold">{{ en2mm($second_ranks->sum('allowed_qty')) }}</td>
-                                <td class="border border-black p-2 font-semibold">{{ en2mm($second_ranks->sum(fn($rank) => $rank->StaffCountInRankByYear($year))) }}</td>
-                                <td class="border border-black p-2 font-semibold">{{ en2mm( - $second_ranks->sum('allowed_qty') +  $second_ranks->sum(fn($rank) => $rank->StaffCountInRankByYear($year))) }}</td>
+                                <td class="border border-black p-2 font-semibold">{{ en2mm($second_ranks->sum(fn($rank) => $rank->staffs->count())) }}</td>
+                                <td class="border border-black p-2 font-semibold">{{ en2mm( - $second_ranks->sum('allowed_qty') +  $second_ranks->sum(fn($rank) => $rank->staffs->count())) }}</td>
                             </tr>
 
                             <tr>
                                 <td class="border border-black p-2 font-semibold" colspan="3">စုစုပေါင်း</td>
                                 <td class="border border-black p-2 font-semibold">{{ en2mm($first_ranks->sum('allowed_qty') + $second_ranks->sum('allowed_qty')) }}</td>
-                                <td class="border border-black p-2 font-semibold">{{ en2mm($first_ranks->sum(fn($rank) => $rank->StaffCountInRankByYear($year)) + $second_ranks->sum(fn($rank) => $rank->StaffCountInRankByYear($year))) }}</td>
+                                <td class="border border-black p-2 font-semibold">{{ en2mm($first_ranks->sum(fn($rank) => $rank->staffs->count()) + $second_ranks->sum(fn($rank) => $rank->staffs->count())) }}</td>
                                 @php
                                 $totalstaff=$second_ranks->sum(fn($rank) => $rank->staffs->count()) - $second_ranks->sum('allowed_qty') + $first_ranks->sum(fn($rank) => $rank->staffs->count()) - $first_ranks->sum('allowed_qty')
                                 @endphp
