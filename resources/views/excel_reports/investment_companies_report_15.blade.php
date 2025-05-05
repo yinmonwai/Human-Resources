@@ -155,10 +155,10 @@
                         @endphp
                         <td>{{ $khantygnstaff ? en2mm($khantygnstaff):'-' }}</td>
                         @php
-                        $ygnpolo=$ygnAllowQty-$khantygnstaff
+                        $ygnpolo=$khantygnstaff - $ygnAllowQty
                         @endphp
                         <td>
-                            {{ $ygnpolo ? en2mm($ygnpolo):'-' }}</td>
+                            {{ $ygnpolo ?$ygnpolo > 0 ? '(+)'. en2mm($ygnpolo):en2mm($ygnpolo):'-' }}</td>
                             @php
                             $nptAllowQty=$rank->ranks->where('division_id', 13)->first()?->allowed_qty
                             @endphp
@@ -169,10 +169,10 @@
                             @endphp
                         <td>{{ $khantnpt ? en2mm($khantnpt):'-' }}</td>
                         @php
-                        $nptpolo=$nptAllowQty-$khantnpt
+                        $nptpolo=$khantnpt - $nptAllowQty
                         @endphp
                         <td>
-                            {{ $nptpolo ? en2mm($nptpolo):'-' }}</td>
+                            {{ $nptpolo ?$nptpolo > 0 ? '(+)'. en2mm($nptpolo):en2mm($nptpolo):'-' }}</td>
                             @php
                             $mdyAllowQty=$rank->ranks->where('division_id', 14)->first()?->allowed_qty
                             @endphp
@@ -183,10 +183,10 @@
                             @endphp
                         <td>{{ $khantmdy ? en2mm($khantmdy):'-' }}</td>
                         @php
-                        $mdypolo=$mdyAllowQty-$khantmdy
+                        $mdypolo=$khantmdy - $mdyAllowQty
                         @endphp
                         <td>
-                            {{ $mdypolo ? en2mm($mdypolo):'-' }}</td>
+                            {{ $mdypolo ?$mdypolo > 0 ? '(+)'. en2mm($mdypolo):en2mm($mdypolo):'-' }}</td>
                             @php
                             $shanAllowQty=$rank->ranks->where('division_id', 15)->first()?->allowed_qty
                             @endphp
@@ -197,10 +197,10 @@
                             @endphp
                         <td>{{$khantshan ? en2mm($khantshan):'-' }}</td>
                         @php
-                        $shanpolo=$shanAllowQty-$khantshan
+                        $shanpolo=$khantshan - $shanAllowQty
                         @endphp
                         <td>
-                            {{ $shanpolo ? en2mm($shanpolo):'-' }}</td>
+                            {{ $shanpolo ?$shanpolo > 0? '(+)'. en2mm($shanpolo):en2mm($shanpolo):'-' }}</td>
                             @php
                             $monAllowQty=$rank->ranks->where('division_id', 16)->first()?->allowed_qty
                             @endphp
@@ -211,10 +211,10 @@
                             @endphp
                         <td>{{ $khantmon ? en2mm($khantmon):'-' }}</td>
                         @php
-                        $monpolo =$monAllowQty-$khantmon
+                        $monpolo =$khantmon - $monAllowQty
                         @endphp
                         <td>
-                            {{ $monpolo ? en2mm($monpolo):'-'}}</td>
+                            {{ $monpolo ?$monpolo > 0 ? '(+)'. en2mm($monpolo):en2mm($monpolo):'-'}}</td>
                             @php
                             $ayaAllowQty=$rank->ranks->where('division_id', 17)->first()?->allowed_qty
                             @endphp
@@ -225,10 +225,10 @@
                             @endphp
                         <td>{{ $khantaya ? en2mm($khantaya):'-' }}</td>
                         @php
-                        $ayapolo=$rank->getDivisionRankById(17)?->allowed_qty  - $count_aya 
+                        $ayapolo=$count_aya - ($rank->getDivisionRankById(17)?->allowed_qty)
                         @endphp
                         <td>
-                            {{ $ayapolo ? en2mm($ayapolo):'-' }}</td>
+                            {{ $ayapolo ?$ayapolo > 0 ? '(+)' .en2mm($ayapolo):en2mm($ayapolo):'-' }}</td>
                             @php
                             $sagaingAllowQty=$rank->ranks->where('division_id', 18)->first()?->allowed_qty
                             @endphp
@@ -239,10 +239,10 @@
                             @endphp
                         <td>{{ $khantsagaing ? en2mm($khantsagaing):'-' }}</td>
                         @php
-                            $sagaingpolo = $rank->getDivisionRankById(18)?->allowed_qty  - $count_sagaing 
+                            $sagaingpolo = $count_sagaing - ($rank->getDivisionRankById(18)?->allowed_qty)
                         @endphp
                         <td>
-                            {{ $sagaingpolo ? en2mm($sagaingpolo) :'-' }}</td>
+                            {{ $sagaingpolo ?$sagaingpolo > 0 ? '(+)'. en2mm($sagaingpolo) :en2mm($sagaingpolo) :'-' }}</td>
                             @php
                             $tanindaryiAllowQty=$rank->ranks->where('division_id', 19)->first()?->allowed_qty
                             @endphp
@@ -253,10 +253,10 @@
                             @endphp
                         <td>{{ $khanttanindaryi ? en2mm($khanttanindaryi):'-'}}</td>
                         @php
-                        $tanindaryipolo=$rank->getDivisionRankById(19)?->allowed_qty - $count_tanindaryi 
+                        $tanindaryipolo=$count_tanindaryi - ($rank->getDivisionRankById(19)?->allowed_qty)
                         @endphp
                         <td>
-                            {{ $tanindaryipolo ? en2mm($tanindaryipolo):'-' }}</td>
+                            {{ $tanindaryipolo ?$tanindaryipolo > 0 ? '(+)'. en2mm($tanindaryipolo):en2mm($tanindaryipolo):'-' }}</td>
                             @php
                             $kayinAllowQty=$rank->ranks->where('division_id', 20)->first()?->allowed_qty
                             @endphp
@@ -267,10 +267,10 @@
                             @endphp
                         <td>{{$khantkayin ? en2mm($khantkayin):'-'}}</td>
                         @php
-                        $kayinpolo = $rank->getDivisionRankById(20)?->allowed_qty - $count_kayin 
+                        $kayinpolo = $count_kayin -($rank->getDivisionRankById(20)?->allowed_qty)
                         @endphp
                         <td>
-                            {{ $kayinpolo ? en2mm($kayinpolo):'-' }}</td>
+                            {{ $kayinpolo ? $kayinpolo > 0 ? "(+)". en2mm($kayinpolo):en2mm($kayinpolo):'-' }}</td>
                             @php
                             $bagoAllowQty=$rank->ranks->where('division_id', 21)->first()?->allowed_qty
                             @endphp
@@ -281,10 +281,10 @@
                             @endphp
                         <td>{{ $khantbago ? en2mm($khantbago):'-' }}</td>
                         @php
-                        $bagopolo =$rank->getDivisionRankById(21)?->allowed_qty - $count_bago 
+                        $bagopolo =$count_bago - ($rank->getDivisionRankById(21)?->allowed_qty)
                         @endphp
                         <td>
-                            {{ $bagopolo ? en2mm($bagopolo):'-'}}</td>
+                            {{ $bagopolo ?$bagopolo > 0 ?'(+)'.en2mm($bagopolo):en2mm($bagopolo):'-'}}</td>
                             @php
                             $magwayAllowQty=$rank->ranks->where('division_id', 22)->first()?->allowed_qty
                             @endphp
@@ -295,10 +295,10 @@
                             @endphp
                         <td>{{ $khantmagway ? en2mm($khantmagway):'-' }}</td>
                         @php
-                            $magwaypolo =$rank->getDivisionRankById(22)?->allowed_qty - $count_magway 
+                            $magwaypolo =$count_magway - ($rank->getDivisionRankById(22)?->allowed_qty)
                         @endphp
                         <td>
-                           {{ $magwaypolo ? en2mm($magwaypolo):'-'}}</td>
+                           {{ $magwaypolo ?$magwaypolo > 0 ? '(+)'. en2mm($magwaypolo):en2mm($magwaypolo):'-'}}</td>
                            @php
                            $kayahAllowQty =$rank->ranks->where('division_id', 23)->first()?->allowed_qty
                            @endphp
@@ -309,10 +309,10 @@
                             @endphp
                         <td>{{$khantkayah ? en2mm($khantkayah):'-'}}</td>
                         @php
-                        $kayahpolo = $rank->getDivisionRankById(23)?->allowed_qty - $count_kayah 
+                        $kayahpolo = $count_kayah - ($rank->getDivisionRankById(23)?->allowed_qty)
                         @endphp
                         <td>
-                            {{ $kayahpolo ? en2mm($kayahpolo):'-' }}</td>
+                            {{ $kayahpolo ?$kayahpolo > 0 ? '(+)'. en2mm($kayahpolo):en2mm($kayahpolo):'-' }}</td>
                             @php
                             $kachinAllowQty = $rank->ranks->where('division_id', 24)->first()?->allowed_qty
                             @endphp
@@ -323,10 +323,10 @@
                             @endphp
                         <td>{{ $khantkachin ? en2mm($khantkachin):'-' }}</td>
                         @php
-                        $kachinpolo= $rank->getDivisionRankById(24)?->allowed_qty - $count_kachin 
+                        $kachinpolo= $count_kachin - ($rank->getDivisionRankById(24)?->allowed_qty)
                         @endphp
                         <td>
-                            {{ $kachinpolo ? en2mm($kachinpolo):'-'}}
+                            {{ $kachinpolo ?$kachinpolo > 0 ? '(+)'. en2mm($kachinpolo):en2mm($kachinpolo):'-'}}
                         </td>
                         @php
                         $rakhineAllowQty = $rank->ranks->where('division_id', 25)->first()?->allowed_qty
@@ -338,10 +338,10 @@
                             @endphp
                         <td>{{ $khantrakhine ? en2mm($khantrakhine):'-'}}</td>
                         @php
-                        $rakhinepolo = $rank->getDivisionRankById(25)?->allowed_qty - $count_rakhine 
+                        $rakhinepolo = $count_rakhine - ($rank->getDivisionRankById(25)?->allowed_qty)
                         @endphp
                         <td>
-                            {{ $rakhinepolo ? en2mm($rakhinepolo):'-' }}</td>
+                            {{ $rakhinepolo ?$rakhinepolo > 0 ? "(+)". en2mm($rakhinepolo):en2mm($rakhinepolo):'-' }}</td>
                             @php
                             $chinAllowQty = $rank->ranks->where('division_id', 26)->first()?->allowed_qty
                             @endphp
@@ -352,10 +352,10 @@
                             @endphp
                         <td>{{ $khantchin ? en2mm($khantchin):'-' }}</td>
                         @php
-                        $chinpolo = $rank->getDivisionRankById(26)?->allowed_qty - $count_chin 
+                        $chinpolo = $count_chin - ($rank->getDivisionRankById(26)?->allowed_qty)
                         @endphp
                         <td>
-                            {{ $chinpolo ? en2mm($chinpolo):'-'}}</td>
+                            {{ $chinpolo ?$chinpolo > 0 ? "(+)". en2mm($chinpolo):en2mm($chinpolo):'-'}}</td>
                             @php
                             $totalAllowQty = $rank->getRankByDivRange(12,26)->sum('allowed_qty')
                             @endphp
@@ -366,10 +366,10 @@
                             @endphp
                         <td>{{ $totalcount ? en2mm($totalcount):'-'}}</td>
                         @php
-                        $totalpolo = $rank->getRankByDivRange(12,26)->sum('allowed_qty') - $count_total 
+                        $totalpolo = $count_total - ($rank->getRankByDivRange(12,26)->sum('allowed_qty'))
                         @endphp
                         <td>
-                            {{ $totalpolo ? en2mm($totalpolo):'-' }}</td>
+                            {{ $totalpolo ?$totalpolo > 0? "(+)". en2mm($totalpolo):en2mm($totalpolo):'-' }}</td>
                     </tr>
                     @php
                         $total_allowed_qty += $rank->allowed_qty;
