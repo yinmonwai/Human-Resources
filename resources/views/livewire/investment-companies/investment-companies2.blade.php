@@ -1310,10 +1310,6 @@
                                 <td class="border border-black p-2 font-semibold">
                                     {{ $secondtotalstaff1+$secondtotalstaff2 ? en2mm($secondtotalstaff1+$secondtotalstaff2):'-' }}
                                 </td>
-                               
-                                {{-- <td class="border border-black p-2 font-semibold">
-                                    {{ $secondtotalstaff2 ? en2mm($secondtotalstaff2) : '-' }}
-                                </td> --}}
                             </tr>
                             <tr>
                                 <td class="border border-black p-2 font-semibold" colspan="2">ပေါင်း</td>
