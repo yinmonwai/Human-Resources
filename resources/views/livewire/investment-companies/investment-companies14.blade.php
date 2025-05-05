@@ -115,9 +115,9 @@
 
                                             <td class="border border-black text-center p-2">{{ $khantsiman ? en2mm($khantsiman) : '-'}}</td>
                                             @php
-                                            $simanpolo=$rank->getDivisionRankById(1)?->allowed_qty -  $khantsiman 
+                                            $simanpolo= $khantsiman - ($rank->getDivisionRankById(1)?->allowed_qty)
                                             @endphp
-                                            <td class="border border-black text-center p-2">{{ $simanpolo ? en2mm($simanpolo) :'-'}}
+                                            <td class="border border-black text-center p-2">{{ $simanpolo ? $simanpolo > 0? '(+)'.en2mm($simanpolo):en2mm($simanpolo) :'-'}}
                                             </td>
                                             @php
                                             $secondAllowQty=$rank->getDivisionRankById(2)?->allowed_qty
@@ -128,9 +128,9 @@
                                             @endphp
                                             <td class="border border-black text-center p-2">{{ $khantyinn1 ? en2mm($khantyinn1):'-'}}</td>
                                             @php
-                                            $yinn1polo=$rank->getDivisionRankById(2)?->allowed_qty -  $count_yinn_1 
+                                            $yinn1polo=$count_yinn_1 -($rank->getDivisionRankById(2)?->allowed_qty)
                                             @endphp
-                                            <td class="border border-black text-center p-2">{{ $yinn1polo ? en2mm($yinn1polo) :'-'}}
+                                            <td class="border border-black text-center p-2">{{ $yinn1polo ? $yinn1polo > 0? '(+)'.en2mm($yinn1polo): en2mm($yinn1polo) :'-'}}
                                             </td>
                                             @php
                                             $thirdAllowQty=$rank->getDivisionRankById(3)?->allowed_qty
@@ -141,9 +141,9 @@
                                             @endphp
                                             <td class="border border-black text-center p-2">{{ $khantyinn2 ? en2mm($khantyinn2):'-'}}</td>
                                             @php
-                                            $yinn2polo=$rank->getDivisionRankById(3)?->allowed_qty -  $count_yinn_2
+                                            $yinn2polo= $count_yinn_2 - ($rank->getDivisionRankById(3)?->allowed_qty)
                                             @endphp
-                                            <td class="border border-black text-center p-2">{{ $yinn2polo ? en2mm($yinn2polo) : '-'}}
+                                            <td class="border border-black text-center p-2">{{ $yinn2polo ? $yinn2polo > 0? '(+)'.en2mm($yinn2polo): en2mm($yinn2polo) : '-'}}
                                             </td>
                                             @php
                                             $fourthAllowQty=$rank->getDivisionRankById(4)?->allowed_qty
@@ -154,9 +154,9 @@
                                             @endphp
                                             <td class="border border-black text-center p-2">{{ $khantyinn3 ? en2mm($khantyinn3):'-'}}</td>
                                             @php
-                                            $yinn3polo =$rank->getDivisionRankById(4)?->allowed_qty -  $count_yinn_3
+                                            $yinn3polo = $count_yinn_3 - ($rank->getDivisionRankById(4)?->allowed_qty)
                                             @endphp
-                                            <td class="border border-black text-center p-2">{{ $yinn3polo ? en2mm($yinn3polo) :'-'}}
+                                            <td class="border border-black text-center p-2">{{ $yinn3polo ? $yinn3polo > 0? '(+)'.en2mm($yinn3polo): en2mm($yinn3polo) :'-'}}
                                             </td>
                                             @php
                                             $fiveAllowQty=$rank->getDivisionRankById(5)?->allowed_qty
@@ -167,9 +167,9 @@
                                             @endphp
                                             <td class="border border-black text-center p-2">{{ $khantyinn4 ? en2mm($khantyinn4):'-'}}</td>
                                             @php
-                                            $yinn4polo= $rank->getDivisionRankById(5)?->allowed_qty -  $count_yinn_4
+                                            $yinn4polo= $count_yinn_4 - ($rank->getDivisionRankById(5)?->allowed_qty)
                                             @endphp
-                                            <td class="border border-black text-center p-2">{{ $yinn4polo ? en2mm($yinn4polo) :'-'}}
+                                            <td class="border border-black text-center p-2">{{ $yinn4polo ? $yinn4polo > 0? '(+)'.en2mm($yinn4polo): en2mm($yinn4polo) :'-'}}
                                             </td>
                                             @php
                                             $sixAllowQty=$rank->getDivisionRankById(6)?->allowed_qty
@@ -180,7 +180,7 @@
                                             @endphp
                                             <td class="border border-black text-center p-2">{{ $khantmuwarda ? en2mm($khantmuwarda): '-'}}</td>
                                             @php
-                                            $muwardapolo=$rank->getDivisionRankById(6)?->allowed_qty - $count_mu_warda
+                                            $muwardapolo=$count_mu_warda - ($rank->getDivisionRankById(6)?->allowed_qty )
                                             @endphp
                                             <td class="border border-black text-center p-2">
                                                {{ $muwardapolo ? en2mm($muwardapolo):'-'}}</td>
@@ -193,10 +193,10 @@
                                             @endphp
                                             <td class="border border-black text-center p-2">{{ $khantyinnmhyinttin ? en2mm($khantyinnmhyinttin):'-'}}</td>
                                             @php
-                                            $yinnmhyinttinpolo=$rank->getDivisionRankById(7)?->allowed_qty -  $count_yinn_mhyint_tin
+                                            $yinnmhyinttinpolo=$count_yinn_mhyint_tin - ($rank->getDivisionRankById(7)?->allowed_qty)
                                             @endphp
                                             <td class="border border-black text-center p-2">
-                                               {{ $yinnmhyinttinpolo ? en2mm($yinnmhyinttinpolo): '-'}}</td>
+                                               {{ $yinnmhyinttinpolo ? $yinnmhyinttinpolo > 0? '(+)'.en2mm($yinnmhyinttinpolo): en2mm($yinnmhyinttinpolo): '-'}}</td>
                                                @php
                                                $eightAllowQty=$rank->getDivisionRankById(8)?->allowed_qty
                                                @endphp
@@ -206,10 +206,10 @@
                                             @endphp
                                             <td class="border border-black text-center p-2">{{ $khantyinnkyeekyat ? en2mm($khantyinnkyeekyat):'-'}}</td>
                                             @php
-                                                $yinnkyeekyatpolo= $rank->getDivisionRankById(8)?->allowed_qty -  $count_yinn_kyee_kyat
+                                                $yinnkyeekyatpolo= $count_yinn_kyee_kyat - ($rank->getDivisionRankById(8)?->allowed_qty)
                                             @endphp
                                             <td class="border border-black text-center p-2">
-                                                {{ $yinnkyeekyatpolo ? en2mm($yinnkyeekyatpolo):'-'}}</td>
+                                                {{ $yinnkyeekyatpolo ? $yinnkyeekyatpolo > 0? '(+)'.en2mm($yinnkyeekyatpolo): en2mm($yinnkyeekyatpolo):'-'}}</td>
                                                 @php
                                                     $nineAllowQty=$rank->getDivisionRankById(9)?->allowed_qty
                                                 @endphp
@@ -219,10 +219,10 @@
                                             @endphp
                                             <td class="border border-black text-center p-2">{{ $khantsimankaine ? en2mm($khantsimankaine):'-'}}</td>
                                             @php
-                                            $simankainepolo= $rank->getDivisionRankById(9)?->allowed_qty -  $count_si_man_kaine
+                                            $simankainepolo=  $count_si_man_kaine -($rank->getDivisionRankById(9)?->allowed_qty)
                                             @endphp
                                             <td class="border border-black text-center p-2">
-                                                {{ $simankainepolo ? en2mm($simankainepolo):'-'}}</td>
+                                                {{ $simankainepolo ? $simankainepolo > 0? '(+)'.en2mm($simankainepolo): en2mm($simankainepolo):'-'}}</td>
                                                 @php
                                                 $tenAllowQty=$rank->getDivisionRankById(10)?->allowed_qty
                                                 @endphp
@@ -232,7 +232,7 @@
                                             @endphp
                                             <td class="border border-black text-center p-2">{{ $khantcompany ? en2mm($khantcompany):'-'}}</td>
                                             @php
-                                                $companypolo=$rank->getDivisionRankById(10)?->allowed_qty -  $count_company 
+                                                $companypolo=$count_company - ($rank->getDivisionRankById(10)?->allowed_qty)
                                             @endphp
                                             <td class="border border-black text-center p-2">{{ $companypolo ? en2mm($companypolo) :'-'}}
                                             </td>
@@ -245,9 +245,9 @@
                                             @endphp
                                             <td class="border border-black text-center p-2">{{ $khanthr ? en2mm($khanthr):'-'}}</td>
                                             @php
-                                            $hrpolo=$rank->getDivisionRankById(11)?->allowed_qty -  $count_hr
+                                            $hrpolo=$count_hr - ($rank->getDivisionRankById(11)?->allowed_qty)
                                             @endphp
-                                            <td class="border border-black text-center p-2">{{ $hrpolo ? en2mm($hrpolo):'-'}}</td>
+                                            <td class="border border-black text-center p-2">{{ $hrpolo ? $hrpolo > 0? '(+)'.en2mm($hrpolo): en2mm($hrpolo):'-'}}</td>
                                             @php
                                             $totalAllowQty=$rank->getRankByDivRange(1,11)->sum('allowed_qty')
                                             @endphp
@@ -257,9 +257,9 @@
                                             @endphp
                                             <td class="border border-black text-center p-2">{{ $totalkhantcount ? en2mm($totalkhantcount):'-'}}</td>
                                             @php
-                                            $totalpolo=$rank->getRankByDivRange(1,11)->sum('allowed_qty') -  $count_total
+                                            $totalpolo=$count_total - ($rank->getRankByDivRange(1,11)->sum('allowed_qty'))
                                             @endphp
-                                            <td class="border border-black text-center p-2">{{ $totalpolo ? en2mm($totalpolo) :'-'}}
+                                            <td class="border border-black text-center p-2">{{ $totalpolo ? $totalpolo > 0? '(+)'.en2mm($totalpolo): en2mm($totalpolo) :'-'}}
                                             </td>
                                         </tr>
                         @php
