@@ -98,7 +98,7 @@
         @endif
     </table>
 
-    {{-- @if ($confirm_edit || $confirm_add)
+    @if ($confirm_edit || $confirm_add)
         @include($modal)
-    @endif --}}
+    @endif
 </div>
