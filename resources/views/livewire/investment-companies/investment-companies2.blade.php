@@ -1,3 +1,4 @@
+<div class="w-full">
     <div class="flex justify-center w-full h-[83vh] overflow-y-auto">
         <div class="w-full mx-auto px-3 py-4">
             {{-- <x-primary-button type="button" wire:click="go_pdf()">PDF</x-primary-button> --}}
@@ -71,8 +72,6 @@
                                 <th class="border border-black text-center p-2">မ</th>
                                 <th class="border border-black text-center p-2">ကျား</th>
                                 <th class="border border-black text-center p-2">မ</th>
-                                {{-- <th class="border border-black text-center p-2">ကျား</th>
-                                <th class="border border-black text-center p-2">မ</th> --}}
                             </tr>
                         </thead>
                         <tbody class="text-center h-8 p-2">
@@ -122,261 +121,262 @@
                                     <td class="border border-black p-2">{{ en2mm(++$count) }}</td>
                                     <td class="border border-black p-2">{{ $payscale->name }}</td>
                                     <td class="border border-black p-2">{{ en2mm($payscale->staff->count()) }}</td>
+                                    
                                     @php
-                                        $kachincount1 = $kachin_staffs
+                                        $firstkachincount1 = $kachin_staffs
                                             ->where('gender_id', 1)
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     @endphp
                                     <td class="border border-black p-2">
-                                        {{ $kachincount1 ? en2mm($kachincount1) : '-' }}</td>
+                                        {{ $firstkachincount1 ? en2mm($firstkachincount1) : '-' }}</td>
                                     @php
-                                        $kachincount2 = $kachin_staffs
+                                        $firstkachincount2 = $kachin_staffs
                                             ->where('gender_id', 2)
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     @endphp
                                     <td class="border border-black p-2">
-                                        {{ $kachincount2 ? en2mm($kachincount2) : '-' }}</td>
+                                        {{ $firstkachincount2 ? en2mm($firstkachincount2) : '-' }}</td>
                                     @php
-                                        $kayahcount1 = $kayah_staffs
+                                        $firstkayahcount1 = $kayah_staffs
                                             ->where('gender_id', 1)
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     @endphp
-                                    <td class="border border-black p-2">{{ $kayahcount1 ? en2mm($kayahcount1) : '-' }}
+                                    <td class="border border-black p-2">{{ $firstkayahcount1 ? en2mm($firstkayahcount1) : '-' }}
                                     </td>
                                     @php
-                                        $kayahcount2 = $kayah_staffs
+                                        $firstkayahcount2 = $kayah_staffs
                                             ->where('gender_id', 2)
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     @endphp
-                                    <td class="border border-black p-2">{{ $kayahcount2 ? en2mm($kayahcount2) : '-' }}
+                                    <td class="border border-black p-2">{{ $firstkayahcount2 ? en2mm($firstkayahcount2) : '-' }}
                                     </td>
                                     @php
-                                        $kayincount1 = $kayin_staffs
+                                        $firstkayincount1 = $kayin_staffs
                                             ->where('gender_id', 1)
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     @endphp
-                                    <td class="border border-black p-2">{{ $kayincount1 ? en2mm($kayincount1) : '-' }}
+                                    <td class="border border-black p-2">{{ $firstkayincount1 ? en2mm($firstkayincount1) : '-' }}
                                     </td>
                                     @php
-                                        $kayincount2 = $kayin_staffs
+                                        $firstkayincount2 = $kayin_staffs
                                             ->where('gender_id', 2)
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     @endphp
-                                    <td class="border border-black p-2">{{ $kayincount2 ? en2mm($kayincount2) : '-' }}
+                                    <td class="border border-black p-2">{{ $firstkayincount2 ? en2mm($firstkayincount2) : '-' }}
                                     </td>
                                     @php
-                                        $chincount1 = $chin_staffs
+                                        $firstchincount1 = $chin_staffs
                                             ->where('gender_id', 1)
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     @endphp
-                                    <td class="border border-black p-2">{{ $chincount1 ? en2mm($chincount1) : '-' }}
+                                    <td class="border border-black p-2">{{ $firstchincount1 ? en2mm($firstchincount1) : '-' }}
                                     </td>
                                     @php
-                                        $chincount2 = $chin_staffs
+                                        $firstchincount2 = $chin_staffs
                                             ->where('gender_id', 2)
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     @endphp
-                                    <td class="border border-black p-2">{{ $chincount2 ? en2mm($chincount2) : '-' }}
+                                    <td class="border border-black p-2">{{ $firstchincount2 ? en2mm($firstchincount2) : '-' }}
                                     </td>
                                     @php
-                                        $moncount1 = $mon_staffs
+                                        $firstmoncount1 = $mon_staffs
                                             ->where('gender_id', 1)
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     @endphp
-                                    <td class="border border-black p-2">{{ $moncount1 ? en2mm($moncount1) : '-' }}
+                                    <td class="border border-black p-2">{{ $firstmoncount1 ? en2mm($moncount1) : '-' }}
                                     </td>
                                     @php
-                                        $moncount2 = $mon_staffs
+                                        $firstmoncount2 = $mon_staffs
                                             ->where('gender_id', 2)
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     @endphp
-                                    <td class="border border-black p-2">{{ $moncount2 ? en2mm($moncount2) : '-' }}
+                                    <td class="border border-black p-2">{{ $firstmoncount2 ? en2mm($firstmoncount2) : '-' }}
                                     </td>
                                     @php
-                                        $rakhinecount1 = $rakhine_staffs
-                                            ->where('gender_id', 1)
-                                            ->where('payscale_id', $payscale->id)
-                                            ->count();
-                                    @endphp
-                                    <td class="border border-black p-2">
-                                        {{ $rakhinecount1 ? en2mm($rakhinecount1) : '-' }}</td>
-                                    @php
-                                        $rakhinecount2 = $rakhine_staffs
-                                            ->where('gender_id', 2)
-                                            ->where('payscale_id', $payscale->id)
-                                            ->count();
-                                    @endphp
-                                    <td class="border border-black p-2">
-                                        {{ $rakhinecount2 ? en2mm($rakhinecount2) : '-' }}</td>
-                                    @php
-                                        $shancount1 = $shan_staffs
-                                            ->where('gender_id', 1)
-                                            ->where('payscale_id', $payscale->id)
-                                            ->count();
-                                    @endphp
-                                    <td class="border border-black p-2">{{ $shancount1 ? en2mm($shancount1) : '-' }}
-                                    </td>
-                                    @php
-                                        $shancount2 = $shan_staffs
-                                            ->where('gender_id', 2)
-                                            ->where('payscale_id', $payscale->id)
-                                            ->count();
-                                    @endphp
-                                    <td class="border border-black p-2">{{ $shancount2 ? en2mm($shancount2) : '-' }}
-                                    </td>
-                                    @php
-                                        $sagaingcount1 = $sagaing_staffs
+                                        $firstrakhinecount1 = $rakhine_staffs
                                             ->where('gender_id', 1)
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     @endphp
                                     <td class="border border-black p-2">
-                                        {{ $sagaingcount1 ? en2mm($sagaingcount1) : '-' }}</td>
+                                        {{ $firstrakhinecount1 ? en2mm($firstrakhinecount1) : '-' }}</td>
                                     @php
-                                        $sagaingcount2 = $sagaing_staffs
+                                        $firstrakhinecount2 = $rakhine_staffs
                                             ->where('gender_id', 2)
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     @endphp
                                     <td class="border border-black p-2">
-                                        {{ $sagaingcount2 ? en2mm($sagaingcount2) : '-' }}</td>
+                                        {{ $firstrakhinecount2 ? en2mm($firstrakhinecount2) : '-' }}</td>
                                     @php
-                                        $mdycount1 = $mdy_staffs
+                                        $firstshancount1 = $shan_staffs
                                             ->where('gender_id', 1)
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     @endphp
-                                    <td class="border border-black p-2">{{ $mdycount1 ? en2mm($mdycount1) : '-' }}
+                                    <td class="border border-black p-2">{{ $firstshancount1 ? en2mm($firstshancount1) : '-' }}
                                     </td>
                                     @php
-                                        $mdycount2 = $mdy_staffs
+                                        $firstshancount2 = $shan_staffs
                                             ->where('gender_id', 2)
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     @endphp
-                                    <td class="border border-black p-2">{{ $mdycount2 ? en2mm($mdycount2) : '-' }}
+                                    <td class="border border-black p-2">{{ $firstshancount2 ? en2mm($firstshancount2) : '-' }}
                                     </td>
                                     @php
-                                        $nptcount1 = $npt_staffs
+                                        $firstsagaingcount1 = $sagaing_staffs
                                             ->where('gender_id', 1)
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     @endphp
-                                    <td class="border border-black p-2">{{ $nptcount1 ? en2mm($nptcount1) : '-' }}
-                                    </td>
+                                    <td class="border border-black p-2">
+                                        {{ $firstsagaingcount1 ? en2mm($firstsagaingcount1) : '-' }}</td>
                                     @php
-                                        $nptcount2 = $npt_staffs
+                                        $firstsagaingcount2 = $sagaing_staffs
                                             ->where('gender_id', 2)
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     @endphp
-                                    <td class="border border-black p-2">{{ $nptcount2 ? en2mm($nptcount2) : '-' }}
-                                    </td>
+                                    <td class="border border-black p-2">
+                                        {{ $firstsagaingcount2 ? en2mm($firstsagaingcount2) : '-' }}</td>
                                     @php
-                                        $ygncount1 = $ygn_staffs
+                                        $firstmdycount1 = $mdy_staffs
                                             ->where('gender_id', 1)
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     @endphp
-                                    <td class="border border-black p-2">{{ $ygncount1 ? en2mm($ygncount1) : '-' }}
+                                    <td class="border border-black p-2">{{ $firstmdycount1 ? en2mm($firstmdycount1) : '-' }}
                                     </td>
                                     @php
-                                        $ygncount2 = $ygn_staffs
+                                        $firstmdycount2 = $mdy_staffs
                                             ->where('gender_id', 2)
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     @endphp
-                                    <td class="border border-black p-2">{{ $ygncount2 ? en2mm($ygncount2) : '-' }}
+                                    <td class="border border-black p-2">{{ $firstmdycount2 ? en2mm($firstmdycount2) : '-' }}
                                     </td>
                                     @php
-                                        $headcount1 = $head_staffs
+                                        $firstnptcount1 = $npt_staffs
                                             ->where('gender_id', 1)
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     @endphp
-                                    <td class="border border-black p-2">{{ $headcount1 ? en2mm($headcount1) : '-' }}
+                                    <td class="border border-black p-2">{{ $firstnptcount1 ? en2mm($firstnptcount1) : '-' }}
                                     </td>
                                     @php
-                                        $headcount2 = $head_staffs
+                                        $firstnptcount2 = $npt_staffs
                                             ->where('gender_id', 2)
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     @endphp
-                                    <td class="border border-black p-2">{{ $headcount2 ? en2mm($headcount2) : '-' }}
+                                    <td class="border border-black p-2">{{ $firstnptcount2 ? en2mm($firstnptcount2) : '-' }}
                                     </td>
                                     @php
-                                        $magcount1 = $mag_staffs
+                                        $firstygncount1 = $ygn_staffs
                                             ->where('gender_id', 1)
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     @endphp
-                                    <td class="border border-black p-2">{{ $magcount1 ? en2mm($magcount1) : '-' }}
+                                    <td class="border border-black p-2">{{ $firstygncount1 ? en2mm($firstygncount1) : '-' }}
                                     </td>
                                     @php
-                                        $magcount2 = $mag_staffs
+                                        $firstygncount2 = $ygn_staffs
                                             ->where('gender_id', 2)
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     @endphp
-                                    <td class="border border-black p-2">{{ $magcount2 ? en2mm($magcount2) : '-' }}
+                                    <td class="border border-black p-2">{{ $firstygncount2 ? en2mm($firstygncount2) : '-' }}
                                     </td>
                                     @php
-                                        $pagucount1 = $pagu_staffs
+                                        $firstheadcount1 = $head_staffs
                                             ->where('gender_id', 1)
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     @endphp
-                                    <td class="border border-black p-2">{{ $pagucount1 ? en2mm($pagucount1) : '-' }}
+                                    <td class="border border-black p-2">{{ $firstheadcount1 ? en2mm($firstheadcount1) : '-' }}
                                     </td>
                                     @php
-                                        $pagucount2 = $pagu_staffs
+                                        $firstheadcount2 = $head_staffs
                                             ->where('gender_id', 2)
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     @endphp
-                                    <td class="border border-black p-2">{{ $pagucount2 ? en2mm($pagucount2) : '-' }}
+                                    <td class="border border-black p-2">{{ $firstheadcount2 ? en2mm($firstheadcount2) : '-' }}
                                     </td>
                                     @php
-                                        $tntycount1 = $tnty_staffs
+                                        $firstmagcount1 = $mag_staffs
                                             ->where('gender_id', 1)
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     @endphp
-                                    <td class="border border-black p-2">{{ $tntycount1 ? en2mm($tntycount1) : '-' }}
+                                    <td class="border border-black p-2">{{ $firstmagcount1 ? en2mm($firstmagcount1) : '-' }}
                                     </td>
                                     @php
-                                        $tntycount2 = $tnty_staffs
+                                        $firstmagcount2 = $mag_staffs
                                             ->where('gender_id', 2)
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     @endphp
-                                    <td class="border border-black p-2">{{ $tntycount2 ? en2mm($tntycount2) : '-' }}
+                                    <td class="border border-black p-2">{{ $firstmagcount2 ? en2mm($firstmagcount2) : '-' }}
                                     </td>
                                     @php
-                                        $ayacount1 = $aya_staffs
+                                        $firstpagucount1 = $pagu_staffs
                                             ->where('gender_id', 1)
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     @endphp
-                                    <td class="border border-black p-2">{{ $ayacount1 ? en2mm($ayacount1) : '-' }}
+                                    <td class="border border-black p-2">{{ $firstpagucount1 ? en2mm($firstpagucount1) : '-' }}
                                     </td>
                                     @php
-                                        $ayacount2 = $aya_staffs
+                                        $firstpagucount2 = $pagu_staffs
                                             ->where('gender_id', 2)
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     @endphp
-                                    <td class="border border-black p-2">{{ $ayacount2 ? en2mm($ayacount2) : '-' }}
+                                    <td class="border border-black p-2">{{ $firstpagucount2 ? en2mm($firstpagucount2) : '-' }}
+                                    </td>
+                                    @php
+                                        $firsttntycount1 = $tnty_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td class="border border-black p-2">{{ $firsttntycount1 ? en2mm($tntycount1) : '-' }}
+                                    </td>
+                                    @php
+                                        $firsttntycount2 = $tnty_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td class="border border-black p-2">{{ $firsttntycount2 ? en2mm($firsttntycount2) : '-' }}
+                                    </td>
+                                    @php
+                                        $firstayacount1 = $aya_staffs
+                                            ->where('gender_id', 1)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td class="border border-black p-2">{{ $firstayacount1 ? en2mm($firstayacount1) : '-' }}
+                                    </td>
+                                    @php
+                                        $firstayacount2 = $aya_staffs
+                                            ->where('gender_id', 2)
+                                            ->where('payscale_id', $payscale->id)
+                                            ->count();
+                                    @endphp
+                                    <td class="border border-black p-2">{{ $firstayacount2 ? en2mm($firstayacount2) : '-' }}
                                     </td>
                                     @php
                                         $total_staffscount1 = $total_staffs
@@ -393,8 +393,7 @@
                                     <td class="border border-black p-2">
                                        {{ $total_staffscount1+$total_staffscount2 ? en2mm($total_staffscount1+$total_staffscount2) : '-'}}</td>
                                    
-                                    {{-- <td class="border border-black p-2">
-                                        {{ $total_staffscount2 ? en2mm($total_staffscount2) : '-' }}</td> --}}
+                                  
                                 </tr>
                             @endforeach
                             <tr>
@@ -705,20 +704,7 @@
                                 <td class="border border-black p-2 font-semibold">
                                     {{ $firsttotalstaff1+$firsttotalstaff2 ? en2mm($firsttotalstaff1+$firsttotalstaff2) : '-' }}
                                 </td>
-                              
-                                {{-- <td class="border border-black p-2 font-semibold">
-                                    {{ $firsttotalstaff2 ? en2mm($firsttotalstaff2) : '-' }}
-                                </td> --}}
                             </tr>
-
-
-
-
-
-
-
-
-
                             @foreach ($second_payscales as $payscale)
                                 <tr>
                                     <td class="border border-black p-2">{{ en2mm(++$count) }}</td>
@@ -1784,14 +1770,11 @@
                                          ->where('gender_id', 2)
                                          ->whereIn('payscale_id', $first_payscales->pluck('id'))
                                          ->count();
+                                        //  dd($totalstaffcount2);
                              @endphp
                                 <td class="border border-black p-2 font-semibold">
                                     {{ $totalstaffcount1+$totalstaffcount2 ? en2mm($totalstaffcount1+$totalstaffcount2) : '-'}}
                                 </td>
-                               
-                                {{-- <td class="border border-black p-2 font-semibold">
-                                    {{ $totalstaffcount2 ? en2mm($totalstaffcount2) : '-' }}
-                                </td> --}}
                             </tr>
 
                             {{-- @foreach ($third_payscales as $payscale)
@@ -2143,13 +2126,11 @@
                                 <td class="border border-black p-2 font-semibold">
                                     {{ $thirdtotalstaffcount1+$thirdtotalstaffcount2 ? en2mm($thirdtotalstaffcount1+$thirdtotalstaffcount2): '-' }}
                                 </td>
-                               
-                              
                             </tr>
-
                         </tbody>
                     </table>
                 </div>
             </div>
         </div>
     </div>
+</div>

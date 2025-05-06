@@ -98,6 +98,7 @@ class LocalTrainingReport extends Component
     ]);
     $phpWord->setDefaultFontSize(12);
     $pStyle_7=array('align' => 'center', 'spaceAfter' => 0, 'spaceBefore' => 0);
+    $pStyle_8=array('align' => 'left', 'spaceAfter' => 0, 'spaceBefore' => 0);
 
     // Title styles
     $phpWord->addTitleStyle(1, ['bold' => true, 'size' => 12], ['alignment' => 'center', 'spaceBefore' => 200]);
@@ -110,7 +111,7 @@ class LocalTrainingReport extends Component
 
     $table = $section->addTable(['borderSize' => 6, 'cellMargin' => 4]);
     $table->addRow(50,array('tblHeader' => true));
-    $table->addCell(700)->addText('စဉ်', ['bold' => true],$pStyle_7);
+    $table->addCell(1000)->addText('စဉ်', ['bold' => true],$pStyle_7);
     $table->addCell(5000)->addText("အမည်", ['bold' => true],$pStyle_7);
     $table->addCell(4500)->addText('ရာထူး', ['bold' => true],$pStyle_7);
     $table->addCell(4000)->addText('သင်တန်းအမည်', ['bold' => true],$pStyle_7);
@@ -125,12 +126,12 @@ class LocalTrainingReport extends Component
             $table->addRow();
 
             if ($isFirstTraining) {
-                $table->addCell(700, ['vMerge' => 'restart'])->addText(en2mm($index + 1),null,$pStyle_7);
-                $table->addCell(5000, ['vMerge' => 'restart'])->addText($staff->name,null,$pStyle_7);
-                $table->addCell(4000, ['vMerge' => 'restart'])->addText($staff->currentRank->name ?? '',null,$pStyle_7);
+                $table->addCell(1000, ['vMerge' => 'restart'])->addText(en2mm($index + 1),null,$pStyle_8);
+                $table->addCell(5000, ['vMerge' => 'restart'])->addText($staff->name,null,$pStyle_8);
+                $table->addCell(4000, ['vMerge' => 'restart'])->addText($staff->currentRank->name ?? '',null,$pStyle_8);
                 $isFirstTraining = false;
             } else {
-                $table->addCell(700, ['vMerge' => 'continue']);
+                $table->addCell(1000, ['vMerge' => 'continue']);
                 $table->addCell(5000, ['vMerge' => 'continue']);
                 $table->addCell(4000, ['vMerge' => 'continue']);
             }

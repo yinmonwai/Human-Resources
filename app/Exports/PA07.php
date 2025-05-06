@@ -36,38 +36,148 @@ class PA07 implements FromView ,WithStyles
 
     public function view(): View
     {
+        // [$year, $month] = explode('-', $this->filterRange);
+        // $this->year = $year;
+        // $this->month = $month;
+
+        // $previousMonthDate = Carbon::createFromDate($this->year, $this->month)->subMonth();
+
+        // $this->previousYear = $previousMonthDate->year;
+        // $this->previousMonth = $previousMonthDate->month;
+
+        // $high_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))
+        //     ->where(function ($query) use ($previousMonthDate) {
+        //         $query->where(function ($subQuery) use ($previousMonthDate) {
+        //             // Active and status hasn't changed during the previous month
+        //             $subQuery
+        //                 ->where('join_date', '<=', $previousMonthDate->endOfMonth()) // Status was set before this month
+        //                 ->where('previous_active_status', '1');
+        //         });
+        //     })
+        //     ->whereYear('join_date', '<=', $year)
+        //     ->whereMonth('join_date', '<=', $this->previousMonth) // To ensure they were active during the previous month
+        //     ->count();
+        // $low_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', [2, 3]))
+        //     ->where(function ($query) use ($previousMonthDate) {
+        //         $query->where(function ($subQuery) use ($previousMonthDate) {
+        //             $subQuery
+        //                 ->where('join_date', '<=', $previousMonthDate->endOfMonth()) // Status was set before this month
+        //                 ->where('previous_active_status', '1');
+        //         });
+        //     })
+        //     ->whereYear('join_date', '<=', $year)
+        //     ->whereMonth('join_date', '<=', $this->previousMonth) // To ensure they were active during the previous month
+        //     ->count();
+        // $query = Staff::query();
+        // $high_reduced_staffs = Staff::whereNotNull('retire_type_id')
+        //     ->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))
+        //     ->whereYear('retire_date', $this->year)
+        //     ->whereMonth('retire_date', $this->month)
+        //     ->get();
+
+        // $low_reduced_staffs = Staff::whereNotNull('retire_type_id')
+        //     ->whereHas('currentRank', fn($q) => $q->where('staff_type_id', [2, 3]))
+        //     ->whereYear('retire_date', $this->year)
+        //     ->whereMonth('retire_date', $this->month)
+        //     ->get();
+        // $total_reduced_staffs = Staff::whereIn('retire_type_id', [1, 2, 4, 5])
+        //     ->whereYear('retire_date', $this->year)
+        //     ->whereMonth('retire_date', $this->month)
+        //     ->get();
+
+        // $high_new_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))
+        //     ->where('is_newly_appointed', true)
+        //     ->whereYear('created_at', $this->year)
+        //     ->whereMonth('created_at', $this->month)
+        //     ->count();
+        // $low_new_staffs = Staff::whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))
+        //     ->where('is_newly_appointed', true)
+        //     ->whereYear('created_at', $this->year)
+        //     ->whereMonth('created_at', $this->month)
+        //     ->count();
+        // $total_new_staffs = $high_new_staffs + $low_new_staffs;
+
+        // $high_leave_staffs = Staff::where('retire_type_id', 6)
+        //     ->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))
+        //     ->whereYear('retire_date', $this->year)
+        //     ->whereMonth('retire_date', $this->month)
+        //     ->count();
+        // $low_leave_staffs = Staff::where('retire_type_id', 6)
+        //     ->whereHas('currentRank', fn($q) => $q->where('staff_type_id', [2, 3]))
+        //     ->whereYear('retire_date', $this->year)
+        //     ->whereMonth('retire_date', $this->month)
+        //     ->count();
+        // $total_leave_staffs = $high_leave_staffs + $low_leave_staffs;
+
+        // $high_transfer_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))
+        //     ->where('is_newly_appointed', false)
+        //     ->whereYear('join_date', $this->year)
+        //     ->whereMonth('join_date', $this->month)
+        //     ->count();
+        // $low_transfer_staffs = Staff::whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))
+        //     ->where('is_newly_appointed', false)
+        //     ->whereYear('join_date', $this->year)
+        //     ->whereMonth('join_date', $this->month)
+        //     ->count();
+        // $total_transfer_staffs = $high_transfer_staffs + $low_transfer_staffs;
+
+        // $high_reduced_total = Staff::whereIn('retire_type_id', [1, 2, 4, 5])
+        //     ->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))
+        //     ->whereYear('retire_date', $this->year)
+        //     ->whereMonth('retire_date', $this->month)
+        //     ->count();
+
+        // $low_reduced_total = Staff::whereIn('retire_type_id', [1, 2, 4, 5])
+        //     ->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))
+        //     ->whereYear('retire_date', $this->year)
+        //     ->whereMonth('retire_date', $this->month)
+        //     ->count();
+
+        // $high_left_staffs = $high_staffs + $high_new_staffs + $high_transfer_staffs - ($high_leave_staffs + $high_reduced_total);
+        // $low_left_staffs = $low_staffs + $low_new_staffs + $low_transfer_staffs - ($low_leave_staffs + $low_reduced_total);
+        // $total_left_staffs = $high_left_staffs + $low_left_staffs;
         [$year, $month] = explode('-', $this->filterRange);
-        $this->year = $year;
-        $this->month = $month;
+$this->year = $year;
+$this->month = $month;
 
-        $previousMonthDate = Carbon::createFromDate($this->year, $this->month)->subMonth();
+// Get the previous month and year
+$previousMonthDate = Carbon::createFromDate($this->year, $this->month)->subMonth();
+$this->previousYear = $previousMonthDate->year;
+$this->previousMonth = $previousMonthDate->month;
 
-        $this->previousYear = $previousMonthDate->year;
-        $this->previousMonth = $previousMonthDate->month;
+// Define start and end of previous month
+$startOfPreviousMonth = Carbon::createFromDate($this->previousYear, $this->previousMonth)->startOfMonth();
+$endOfPreviousMonth = Carbon::createFromDate($this->previousYear, $this->previousMonth)->endOfMonth();
 
-        $high_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))
-            ->where(function ($query) use ($previousMonthDate) {
-                $query->where(function ($subQuery) use ($previousMonthDate) {
-                    // Active and status hasn't changed during the previous month
-                    $subQuery
-                        ->where('join_date', '<=', $previousMonthDate->endOfMonth()) // Status was set before this month
-                        ->where('previous_active_status', '1');
-                });
-            })
-            ->whereYear('join_date', '<=', $year)
-            ->whereMonth('join_date', '<=', $this->previousMonth) // To ensure they were active during the previous month
-            ->count();
-        $low_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', [2, 3]))
-            ->where(function ($query) use ($previousMonthDate) {
-                $query->where(function ($subQuery) use ($previousMonthDate) {
-                    $subQuery
-                        ->where('join_date', '<=', $previousMonthDate->endOfMonth()) // Status was set before this month
-                        ->where('previous_active_status', '1');
-                });
-            })
-            ->whereYear('join_date', '<=', $year)
-            ->whereMonth('join_date', '<=', $this->previousMonth) // To ensure they were active during the previous month
-            ->count();
+// Apply filter to query
+$results = Staff::whereBetween('current_rank_date', [$startOfPreviousMonth, $endOfPreviousMonth])->get();
+
+        $high_staffs = Staff::whereHas('currentRank', fn($q) => 
+        $q->where('staff_type_id', 1)
+    )->where(function ($query) use ($previousMonthDate) {
+        $query->where(function ($subQuery) use ($previousMonthDate) {
+            $subQuery
+                ->where('join_date', '<=', $previousMonthDate->endOfMonth())
+                ->where('previous_active_status', '1');
+        });
+    })
+    ->whereYear('join_date', '<=', $previousMonthDate->year)
+    ->whereMonth('join_date', '<=', $previousMonthDate->month) // Ensures they joined on or before the previous month
+    ->count();
+
+      
+        $low_staffs = Staff::whereHas('currentRank', fn($q) => 
+        $q->where('staff_type_id', 2)
+    )->where(function ($query) use ($previousMonthDate) {
+        $query->where(function ($subQuery) use ($previousMonthDate) {
+            $subQuery
+                ->where('join_date', '<=', $previousMonthDate->endOfMonth())
+                ->where('previous_active_status', '1');
+        });
+    })
+    ->whereYear('join_date', '<=', $previousMonthDate->year)
+    ->whereMonth('join_date', '<=', $previousMonthDate->month) // Ensures they joined on or before the previous month
+    ->count();
         $query = Staff::query();
         $high_reduced_staffs = Staff::whereNotNull('retire_type_id')
             ->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))
@@ -75,8 +185,13 @@ class PA07 implements FromView ,WithStyles
             ->whereMonth('retire_date', $this->month)
             ->get();
 
+        // $low_reduced_staffs = Staff::whereNotNull('retire_type_id')
+        //     ->whereHas('currentRank', fn($q) => $q->where('staff_type_id', [2, 3]))
+        //     ->whereYear('retire_date', $this->year)
+        //     ->whereMonth('retire_date', $this->month)
+        //     ->get();
         $low_reduced_staffs = Staff::whereNotNull('retire_type_id')
-            ->whereHas('currentRank', fn($q) => $q->where('staff_type_id', [2, 3]))
+            ->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 2))
             ->whereYear('retire_date', $this->year)
             ->whereMonth('retire_date', $this->month)
             ->get();
@@ -84,17 +199,14 @@ class PA07 implements FromView ,WithStyles
             ->whereYear('retire_date', $this->year)
             ->whereMonth('retire_date', $this->month)
             ->get();
-
-        $high_new_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))
-            ->where('is_newly_appointed', true)
-            ->whereYear('created_at', $this->year)
-            ->whereMonth('created_at', $this->month)
+        $high_new_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->whereYear('current_rank_date', $this->year) ->whereMonth('current_rank_date', $this->month)
             ->count();
-        $low_new_staffs = Staff::whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))
-            ->where('is_newly_appointed', true)
-            ->whereYear('created_at', $this->year)
-            ->whereMonth('created_at', $this->month)
-            ->count();
+        // $low_new_staffs = Staff::whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))
+        //     ->whereYear('current_rank_date', $this->year)
+        //     ->whereMonth('current_rank_date', $this->month)
+        //     ->count();
+        $low_new_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 2))->whereYear('current_rank_date', $this->year) ->whereMonth('current_rank_date', $this->month)
+        ->count();
         $total_new_staffs = $high_new_staffs + $low_new_staffs;
 
         $high_leave_staffs = Staff::where('retire_type_id', 6)
@@ -102,23 +214,39 @@ class PA07 implements FromView ,WithStyles
             ->whereYear('retire_date', $this->year)
             ->whereMonth('retire_date', $this->month)
             ->count();
+    //     $high_leave_staffs = Staff::where('retire_type_id', 6)
+    // ->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))
+    // ->whereYear('retire_date', $this->year)
+    // ->whereMonth('retire_date', $this->month)
+    // ->whereHas('promotion', function ($q) {
+    //     $q->whereYear('promotion_date', $this->year)
+    //       ->whereMonth('promotion_date', $this->month);
+    // })
+    // ->count();
+        // $low_leave_staffs = Staff::where('retire_type_id', 6)
+        //     ->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 2))
+        //     ->whereYear('retire_date', $this->year)
+        //     ->whereMonth('retire_date', $this->month)
+        //     ->count();
         $low_leave_staffs = Staff::where('retire_type_id', 6)
-            ->whereHas('currentRank', fn($q) => $q->where('staff_type_id', [2, 3]))
-            ->whereYear('retire_date', $this->year)
-            ->whereMonth('retire_date', $this->month)
-            ->count();
+        ->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 2))
+        ->whereYear('retire_date', $this->year)
+        ->whereMonth('retire_date', $this->month)
+        ->whereHas('promotion', function ($q) {
+            $q->whereYear('promotion_date', $this->year)
+              ->whereMonth('promotion_date', $this->month);
+        })
+        ->count();
         $total_leave_staffs = $high_leave_staffs + $low_leave_staffs;
 
         $high_transfer_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))
-            ->where('is_newly_appointed', false)
-            ->whereYear('join_date', $this->year)
-            ->whereMonth('join_date', $this->month)
+            ->whereYear('retire_date', $this->year)
+            ->whereMonth('retire_date', $this->month)
             ->count();
-        $low_transfer_staffs = Staff::whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))
-            ->where('is_newly_appointed', false)
-            ->whereYear('join_date', $this->year)
-            ->whereMonth('join_date', $this->month)
-            ->count();
+        $low_transfer_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 2))
+        ->whereYear('retire_date', $this->year)
+        ->whereMonth('retire_date', $this->month)
+        ->count();
         $total_transfer_staffs = $high_transfer_staffs + $low_transfer_staffs;
 
         $high_reduced_total = Staff::whereIn('retire_type_id', [1, 2, 4, 5])
@@ -126,9 +254,8 @@ class PA07 implements FromView ,WithStyles
             ->whereYear('retire_date', $this->year)
             ->whereMonth('retire_date', $this->month)
             ->count();
-
         $low_reduced_total = Staff::whereIn('retire_type_id', [1, 2, 4, 5])
-            ->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))
+            ->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 2))
             ->whereYear('retire_date', $this->year)
             ->whereMonth('retire_date', $this->month)
             ->count();
@@ -140,6 +267,7 @@ class PA07 implements FromView ,WithStyles
 
 
         $data = [
+            'query' => $query,
             'high_staffs' => $high_staffs,
             'low_staffs' => $low_staffs,
             'high_reduced_staffs' => $high_reduced_staffs,

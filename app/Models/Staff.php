@@ -95,9 +95,9 @@ class Staff extends Model
     {
         return $this->hasMany(Promotion::class);
     }
-
-
-
+    public function depromotion(){
+        return $this->hasMany(Depromotion::class);
+    }
 
     public function gender()
     {

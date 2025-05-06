@@ -1,7 +1,6 @@
 <?php
 
 namespace App\Livewire\InvestmentCompanies;
-
 use App\Exports\PA02;
 use App\Models\Payscale;
 use App\Models\Staff;
@@ -9,7 +8,6 @@ use Livewire\Component;
 use Maatwebsite\Excel\Facades\Excel;
 use Mccarlosen\LaravelMpdf\Facades\LaravelMpdf as PDF;
 use PhpOffice\PhpWord\PhpWord;
-
 class InvestmentCompanies2 extends Component
 {
     public $count=0;
@@ -427,7 +425,7 @@ class InvestmentCompanies2 extends Component
         $pagu_staffs = Staff::where('current_division_id', 21)->get();
         $tnty_staffs = Staff::where('current_division_id', 19)->get();
         $aya_staffs = Staff::where('current_division_id', 17)->get();
-        $total_staffs = Staff::whereIn('current_division_id', [1, 2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26])->get();
+        $total_staffs = Staff::whereIn('current_division_id', [24,23,20,26,16,25,15,18,14,13,12,1, 2,3,4,5,6,7,8,9,10,11,22,21,19,17])->get();
         return view('livewire.investment-companies.investment-companies2',[
             'first_payscales' => $first_payscales,
             'second_payscales' => $second_payscales,

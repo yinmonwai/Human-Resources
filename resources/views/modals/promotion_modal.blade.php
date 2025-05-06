@@ -4,9 +4,6 @@
         <!-- Modal Content -->
         <h2 class="text-lg font-semibold mb-4 text-gray-500 dark:text-white font-arial uppercase">{{ $modal_title }}</h2>
         <form wire:submit.prevent="{{$submit_form}}">
-
-
-
             <div class="mb-4">
                 <label for="previous_rank_name" class="block mb-1 text-gray-600 dark:text-green-500 font-arial">ယခင်လုပ်ကိုင်ခဲ့ဖူးသည့်ရာထူး</label>
                 <div class="relative">

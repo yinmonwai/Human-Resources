@@ -205,7 +205,7 @@
                                         @php
                                         $khantyinnmhyinttin=$count_yinn_mhyint_tin
                                         @endphp
-                                        <td>{{ $khantyinnmhyinttin ? en2mm($khantyinnmhyinttin):'-'}}</td>
+                                        <td>{{ $khantyinnmhyinttin ? en3mm($khantyinnmhyinttin):'-'}}</td>
                                         @php
                                             $yinnmhyinttinpolo=$count_yinn_mhyint_tin - ($rank->getDivisionRankById(7)?->allowed_qty)
                                             @endphp

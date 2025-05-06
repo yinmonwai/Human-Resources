@@ -50,6 +50,7 @@ class LocalTrainingReport2 extends Component
         ]);
         $phpWord->setDefaultFontSize(12);
         $pStyle_7=array('align' => 'center', 'spaceAfter' => 0, 'spaceBefore' => 0);
+        $pStyle_8=array('align' => 'left', 'spaceAfter' => 0, 'spaceBefore' => 0);
 
         $phpWord->addTitleStyle(1, ['bold' => true, 'size' => 13], ['alignment' => 'center','spaceBefore' => 200]);
         $phpWord->addTitleStyle(2, ['bold' => true, 'size' => 13], ['alignment' => 'center']);
@@ -76,12 +77,12 @@ class LocalTrainingReport2 extends Component
                 $table->addRow();
     
                 if ($isFirstTraining) {
-                    $table->addCell(700, ['vMerge' => 'restart'])->addText(en2mm($index ++),null,$pStyle_7);
-                    $table->addCell(5000, ['vMerge' => 'restart'])->addText($staff->name."\n".$staff->currentRank?->name,null,$pStyle_7);
+                    $table->addCell(700, ['vMerge' => 'restart'])->addText(en2mm($index ++),null,$pStyle_8);
+                    $table->addCell(5000, ['vMerge' => 'restart'])->addText($staff->name."\n".$staff->currentRank?->name,null,$pStyle_8);
                     $educations = collect($staff->staff_educations)
                     ->map(fn($edu) => $edu->education?->name ?? '')
                     ->filter()->implode(', ');
-                    $table->addCell(4000, ['vMerge' => 'restart'])->addText($educations,null,$pStyle_7);
+                    $table->addCell(4000, ['vMerge' => 'restart'])->addText($educations,null,$pStyle_8);
                     $isFirstTraining = false;
                 } else {
                     $table->addCell(700, ['vMerge' => 'continue']);

@@ -3,6 +3,7 @@
 namespace App\Exports;
 
 use App\Models\Payscale;
+use App\Models\Rank;
 use App\Models\Staff;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\FromView;
@@ -20,27 +21,29 @@ class PA01 implements FromView ,WithStyles
     public function view(): View
     {
         $count=0;
-        $kachin_staffs = Staff::where('current_division_id', 12)->get();
-        $kayah_staffs = Staff::where('current_division_id', 13)->get(); 
-        $kayin_staffs = Staff::where('current_division_id', 14)->get();
-        $chin_staffs = Staff::where('current_division_id', 15)->get();
-        $mon_staffs = Staff::where('current_division_id', 21)->get();
-        $rakhine_staffs = Staff::where('current_division_id', 22)->get();
-        $shan_staffs = Staff::where('current_division_id', 24)->get();
-        $sagaing_staffs = Staff::where('current_division_id', 16)->get();
-        $mdy_staffs = Staff::where('current_division_id', 20)->get();
-        $npt_staffs = Staff::where('current_division_id', 26)->get();
-        $ygn_staffs = Staff::where('current_division_id', 23)->get();
+        $first_ranks = Rank::where('staff_type_id', 1)->where('is_dica', 1)->get();
+        $second_ranks = Rank ::where('staff_type_id',2)->where('is_dica',1)->get();
+        $kachin_staffs = Staff::where('current_division_id', 24)->get();
+        $kayah_staffs = Staff::where('current_division_id', 23)->get();
+        $kayin_staffs = Staff::where('current_division_id', 20)->get();
+        $chin_staffs = Staff::where('current_division_id', 26)->get();
+        $mon_staffs = Staff::where('current_division_id', 16)->get();
+        $rakhine_staffs = Staff::where('current_division_id', 25)->get();
+        $shan_staffs = Staff::where('current_division_id', 15)->get();
+        $sagaing_staffs = Staff::where('current_division_id', 18)->get();
+        $mdy_staffs = Staff::where('current_division_id', 14)->get();
+        $npt_staffs = Staff::where('current_division_id', 13)->get();
+        $ygn_staffs = Staff::where('current_division_id', 12)->get();
         $head_staffs = Staff::whereHas('current_division', fn ($query) => $query->where('division_type_id', 1))->get();
-        $mag_staffs = Staff::where('current_division_id', 19)->get();
-        $pagu_staffs = Staff::where('current_division_id', 18)->get();
-        $tnty_staffs = Staff::where('current_division_id', 17)->get();
-        $aya_staffs = Staff::where('current_division_id', 25)->get();
-        $total_staffs = Staff::whereIn('current_division_id', [1, 2, 12, 13, 14, 15, 21, 22, 24, 16, 20, 26, 23, 19, 18, 17, 25])->get();
+        $mag_staffs = Staff::where('current_division_id', 22)->get();
+        $pagu_staffs = Staff::where('current_division_id', 21)->get();
+        $tnty_staffs = Staff::where('current_division_id', 19)->get();
+        $aya_staffs = Staff::where('current_division_id', 17)->get();
+        $total_staffs = Staff::whereIn('current_division_id', [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26])->get();
         $data = [
             'count'=>$count,
-            'first_payscales' => Payscale::where('staff_type_id', 1)->get(),
-            'second_payscales' => Payscale::where('staff_type_id', 2)->get(),
+            'first_ranks' => $first_ranks,
+            'second_ranks' => $second_ranks,
             'kachin_staffs' => $kachin_staffs,
             'kayah_staffs' => $kayah_staffs,
             'kayin_staffs' => $kayin_staffs,
@@ -58,9 +61,6 @@ class PA01 implements FromView ,WithStyles
             'tnty_staffs' => $tnty_staffs,
             'aya_staffs' => $aya_staffs,
             'total_staffs' => $total_staffs,
-         
-            
-          
         ];
         return view('excel_reports.investment_companies_report', $data);
     }

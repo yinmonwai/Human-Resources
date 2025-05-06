@@ -6,7 +6,6 @@ use App\Models\DivisionRank;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Schema;
-
 class DivisionRankSeeder extends Seeder
 {
     /**
@@ -176,7 +175,7 @@ class DivisionRankSeeder extends Seeder
 
             //state and region
 
-//yangon
+            //yangon
             [
                 '0', '0', '1', '2', '2', '10', '1', '0', '12', '0', '0', '0', '6', '0', '2', '0', '0', '2', '0', '1', '1', '0'
             ],
@@ -184,7 +183,7 @@ class DivisionRankSeeder extends Seeder
             [
                 '0', '0', '1', '3', '3', '3', '0', '1', '6', '1', '0', '0', '2', '0', '3', '1', '0', '2', '0', '2', '1', '1'
             ],
-//mandalay
+            //mandalay
 
             [
                 '0', '0', '1', '2', '3', '4', '0', '0', '4', '1', '0', '1', '2', '0', '3', '0', '0', '2', '0', '1', '1', '0'
@@ -222,8 +221,7 @@ class DivisionRankSeeder extends Seeder
             [
                 '0', '0', '1', '2', '3', '4', '0', '0', '4', '0', '0', '1', '2', '1', '3', '0', '0', '2', '0', '1', '1', '0'
             ],
-//kayar
-
+            //kayar
             [
                 '0', '0', '1', '1', '2', '4', '0', '0', '4', '0', '0', '0', '2', '1', '1', '0', '0', '1', '0', '1', '0', '0'
             ],
@@ -239,18 +237,7 @@ class DivisionRankSeeder extends Seeder
             [
                 '0', '0', '1', '1', '2', '4', '0', '0', '4', '0', '0', '0', '2', '1', '1', '0', '0', '1', '0', '1', '0', '0'
             ],
-
-
-
-
-
-           
-
-
             ];
-
-
-
             for ($i = 1; $i <= 26 ; $i++) {
 
                 for( $j = 1; $j <= 22 ; $j++) {
@@ -263,11 +250,6 @@ class DivisionRankSeeder extends Seeder
                 }
 
             };
-
-
-
-
-
 foreach ($items as $item) {
             DivisionRank::create([
                 'rank_id' => $item['rank_id'],
@@ -279,50 +261,3 @@ foreach ($items as $item) {
 
     }
 }
-
-
-// <?php
-
-// namespace Database\Seeders;
-
-// use App\Models\Division;
-// use App\Models\DivisionRank;
-// use App\Models\Rank;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-// use Illuminate\Database\Seeder;
-// use Illuminate\Support\Facades\Schema;
-
-// class DivisionRankSeeder extends Seeder
-// {
-//     /**
-//      * Run the database seeds.
-//      */
-//     public function run(): void
-//     {
-//         Schema::disableForeignKeyConstraints();
-//         DivisionRank::truncate();
-//         Schema::enableForeignKeyConstraints();
-
-//         $columns = ['rank_id', 'division_id', 'allowed_qty'];
-//         $divisions  = Division::all();
-//         $ranks = Rank::where('id', '<'  , 23 )->get();
-
-
-
-
-//         foreach ($divisions as $division) {
-//             foreach ($ranks as $rank) {
-//                 DivisionRank::create([
-//                     'rank_id' => $rank->id,
-//                     'division_id' => $division->id,
-//                     'allowed_qty' => 1,
-//                 ]);
-//             }
-//         }
-
-//         // foreach ($items as $item) {
-//             // DivisionRank::create(array_combine($columns, $item));
-//         // }
-//     }
-// }
-

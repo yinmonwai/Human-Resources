@@ -1,10 +1,8 @@
 <?php
 
 namespace App\Models;
-
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-
 class Payscale extends Model
 {
     use HasFactory;
@@ -20,10 +18,9 @@ class Payscale extends Model
     public function staff(){
         return $this->hasMany(Staff::class);
     }
-    
-public function kachinStaffs()
+public function divisionRanks()
 {
-    return $this->hasMany(Staff::class); // adjust model if needed
+    return $this->hasMany(DivisionRank::class);
 }
 
   
