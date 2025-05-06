@@ -300,7 +300,7 @@ class StaffDetail extends Component
         // 'current_division_join_date' =>'date',
         'is_newly_appointed' => 'required',
         'is_direct_appointed' => '',
-        'payscale_id' => 'required',
+        'payscale_id' => 'required|exists:payscales,id',
         'current_salary' => 'required|integer',
         'current_increment_time' => 'integer',
         'last_increment_date' => '',
@@ -390,6 +390,18 @@ class StaffDetail extends Component
         }
     }
 
+public $payscale;
+    public function updatedCurrentRankId($value)
+{
+    $rank = Rank::with('payscale')->find($value);
+    
+    if ($rank && $rank->payscale_id) {
+        $this->payscale_id = $rank->payscale_id;
+        $this->payscale = $rank->payscale->name;
+    } else {
+        $this->payscale_id = null;
+    }
+}
     public function mount()
     {
         
@@ -454,6 +466,8 @@ class StaffDetail extends Component
 
 
                 $this->divisions = Division::all();
+                $rank = Rank::with('payscale')->find($this->current_rank_id);
+    
                 $this->payscales = Payscale::all();
                 $this->sections = Section::all();
                 break;

@@ -1,4 +1,3 @@
-<div class="w-full">
     <div class="flex justify-center w-full h-[83vh] overflow-y-auto">
         <div class="w-full mx-auto px-3 py-4">
             {{-- <x-primary-button type="button" wire:click="go_pdf()">PDF</x-primary-button> --}}
@@ -2148,13 +2147,9 @@
                               
                             </tr>
 
-
-
-
                         </tbody>
                     </table>
                 </div>
             </div>
         </div>
     </div>
-</div>
