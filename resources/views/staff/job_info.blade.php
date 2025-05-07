@@ -170,8 +170,8 @@
             class="mt-1 block w-full"
             required
         /> --}}
-        {{-- <input type="text" wire:model.live="payscale" readonly class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500
-  block w-full p-2.5 font-arial" value="" /> --}}
+        <input type="text" wire:model.live="payscale"  class="bg-gray-50 border hidden border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500
+  w-full p-2.5 font-arial" value="" />
 
         {{-- <x-input-error class="mt-2" :messages="$errors->get('payscale_id')" />
     </div> --}}
