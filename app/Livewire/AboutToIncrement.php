@@ -214,7 +214,7 @@ $staffs = DB::table(function ($query) {
 
 
 
-$this->arr= $staffs->whereBetween('coming_increment_date' ,[$this->startDate->format('Y-m-d'),$this->endDate->format('Y-m-d')]) ;
+$this->arr= $staffs->whereBetween('coming_increment_date' ,[$this->startDate,$this->endDate]) ;
 
 // dd($this->arr);
     }
