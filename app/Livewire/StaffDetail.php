@@ -393,7 +393,9 @@ class StaffDetail extends Component
 public $payscale;
     public function updatedCurrentRankId($value)
 {
-    $rank = Rank::with('payscale')->find($value);
+    $rank = Rank::with('payscale')
+    ->where('id', $this->current_rank_id)
+    ->find($value);
     
     if ($rank && $rank->payscale_id) {
         $this->payscale_id = $rank->payscale_id;
@@ -454,6 +456,9 @@ public $payscale;
                 break;
 
             case 'job_info':
+
+               
+
                 $this->posts = Post::all();
                 // $this->ranks = $this->withoutScopeRanks;
                 $this->ranks = Rank::all();
@@ -898,6 +903,7 @@ public $payscale;
         $this->is_newly_appointed = $staff->is_newly_appointed;
         $this->is_direct_appointed = $staff->is_direct_appointed;
         $this->payscale_id = $staff->payscale_id;
+        $this->payscale = $staff->payscale->name ?? "";
         $this->current_section_id = $staff->current_section_id;
         $this->current_salary = $staff->current_salary;
         $this->current_increment_time = $staff->current_increment_time ?? 0;

@@ -160,8 +160,8 @@
         <x-input-error class="mt-2" :messages="$errors->get('is_direct_appointed')" />
     </div>
 
-    {{-- <div> --}}
-        {{-- <x-input-label for="လစာဝင်ငွေ" :value="__('လစာဝင်ငွေ')" /> --}}
+    <div>
+        <x-input-label for="လစာဝင်ငွေ" :value="__('လစာဝင်ငွေ')" />
         {{-- <x-select
             wire:model="payscale_id"
             :values="$payscales"
@@ -170,11 +170,11 @@
             class="mt-1 block w-full"
             required
         /> --}}
-        <input type="text" wire:model.live="payscale"  class="bg-gray-50 border hidden border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500
-  w-full p-2.5 font-arial" value="" />
+        <input type="text" wire:model.live="payscale"  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500
+        w-full p-2.5 font-arial" readonly/>
 
-        {{-- <x-input-error class="mt-2" :messages="$errors->get('payscale_id')" />
-    </div> --}}
+        <x-input-error class="mt-2" :messages="$errors->get('payscale_id')" />
+    </div>
     <div>
         <x-input-label for="လက်ရှိလစာ" :value="__('လက်ရှိလစာ')" />
         <x-text-input wire:model="current_salary" id="current_salary" class="mt-1 block w-full" type="number" required/> {{--don't wanna write with burmese lang--}}
