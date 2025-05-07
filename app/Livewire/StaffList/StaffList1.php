@@ -12,7 +12,7 @@ use Carbon\Carbon;
 
 class StaffList1 extends Component
 {
-public $selsectedDivisionTypeId = null  ;    
+public $selsectedDivisionTypeId = null  ;
 public $divisionTypes ;
     public function go_pdf(){
         $divisions = Division::where('division_type_id', 2)->get();
@@ -26,7 +26,7 @@ public $divisionTypes ;
     }
     public function go_word()
     {
-        
+
         $divisions = Division::with('staffs.currentRank')->where('division_type_id', $this->selsectedDivisionTypeId)->get();
 
         // Create a new Word document
@@ -53,18 +53,18 @@ public $divisionTypes ;
             $divisionTitle = '';
         }
         $section->addTitle(
-            "{$divisionTitle} များ၏ အရာထမ်း၊ အမှုထမ်းများစာရင်း", 
+            "{$divisionTitle} များ၏ အရာထမ်း၊ အမှုထမ်းများစာရင်း",
             2
         );
         $section->addTitle(formatDMYmm(Carbon::now()), 3);
 
-       
+
         $table = $section->addTable([
-            'borderSize' => 6, 
+            'borderSize' => 6,
             'borderColor' => '000000',
             'cellMargin' => 5
         ]);
-        
+
 
         // Add table headers
         $table->addRow();
@@ -75,7 +75,7 @@ public $divisionTypes ;
         $table->addCell(1800)->addText('စုစုပေါင်း', ['bold' => true, 'size' => 13],['alignment' => 'center', 'spaceBefore'=> 50]);
         $table->addCell(1800)->addText('နေ့စား', ['bold' => true, 'size' => 13],['alignment' => 'center', 'spaceBefore'=> 50]);
         $table->addCell(1900)->addText('မှတ်ချက်', ['bold' => true, 'size' => 13],['alignment' => 'center', 'spaceBefore'=> 50]);
-    
+
         foreach ($divisions as $index => $division) {
             $table->addRow();
             $table->addCell(900)->addText(en2mm($index + 1),null, ['alignment' => 'center', 'spaceBefore'=> 50]);
@@ -95,31 +95,31 @@ public $divisionTypes ;
             $divisionTitle = 'ရုံးချုပ်စုစုပေါင်း';
         } elseif ($this->selsectedDivisionTypeId == 2) {
             $divisionTitle = 'စုစုပေါင်း';
-        } 
+        }
         $table->addRow();
         $table->addCell(900)->addText('');
         $table->addCell(7000)->addText("{$divisionTitle}",['bold'=>true],['alignment'=>'center']);
 
         $divisionStaffCount = $divisions->sum(function($division) {
-                            
+
             return $division->staffs->filter(function($staff) {
                 return $staff->currentRank && $staff->currentRank->staff_type_id == 1;
             })->count();
         });
         $table->addCell(2300)->addText($divisionStaffCount ? en2mm($divisionStaffCount) : '-', null, ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
-       
+
         $secondPayscale = $divisions->sum(function($division) {
-            
+
             return $division->staffs->filter(function($staff) {
                 return $staff->currentRank && $staff->currentRank->staff_type_id == 2;
             })->count();
         });
-        
+
         $table->addCell(2000)->addText($secondPayscale ? en2mm($secondPayscale):'-', null, ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
         $table->addCell(2000)->addText( $divisionStaffCount  + $secondPayscale ? en2mm($divisionStaffCount  + $secondPayscale):'-', null, ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
 
         $labour = $divisions->sum(function($division) {
-                
+
             return $division->staffs->filter(function($staff) {
                 return $staff->currentRank && $staff->currentRank->staff_type_id ==3;
             })->count();
@@ -128,16 +128,17 @@ public $divisionTypes ;
         $table->addCell(2000)->addText('', null, ['alignment' => 'right', 'spaceBefore'=> 50]);
 
         // Save the file
-        $filePath = 'staff_list_report.docx';
+        $fileName = 'staff_list_report.docx';
+        $filePath = storage_path('app/' . $fileName);
         $phpWord->save($filePath, 'Word2007');
 
         // Return the file as a download response
         return response()->download($filePath)->deleteFileAfterSend(true);
     }
- 
+
     public function mount(){
         $this->divisionTypes = DivisionType::all();
-            
+
     }
     public function render()
      {
@@ -146,15 +147,15 @@ public $divisionTypes ;
 
          if($this->selsectedDivisionTypeId){
             $divisions->where('division_type_id', $this->selsectedDivisionTypeId
-         
+
          );
          }
               $divisions =     $divisions->get();
-              
+
                   $testDivision = Division::all();
         return view('livewire.staff-list.staff-list1',[
             'divisions' => $divisions,
-           
+
         ]);
      }
 }
