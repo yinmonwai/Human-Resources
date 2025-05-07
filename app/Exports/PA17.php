@@ -115,17 +115,17 @@ class PA17 implements FromView, WithStyles
         $highestRow = $sheet->getHighestRow()-1; // e.g. 19
         $highestColumn = $sheet->getHighestColumn(); // e.g. 'N'
 
-        $sheet->getColumnDimension('A')->setWidth(5.64);
-        $sheet->getColumnDimension('B')->setWidth(25.82);
-        $sheet->getColumnDimension('C')->setWidth(30.09);
-        $sheet->getColumnDimension('D')->setWidth(26.82);
-        $sheet->getColumnDimension('E')->setWidth(14.64);
-        $sheet->getColumnDimension('F')->setWidth(16.09);
-        $sheet->getColumnDimension('G')->setWidth(13.82);
-        $sheet->getColumnDimension('H')->setWidth(27.64);
-        $sheet->getColumnDimension('I')->setWidth(36.18);
-        $sheet->getColumnDimension('J')->setWidth(14.36);
-        $sheet->getColumnDimension('K')->setWidth(17.36);
+        $sheet->getColumnDimension('A')->setWidth(5.57);
+        $sheet->getColumnDimension('B')->setWidth(25.71);
+        $sheet->getColumnDimension('C')->setWidth(30);
+        $sheet->getColumnDimension('D')->setWidth(26.71);
+        $sheet->getColumnDimension('E')->setWidth(14.57);
+        $sheet->getColumnDimension('F')->setWidth(16);
+        $sheet->getColumnDimension('G')->setWidth(13.71);
+        $sheet->getColumnDimension('H')->setWidth(27.57);
+        $sheet->getColumnDimension('I')->setWidth(36.14);
+        $sheet->getColumnDimension('J')->setWidth(14.29);
+        $sheet->getColumnDimension('K')->setWidth(17.29);
         // $sheet->getColumnDimension('L')->setWidth(10.77);
 
         $sheet->getRowDimension(1)->setRowHeight(27);

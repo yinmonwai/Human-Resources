@@ -139,7 +139,8 @@
                         @foreach ($first_payscales as $payscale)
                                 <tr>
                                     <td>{{ en2mm(++$count) }}</td>
-                                    <td>{{ $payscale->name }}</td>
+                                    <td style="text-align: center;">{{ $payscale->name }}</td>
+
                                     <td>{{ en2mm($payscale->staff->count()) }}</td>
                                     @php
                                         $kachincount1 = $kachin_staffs
@@ -419,7 +420,7 @@
                                 </tr>
                             @endforeach
                             <tr>
-                                <td colspan="2">
+                                <td colspan="2" style="font-weight:bold">
                                     {{ $first_payscales[0]->staff_type->name }}ပေါင်း</td>
                                 <td>
                                     {{ en2mm($first_payscales->sum(fn($scale) => $scale->staff->count())) }}</td>
@@ -743,7 +744,7 @@
                             @foreach ($second_payscales as $payscale)
                                 <tr>
                                     <td>{{ en2mm(++$count) }}</td>
-                                    <td>{{ $payscale->name }}</td>
+                                    <td style="text-align: center">{{ $payscale->name }}</td>
                                     <td>{{ en2mm($payscale->staff->count()) }}</td>
                                     @php
                                         $kachincount1 = $kachin_staffs
@@ -1023,7 +1024,7 @@
                                 </tr>
                             @endforeach
                             <tr>
-                                <td colspan="2">
+                                <td colspan="2" style="font-weight:bold">
                                     {{ $second_payscales[0]->staff_type->name }}ပေါင်း</td>
                                 <td>
                                     {{ en2mm($second_payscales->sum(fn($scale) => $scale->staff->count())) }}</td>
@@ -1336,7 +1337,7 @@
                                 </td> --}}
                             </tr>
                             <tr>
-                                <td colspan="2">ပေါင်း</td>
+                                <td colspan="2" style="font-weight:bold">ပေါင်း</td>
                                 <td>
                                     {{ en2mm($second_payscales->sum(fn($scale) => $scale->staff->count()) + $first_payscales->sum(fn($scale) => $scale->staff->count())) }}
                                 </td>
@@ -1861,7 +1862,7 @@
                             </tr>
                         @endforeach --}}
                             <tr>
-                                <td colspan="2">
+                                <td colspan="2" style="font-weight:bold">
                                     {{ $third_payscales[0]->staff_type->name }}</td>
                                 <td>
                                     {{ en2mm($third_payscales->sum(fn($scale) => $scale->staff->count())) }}</td>

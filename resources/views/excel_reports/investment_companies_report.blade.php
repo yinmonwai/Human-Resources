@@ -297,7 +297,7 @@
                             @endphp
                         @endforeach
                         <tr>
-                            <td colspan="2">
+                            <td colspan="2" style="font-weight:bold">
                                 {{ $first_ranks[0]->staff_type->name }}ပေါင်း</td>
 
                             <td>
@@ -533,7 +533,7 @@
                             $secondFinalAllowQty2 = 0;
                         @endphp
                         <tr>
-                            <td class="border border-black p-2 font-semibold " colspan="2">
+                            <td colspan="2" style="font-weight:bold">
                                 {{ $second_ranks[0]->staff_type->name }}ပေါင်း</td>
                             <td>
                                 {{ en2mm($second_ranks->sum('allowed_qty')) }}</td>
@@ -611,7 +611,7 @@
                             </td>
                         </tr>
                         <tr>
-                            <td colspan="2">
+                            <td colspan="2" style="font-weight:bold">
                                 ပေါင်း
                             </td>
 
