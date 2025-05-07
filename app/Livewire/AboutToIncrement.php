@@ -168,7 +168,7 @@ class AboutToIncrement extends Component
 //     'x.staff_name',
 //     'x.rank_name',
 //     'x.division_name',
-//     'x.increment_time',
+//     'x.increment_time'
 //     'x.last_increment_date',
 //     'x.leave_days',
 //     DB::raw('DATE_ADD(DATE_ADD(x.last_increment_date, INTERVAL x.leave_days DAY), INTERVAL 2 YEAR) as coming_increment_date')
@@ -228,9 +228,8 @@ $this->arr= $staffs->whereBetween('coming_increment_date' ,[$this->startDate->fo
     }
     public function mount()
     {
-        $this->startDate = Carbon::now();
-        $this->endDate = Carbon::now()->addWeeks(1) ;
-
+        $this->startDate = Carbon::now()->format('Y-m-d');
+        $this->endDate = Carbon::now()->addWeeks(1)->format('Y-m-d');
     }
 
     public function doIncrementBulkAction(){
