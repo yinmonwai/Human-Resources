@@ -237,9 +237,9 @@ if ($imagePath && file_exists($imagePath) && exif_imagetype($imagePath)) {
         $table->addCell(13000)->addText('ယခုနေရပ်လိပ်စာအပြည့်အစုံ', null, $pStyle_8);
         $table->addCell(700)->addText('-', null, $pStyle_5);
         if ($staff->current_address_region_id == 1) {
-        $region_text = $staff->current_address_region->name.'။';
+        $region_text = $staff->current_address_region?->name.'။';
     } else {
-    $region_text = $staff->current_address_region->name . 'ဒေသကြီး။';
+    $region_text = $staff->current_address_region?->name . 'ဒေသကြီး။';
     }
     $table->addCell(13000)->addText(
     $staff->current_address_house_no . 

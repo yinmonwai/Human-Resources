@@ -42,17 +42,29 @@
                                 {{ en2mm($loop->index + 1) }}
                             </td>
                             <td class="border border-black text-left p-2">{{ $division->name }}</td>
-                            <td class="border border-black text-center p-2">
-                                {{ en2mm($division->staffs->filter(fn($staff) => $staff->currentRank &&
+                            @php
+                            $officerstaff = $division->staffs->filter(fn($staff) => $staff->currentRank &&
                                  $staff->currentRank->staff_type_id ==1 
-                                 )->count()) }}
-                            </td>
+                                 )->count()
+                            @endphp
                             <td class="border border-black text-center p-2">
-                                {{ en2mm($division->staffs->filter(fn($staff) => $staff->currentRank && $staff->currentRank->staff_type_id == 2)->count()) }}
+                                {{ $officerstaff  ? en2mm($officerstaff) : '-' }}
                             </td>
-                            <td class="border border-black text-center p-2">{{ en2mm($division->staffs->count() )}}</td>
+                            @php
+                            $Employeestaff = $division->staffs->filter(fn($staff) => $staff->currentRank && $staff->currentRank->staff_type_id == 2)->count()
+                            @endphp
                             <td class="border border-black text-center p-2">
-                                {{ en2mm($division->staffs->filter(fn($staff) => $staff->currentRank && $staff->currentRank->staff_type_id == 3)->count()) }}
+                                {{ $Employeestaff ? en2mm($Employeestaff) : '-'}}
+                            </td>
+                            @php
+                            $totalstaff = $division->staffs->count() 
+                            @endphp
+                            <td class="border border-black text-center p-2">{{ $totalstaff ? en2mm($totalstaff) : '-'}}</td>
+                            @php
+                            $labourstaff = $division->staffs->filter(fn($staff) => $staff->currentRank && $staff->currentRank->staff_type_id == 3)->count()
+                            @endphp
+                            <td class="border border-black text-center p-2">
+                                {{ $labourstaff ? en2mm($labourstaff):'-' }}
 
                             </td>
                             <td class="border border-black text-center p-2"></td>
@@ -63,17 +75,11 @@
 
                     <tr>
                         <td class="border border-black text-center p-2">
-
-
-
                         </td>
                         <td class="border border-black text-center p-2">
                             {{$selsectedDivisionTypeId  == 1 ? ' ရုံးချုပ်စုစုပေါင်း' : 'စုစုပေါင်း' }} 
                         </td>
                         
-                    
-                        
-            
                         @php
                         $divisionStaffCount = $divisions->sum(function($division) {
                             
@@ -84,7 +90,7 @@
                     @endphp
 
                     <td class="border border-black text-center p-2">
-                        {{ en2mm($divisionStaffCount )}}
+                        {{ $divisionStaffCount ? en2mm($divisionStaffCount):'-'}}
                     </td>
                     
                     @php
@@ -97,13 +103,13 @@
                 @endphp
 
                 <td class="border border-black text-center p-2">
-                    {{ en2mm($secondPayscale )}}
+                    {{ $secondPayscale ? en2mm($secondPayscale):'-'}}
                 </td>
                 
               
 
             <td class="border border-black text-center p-2">
-                {{ en2mm($divisionStaffCount  + $secondPayscale)}}
+                {{ $divisionStaffCount  + $secondPayscale ? en2mm($divisionStaffCount  + $secondPayscale):'-'}}
             </td>
             
 
@@ -118,17 +124,11 @@
         @endphp
 
         <td class="border border-black text-center p-2">
-            {{ en2mm($labour )}}
+            {{ $labour ? en2mm($labour) :'-'}}
         </td>
         <td class="border border-black text-center p-2">
             
         </td>
-
-
-
-
-                    
-
                     </tr>
                 </tbody>
             </table>

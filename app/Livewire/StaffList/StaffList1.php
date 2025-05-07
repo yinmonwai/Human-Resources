@@ -52,7 +52,6 @@ public $divisionTypes ;
         } else {
             $divisionTitle = '';
         }
-        // dd($divisionTitle );
         $section->addTitle(
             "{$divisionTitle} များ၏ အရာထမ်း၊ အမှုထမ်းများစာရင်း", 
             2
@@ -81,10 +80,14 @@ public $divisionTypes ;
             $table->addRow();
             $table->addCell(900)->addText(en2mm($index + 1),null, ['alignment' => 'center', 'spaceBefore'=> 50]);
             $table->addCell(8000)->addText($division->name, null, ['indentation' => ['left' => 100], 'alignment' => 'left', 'spaceBefore'=> 50]);
-            $table->addCell(2100)->addText(en2mm($division->staffs->filter(fn($staff) => $staff->currentRank && $staff->currentRank->staff_type_id == 1)->count()), null, ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
-            $table->addCell(2000)->addText(en2mm($division->staffs->filter(fn($staff) => $staff->currentRank && $staff->currentRank->staff_type_id == 2)->count()), null, ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
-            $table->addCell(1800)->addText(en2mm($division->staffs->count()), null, ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
-            $table->addCell(1800)->addText(en2mm($division->staffs->filter(fn($staff) => $staff->currentRank && $staff->currentRank->staff_type_id == 3)->count()), null, ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
+            $officerstaff = $division->staffs->filter(fn($staff) => $staff->currentRank && $staff->currentRank->staff_type_id == 1)->count();
+            $table->addCell(2100)->addText($officerstaff ? en2mm($officerstaff): '-', null, ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
+            $Employeestaff = $division->staffs->filter(fn($staff) => $staff->currentRank && $staff->currentRank->staff_type_id == 2)->count();
+            $table->addCell(2000)->addText($Employeestaff ? en2mm($Employeestaff):'-', null, ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
+            $totalstaff = $division->staffs->count();
+            $table->addCell(1800)->addText($totalstaff ? en2mm($totalstaff): '-', null, ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
+            $labourstaff = $division->staffs->filter(fn($staff) => $staff->currentRank && $staff->currentRank->staff_type_id == 3)->count();
+            $table->addCell(1800)->addText($labourstaff ? en2mm($labourstaff):'-', null, ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
             $table->addCell(2000)->addText('', null, ['alignment' => 'right', 'spaceBefore'=> 50]);
         }
 
@@ -103,7 +106,7 @@ public $divisionTypes ;
                 return $staff->currentRank && $staff->currentRank->staff_type_id == 1;
             })->count();
         });
-        $table->addCell(2300)->addText(en2mm($divisionStaffCount ), null, ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
+        $table->addCell(2300)->addText($divisionStaffCount ? en2mm($divisionStaffCount) : '-', null, ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
        
         $secondPayscale = $divisions->sum(function($division) {
             
@@ -112,9 +115,8 @@ public $divisionTypes ;
             })->count();
         });
         
-        $table->addCell(2000)->addText(en2mm($secondPayscale), null, ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
-
-        $table->addCell(2000)->addText(en2mm($divisionStaffCount  + $secondPayscale), null, ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
+        $table->addCell(2000)->addText($secondPayscale ? en2mm($secondPayscale):'-', null, ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
+        $table->addCell(2000)->addText( $divisionStaffCount  + $secondPayscale ? en2mm($divisionStaffCount  + $secondPayscale):'-', null, ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
 
         $labour = $divisions->sum(function($division) {
                 
@@ -122,7 +124,7 @@ public $divisionTypes ;
                 return $staff->currentRank && $staff->currentRank->staff_type_id ==3;
             })->count();
         });
-        $table->addCell(1500)->addText(en2mm($labour), null, ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
+        $table->addCell(1500)->addText( $labour ? en2mm($labour) : '-', null, ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
         $table->addCell(2000)->addText('', null, ['alignment' => 'right', 'spaceBefore'=> 50]);
 
         // Save the file
@@ -132,14 +134,11 @@ public $divisionTypes ;
         // Return the file as a download response
         return response()->download($filePath)->deleteFileAfterSend(true);
     }
-
-
-     
+ 
     public function mount(){
         $this->divisionTypes = DivisionType::all();
             
     }
-    
     public function render()
      {
         $divisions =
