@@ -23,10 +23,7 @@
                                
                     
                 </h1>
-                <x-select wire:model.live="selectedDivisionId" :values="$divisions" 
-                placeholder='All'
-    
-    />
+                <x-select wire:model.live="selectedDivisionId" :values="$divisions" />
     <h1 class=" text-end ">
         ရက်စွဲ - {{getTdyDateInMyanmarYearMonthDay(2)}}
     </h1>
@@ -47,6 +44,7 @@
 
                     <tbody>
                         @php
+                        $index = 0;
                         function getDivisionStaffCount($rank, $divisionId = 1) {
                             return $rank->staffs->where('current_division_id', $divisionId)->count();
                         }
@@ -58,19 +56,21 @@
                                 return $rank->is_dica == 1 && ($selectedDivisionId == 1 || !in_array($rank->id, [1, 2]));
                             }) as $rank)
                                 @php
-                                    $allowed = $rank->allowed_qty;
-                                    $count = getDivisionStaffCount($rank, 1);
+                                    $allowed = $allowed = $rank->divisionRanks->where('division_id', $selectedDivisionId)->sum('allowed_qty');
+                                    $count = getDivisionStaffCount($rank, $selectedDivisionId);
                                     $diff = $count - $allowed;
                                 @endphp
                     
+                    @if($allowed || $count)
                                 <tr>
-                                    <td class="border border-black p-2">{{ en2mm(++$count) }}</td>
+                                    <td class="border border-black p-2">{{ en2mm( ++$index) }}</td>
                                     <td class="border border-black p-2">{{ $rank->name }}</td>
                                     <td class="border border-black text-right p-2">{{ $allowed ? en2mm($allowed) : '' }}</td>
                                     <td class="border border-black text-right p-2">{{ $count ? en2mm($count) : '' }}</td>
                                     <td class="border border-black text-right p-2">{{ $diff ? en2mm($diff) : '' }}</td>
                                     <td class="border border-black p-2"></td>
                                 </tr>
+                    @endif
                             @endforeach
                         @endforeach
                     @endforeach
@@ -80,99 +80,78 @@
                             <td class="border border-black text-right p-2">
                                 {{
                                     en2mm(
-                                        $first_payscales->sum(function($payscale) {
-                                        return $payscale->ranks->sum(function($rank) {
-                                            return $rank->allowed_qty; // Assuming `allowed_qty` is numeric.
-                                        });
-                                    }
-                                    )
-                                    +
-
-                                    $second_payscales->sum(function($payscale) {
-                                        return $payscale->ranks->sum(function($rank) {
-                                            return $rank->allowed_qty; // Assuming `allowed_qty` is numeric.
-                                        });
-                                    }
-                                    )
+                                        $first_payscales->sum(function($payscale) use ($selectedDivisionId) {
+                                            return $payscale->ranks->sum(function($rank) use ($selectedDivisionId) {
+                                                return $rank->divisionRanks->where('division_id', $selectedDivisionId)->sum('allowed_qty');
+                                            });
+                                        })
+                                        +
+                                        $second_payscales->sum(function($payscale) use ($selectedDivisionId) {
+                                            return $payscale->ranks->sum(function($rank) use ($selectedDivisionId) {
+                                                return $rank->divisionRanks->where('division_id', $selectedDivisionId)->sum('allowed_qty');
+                                            });
+                                        })
                                     )
                                 }}
                             </td>
-                            
-
-
                             <td class="border border-black text-right p-2">
                                 {{
                                     en2mm(
-                                        $first_payscales->sum(function($payscale) {
-                                            return $payscale->ranks->sum(function($rank) {
-                                                return $rank->staffs->filter(function($staff) {
-                                                    return $staff->current_division_id == 1;
+                                        $first_payscales->sum(function($payscale) use ($selectedDivisionId) {
+                                            return $payscale->ranks->sum(function($rank) use ($selectedDivisionId) {
+                                                return $rank->staffs->filter(function($staff) use ($selectedDivisionId) {
+                                                    return $staff->current_division_id == $selectedDivisionId;
                                                 })->count();
                                             });
                                         }) 
                                         +
-                                        $second_payscales->sum(function($payscale) {
-                                            return $payscale->ranks->sum(function($rank) {
-                                                return $rank->staffs->filter(function($staff) {
-                                                    return $staff->current_division_id == 1;
+                                        $second_payscales->sum(function($payscale) use ($selectedDivisionId) {
+                                            return $payscale->ranks->sum(function($rank) use ($selectedDivisionId) {
+                                                return $rank->staffs->filter(function($staff) use ($selectedDivisionId) {
+                                                    return $staff->current_division_id == $selectedDivisionId;
                                                 })->count();
                                             });
-                                        }) 
-
+                                        })
                                     )
                                 }}
                             </td>
-                            
-
                             <td class="border border-black text-right p-2">
-                                {{
+                                {{ 
                                     en2mm(
-                                     (   $first_payscales->sum(function($payscale) {
-                                            return $payscale->ranks->sum(function($rank) {
-                                                return $rank->staffs->filter(function($staff) {
-                                                    return $staff->current_division_id == 1;
-                                                })->count();
-                                            });
-                                        }) 
-                                        +
-                                        $second_payscales->sum(function($payscale) {
-                                            return $payscale->ranks->sum(function($rank) {
-                                                return $rank->staffs->filter(function($staff) {
-                                                    return $staff->current_division_id == 1;
-                                                })->count();
-                                            });
-                                        }) )
-                                        -
                                         (
-                                            $first_payscales->sum(function($payscale) {
-                                        return $payscale->ranks->sum(function($rank) {
-                                            return $rank->allowed_qty; // Assuming `allowed_qty` is numeric.
-                                        });
-                                    }
-                                    )
-                                    +
-
-                                    $second_payscales->sum(function($payscale) {
-                                        return $payscale->ranks->sum(function($rank) {
-                                            return $rank->allowed_qty; // Assuming `allowed_qty` is numeric.
-                                        });
-                                    }
-                                    )
+                                            $first_payscales->sum(function($payscale) use ($selectedDivisionId) {
+                                                return $payscale->ranks->sum(function($rank) use ($selectedDivisionId) {
+                                                    return $rank->staffs->filter(function($staff) use ($selectedDivisionId) {
+                                                        return $staff->current_division_id == $selectedDivisionId;
+                                                    })->count();
+                                                });
+                                            }) +
+                                            $second_payscales->sum(function($payscale) use ($selectedDivisionId) {
+                                                return $payscale->ranks->sum(function($rank) use ($selectedDivisionId) {
+                                                    return $rank->staffs->filter(function($staff) use ($selectedDivisionId) {
+                                                        return $staff->current_division_id == $selectedDivisionId;
+                                                    })->count();
+                                                });
+                                            }) -
+                                            (
+                                                $first_payscales->sum(function($payscale) use ($selectedDivisionId) {
+                                                    return $payscale->ranks->sum(function($rank) use ($selectedDivisionId) {
+                                                        return $rank->divisionRanks->where('division_id', $selectedDivisionId)->sum('allowed_qty');
+                                                    });
+                                                }) +
+                                                $second_payscales->sum(function($payscale) use ($selectedDivisionId) {
+                                                    return $payscale->ranks->sum(function($rank) use ($selectedDivisionId) {
+                                                        return $rank->divisionRanks->where('division_id', $selectedDivisionId)->sum('allowed_qty');
+                                                    });
+                                                })
+                                            )
                                         )
-                                        // -
-
-
-                                    )
+                                    ) 
                                 }}
+                                
                             </td>
-
-
-
-
-                         
-                            
+                            <td class="border border-black p-2"></td>
                         </tr>
-
 
                     </tbody>
 
