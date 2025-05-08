@@ -25,7 +25,7 @@
 
 
             <div class="flex flex-wrap gap-4 justify-center mb-6">
-                <x-select wire:model.live="selectedRankId" :values="$ranks" placeholder='ရာထူးများအားလုံး' />
+                <x-select-nrc wire:model.live="selectedRankId" :values="$ranks" placeholder='ရာထူးများအားလုံး' />
 
                 <div class="flex items-center">
                     <x-input-label value="အသက်" />

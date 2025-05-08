@@ -1,4 +1,4 @@
-<div class="w-full">
+<>
     <x-slot name="header">
         <h1 class="text-white font-semibold italic font-arial">Report1</h1>
     </x-slot>
@@ -65,4 +65,4 @@
             </table>
         </div>
     </div>
-</div>
+</>

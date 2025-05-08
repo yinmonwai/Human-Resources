@@ -10,7 +10,7 @@
                 <br>
                 {{ is_null($selectedRankId) ? 'ဝန်ထမ်း' : getRankById($selectedRankId)->name }}များစာရင်း
             </h1>
-            <x-select wire:model.live="selectedRankId" :values="$ranks" placeholder='အားလုံး' />
+            <x-select-nrc wire:model.live="selectedRankId" :values="$ranks" placeholder='အားလုံး' />
             <h1 class=" text-end ">
                 ရက်စွဲ - {{ getTdyDateInMyanmarYearMonthDay(1) }}
             </h1>

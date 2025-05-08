@@ -23,6 +23,7 @@ class PA01 implements FromView ,WithStyles
         $count=0;
         $first_ranks = Rank::where('staff_type_id', 1)->where('is_dica', 1)->get();
         $second_ranks = Rank ::where('staff_type_id',2)->where('is_dica',1)->get();
+        $second_ranks_grouped = $second_ranks->groupBy('payscale_id');
         $kachin_staffs = Staff::where('current_division_id', 24)->get();
         $kayah_staffs = Staff::where('current_division_id', 23)->get();
         $kayin_staffs = Staff::where('current_division_id', 20)->get();
@@ -44,6 +45,7 @@ class PA01 implements FromView ,WithStyles
             'count'=>$count,
             'first_ranks' => $first_ranks,
             'second_ranks' => $second_ranks,
+            'second_ranks_grouped' => $second_ranks_grouped,
             'kachin_staffs' => $kachin_staffs,
             'kayah_staffs' => $kayah_staffs,
             'kayin_staffs' => $kayin_staffs,

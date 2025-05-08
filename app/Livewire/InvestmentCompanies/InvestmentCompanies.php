@@ -71,7 +71,6 @@ class InvestmentCompanies extends Component
     ), 'PA01.xlsx');
     }
   
-    
 
     public function go_word()
     {
@@ -250,9 +249,9 @@ class InvestmentCompanies extends Component
     public function render()
     {
         
-        // $first_payscales = Payscale::where('staff_type_id', 1)->get();
         $first_ranks = Rank::where('staff_type_id', 1)->where('is_dica', 1)->get();
         $second_ranks = Rank ::where('staff_type_id',2)->where('is_dica',1)->get();
+        $second_ranks_grouped = $second_ranks->groupBy('payscale_id');
         $kachin_staffs = Staff::where('current_division_id', 24)->get();
         $kayah_staffs = Staff::where('current_division_id', 23)->get();
         $kayin_staffs = Staff::where('current_division_id', 20)->get();
@@ -274,6 +273,7 @@ class InvestmentCompanies extends Component
       
         return view('livewire.investment-companies.investment-companies',[
             'first_ranks' => $first_ranks,
+            'second_ranks_grouped' => $second_ranks_grouped,
             'second_ranks' => $second_ranks,
             'kachin_staffs' => $kachin_staffs,
             'kayah_staffs' => $kayah_staffs,

@@ -70,7 +70,7 @@
     </div>
     <div>
         <x-input-label for="ဘာသာ" :value="__('ဘာသာ')" />
-        <x-select wire:model="religion_id" :values="$religions" placeholder="ဘာသာရွေးပါ" name="religion_id"
+        <x-select-nrc wire:model="religion_id" :values="$religions" placeholder="ဘာသာရွေးပါ" name="religion_id"
             class="block w-full mt-1" />
         <x-input-error class="mt-2 min-w" :messages="$errors->get('religion_id')" />
     </div>

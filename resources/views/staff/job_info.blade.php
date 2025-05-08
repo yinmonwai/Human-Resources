@@ -35,7 +35,7 @@
 
     <div>
         <x-input-label for="လက်ရှိဌာန" :value="__('လက်ရှိဌာန')" />
-        <x-select
+        <x-select-nrc
             wire:model="current_department_id"
             :values="$dica_departments"
             placeholder="လက်ရှိဌာနရွေးပါ"

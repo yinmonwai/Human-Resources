@@ -18,7 +18,7 @@
                             ['id' => in_array($trainingLocation, [1, 2]), 'name' => 'ပြည်တွင်း'],
                             ['id' => 3, 'name' => 'ပြည်ပ'],
                         ]" />
-                    <x-select wire:model.live="selectedRankId" :values="$ranks" placeholder='ရာထူးများအားလုံး' />
+                    <x-select-nrc wire:model.live="selectedRankId" :values="$ranks" placeholder='ရာထူးများအားလုံး' />
                     <input type="Month" wire:model.live='From' :values="From">
                     မှ
                     <input type="Month" wire:model.live='To' :values="To">

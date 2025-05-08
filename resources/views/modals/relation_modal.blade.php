@@ -14,7 +14,7 @@
 
             <div class="mb-4">
                 <label for="name" class="block mb-1 text-gray-600 dark:text-green-500 font-arial">တော်စပ်ပုံ</label>
-                <x-select
+                <x-select-nrc
                 wire:model="relationship_type_id"
                 :values="$relasionShips"
                 placeholder="တော်စပ်ပုံအမျိုးအစား"

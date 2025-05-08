@@ -46,95 +46,34 @@
                     </thead>
 
                     <tbody>
-                        @foreach ($first_payscales as $payscale)
-                     
-                        @foreach($payscale->ranks->filter(function($rank) use ($selectedDivisionId) {
+                        @php
+                        function getDivisionStaffCount($rank, $divisionId = 1) {
+                            return $rank->staffs->where('current_division_id', $divisionId)->count();
+                        }
+                    @endphp
+                    
+                    @foreach ([$first_payscales, $second_payscales] as $payscales)
+                        @foreach ($payscales as $payscale)
+                            @foreach($payscale->ranks->filter(function($rank) use ($selectedDivisionId) {
                                 return $rank->is_dica == 1 && ($selectedDivisionId == 1 || !in_array($rank->id, [1, 2]));
                             }) as $rank)
-                            <tr>
-                                <td class="border border-black p-2">{{en2mm(++$count)}}</td>
-                               
-                                <td class="border border-black p-2">
-                               
-                                    {{ $rank->name }}
-                             
-                                </td>
-                                <td class="border text-right border-black p-2"> 
-                                    {{ en2mm ($rank->allowed_qty )}}
-                                </td>
-
-                                <td class="border border-black text-right  p-2"> 
-                                    {{ en2mm ($rank->staffs->filter(function ($staff) {
-                                        return $staff->current_division_id == 1;
-                                    })->count())
-                                     }}
-                                    
-                                </td>
-                                <td class="border border-black p-2 text-right "> 
-                                    {{ en2mm($rank->staffs->filter(function ($staff) {
-                                        return $staff->current_division_id == 1;
-                                    })->count() - $rank->allowed_qty)
-                                     }}
-                                    
-                                </td>
-                                <td class="border border-black p-2">
-
-                                </td>
-
-                            </tr>
-
+                                @php
+                                    $allowed = $rank->allowed_qty;
+                                    $count = getDivisionStaffCount($rank, 1);
+                                    $diff = $count - $allowed;
+                                @endphp
+                    
+                                <tr>
+                                    <td class="border border-black p-2">{{ en2mm(++$count) }}</td>
+                                    <td class="border border-black p-2">{{ $rank->name }}</td>
+                                    <td class="border border-black text-right p-2">{{ $allowed ? en2mm($allowed) : '' }}</td>
+                                    <td class="border border-black text-right p-2">{{ $count ? en2mm($count) : '' }}</td>
+                                    <td class="border border-black text-right p-2">{{ $diff ? en2mm($diff) : '' }}</td>
+                                    <td class="border border-black p-2"></td>
+                                </tr>
                             @endforeach
-                           
-                           
-                       
-                
+                        @endforeach
                     @endforeach
-                    @foreach ($second_payscales as $payscale)
-                     
-                    @foreach($payscale->ranks->filter(function($rank) use ($selectedDivisionId) {
-                                return $rank->is_dica == 1 && ($selectedDivisionId == 1 || !in_array($rank->id, [1, 2]));
-                            }) as $rank)
-                     
-                    <tr>
-                        <td class="border border-black p-2 ">{{en2mm(++$count)}}</td>
-                       
-                        <td class="border border-black p-2">
-                       
-                            {{ $rank->name }}
-                     
-                        </td>
-                        <td class="border text-right border-black  p-2"> 
-                            {{ en2mm ($rank->allowed_qty )}}
-                        </td>
-
-                        <td class="border border-black p-2 text-right"> 
-                            {{ en2mm ($rank->staffs->filter(function ($staff) {
-                                return $staff->current_division_id == 1;
-                            })->count())
-                             }}
-                            
-                        </td>
-                        <td class="border border-black p-2 text-right" > 
-                            {{ en2mm($rank->staffs->filter(function ($staff) {
-                                return $staff->current_division_id == 1;
-                            })->count() - $rank->allowed_qty)
-                             }}
-                            
-                        </td>
-                        <td class="border border-black p-2">
-
-                        </td>
-
-                    </tr>
-
-                    @endforeach
-                   
-                   
-               
-        
-            @endforeach
-
-
                         <tr class="font-bold">
                             <td class="border border-black text-center p-2"></td>
                             <td class="border border-black text-center p-2">ပေါင်း</td>
