@@ -188,7 +188,7 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'verified'])->group(function () {
-   
+
 
     Route::view('dashboard', 'dashboard')->name('dashboard');
     Route::view('home', 'home')->name('home');
@@ -278,7 +278,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/last_pay_certificate/{staff_id}/{cert_id?}', LastPayCertificate::class)->name('pdf_staff_report_last_pay_detail');
     Route::get('/last_pay_certificate-main/{staff_id}', LastPayCertificateMain::class)->name('pdf_staff_report_last_pay_main');
 
-  
+
 
     Route::get('/pdf_staff_report_leave_3/{staff_id?}', LeaveDate::class)->name('pdf_staff_report_leave_3');
     Route::get('/pdf_staff_report_staff_list_2/{staff_id?}', StaffList2::class)->name('pdf_staff_report_staff_list_2');
@@ -431,3 +431,5 @@ Route::get('/internal_transfer/{staff}', InternalTransfer::class)->name('interna
 });
 
 require __DIR__ . '/auth.php';
+require __DIR__ . '/test.php';
+
