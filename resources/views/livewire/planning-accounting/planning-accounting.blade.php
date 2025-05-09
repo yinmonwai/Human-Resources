@@ -46,7 +46,7 @@
 
                             @if ($includeStaff)
                                 <tr>
-                                    <td class="border border-black p-2">{{ $loop->iteration }}</td>
+                                    <td class="border border-black p-2">{{ en2mm($loop->iteration) }}</td>
                                     <td class="border border-black p-2">{{ $staff->name }}</td>
                                     <td class="border border-black p-2">{{ $staff->currentRank?->name }}</td>
                                     <td class="border border-black p-2"></td>

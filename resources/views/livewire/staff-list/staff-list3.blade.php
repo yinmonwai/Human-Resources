@@ -6,7 +6,7 @@
         <div class="w-full mx-auto px-3 py-4">
             <h2 class="font-semibold text-center">ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုးဦးစီးဌာန</h2>
 
-            <h2 class="font-semibold text-center">ရုံးချုပ် ဌာနခွဲများ၏အရာထမ်း၊ အမှုထမ်းများစာရင်း</h2>
+            <h2 class="font-semibold text-center">အရာထမ်း၊ အမှုထမ်း ကျား/မ စာရင်း(အချုပ်)</h2>
           <h1 class=" text-end">
             {{getTdyDateInMyanmarYearMonthDay(2)}}
           </h1>

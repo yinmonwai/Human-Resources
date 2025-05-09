@@ -121,8 +121,4 @@ class SpouseFatherSibling extends Component
 
      return $spouseFatherSibling;
     }
-
-
-
-    
 }

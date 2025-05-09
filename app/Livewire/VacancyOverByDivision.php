@@ -52,6 +52,7 @@ class VacancyOverByDivision extends Component
     $second_payscales = Payscale::where('staff_type_id', 2)->get();
     
     $phpWord = new \PhpOffice\PhpWord\PhpWord();
+  
     $section = $phpWord->addSection([
         'orientation' => 'portrait',
         'marginLeft'  => \PhpOffice\PhpWord\Shared\Converter::inchToTwip(1),

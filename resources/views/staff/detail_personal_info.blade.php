@@ -32,66 +32,6 @@
             <span class="sr-only">Add Icon</span>
         </button>
     </div>
-    {{-- @include('staff_multiple_table', [
-    'column_names' => ['ဘွဲ့အုပ်စု', 'ဘွဲ့အမျိုးအစား', 'ရရှိခဲ့သောဘွဲ့အမည်', 'ကျောင်းအမည်',
-    'မြို့','မှ','ထိ','မှတ်ချက်'],
-    'data_master_add_stats' => ['edu_group', 'edu_type', null, null, null, null, null, null],
-    'column_vals' => $schools,
-    'column_types' => [
-    [
-    'type' => 'select',
-    'wire_array_name' => 'schools',
-    'wire_array_key' => 'education_group',
-    'select_values' => $education_groups,
-    'next_col_update' => null,
-    'next_col_model' => null,
-    'next_col_model_related' => null,
-    'ini_array' => 'eduTypes',
-    ],
-    [
-    'type' => 'select',
-    'wire_array_name' => 'schools',
-    'wire_array_key' => 'education_type',
-    'select_values' => $education_types,
-    'next_col_update' => null,
-    'next_col_model' => null,
-    'next_col_model_related' => null,
-    'ini_array' => null,
-    ],
-    [
-    'type' => 'text',
-    'wire_array_name' => 'schools',
-    'wire_array_key' => 'education',
-    ],
-    [
-    'type' => 'text',
-    'wire_array_name' => 'schools',
-    'wire_array_key' => 'school_name',
-    ],
-    [
-    'type' => 'text',
-    'wire_array_name' => 'schools',
-    'wire_array_key' => 'town',
-    ],
-    [
-    'type' => 'text',
-    'wire_array_name' => 'schools',
-    'wire_array_key' => 'from_date',
-    ],
-    [
-    'type' => 'text',
-    'wire_array_name' => 'schools',
-    'wire_array_key' => 'to_date',
-    ],
-    [
-    'type' => 'text',
-    'wire_array_name' => 'schools',
-    'wire_array_key' => 'remark',
-    ],
-
-    ],
-    'del_method' => 'remove_schools',
-    ]) --}}
     @include('livewire/tables/multiple', [
     'column_names' => ['ဘွဲ့အုပ်စု', 'ဘွဲ့အမျိုးအစား', 'ရရှိခဲ့သောဘွဲ့အမည်', 'ကျောင်းအမည်',
     'မြို့','မှ','ထိ','မှတ်ချက်'],
@@ -125,62 +65,7 @@
     'add_modal' => 'add_trainings_modal',    
     'del_method' => 'removeTrainings',
     ])
-    {{-- @include('table_for_trainings', [
-    'column_names' => ['သင်တန်းအမည်','သင်တန်းအမှတ်စဉ်' , 'မှ', 'ထိ', 'နေရာ', 'နိုင်ငံ',
-    'သင်တန်းအမျိုးအစား','အဆင့်အတန်း'],
-    'data_master_add_stats' => [null, null, null, null, null, null, null, null, null],
-    'add_event' => 'add_trainings',
-    'column_vals' => $trainings,
-    'column_types' => [
-    [
-    'type' => 'search_select',
-    'wire_array_name' => 'trainings',
-    'wire_array_key' => 'training_type',
-    'select_values' => $training_types,
-    ],
-
-    [
-    'type' => 'text',
-    'wire_array_name' => 'trainings',
-    'wire_array_key' => 'batch',
-    ],
-    [
-    'type' => 'date',
-    'wire_array_name' => 'trainings',
-    'wire_array_key' => 'from_date',
-    ],
-    [
-    'type' => 'date',
-    'wire_array_name' => 'trainings',
-    'wire_array_key' => 'to_date',
-    ],
-    [
-    'type' => 'text',
-    'wire_array_name' => 'trainings',
-    'wire_array_key' => 'location',
-    ],
-    [
-    'type' => 'search_select',
-    'wire_array_name' => 'trainings',
-    'wire_array_key' => 'country',
-    'select_values' => $countries,
-    ],
-    [
-    'type' => 'select',
-    'wire_array_name' => 'trainings',
-    'next_col_update' => null,
-    'wire_array_key' => 'training_location',
-    'select_values' => $training_locations,
-    ],
-    [
-    'type' => 'text',
-    'wire_array_name' => 'trainings',
-    'wire_array_key' => 'remark',
-    ],
-    ],
-    'del_method' => 'remove_trainings',
-    ]) --}}
-
+    
 
 </div>
 <div class="w-full h-auto py-5">

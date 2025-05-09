@@ -39,20 +39,6 @@ class recommendations extends Component
             'recommendations_recommend_by.required' => 'recommend_by Field is required.',
         ];
     }
-    
-    // public function recommendationCreate($id,$staffId,$recommendations_recommend_by){
-    //     dd($id);
-    //     $recommendation = Recommendation::updateOrCreate([
-    //         'id'=>$id
-    //     ],
-        
-    //         [
-    //     'staff_id' => $staffId,
-    //     'recommend_by' => $recommendations_recommend_by == '' ? null : $recommendations_recommend_by,
-    //       ]);
-  
-    //       return $recommendation;
-    //   }
       public function setCreate($staffId, $recommendations_recommend_by)
     {
         $recommendation = Recommendation::updateOrCreate(

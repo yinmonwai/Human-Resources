@@ -85,12 +85,13 @@ use App\Livewire\StaffDetail\StaffLanguages as ChLanguages;
 use App\Livewire\StaffDetail\StaffRewards as ChStaffRewards;
 use App\Livewire\StaffDetail\Educations as ChEducations;
 use App\Livewire\StaffDetail\Recommendations as chRecommendations;
-
-
+use App\Livewire\StaffDetail\WorkingDepartment as StaffDetailWorkingDepartment;
+use App\Models\WorkingDepartment;
 use Illuminate\Support\Carbon as SupportCarbon;
 use Illuminate\Validation\ValidationException;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
+use App\Livewire\StaffDetail\WorkingDepartment as ChWorkingDepartments;
 
 class StaffDetail extends Component
 {
@@ -137,6 +138,7 @@ class StaffDetail extends Component
 
     public $postings = [];
     public $side_departments = [];
+    public $working_departments = [];
 
     //relative
     public $father_townships = [];
@@ -424,6 +426,7 @@ public $payscale;
         $this->update_index;
 
         $this->postings = [];
+        $this->working_departments = [];
         $this->schools = [];
         $this->trainings = [];
         $this->awards = [];
@@ -512,14 +515,12 @@ public $payscale;
 
     private function initializeArrays($staff_id)
     {
-
-
-
         $this->educations = [];
         $this->recommendations = [];
         $this->recommend_by;
         $this->update_index;
         $this->postings = [];
+        $this->working_departments = [];
         $this->schools = [];
         $this->trainings = [];
         $this->awards = [];
@@ -546,6 +547,8 @@ public $payscale;
             case 'job_info':
                 $recommendations = Recommendation::where('staff_id', $staff_id)->get();
                 $postings = Posting::where('staff_id', $staff_id)->orderBy('rank_id', 'desc')->get();
+                $working_departments = WorkingDepartment::where('staff_id', $staff_id)->get();
+               
 
                 // dd($postings);
 
@@ -555,6 +558,16 @@ public $payscale;
                         'recommend_by' => $rec->recommend_by,
                     ];
                 }
+                foreach ($working_departments as $working_department) {
+                    $this->working_departments[] = [
+                        'id' => $working_department->id,
+                       
+                        'department_name' => $working_department->department_name,
+                        'from_date' => $working_department->from_date,
+                        'to_date' => $working_department->to_date,
+                    ];
+                }
+                
 
 
 
@@ -1028,6 +1041,16 @@ public $payscale;
     {
         $this->spouse_mother_siblings[] = ['id' => null, 'name' => '', 'ethnic' => null, 'religion' => null, 'place_of_birth' => '', 'occupation' => '', 'address' => '', 'relation' => null, 'gender_id' => null];
     }
+    // public function add_working_departments()
+    // {
+    //     $this->working_departments[] = [
+    //         'id' => null,
+    //         'department_name' => '',
+    //         'from_date' => '',
+    //         'to_date' => '',
+    //     ];
+    // }
+
 
     public function add_schools()
     {
@@ -1128,7 +1151,11 @@ public $payscale;
         $attaches = ['degree_certificate'];
         $this->removeModel('educations', StaffEducation::class, $index, $attaches);
     }
+    public function remove_working_departments($index)
+    {
 
+        $this->removeModel('working_departments', WorkingDepartment::class, $index, []);
+    }
     public function remove_schools($index)
     {
 
@@ -1616,15 +1643,6 @@ public function showConfirmStatus($status){
         $this->modal_title = 'ခွင့်';
         $this->leave_modal_open = !$this->leave_modal_open;
     }
-
-    // public function add_new()
-    // {
-    //     $this->resetValidation();
-    //     $this->reset(['staff_name', 'leave_type_name', 'from_date', 'to_date', 'qty', 'order_no', 'remark']);
-    //     $this->confirm_add = true;
-    //     $this->confirm_edit = false;
-    // }
-
     public function submitForm()
     {
         if ($this->confirm_add == true) {
@@ -1633,61 +1651,6 @@ public function showConfirmStatus($status){
             $this->updatePosition();
         }
     }
-
-    // public function createPosition()
-    // {
-    //     $this->validate();
-    //     ModelsLeave::create([
-    //         'staff_id' => $this->staff_name,
-    //         'leave_type_id' => $this->leave_type_name,
-    //         'from_date' => $this->from_date,
-    //         'to_date' => $this->to_date,
-    //         'qty' => $this->qty,
-    //         'order_no' => $this->order_no,
-    //         'remark' => $this->remark,
-    //     ]);
-    //     $this->message = 'Created successfully.';
-    //     $this->close_modal();
-    // }
-
-    // public function edit_modal($id)
-    // {
-    //     $this->resetValidation();
-    //     $this->confirm_add = false;
-    //     $this->confirm_edit = true;
-    //     $this->leave_id = $id;
-    //     $leave = ModelsLeave::findOrFail($id);
-    //     $this->staff_name = $leave->staff_id;
-    //     $this->leave_type_name = $leave->leave_type_id;
-    // }
-
-    // update
-    // public function updatePosition()
-    // {
-    //     $this->validate();
-    //     $leave = ModelsLeave::findOrFail($this->leave_id);
-    //     $leave->update([
-    //         'staff_id' => $this->staff_name,
-    //         'leave_type_id' => $this->leave_type_name,
-    //     ]);
-    //     $this->message = 'Updated successfully.';
-    //     $this->close_modal();
-    // }
-
-    // // delete confirm
-    // public function delete_confirm($id)
-    // {
-    //     $this->leave_id = $id;
-    //     $this->confirm_delete = true;
-    // }
-
-    // public function delete($id)
-    // {
-    //     ModelsLeave::find($id)->delete();
-    //     $this->confirm_delete = false;
-    // }
-
-    //
     public function closeModal()//sla
     {
         $this->displayAlertBox = false;
@@ -1697,74 +1660,6 @@ public function showConfirmStatus($status){
     {
         $this->saveDraftCheck = true;
     }
-
-    // public function add_master($type)
-    // {
-
-    //     $this->add_model = $type;
-    //     $this->submit_form = "save_{$type}";
-    // }
-
-    // public function add_modal($type)
-    // {
-    //     $this->add_model = $type;
-    //     $this->submit_form = "save_{$type}";
-    // }
-
-
-    // public function getEdu($id)
-    // {
-    //     return Education::where('id', $id)->get();
-    // }
-    // public function save_edu_group()
-    // {
-    //     EducationGroup::create([
-    //         'name' => $this->education_group_name,
-    //     ]);
-    //     $this->reset('education_group_name');
-    //     $this->render();
-    //     $this->message = 'Education Group Created Successfully.';
-    //     $this->add_model = null;
-    // }
-
-    // public function save_edu_type()
-    // {
-    //     EducationType::create([
-    //         'name' => $this->education_type_name,
-    //         'education_group_id' => $this->education_group_name
-    //     ]);
-    //     $this->reset(['education_type_name', 'education_group_name']);
-
-    //     foreach ($this->educations as $index => $edu) {
-    //         $this->educations[$index]['education_group'] = '';
-    //         $this->educations[$index]['education_type'] = '';
-    //         $this->educations[$index]['education'] = '';
-    //         $this->educations[$index]['education_types'] = [];
-    //         $this->educations[$index]['_educations'] = [];
-    //     }
-
-    //     $this->message = 'Education Type Created successfully.';
-    //     $this->add_model = null;
-    // }
-
-    // public function save_edu()
-    // {
-    //     Education::create([
-    //         'name' => $this->education_name,
-    //         'education_type_id' => $this->education_type_name
-    //     ]);
-
-    //     foreach ($this->educations as $index => $edu) {
-    //         $this->educations[$index]['education_type'] = '';
-    //         $this->educations[$index]['education'] = '';
-    //         $this->educations[$index]['_educations'] = [];
-    //     }
-
-    //     $this->reset(['education_name', 'education_type_name']);
-    //     $this->message = 'Education Created successfully.';
-    //     $this->add_model = null;
-    // }
-
     public function close_master_modal()
     {
         $this->add_model = null;
@@ -1798,15 +1693,7 @@ public function showConfirmStatus($status){
 
     public array $searchResults = [];
 
-    // #[On('searchInputUpdated')]
-    // public function searchOptions($query, $field)
-    // {
-    //     $this->searchResults = Education::where('name', 'like', "%$query%")->get()->toArray();
-    //     if ($this->searchResults) {
-    //         logger('Dispatching searchResultsUpdated', ['field' => $field, 'results' => $this->searchResults]); // Debug log
-    //         $this->dispatch('searchResultsUpdated', field: $field, results: $this->searchResults);
-    //     }
-    // }
+    
 
 
 
@@ -1819,9 +1706,6 @@ public function showConfirmStatus($status){
             $this->dispatch('searchResultsUpdated', field: $field, index: $index, results: $this->searchResults[$index]);
         }
     }
-
-
-    // ------------------start new---------------
 
     // // ------------------start အလုပ်အကိုင်အတွက် ထောက်ခံသူများ---------------
 
@@ -1927,19 +1811,152 @@ public function showConfirmStatus($status){
 
         $this->dispatch('alert', ['type' => 'success', 'message' => 'Deleted successfully!']);
     }
+public $working_departments_department_name,$working_departments_from_date,$working_departments_to_date;
+ 
+
+    public function add_working_departments_modal($type, $index = null)
+    {
+        if ($index !== null) {
+            $this->method = 'edit';
+            $this->editId = $index;
+            // ----------------- Languages -----------------
+            $id = $this->working_departments[$index]['id'];
+
+            $oldData = WorkingDepartment::findOrFail($id);
+            $this->working_departments_department_name = $oldData->department_name;
+            $this->working_departments_from_date = $oldData->from_date;
+            $this->working_departments_to_date = $oldData->to_date;
+        } else {
+            $this->working_departments_department_name = null;
+            $this->working_departments_from_date = null;
+            $this->working_departments_to_date = null;
+
+            $this->method = 'create';
+            $this->index = null;
+            $this->editId = null;
+        }
+
+        // ----------------- Languages -----------------
+        $this->data = chWorkingDepartments::datas($this->working_departments_department_name,$this->working_departments_from_date,$this->working_departments_to_date);
+
+        $this->add_model = $type;
+        $this->submit_form = "save_working_departments_modal";
+    }
+
+    public function save_working_departments_modal()
+    {
+        try {
+            $this->validate(
+                ChWorkingDepartments::rules(),
+                ChWorkingDepartments::messages()
+            );
+        } catch (ValidationException $e) {
+            $errors = $e->validator->errors()->all();
+            $this->dispatch('validation', [
+                'type' => 'Validation Error',
+                'message' => $errors[0],
+            ]);
+            return;
+        }
+        $chworking_departments = new ChWorkingDepartments;
+
+        if ($this->method == 'create') {
+
+
+            $working_department = $chworking_departments->setCreate(
+                $this->staff->id,
+                $this->working_departments_department_name,
+                $this->working_departments_from_date,
+                $this->working_departments_to_date
+            );
+
+            if ($working_department) {
+                $this->working_departments[] = [
+                    'id' => $working_department->id,
+                    'department_name' => $working_department->department_name,
+                    'from_date' => $working_department->from_date,
+                    'to_date' => $working_department->to_date
+                ];
+            }
+
+
+            $this->dispatch('alert', ['type' => 'success', 'message' => 'Created successfully!']);
+        } else if ($this->method == 'edit') {
+            if (array_key_exists($this->editId, $this->working_departments)) {
+                $id = $this->working_departments[$this->editId]['id'];
+        
+                $working_department = $chworking_departments->setEditData(
+                    $id,
+                    $this->staff->id,
+                    $this->working_departments_department_name,
+                    $this->working_departments_from_date,
+                    $this->working_departments_to_date
+                );
+        
+                \Log::info('Updated working_department:', ['id' => $working_department->id,
+                 'department_name' => $working_department->department_name,
+                 'from_date'=>$working_department->from_date,
+                 'to_date' => $working_department->to_date
+
+                 
+                ]);
+        
+                $this->working_departments[$this->editId] = [
+                    'id' => $working_department->id,
+                    'department_name' => $working_department->department_name,
+                    'from_date' =>$working_department->from_date,
+                    'to_date' => $working_department->to_date,
+                ];
+        
+                $this->dispatch('alert', ['type' => 'success', 'message' => 'Updated successfully!']);
+            } else {
+                \Log::warning('Working Department not found for edit:', ['editId' => $this->editId]);
+            }
+        }
+        
+        $this->add_model = null;
+        
+    }
+       public function confirmRemoveWorkingDepartment($index, $id)
+    {
+        $this->dispatch('showRemoveConfirmation', index: $index, id: $id);
+    }
+
+    #[On('removeWorkingDepartment')]
+    public function removeWorkingDepartment($index, $id)
+    {
+
+        $working_department = WorkingDepartment::findOrFail($id);
+        $working_department->delete();
+        unset($this->working_departments[$index]);
+        $this->working_departments = array_values($this->working_departments);
+
+        $this->dispatch('alert', ['type' => 'success', 'message' => 'Deleted successfully!']);
+    }
 
     // ------------------end အလုပ်အကိုင်အတွက် ထောက်ခံသူများ---------------
 
 
     // -----------------လုပ်ကိုင်ခဲ့ဖူးသည့်အလုပ်အကိုင်--------------------
     public $postings_rank, $postings_from_date, $postings_to_date, $postings_ministry, $postings_department, $postings_sub_department, $postings_location, $postings_remark;
+
+    
+
+
+
     public $schools_education_group, $schools_education_type, $schools_education, $schools_school_name, $schools_town, $schools_from_date, $schools_to_date, $schools_remark;
+
     public $trainings_training_type,$trainings_diploma_name, $trainings_from_date, $trainings_location, $trainings_country, $trainings_to_date, $trainings_training_location, $trainings_batch, $trainings_remark;
+
     public $awards_award_type, $awards_award_id, $awards_order_no, $awards_remark;
     public $punishments_penalty_type, $punishments_reason, $punishments_from_date, $punishments_to_date;
+
     public $socials_particular, $socials_remark;
+
     public $staff_languages_language, $staff_languages_rank, $staff_languages_writing, $staff_languages_reading, $staff_languages_speaking, $staff_languages_remark;
+
     public $staff_rewards_type, $staff_rewards_year, $staff_rewards_remark, $staff_rewards_name;
+
     public $method = 'create', $editId, $editIndex, $del_method;
     public $data, $alert_messages;
     public function departmentHandle($value)
@@ -1949,6 +1966,102 @@ public function showConfirmStatus($status){
         $this->data = ChPostings::datas($this->ranks, $this->ministrys, $this->departments);
 
     }
+
+
+    // public function add_working_departments_modal($type, $index = null)
+    // {
+    //     if ($index !== null) {
+    //         $this->method = 'edit';
+    //         $this->editIndex = $index;
+
+    //         $id = $this->working_departments[$index]['id'];
+    //         $this->editId = $id;
+    //         $oldData = WorkingDepartment::findOrFail($id);
+    //         $this->working_departments_department_name = $oldData->department_name;
+    //         $this->working_departments_from_date = $oldData->from_date;
+    //         $this->working_departments_to_date = $oldData->to_date;
+    //     } else {
+    //         $this->working_departments_department_name = null;
+    //         $this->working_departments_from_date = null;
+    //         $this->working_departments_to_date = null;
+    //         $this->method = 'create';
+    //         $this->index = null;
+    //         $this->editId = null;
+    //     }
+
+    //     $this->data = ChWorkingDepartments::datas( $this->department_name, $this->from_date, $this->to_date);
+    //     $this->add_model = $type;
+    //     $this->submit_form = "save_working_departments_modal";
+    // }
+
+    // public function save_working_departments_modal()
+    // {
+    //     try {
+    //         $this->validate(
+    //             ChWorkingDepartments::rules(),
+    //             ChWorkingDepartments::messages()
+    //         );
+    //     } catch (ValidationException $e) {
+    //         $errors = $e->validator->errors()->all();
+    //         $this->dispatch('validation', [
+    //             'type' => 'Validation Error',
+    //             'message' => $errors[0],
+    //         ]);
+    //         return;
+    //     }
+
+    //     $chworking_departments = new ChWorkingDepartments;
+
+    //     if ($this->editIndex === null) {
+    //         $this->editId = null;
+    //     }
+    //     $working_department = $chworking_departments->workingdepartmentCreate(
+    //         $this->editId,
+    //         $this->staff->id,
+    //         $this->department_name,
+    //         $this->from_date,
+    //         $this->to_date
+    //     );
+        
+
+    //     if ($working_department) {
+    //         $display = [
+    //             'id' => $working_department->id,
+    //             'department_name' => $working_department->department_name,
+    //             'from_date' => $working_department->from_date,
+    //             'to_date' => $working_department->to_date,
+    //         ];
+
+    //         if ($this->editId === null) {
+    //             $this->working_departments[] = $display;
+    //             $this->alert_messages = 'Created Successfully!';
+    //         } else {
+    //             $this->working_departments[$this->editIndex] = $display;
+    //             $this->alert_messages = 'Updated successfully!';
+    //         }
+    //     }
+
+
+    //     $this->dispatch('alert', ['type' => 'success', 'message' => $this->alert_messages]);
+
+    //     $this->add_model = null;
+    // }
+
+    // #[On('removeworking_department')]
+    // public function removeWorkingDepartments($index, $id)
+    // {
+
+    //     $working_departments = WorkingDepartment::findOrFail($id);
+
+    //     $working_departments->delete();
+    //     $this->removeModel('working_departments', WorkingDepartment::class, $index, []);
+
+    //     $this->dispatch('alert', ['type' => 'success', 'message' => 'Deleted successfully!']);
+    // }
+
+
+
+   
     public function add_postings_modal($type, $index = null)
     {
         if ($index !== null) {
@@ -1986,11 +2099,9 @@ public function showConfirmStatus($status){
         }
         // -----------------လုပ်ကိုင်ခဲ့ဖူးသည့်အလုပ်အကိုင်--------------------
         $this->data = ChPostings::datas($this->ranks, $this->ministrys, $this->departments);
-
         $this->add_model = $type;
         $this->submit_form = "save_postings_modal";
     }
-
     //declaring for relatives
     public $siblings_name, $siblings_religion, $siblings_ethnic, $siblings_gender, $siblings_place_of_birth, $siblings_occupation, $siblings_address, $siblings_relation;
 
@@ -3717,81 +3828,6 @@ public function showFullText($text)
 
         $this->add_model = null;
     }
-
-    // public function save_postings_modal()
-    // {
-
-    //     try {
-
-    //         $this->validate(
-    //             ChPostings::rules(),
-    //             ChPostings::messages()
-    //         );
-    //     } catch (ValidationException $e) {
-    //         $errors = $e->validator->errors()->all();
-    //         $this->dispatch('validation', [
-    //             'type' => 'Validation Error',
-    //             'message' => $errors[0],
-    //         ]);
-
-
-    //         return;
-    //     }
-
-    //     $chpostings = new ChPostings;
-
-    //     if ($this->method == 'create') {
-
-
-    //         $post = $chpostings->setCreate($this->staff->id, $this->postings_rank, $this->postings_from_date, $this->postings_to_date, $this->postings_department, $this->postings_sub_department, $this->postings_location, $this->postings_remark, $this->postings_ministry);
-
-    //         if ($post) {
-
-    //             $this->postings[] = [
-    //                 'id' => $post->id,
-    //                 'rank' => $post->rank->name,
-    //                 'from_date' => Carbon::parse($post->from_date)->format('d/m/Y'),
-    //                 'to_date' => Carbon::parse($post->to_date)->format('d/m/Y'),
-
-    //                 'post' => $post->post_id,
-    //                 'ministry' => $post->ministry->name,
-    //                 'department' => $post?->department?->name ?? '',
-    //                 'sub_department' => $post->sub_department,
-    //                 'location' => $post->location,
-    //                 'remark' => $post->remark,
-    //             ];
-    //         }
-
-
-    //         $this->dispatch('alert', ['type' => 'success', 'message' => 'Created successfully!']);
-    //     } else if ('edit') {
-
-    //         if (array_key_exists($this->editIndex, $this->postings)) {
-    //             $id = $this->postings[$this->editIndex]['id'];
-
-    //             $post = $chpostings->setEditData($id, $this->staff->id, $this->postings_rank, $this->postings_from_date, $this->postings_to_date, $this->postings_department, $this->postings_sub_department, $this->postings_location, $this->postings_remark, $this->postings_ministry);
-
-    //             $this->postings[$this->editId] = [
-    //                 'id' => $post->id,
-    //                 'rank' => $post->rank->name,
-    //                 'from_date' => Carbon::parse($post->from_date)->format('d/m/Y'),
-    //                 'to_date' => Carbon::parse($post->to_date)->format('d/m/Y'),
-    //                 'post' => $post->post_id,
-    //                 'ministry' => $post->ministry->name,
-    //                 'department' => $post?->department?->name ?? '',
-    //                 'sub_department' => $post->sub_department,
-    //                 'location' => $post->location,
-    //                 'remark' => $post->remark,
-    //             ];
-    //         }
-
-
-    //         $this->dispatch('alert', ['type' => 'success', 'message' => 'Updated successfully!']);
-    //     }
-
-    //     $this->add_model = null;
-    // }
-
     public function save_postings_modal()
 {
     try {
@@ -3944,7 +3980,14 @@ public function showFullText($text)
             $this->removeModel('recommendations', Recommendation::class, $index, []);
             $this->alert_messages = 'Recommendation deleted successfully!';
 
-        }elseif ($del_method == 'removeSchool') {
+        }elseif($del_method == 'removeWorkingDepartment'){
+            $working_departments = WorkingDepartment::findOrFail($id);
+            $working_departments->delete();
+            $this->removeModel('working_departments',WorkingDepartment::class,$index,[]);
+            $this->alert_messages = 'Working Department deleted successfully!';
+        }
+       
+        elseif ($del_method == 'removeSchool') {
 
             $schools = School::findOrFail($id);
             $schools->delete();

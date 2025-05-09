@@ -174,6 +174,10 @@ class Staff extends Model
     {
         return $this->hasMany(Posting::class);
     }
+    public function working_departments(){
+        return $this->hasMany(WorkingDepartment::class);
+
+    }
 
     public function current_address_district()
     {
