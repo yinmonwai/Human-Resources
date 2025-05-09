@@ -50,16 +50,6 @@ class PlanningAccounting extends Component
         $division = getDivisionBy($this->selectedDivisionId);
         $section->addTitle(($division ? $division->name : 'Unknown Division').'ဝန်ထမ်းအင်အားစာရင်း' , 2);
         // $section->addTitle(formatDMYmm(Carbon::now()), 3);
-
-
-
-
-
-
-
-
-
-
     $table = $section->addTable([
         'borderSize' => 6, 
         'borderColor' => '000000',

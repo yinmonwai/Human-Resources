@@ -42,15 +42,13 @@ class StaffList4 extends Component
                 $query->where('current_rank_id', $this->selectedRankId);
             })
             ->get();
-    
+
         $phpWord = new PhpWord();
-        $pStyle_1 = ['align' => 'center', 'spaceAfter' => 100, 'spaceBefore' => 100];
-        $pStyle_2 = ['align' => 'center', 'spaceAfter' => 30, 'spaceBefore' => 30];
-        $pStyle_3 = ['align' => 'center', 'spaceAfter' => 200, 'spaceBefore' => 200];
-        
-        // Define a font style with size 12
-        $fontStyle = ['size' => 12];
-    
+        $phpWord->setDefaultFontSize(12);
+        $pStyle_7=array('align' => 'center', 'spaceAfter' => 0, 'spaceBefore' => 0);
+        $pStyle_8=array('align' => 'left', 'spaceAfter' => 0, 'spaceBefore' => 0);
+
+
         $section = $phpWord->addSection([
             'orientation' => 'landscape',
             'pageSizeW' => \PhpOffice\PhpWord\Shared\Converter::inchToTwip(11.69), // A4 Landscape width (11.69 inches)
@@ -64,7 +62,7 @@ class StaffList4 extends Component
         $section->addText('ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန', ['bold' => true, 'size' => 12], ['align' => 'center']);
         if (!is_null($this->selectedRankId)) {
             $rankName = getRankById($this->selectedRankId)->name;
-           
+
             $section->addText($rankName, ['bold' => true, 'size' => 12], ['align' => 'center']);
         } else {
             $section->addText('ဝန်ထမ်းများစာရင်း', ['bold' => true, 'size' => 12], ['align' => 'center']);
@@ -73,40 +71,78 @@ class StaffList4 extends Component
         $tableStyle = [
             'alignment' => Jc::END,
         ];
-    
-        $section->addText(
-            'ရက်စွဲ ' . mmDateFormatYearMonthDay(\Carbon\Carbon::now()->year, \Carbon\Carbon::now()->month, en2mm(\Carbon\Carbon::now()->day)),
-            [],
-            ['alignment' => 'right']
-        );
-    
-        $table = $section->addTable(['borderSize' => 6, 'cellMargin' => 4]);
+
+        $section->addText('ရက်စွဲ ' . mmDateFormatYearMonthDay(\Carbon\Carbon::now()->year, \Carbon\Carbon::now()->month, en2mm(\Carbon\Carbon::now()->day)), [], ['alignment' => 'right']);
+
+        $table = $section->addTable(['borderSize' => 8, 'cellMargin' => 4]);
         $table->addRow(50, ['tblHeader' => true]); // Set
         $table->addCell(1000)->addText('စဥ်', ['bold' => true, 'size' => 12], ['align' => 'center']);
-        $table->addCell(4000)->addText('အမည်/ရာထူး', ['bold' => true, 'size' => 12], ['align' => 'center']);
-        $table->addCell(3000)->addText('မူလဌာန', ['bold' => true, 'size' => 12], ['align' => 'center']);
-        $table->addCell(3000)->addText("ခုနှစ်\nမှ-ထိ", ['bold' => true, 'size' => 12], ['align' => 'center']);
-        $table->addCell(4000)->addText('ပြောင်းရွေ့ဌာန', ['bold' => true, 'size' => 12], ['align' => 'center']);
-        $table->addCell(3000)->addText("ခုနှစ်\nမှ-ထိ", ['bold' => true, 'size' => 12], ['align' => 'center']);
-        $table->addCell(3000)->addText("လက်ရှိဌာန\nရောက်ရှိရက်စွဲ", ['bold' => true, 'size' => 12], ['align' => 'center']);
-        $table->addCell(2000)->addText('မှတ်ချက်', ['bold' => true, 'size' => 12], ['align' => 'center']);
-    
+        $table->addCell(4000)->addText('အမည်/ရာထူး', ['bold' => true],$pStyle_7);
+        $table->addCell(3000)->addText('မူလဌာန', ['bold' => true],$pStyle_7);
+        $table->addCell(3000)->addText("ခုနှစ်\nမှ-ထိ", ['bold' => true],$pStyle_7);
+        $table->addCell(4000)->addText('ပြောင်းရွေ့ဌာန', ['bold' => true],$pStyle_7);
+        $table->addCell(3000)->addText("ခုနှစ်\nမှ-ထိ", ['bold' => true],$pStyle_7);
+        $table->addCell(3000)->addText("လက်ရှိဌာန\nရောက်ရှိရက်စွဲ", ['bold' => true],$pStyle_7);
+        $table->addCell(2000)->addText('မှတ်ချက်', ['bold' => true],$pStyle_7);
+
         foreach ($staffs as $index => $staff) {
             $table->addRow(50);
-            $table->addCell(1000)->addText(en2mm($index + 1), $fontStyle, $pStyle_2);
-            $table->addCell(4000)->addText($staff->name . " \n " . ($staff->currentRank?->name ?? ''), $fontStyle, ['align' => 'left', 'indent' => 0.2]);
-            $table->addCell(3000)->addText(($staff->postings->first()?->department->name ?? '') . ($staff->postings->first()?->division?->nick_name ?? ''), $fontStyle, $pStyle_2);
-            $table->addCell(3000)->addText(en2mm($staff->postings->first()?->from_date ? \Carbon\Carbon::parse($staff->postings->first()->from_date)->format('d-m-Y') : ''), $fontStyle, $pStyle_1);
-            $table->addCell(4000)->addText(($staff->postings->last()?->department->name ?? '') . ($staff->postings->last()?->division?->nick_name ?? ''), $fontStyle, $pStyle_2);
-            $table->addCell(3000)->addText(en2mm($staff->postings->last()?->from_date ? \Carbon\Carbon::parse($staff->postings->last()->from_date)->format('d-m-Y') : ''), $fontStyle, $pStyle_2);
-            $table->addCell(3000)->addText(en2mm($staff->postings->last()?->from_date ? \Carbon\Carbon::parse($staff->postings->last()->from_date)->format('d-m-Y') : ''), $fontStyle);
-            $table->addCell(2000)->addText('', $fontStyle);
+            $table->addCell(1000)->addText(en2mm($index + 1),null,$pStyle_8);
+            $table->addCell(4000)->addText($staff->name . " \n " . ($staff->currentRank?->name ?? ''), null,$pStyle_8);
+
+            $table->addCell(3000)->addText($staff->working_departments->first()?->department_name ?? '',null,$pStyle_8);
+            $fromToText = ' ';
+            if ($staff->working_departments->isNotEmpty()) {
+                $firstWorkingDepartment = $staff->working_departments->first();
+                $from = formatDMYmm($firstWorkingDepartment->from_date);
+                $to = formatDMYmm($firstWorkingDepartment->to_date);
+                $fromToText = $from . " မှ \n" . $to . ' ထိ';
+            }
+            $table->addCell(3000)->addText($fromToText,null,$pStyle_8);
+            $departments = $staff->working_departments;
+            $count = $departments->count();
+            $middleDepartmentsText = '';
+
+            if ($count > 2) {
+                $middleDepartments = $departments->slice(1, $count - 2);
+                foreach ($middleDepartments as $index => $middlePost) {
+                    $middleDepartmentsText .= $middlePost->department_name ?? '';
+                    if ($index < $middleDepartments->count() - 1) {
+                        $middleDepartmentsText .= "\n";
+                    }
+                }
+            } else {
+                $middleDepartmentsText = '';
+            }
+            $table->addCell(4000)->addText($middleDepartmentsText, null,$pStyle_8);
+            $latestDepartment = $staff->working_departments->sortByDesc('from_date')->first();
+            $departments = $staff->working_departments;
+            $count = $departments->count();
+            $oldPostsText = '';
+
+            if ($count > 2) {
+                $oldPosts = $departments->slice(1, $count - 2);
+                foreach ($oldPosts as $oldPost) {
+                    $from = $oldPost->from_date ? formatDMYmm($oldPost->from_date) : '';
+                    $to = $oldPost->to_date ? formatDMYmm($oldPost->to_date) : '';
+                    $oldPostsText .= $from . ' မှ' . "\n" . $to . ' ထိ' . "\n";
+                }
+            } else {
+                $oldPostsText = '-';
+            }
+
+            $table->addCell(3000)->addText($oldPostsText,null,$pStyle_8);
+
+            $latestDepartment = $staff->working_departments->sortByDesc('from_date')->first();
+
+            $table->addCell(3000)->addText(($latestDepartment->department_name ?? ''). "\n" . formatDMYmm($latestDepartment?->from_date), null,$pStyle_8);
+            $table->addCell(2000)->addText('', null,$pStyle_8);
         }
-    
+
         $fileName = 'staff_list_report_4.docx';
         $tempFile = tempnam(sys_get_temp_dir(), $fileName);
         $phpWord->save($tempFile, 'Word2007');
-    
+
         return response()->download($tempFile, $fileName)->deleteFileAfterSend(true);
     }
 
@@ -115,7 +151,6 @@ class StaffList4 extends Component
         $staffs = Staff::when($this->selectedRankId, function ($q) {
             return $q->where('current_rank_id', $this->selectedRankId);
         })->paginate(20);
-
         $currentPage = $staffs->currentPage();
         $perPage = $staffs->perPage();
         $start = ($currentPage - 1) * $perPage + 1;

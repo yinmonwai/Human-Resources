@@ -105,7 +105,7 @@ class WorkingDepartment extends Component
         return [
             'working_departments_department_name' => 'required',
             'working_departments_from_date' => 'required',
-            'working_departments_to_date' =>'required',
+            'working_departments_to_date' =>'',
            
 
         ];
@@ -116,7 +116,7 @@ class WorkingDepartment extends Component
         return [
             'working_departments_department_name.required' => 'department_name Field is required.',
             'from_date.required' => 'from_date Field is required.',
-            'to_date.required' =>'to_date Field is required.',
+            'to_date.required' =>'',
         ];
     }
       public function setCreate($staffId, $working_departments_department_name,$working_departments_from_date,$working_departments_to_date)
@@ -140,7 +140,8 @@ class WorkingDepartment extends Component
     
         $working_department->staff_id = $staffId;
         $working_department->department_name = $working_departments_department_name == '' ? null : $working_departments_department_name;
-    
+        $working_department->from_date = $working_departments_from_date == '' ? null :$working_department->from_date;
+         $working_department->to_date = $working_departments_to_date == '' ? null :$working_department->to_date;
         $working_department->save();
     
         return $working_department;

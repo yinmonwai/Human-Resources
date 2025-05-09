@@ -120,21 +120,33 @@
                         <td class="border border-black text-center p-2">
                             {{ $finalfemalestaff ? en2mm($finalfemalestaff) :'-'}}
                         </td>
+                        @php
+                        $finalmalefemalestaff = $first_second_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 1)->count() + $rank->staffs->where('gender_id', 2)->count())
+                        @endphp
                         <td class="border border-black text-center p-2">
-                            {{ en2mm($first_second_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 1)->count() + $rank->staffs->where('gender_id', 2)->count())) }}
+                            {{ $finalmalefemalestaff ? en2mm($finalmalefemalestaff) :'-' }}
                         </td>
                     </tr>
                     <tr>
                         <td class="border border-black text-center p-2"></td>
                         <td class="border border-black text-center p-2">နေ့စား</td>
+                        @php
+                            $labourmaleStaff = $third_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 1)->count())
+                        @endphp
                         <td class="border border-black text-center p-2">
-                            {{ en2mm($third_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 1)->count())) }}
+                            {{ $labourmaleStaff ? en2mm($labourmaleStaff) :'-' }}
                         </td>
+                        @php
+                        $labourfemaleStaff = $third_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 2)->count())
+                        @endphp
                         <td class="border border-black text-center p-2">
-                            {{ en2mm($third_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 2)->count())) }}
+                            {{ $labourfemaleStaff ? en2mm($labourfemaleStaff) :'-' }}
                         </td>
+                        @php
+                        $labourmalefemaleStaff = $third_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 1)->count() + $rank->staffs->where('gender_id', 2)->count())
+                        @endphp
                         <td class="border border-black text-center p-2">
-                            {{ en2mm($third_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 1)->count() + $rank->staffs->where('gender_id', 2)->count())) }}
+                            {{ $labourmalefemaleStaff ? en2mm($labourmalefemaleStaff) :'-' }}
                         </td>
                     </tr>
                 </tbody>

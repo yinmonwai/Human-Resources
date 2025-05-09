@@ -15,7 +15,7 @@
             <div class="w-full mb-4">
                 <br>
                 <h2 class="font-bold text-center text-base ">
-                    ရင်းနှီးမြှပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>
+                    ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>
                     {{ getDivisionBy($selectedDivisionId)->name }}
                     ဝန်ထမ်းအင်အားစာရင်း
                 </h2><br>

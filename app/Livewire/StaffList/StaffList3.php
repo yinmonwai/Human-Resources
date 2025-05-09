@@ -9,6 +9,8 @@ use Maatwebsite\Excel\Facades\Excel;
 use Mccarlosen\LaravelMpdf\Facades\LaravelMpdf as PDF;
 use PhpOffice\PhpWord\IOFactory;
 use PhpOffice\PhpWord\PhpWord;
+use PHPUnit\TextUI\Configuration\Php;
+
 class StaffList3 extends Component
 {
     public $count  = 0 ;
@@ -97,46 +99,65 @@ class StaffList3 extends Component
         foreach ($first_ranks as $index => $rank) {
            
             $table->addRow();
-            $table->addCell(700)->addText(en2mm($count++),null,['alignment'=>'center','spaceBefore'=> 30,'spaceAfter'=>0]);
-            $table->addCell(5000)->addText($rank->name,null,['alignment'=>'left','spaceBefore'=> 30,'spaceAfter'=>0]);
-            $table->addCell(2000)->addText(en2mm($rank->staffs->where('gender_id', 1)->count()),null,['alignment'=>'center','spaceBefore'=> 30,'spaceAfter'=>0]);
-            $table->addCell(2000)->addText(en2mm($rank->staffs->where('gender_id', 2)->count()),null,['alignment'=>'center','spaceBefore'=> 30,'spaceAfter'=>0]);
-            $table->addCell(2000)->addText(en2mm($rank->staffs->where('gender_id', 1)->count() + $rank->staffs->where('gender_id', 2)->count()),null,['alignment'=>'center','spaceBefore'=> 30,'spaceAfter'=>0]);
+            $table->addCell(700)->addText(en2mm($count++),null,['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
+            $table->addCell(5000)->addText($rank->name,null,['alignment'=>'left','spaceBefore'=> 50,'spaceAfter'=>0]);
+            $firstOfficermaleStaff=$rank->staffs->where('gender_id', 1)->count();
+
+            $table->addCell(2000)->addText($firstOfficermaleStaff ? en2mm($firstOfficermaleStaff) :'-',null,['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
+            $firstOfficerfemaleStaff = $rank->staffs->where('gender_id', 2)->count();
+            $table->addCell(2000)->addText($firstOfficerfemaleStaff ? en2mm($firstOfficerfemaleStaff) :'-',null,['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
+            $firstOfficermalefemaleStaff = $rank->staffs->where('gender_id', 1)->count() + $rank->staffs->where('gender_id', 2)->count();
+            $table->addCell(2000)->addText($firstOfficermalefemaleStaff ? en2mm($firstOfficermalefemaleStaff): '-',null,['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
         }
         $table->addRow();
-        $table->addCell(700)->addText('',['bold' => true],['alignment'=>'center','spaceBefore'=> 30,'spaceAfter'=>0]);
+        $table->addCell(700)->addText('',['bold' => true],['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
         $table->addCell(5000)->addText('အရာထမ်းပေါင်း',['bold'=>true],$pStyle_1);
-        $table->addCell(2000)->addText(en2mm($first_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 1)->count())), null,['alignment'=>'center','spaceBefore'=> 30,'spaceAfter'=>0]);
-        $table->addCell(2000)->addText(en2mm($first_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 2)->count())), null,['alignment'=>'center','spaceBefore'=> 30,'spaceAfter'=>0]);
-        $table->addCell(2000)->addText(en2mm($first_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 1)->count() + $rank->staffs->where('gender_id', 2)->count())), null,['alignment'=>'center','spaceBefore'=> 30,'spaceAfter'=>0]);
+        $totalfirstmaleStaff = $first_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 1)->count());
+        $table->addCell(2000)->addText($totalfirstmaleStaff ? en2mm($totalfirstmaleStaff):'-', null,['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
+        $totalfirstfemaleStaff = $first_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 2)->count());
+        $table->addCell(2000)->addText($totalfirstfemaleStaff ? en2mm($totalfirstfemaleStaff): '-', null,['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
+        $totalfirstmalefemaleStaff =$first_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 1)->count() + $rank->staffs->where('gender_id', 2)->count()); 
+        $table->addCell(2000)->addText($totalfirstmalefemaleStaff ? en2mm($totalfirstmalefemaleStaff) :'-', null,['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
     
        
         foreach ($second_ranks as $index => $rank) {
             $table->addRow();
-            $table->addCell(700)->addText(en2mm($count++),null,['alignment'=>'center','spaceBefore'=> 30,'spaceAfter'=>0]);
-            $table->addCell(5000)->addText($rank->name,null,['alignment'=>'left','spaceBefore'=> 30,'spaceAfter'=>0]);
-            $table->addCell(2000)->addText(en2mm($rank->staffs->where('gender_id', 1)->count()),null,['alignment'=>'center','spaceBefore'=> 30,'spaceAfter'=>0]);
-            $table->addCell(2000)->addText(en2mm($rank->staffs->where('gender_id', 2)->count()),null,['alignment'=>'center','spaceBefore'=> 30,'spaceAfter'=>0]);
-            $table->addCell(2000)->addText(en2mm($rank->staffs->where('gender_id', 1)->count() + $rank->staffs->where('gender_id', 2)->count()),null,['alignment'=>'center','spaceBefore'=> 30,'spaceAfter'=>0]);
+            $table->addCell(700)->addText(en2mm($count++),null,['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
+            $table->addCell(5000)->addText($rank->name,null,['alignment'=>'left','spaceBefore'=> 50,'spaceAfter'=>0]);
+            $secondmaleStaff =$rank->staffs->where('gender_id', 1)->count(); 
+            $table->addCell(2000)->addText($secondmaleStaff ? en2mm($secondmaleStaff):'-',null,['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
+            $secondfemaleStaff = $rank->staffs->where('gender_id', 2)->count();
+            $table->addCell(2000)->addText($secondfemaleStaff ? en2mm($secondfemaleStaff):'-',null,['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
+            $secondmalefemaleStaff = $rank->staffs->where('gender_id', 1)->count() + $rank->staffs->where('gender_id', 2)->count();
+            $table->addCell(2000)->addText($secondmalefemaleStaff ? en2mm($secondmalefemaleStaff) : '-',null,['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
         }
         $table->addRow();
-        $table->addCell(700)->addText('',null,['alignment'=>'center','spaceBefore'=> 30,'spaceAfter'=>0]);
+        $table->addCell(700)->addText('',null,['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
         $table->addCell(5000)->addText('အမှုထမ်းပေါင်း',['bold'=>true],$pStyle_1);
-        $table->addCell(2000)->addText(en2mm($second_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 1)->count())), ['bold' => true],['alignment'=>'center','spaceBefore'=> 30,'spaceAfter'=>0]);
-        $table->addCell(2000)->addText(en2mm($second_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 2)->count())), ['bold' => true],['alignment'=>'center','spaceBefore'=> 30,'spaceAfter'=>0]);
-        $table->addCell(2000)->addText(en2mm($second_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 1)->count() + $rank->staffs->where('gender_id', 2)->count())), ['bold' => true],['alignment'=>'center','spaceBefore'=> 30,'spaceAfter'=>0]);
+        $totalsecondmaleStaff = $second_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 1)->count());
+        $table->addCell(2000)->addText($totalsecondmaleStaff ? en2mm($totalsecondmaleStaff):'-', ['bold' => true],['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
+        $totalsecondfemaleStaff = $second_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 2)->count());
+        $table->addCell(2000)->addText($totalsecondfemaleStaff ? en2mm($totalsecondfemaleStaff) :'-', ['bold' => true],['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
+        $totalsecondmalefemaleStaff = $second_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 1)->count() + $rank->staffs->where('gender_id', 2)->count());
+        $table->addCell(2000)->addText($totalsecondmalefemaleStaff ? en2mm($totalsecondmalefemaleStaff):'-', ['bold' => true],['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
         $table->addRow();
-        $table->addCell(700)->addText('',['bold' => true],['alignment'=>'center','spaceBefore'=> 30,'spaceAfter'=>0]);
+        $table->addCell(700)->addText('',['bold' => true],['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
+        $finalmaleStaff = $first_second_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 1)->count());
         $table->addCell(5000)->addText('ပေါင်း', ['bold'=>true],$pStyle_1);
-        $table->addCell(2000)->addText(en2mm($first_second_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 1)->count())), ['bold' => true],['alignment'=>'center','spaceBefore'=> 30,'spaceAfter'=>0]);
-        $table->addCell(2000)->addText(en2mm($first_second_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 2)->count())), ['bold' => true],['alignment'=>'center','spaceBefore'=> 30,'spaceAfter'=>0]);
-        $table->addCell(2000)->addText(en2mm($first_second_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 1)->count() + $rank->staffs->where('gender_id', 2)->count())), ['bold' => true],['alignment'=>'center','spaceBefore'=> 30,'spaceAfter'=>0]);
+        $table->addCell(2000)->addText($finalmaleStaff ? en2mm($finalmaleStaff):'-', ['bold' => true],['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
+        $finalfemaleStaff = $first_second_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 2)->count());
+        $table->addCell(2000)->addText($finalfemaleStaff ? en2mm($finalfemaleStaff):'-', ['bold' => true],['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
+        $finalmalefemaleStaff = $first_second_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 1)->count() + $rank->staffs->where('gender_id', 2)->count());
+        $table->addCell(2000)->addText($finalmalefemaleStaff ? en2mm($finalmalefemaleStaff):'-', ['bold' => true],['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
         $table->addRow();
-        $table->addCell(700)->addText('',['bold' => true],['alignment'=>'center','spaceBefore'=> 30,'spaceAfter'=>0]);
+        $table->addCell(700)->addText('',['bold' => true],['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
+        $labourmaleStaff = $third_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 1)->count());
         $table->addCell(5000)->addText('နေ့စား',['bold'=>true],$pStyle_1);
-        $table->addCell(2000)->addText(en2mm($third_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 1)->count())), ['bold' => true],['alignment'=>'center','spaceBefore'=> 0,'spaceAfter'=>0]);
-        $table->addCell(2000)->addText(en2mm($third_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 2)->count())), ['bold' => true],['alignment'=>'center','spaceBefore'=> 0,'spaceAfter'=>0]);
-        $table->addCell(2000)->addText(en2mm($third_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 1)->count() + $rank->staffs->where('gender_id', 2)->count())), ['bold' => true],['alignment'=>'center','spaceBefore'=> 30,'spaceAfter'=>0]);
+        $table->addCell(2000)->addText($labourmaleStaff ? en2mm($labourmaleStaff):'-', ['bold' => true],['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
+        $labourfemaleStaff = $third_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 2)->count());
+        $table->addCell(2000)->addText($labourfemaleStaff ? en2mm($labourfemaleStaff):'-', ['bold' => true],['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
+        $labourmalefemaleStaff =$third_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 1)->count() + $rank->staffs->where('gender_id', 2)->count());
+        $table->addCell(2000)->addText($labourmalefemaleStaff ? en2mm($labourmalefemaleStaff):'-', ['bold' => true],['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
 
         $fileName = 'staff_list3_report.docx';
         $objWriter = \PhpOffice\PhpWord\IOFactory::createWriter($phpWord, 'Word2007');

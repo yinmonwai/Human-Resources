@@ -31,7 +31,7 @@
                 <tbody>
                     @foreach ($staffs as $staff)
                         @php
-                            $latestPosting = $staff->postings->sortByDesc('from_date')->first();
+                            $latestDepartment = $staff->working_departments->sortByDesc('from_date')->first();
                         @endphp
                         <tr>
                             <td class="border border-black text-center p-2">{{ en2mm($start++) }}</td>
@@ -40,45 +40,69 @@
                                 {{ $staff->currentRank?->name }}
                             </td>
                             <td class="border border-black text-left p-2">
-                                {{ $staff->postings->first()?->department->name ?? '' }}
-                                
-                                {{ $staff->postings->first()?->division?->nick_name ?? '' }}
+                                {{ $staff->working_departments->first()?->department_name ?? '' }}
                                 
                             </td>
                             <td class="border border-black text-center p-2">
-                                @if ($staff->postings->isNotEmpty())
+                                @if ($staff->working_departments->isNotEmpty())
                                     @php
-                                        $firstPosting = $staff->postings->first();
+                                        $firstWorkingDepartment = $staff->working_departments->first();
                                     @endphp
-                                    {{-- {{ en2mm($firstPosting->from_date ? \Carbon\Carbon::parse($firstPosting->from_date)->format('d-m-Y') : '') }} --}}
-                                    {{ formatDMYmm($firstPosting->from_date) }}
+                                  
+                                    {{ formatDMYmm($firstWorkingDepartment->from_date) }}
                                     မှ
                                     <br>
-                                    {{ en2mm($firstPosting->from_date ? \Carbon\Carbon::parse($firstPosting->from_date)->format('d-m-Y') : '') }}
+                                    {{formatDMYmm($firstWorkingDepartment->to_date) }}
                                     ထိ
                                 @else
                                     -
                                 @endif
                             </td>
+                            @php
+                            $departments = $staff->working_departments;
+                            $count = $departments->count();
+                            @endphp
                             <td class="border border-black text-left p-2">
 
-                                @foreach ($staff->postings->slice(1, $staff->postings->count() - 2) as $oldPost)
-                                    {{ $oldPost->department?->name ?? '' }}
-                                    ({{ $oldPost->division?->nick_name ?? '' }})
-                                    <br>
-                                @endforeach
+                                {{-- @foreach ($staff->working_departments as $oldPost)
+                                    {{ $oldPost->department_name ?? '' }}
+                                @endforeach --}}
+                                {{-- @if($count > 2)
+                                @foreach ($departments->slice(1, $count - 2) as $middlePost)
+                                {{ $middlePost->department_name ?? '' }}
+                               @endforeach
+                               @endif --}}
+                               @if($count > 2)
+                           @foreach ($departments->slice(1, $count - 2) as $middlePost)
+                           {{ $middlePost->department_name ?? '' }}
+                            @if (!$loop->last)<br>@endif
+                            @endforeach
+                            @endif
+
 
                             </td>
+                            @php
+                            $departments = $staff->working_departments;
+                            $count = $departments->count();
+                            @endphp
 
                             <td class="border border-black text-left p-2">
 
-                                @foreach ($staff->postings->slice(1, $staff->postings->count() - 2) as $oldPost)
-                                    {{ ($oldPost->from_date ? en2mm(\Carbon\Carbon::parse($oldPost->from_date)->format('d-m-y')) : '') .
-                                        'မှ' .
-                                        ($oldPost->to_date ? en2mm(\Carbon\Carbon::parse($oldPost->to_date)->format('d-m-y')) : '') .
+                                {{-- @foreach ($staff->working_departments as $oldPost)
+                                    {{ ($oldPost->from_date ? formatDMYmm($oldPost->from_date):'-')}}
+                                        'မှ'<br>
+                                        {{
+                                        ($oldPost->to_date ? formatDMYmm($oldPost->to_date) : '') .
                                         'ထိ' }}
                                     <br>
-                                @endforeach
+                                @endforeach --}}
+                                @if($count > 2)
+                                @foreach ($departments->slice(1, $count - 2) as $oldPost)
+                                {{ $oldPost->from_date ? formatDMYmm($oldPost->from_date) : '-' }} မှ<br>
+                                {{ $oldPost->to_date ? formatDMYmm($oldPost->to_date) : '' }} ထိ
+                                 <br>
+                              @endforeach
+                              @endif
 
                             </td>
 
@@ -86,10 +110,10 @@
                             </td>
 
                             <td class="border border-black text-center p-2">
-                                {{ $latestPosting->division?->nick_name ?? '' }}
+                                {{ $latestDepartment->department_name ?? '-'}}
 
                                 <br>
-                                {{ $latestPosting?->from_date ? en2mm(\Carbon\Carbon::parse($latestPosting->from_date)->format('d-m-y')) : '' }}
+                                {{ $latestDepartment?->from_date ? formatDMYmm($latestDepartment->from_date) : '' }}
                             </td>
                             <td class="border border-black text-center p-2"></td>
                         </tr>

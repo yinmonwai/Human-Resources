@@ -14,7 +14,7 @@
             <br>
 
             <h1 class="font-bold text-center text-base mb-4">
-                ရင်းနှီးမြှပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>
+                ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>
                 {{ getDivisionBy($selectedDivisionId)->name }}
                 ကျားမအင်အားစာရင်း
             </h1>

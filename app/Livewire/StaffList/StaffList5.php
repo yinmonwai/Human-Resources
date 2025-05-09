@@ -144,9 +144,6 @@ class StaffList5 extends Component
             'Content-Disposition' => 'attachment; filename="' . $fileName . '"',
         ]);
     }
-
-
-
     public function render()
     {
         $first_ranks = Rank::where('staff_type_id', 1)->withCount('staffs')->get();
