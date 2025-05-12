@@ -46,8 +46,12 @@ class StaffList4 extends Component
         $phpWord = new PhpWord();
         $phpWord->setDefaultFontSize(12);
         $pStyle_7=array('align' => 'center', 'spaceAfter' => 0, 'spaceBefore' => 0);
-        $pStyle_8=array('align' => 'left', 'spaceAfter' => 0, 'spaceBefore' => 0);
-
+        // $pStyle_8=array('align' => 'left', 'spaceAfter' => 0, 'spaceBefore' => 0);
+        $pStyle_8 = ['alignment' => \PhpOffice\PhpWord\SimpleType\Jc::START,
+    'spaceAfter' => 0,
+    'spaceBefore' => 0,
+    'indentation' => ['left' => 100], // Indentation in twips (1/20 of a point)
+];
 
         $section = $phpWord->addSection([
             'orientation' => 'landscape',
@@ -79,15 +83,15 @@ class StaffList4 extends Component
         $table->addCell(1000)->addText('စဥ်', ['bold' => true, 'size' => 12], ['align' => 'center']);
         $table->addCell(4000)->addText('အမည်/ရာထူး', ['bold' => true],$pStyle_7);
         $table->addCell(3000)->addText('မူလဌာန', ['bold' => true],$pStyle_7);
-        $table->addCell(3000)->addText("ခုနှစ်\nမှ-ထိ", ['bold' => true],$pStyle_7);
+        $table->addCell(2500)->addText("ခုနှစ်\nမှ-ထိ", ['bold' => true],$pStyle_7);
         $table->addCell(4000)->addText('ပြောင်းရွေ့ဌာန', ['bold' => true],$pStyle_7);
-        $table->addCell(3000)->addText("ခုနှစ်\nမှ-ထိ", ['bold' => true],$pStyle_7);
-        $table->addCell(3000)->addText("လက်ရှိဌာန\nရောက်ရှိရက်စွဲ", ['bold' => true],$pStyle_7);
-        $table->addCell(2000)->addText('မှတ်ချက်', ['bold' => true],$pStyle_7);
+        $table->addCell(2500)->addText("ခုနှစ်\nမှ-ထိ", ['bold' => true],$pStyle_7);
+        $table->addCell(2500)->addText("လက်ရှိဌာန\nရောက်ရှိရက်စွဲ", ['bold' => true],$pStyle_7);
+        $table->addCell(1500)->addText('မှတ်ချက်', ['bold' => true],$pStyle_7);
 
         foreach ($staffs as $index => $staff) {
             $table->addRow(50);
-            $table->addCell(1000)->addText(en2mm($index + 1),null,$pStyle_8);
+            $table->addCell(1000)->addText(en2mm($index + 1),null,$pStyle_7);
             $table->addCell(4000)->addText($staff->name . " \n " . ($staff->currentRank?->name ?? ''), null,$pStyle_8);
 
             $table->addCell(3000)->addText($staff->working_departments->first()?->department_name ?? '',null,$pStyle_8);
@@ -96,9 +100,9 @@ class StaffList4 extends Component
                 $firstWorkingDepartment = $staff->working_departments->first();
                 $from = formatDMYmm($firstWorkingDepartment->from_date);
                 $to = formatDMYmm($firstWorkingDepartment->to_date);
-                $fromToText = $from . " မှ \n" . $to . ' ထိ';
+                $fromToText = $from . 'မှ'."\n". $to . ' ထိ';
             }
-            $table->addCell(3000)->addText($fromToText,null,$pStyle_8);
+            $table->addCell(2500)->addText($fromToText,null,$pStyle_8);
             $departments = $staff->working_departments;
             $count = $departments->count();
             $middleDepartmentsText = '';
@@ -131,12 +135,12 @@ class StaffList4 extends Component
                 $oldPostsText = '-';
             }
 
-            $table->addCell(3000)->addText($oldPostsText,null,$pStyle_8);
+            $table->addCell(2500)->addText($oldPostsText,null,$pStyle_8);
 
             $latestDepartment = $staff->working_departments->sortByDesc('from_date')->first();
 
-            $table->addCell(3000)->addText(($latestDepartment->department_name ?? ''). "\n" . formatDMYmm($latestDepartment?->from_date), null,$pStyle_8);
-            $table->addCell(2000)->addText('', null,$pStyle_8);
+            $table->addCell(2500)->addText(($latestDepartment->department_name ?? ''). "\n" . formatDMYmm($latestDepartment?->from_date), null,$pStyle_8);
+            $table->addCell(1500)->addText('', null,$pStyle_8);
         }
 
         $fileName = 'staff_list_report_4.docx';

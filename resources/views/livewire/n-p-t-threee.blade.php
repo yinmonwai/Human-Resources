@@ -7,9 +7,9 @@
             <br><br>
 
             <h1 class="font-semibold text-base mb-2 text-center">
-                ရင်းနှီးမြှပ်နှံမှုနှင့်နိုင်ငံခြားစီးပွားဆက်သွယ်ရေးဝန်ကြီးဌာန</h1>
+                ရင်းနှီးမြှုပ်နှံမှုနှင့်နိုင်ငံခြားစီးပွားဆက်သွယ်ရေးဝန်ကြီးဌာန</h1>
             <h1 class="font-semibold text-base mb-2 text-center">
-                ရင်းနှီးမြှပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန</h1>
+                ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန</h1>
             <h2 class="font-semibold text-base mb-2 text-center">နေပြည်တော်ရှိ အရာထမ်း / အမှုထမ်း ဝန်ထမ်းအင်အားစာရင်း
             </h2>
 
@@ -46,24 +46,34 @@
                                         @endif
                                     @endforeach
                                 </td>
+                                 @php
+                                 $firstMarried = $payscale->staff->where('current_division_id', 13)->where('marital_status_id', 6)->count()
+                                 @endphp
                                 <td class="border border-black p-2 text-center">
-                                    {{ en2mm($payscale->staff->where('current_division_id', 26)->where('marital_status_id', 6)->count()) }}
+                                    {{ $firstMarried ? en2mm($firstMarried):'-'}}
                                 </td>
+                                @php
+                                $firstYoungMan = $payscale->staff->where('current_division_id', 13)->whereIn('marital_status_id', 1)->where('gender_id', 1)->count()
+                                @endphp
                                 <td class="border border-black p-2 text-center">
-                                    {{ en2mm(
-                                        $payscale->staff->where('current_division_id', 26)->whereIn('marital_status_id', [1, 2, 3, 4, 5])->where('gender_id', 1)->count(),
-                                    ) }}
+                                    {{ $firstYoungMan ? en2mm($firstYoungMan):'-'}}
                                 </td>
+                                @php
+                                   $firstSingle =  $payscale->staff->where('current_division_id', 13)->whereIn('marital_status_id',2)->where('gender_id', 2)->count()
+                                @endphp
                                 <td class="border border-black p-2 text-center">
-                                    {{ en2mm(
-                                        $payscale->staff->where('current_division_id', 26)->whereIn('marital_status_id', [1, 2, 3, 4, 5])->where('gender_id', 2)->count(),
-                                    ) }}
+                                    {{ $firstSingle ? en2mm($firstSingle):'-'}}
                                 </td>
+                                @php
+                                    $totalfirststaff = 0;
+
+                                @endphp
+                                @php
+                                $totalfirststaff =$firstMarried+$firstYoungMan+$firstSingle; 
+                                @endphp
 
                                 <td class="border border-black p-2 text-center">
-
-
-                                    {{ en2mm($payscale->staff->where('current_division_id', 26)->count()) }}
+                                    {{ $totalfirststaff ? en2mm($totalfirststaff):'-'}}
                                 </td>
 
                             </tr>
@@ -71,35 +81,39 @@
                         <tr class="font-bold">
                             <td class="border border-black text-center p-2"></td>
                             <td class="border border-black text-center p-2">အရာထမ်းပေါင်း</td>
+                            @php
+                            $totalMarried = 
+                                    $first_payscales->sum(
+                                        fn($p) => $p->staff->where('current_division_id', 13)->where('marital_status_id', 6)->count(),
+                        )
+                            @endphp
                             <td class="border border-black text-center p-2">
-                                {{ en2mm(
-                                    $first_payscales->sum(
-                                        fn($p) => $p->staff->where('current_division_id', 26)->where('marital_status_id', 6)->count(),
-                                    ),
-                                ) }}
+                               {{ $totalMarried ? en2mm($totalMarried):'-'}}
                             </td>
-
+                            @php
+                                $totalYoungMan = $first_payscales->sum(
+                                        fn($p) => $p->staff->where('current_division_id', 13)->whereIn('marital_status_id', 1)->where('gender_id', 1)->count(),
+                                    )
+                            @endphp
                             <td class="border border-black text-center p-2">
-                                {{ en2mm(
-                                    $first_payscales->sum(
-                                        fn($p) => $p->staff->where('current_division_id', 26)->whereIn('marital_status_id', [1, 2, 3, 4, 5])->where('gender_id', 1)->count(),
-                                    ),
-                                ) }}
+                                {{ $totalYoungMan ? en2mm($totalYoungMan):'-'}}
                             </td>
-
-                            <td class="border border-black  p-2 text-center">
-                                {{ en2mm(
-                                    $first_payscales->sum(
+                            @php
+                                $totalSingle = $first_payscales->sum(
                                         fn($p) => $p->staff->where('current_division_id', 26)->whereIn('marital_status_id', [1, 2, 3, 4, 5])->where('gender_id', 2)->count(),
-                                    ),
-                                ) }}
+                                    )
+                            @endphp
+                            <td class="border border-black  p-2 text-center">
+                                {{ $totalSingle ? en2mm($totalSingle):'-'}}
                             </td>
-
-
+                            @php
+                            $totalcount1=0;
+                            @endphp
+                            @php
+                            $totalcount1 += $totalfirststaff;
+                            @endphp
                             <td class="border border-black p-2 text-center">
-
-
-                                {{ en2mm($first_payscales->sum(fn($scale) => $scale->staff->where('current_division_id', 26)->count())) }}
+                                {{ $totalcount1 ? en2mm($totalcount1):'-' }}
 
                             </td>
 
@@ -110,7 +124,7 @@
                                 <td class="border border-black p-2 text-center">{{ en2mm(++$count) }}</td>
                                 <td class="border border-black p-2">
                                     @foreach ($payscale->ranks as $rank)
-                                    @if($rank->name == 'အငယ်တန်းစာရေး')
+                                    @if($rank->name == 'စာရင်းကိုင်(၄)')
                                     {{'အငယ်တန်းစာရေး/စာရင်းကိုင်(၄)/စက်ပြင်(၄)' }}
                                         @break
                                     @elseif($rank->name == 'ဒုတိယဦးစီးမှူး')
@@ -131,128 +145,115 @@
                                         @endif
                                     @endforeach
                                 </td>
+                                @php
+                                $secondMarried = $payscale->staff->where('current_division_id', 13)->where('marital_status_id', 6)->count();
+                                @endphp
                                 <td class="border border-black p-2 text-center">
-                                    {{ en2mm($payscale->staff->where('current_division_id', 26)->where('marital_status_id', 6)->count()) }}
+                                    {{ $secondMarried ? en2mm($secondMarried):'-' }}
                                 </td>
+                                @php
+                                $secondYoungMan = $payscale->staff->where('current_division_id', 13)->whereIn('marital_status_id', 1)->where('gender_id', 1)->count();
+                                @endphp
                                 <td class="border border-black p-2 text-center">
-                                    {{ en2mm(
-                                        $payscale->staff->where('current_division_id', 26)->whereIn('marital_status_id', [1, 2, 3, 4, 5])->where('gender_id', 1)->count(),
-                                    ) }}
+                                    {{ $secondYoungMan ? en2mm($secondYoungMan):'-'}}
                                 </td>
+                                @php
+                                $secondSingle =$payscale->staff->where('current_division_id', 13)->whereIn('marital_status_id',  2)->where('gender_id', 2)->count();
+                                @endphp
                                 <td class="border border-black p-2 text-center">
-                                    {{ en2mm(
-                                        $payscale->staff->where('current_division_id', 26)->whereIn('marital_status_id', [1, 2, 3, 4, 5])->where('gender_id', 2)->count(),
-                                    ) }}
+                                    {{ $secondSingle ? en2mm($secondSingle):'-' }}
                                 </td>
+                                @php
+                                   $totalsecondstaff =$secondMarried+$secondYoungMan+$secondSingle;  
+                                @endphp
 
                                 <td class="border border-black p-2 text-center">
-
-
-                                    {{ en2mm($payscale->staff->where('current_division_id', 26)->count()) }}
+                                    {{ $totalsecondstaff ? en2mm($totalsecondstaff):'-' }}
                                 </td>
-                                {{-- <td class="border border-black p-2">
-
-                                                    </td> --}}
-
                             </tr>
                         @endforeach
                         <tr class="font-bold">
                             <td class="border border-black text-center p-2"></td>
                             <td class="border border-black text-center p-2">အမှုထမ်းပေါင်း</td>
+                            @php
+                            $totalsecondMarried = $second_payscales->sum(
+                                        fn($p) => $p->staff->where('current_division_id', 13)->where('marital_status_id', 6)->count(),
+                        );
+                            @endphp
                             <td class="border border-black  p-2 text-center">
-                                {{ en2mm(
-                                    $first_payscales->sum(
-                                        fn($p) => $p->staff->where('current_division_id', 26)->where('marital_status_id', 6)->count(),
-                                    ),
-                                ) }}
+                                {{ $totalsecondMarried ? en2mm($totalsecondMarried):'-'}}
                             </td>
-
+                            @php
+                            $totalsecondYoungMan = $second_payscales->sum(
+                                        fn($p) => $p->staff->where('current_division_id', 13)->whereIn('marital_status_id',1)->where('gender_id', 1)->count(),
+                        );
+                            @endphp
                             <td class="border border-black  p-2 text-center">
-                                {{ en2mm(
-                                    $first_payscales->sum(
-                                        fn($p) => $p->staff->where('current_division_id', 26)->whereIn('marital_status_id', [1, 2, 3, 4, 5])->where('gender_id', 1)->count(),
-                                    ),
-                                ) }}
+                               {{ $totalsecondYoungMan ? en2mm($totalsecondYoungMan):'-'}}
                             </td>
-
+                            @php
+                            $totalsecondSingle = $second_payscales->sum(
+                                        fn($p) => $p->staff->where('current_division_id', 13)->whereIn('marital_status_id',2)->where('gender_id', 2)->count(),
+                        );
+                            @endphp
                             <td class="border border-black  p-2 text-center">
-                                {{ en2mm(
-                                    $first_payscales->sum(
-                                        fn($p) => $p->staff->where('current_division_id', 26)->whereIn('marital_status_id', [1, 2, 3, 4, 5])->where('gender_id', 2)->count(),
-                                    ),
-                                ) }}
+                               {{ $totalsecondSingle ? en2mm($totalsecondSingle):'-'}}
                             </td>
-
-
+                            @php
+                           $finalsecondstaff =0;
+                           @endphp
+                           @php
+                           $finalsecondstaff +=$totalsecondstaff;
+                           @endphp
                             <td class="border border-black p-2 text-center">
-
-
-                                {{ en2mm($second_payscales->sum(fn($scale) => $scale->staff->where('current_division_id', 26)->count())) }}
+                                {{ $finalsecondstaff ? en2mm($finalsecondstaff):'-' }}
 
                             </td>
-
-
-
-
-
                         </tr>
-
-
-
                         <tr class="font-bold">
                             <td class="border border-black text-center p-2"></td>
                             <td class="border border-black text-center p-2">စုစုပေါင်း</td>
-                            <td class="border border-black text-center p-2">
-                                {{ en2mm(
-                                    $first_payscales->sum($payscale->staff->where('current_division_id', 26)->where('marital_status_id', 6)->count()) +
+                            @php
+                            $finalMarried = $first_payscales->sum($payscale->staff->where('current_division_id', 26)->where('marital_status_id', 6)->count()) +
                                         $second_payscales->sum(
                                             $payscale->staff->where('current_division_id', 26)->where('marital_status_id', 6)->count(),
-                                        ),
-                                ) }}
-                            </td>
-
-
+                        );
+                            @endphp
                             <td class="border border-black text-center p-2">
-                                {{ en2mm(
-                                    $first_payscales->sum(
-                                        fn($p) => $p->staff->where('current_division_id', 26)->whereIn('marital_status_id', [1, 2, 3, 4, 5])->where('gender_id', 1)->count(),
+                                {{ $finalMarried ? en2mm($finalMarried):'-'}}
+                            </td>
+                            @php
+                              $finalYoungMan = $first_payscales->sum(
+                                        fn($p) => $p->staff->where('current_division_id', 13)->whereIn('marital_status_id',1)->where('gender_id', 1)->count(),
                                     ) +
                                         $second_payscales->sum(
-                                            fn($p) => $p->staff->where('current_division_id', 26)->whereIn('marital_status_id', [1, 2, 3, 4, 5])->where('gender_id', 1)->count(),
-                                        ),
-                                ) }}
-                            </td>
-
-
-
+                                            fn($p) => $p->staff->where('current_division_id', 13)->whereIn('marital_status_id',  1)->where('gender_id', 1)->count(),
+                        );  
+                            @endphp
                             <td class="border border-black text-center p-2">
-                                {{ en2mm(
-                                    $first_payscales->sum(
-                                        fn($p) => $p->staff->where('current_division_id', 26)->whereIn('marital_status_id', [1, 2, 3, 4, 5])->where('gender_id', 2)->count(),
+                                {{$finalYoungMan ? en2mm($finalYoungMan):'-'}}
+                            </td>
+                            @php
+                            $finalSingle = $first_payscales->sum(
+                                        fn($p) => $p->staff->where('current_division_id', 13)->whereIn('marital_status_id',2)->where('gender_id', 2)->count(),
                                     ) +
                                         $second_payscales->sum(
-                                            fn($p) => $p->staff->where('current_division_id', 26)->whereIn('marital_status_id', [1, 2, 3, 4, 5])->where('gender_id', 2)->count(),
-                                        ),
-                                ) }}
-                            </td>
-
-
+                                            fn($p) => $p->staff->where('current_division_id', 13)->whereIn('marital_status_id', 2)->where('gender_id', 2)->count(),
+                        );
+                            @endphp
                             <td class="border border-black text-center p-2">
-                                {{ en2mm(
-                                    $first_payscales->sum(
-                                        $payscale->staff->where('current_division_id', 26)->count() +
-                                            $second_payscales->sum($payscale->staff->where('current_division_id', 26)->count()),
-                                    ),
-                                ) }}
+                                {{ $finalSingle ? en2mm($finalSingle):'-'}}
+                            </td>
+                            @php
+                            $finaltotal = $finalsecondstaff+$totalcount1;
+                            @endphp
+                            <td class="border border-black text-center p-2">
+                                {{ $finaltotal ? en2mm($finaltotal) : '-' }}
                             </td>
                         </tr>
-
-
                     </tbody>
-
                 </table>
             </div>
-
         </div>
     </div>
 </div>

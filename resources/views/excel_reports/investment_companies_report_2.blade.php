@@ -733,14 +733,6 @@
                                 </td> --}}
                             </tr>
 
-
-
-
-
-
-
-
-
                             @foreach ($second_payscales as $payscale)
                                 <tr>
                                     <td>{{ en2mm(++$count) }}</td>

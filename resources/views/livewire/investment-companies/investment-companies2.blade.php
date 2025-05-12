@@ -5,7 +5,6 @@
             {{-- <x-primary-button type="button" wire:click="go_word()">WORD</x-primary-button> --}}
             <x-primary-button type="button" wire:click="go_excel()">Excel</x-primary-button>
             <br><br>
-
             <div class="md:w-full mb-4">
                 <h1 class="font-semibold text-base mb-2">
                     ဝန်ကြီးဌာန၊ရင်းနှီးမြုပ်နှံမှုနှင့်နိုင်ငံခြားစီးပွားဆက်သွယ်ရေးဝန်ကြီးဌာန
@@ -1776,48 +1775,6 @@
                                     {{ $totalstaffcount1+$totalstaffcount2 ? en2mm($totalstaffcount1+$totalstaffcount2) : '-'}}
                                 </td>
                             </tr>
-
-                            {{-- @foreach ($third_payscales as $payscale)
-                            <tr>
-                                <td class="border border-black p-2"></td>
-                                <td class="border border-black p-2">{{$payscale->name}}</td>
-                                <td class="border border-black p-2">{{en2mm($payscale->allowed_qty)}}</td>
-                                <td class="border border-black p-2">{{en2mm($kachin_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($kachin_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($kayah_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($kayah_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($kayin_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($kayin_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($chin_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($chin_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($mon_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($mon_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($rakhine_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($rakhine_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($shan_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($shan_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($sagaing_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($sagaing_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($mdy_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($mdy_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($npt_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($npt_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($ygn_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($ygn_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($head_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($head_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($mag_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($mag_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($pagu_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($pagu_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($tnty_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($tnty_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($aya_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($aya_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($total_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count())}}</td>
-                                <td class="border border-black p-2">{{en2mm($total_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count())}}</td>
-                            </tr>
-                        @endforeach --}}
                             <tr>
                                 <td class="border border-black p-2 font-semibold" colspan="2">
                                     {{ $third_payscales[0]->staff_type->name }}</td>

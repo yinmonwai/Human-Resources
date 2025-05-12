@@ -71,7 +71,7 @@
             @endforeach
         @else
             <tr>
-                <td colspan="8">No staff data available.</td>
+                <td colspan="8"></td>
             </tr>
         @endif
           </tbody>

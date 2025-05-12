@@ -92,6 +92,8 @@ use Illuminate\Validation\ValidationException;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
 use App\Livewire\StaffDetail\WorkingDepartment as ChWorkingDepartments;
+use App\Models\WorkingDepartment as WorkingDepartmentModel;
+
 
 class StaffDetail extends Component
 {
@@ -299,7 +301,6 @@ class StaffDetail extends Component
         'side_division_id' => '',
         'salary_paid_by' => '',
         'join_date' => 'required|date',
-        // 'current_division_join_date' =>'date',
         'is_newly_appointed' => 'required',
         'is_direct_appointed' => '',
         'payscale_id' => 'required|exists:payscales,id',
@@ -561,7 +562,6 @@ public $payscale;
                 foreach ($working_departments as $working_department) {
                     $this->working_departments[] = [
                         'id' => $working_department->id,
-                       
                         'department_name' => $working_department->department_name,
                         'from_date' => $working_department->from_date,
                         'to_date' => $working_department->to_date,
@@ -1152,10 +1152,10 @@ public $payscale;
         $this->removeModel('educations', StaffEducation::class, $index, $attaches);
     }
     public function remove_working_departments($index)
-    {
+{
+    $this->removeModel('working_departments', WorkingDepartment::class, $index, []);
+}
 
-        $this->removeModel('working_departments', WorkingDepartment::class, $index, []);
-    }
     public function remove_schools($index)
     {
 
@@ -1171,13 +1171,6 @@ public $payscale;
     {
         $this->removeModel('awards', Awarding::class, $index, []);
     }
-
-    // public function remove_abroads($index)
-    // {
-    //     // dd($index);
-    //     $this->removeModel('abroads',  Abroad::class, $index, []);
-    // }
-
     public function remove_socials($index)
     {
         $this->removeModel('socials', SocialActivity::class, $index, []);
@@ -1423,26 +1416,17 @@ public $payscale;
 
         switch ($this->tab) {
             case 'personal_info':
-                // $this->saveEducations($staff->id);
+                
                 break;
 
             case 'job_info':
-                // $this->saveRecommendations($staff->id);
-                // $this->savePostings($staff->id);
+                
                 break;
 
             case 'relative':
-                // $this->saveRelatives($staff->id);
                 break;
 
             case 'detail_personal_info':
-                // $this->saveAbroads($staff->id);
-                // $this->saveSocials($staff->id);
-                // $this->saveStaffLanguages($staff->id);
-                // $this->saveStaffRewards($staff->id);
-                // $this->saveAwards($staff->id);
-                // $this->saveTrainings($staff->id);
-                // $this->savePunishments($staff->id);
                 break;
         }
 
@@ -1459,7 +1443,6 @@ public $payscale;
                     3 => 'Reject Successfully',
                     4 => 'Sent Back Successfully',
                 };
-                // session()->flash('message', $message);
                 $this->dispatch('alert', ['message' => $message]);
                 return redirect()->route('staff', [
                     'status' => $_status,
@@ -1477,13 +1460,6 @@ public $payscale;
 
     public function commentStaff($rq = false)
     {
-        // $this->displayAlertBox = true;
-        // if ($rq == true) {
-            
-        //     $this->displayAlertBox = true;
-        //     $this->staff_status_id = 2;
-           
-        // }
         if ($rq == true) {
             $this->staff_status_id = 3;
         }
@@ -1524,17 +1500,6 @@ public $payscale;
 
         $this->reset('request_attach');
         $this->displayAlertBox = false;
-
-        // if($status == 4){
-        //     return $this->redirectRoute('staff', ['status' => 4], navigate: true);
-
-        // }else if($status == 5){
-        //     return $this->redirectRoute('staff', ['status' => 5], navigate: true);
-
-        // }else{
-        //     return $this->redirectRoute('staff', ['status' => 3], navigate: true);
-
-        // }
      return $this->redirectRoute('staff', ['status' => $status], navigate: true);
 
     }
@@ -1559,12 +1524,6 @@ public $payscale;
     {
         $this->mother_townships = Township::where('region_id', $value)->get();
     }
-
-    // protected $listeners = ['setStaffStatusFromJS' => 'setStaffStatus'];
-
-    // protected $listeners = ['setStaffStatusFromJS' => 'setStaffStatus'];
-
-
 public function setStaffStatus($status)
 {
     $this->staff_status_id = $status;
@@ -1578,8 +1537,6 @@ public function showConfirmStatus($status){
     public function handleCustomColumnUpdate($array, $index, $field, $arr_ini, $value, $model, $model_related)
     {
 
-        // 'educations', 0, 'education_type', 'eduTypes', $event.target.value, 'education_type', 'education_groups'
-
         $this->$array[$index][$model] = '';
 
         if ($model_related) {
@@ -1587,7 +1544,6 @@ public function showConfirmStatus($status){
         }
 
         match ($arr_ini) {
-            // 'eduTypes' => $this->$array[$index][$field] = EducationType::where('education_group_id', $value)->get(),
             'eduTypesAndGroups' => $this->handleEduTypesAndGroups($array, $index, $field, $value),
             'edus' => $this->$array[$index][$field] = Education::where('education_type_id', $value)->get(),
             'departments' => $this->$array[$index][$field] = Department::where('ministry_id', $value)->get(),
@@ -1917,22 +1873,24 @@ public $working_departments_department_name,$working_departments_from_date,$work
         $this->add_model = null;
         
     }
-       public function confirmRemoveWorkingDepartment($index, $id)
-    {
-        $this->dispatch('showRemoveConfirmation', index: $index, id: $id);
-    }
+  public function confirmRemoveWorkingDepartment($index, $id)
+{
+    $this->dispatch('showRemoveConfirmation', index: $index, id: $id);
+}
+#[On('removeWorkingDepartment')]
+public function removeWorkingDepartment($index, $id)
+{
+    $working_department = WorkingDepartment::findOrFail($id);
+    $working_department->delete();
 
-    #[On('removeWorkingDepartment')]
-    public function removeWorkingDepartment($index, $id)
-    {
+    // Optionally remove from the array used in the component
+    unset($this->working_departments[$index]);
+    $this->working_departments = array_values($this->working_departments);
 
-        $working_department = WorkingDepartment::findOrFail($id);
-        $working_department->delete();
-        unset($this->working_departments[$index]);
-        $this->working_departments = array_values($this->working_departments);
+    $this->dispatch('alert', ['type' => 'success', 'message' => 'Working Department deleted successfully!']);
+}
 
-        $this->dispatch('alert', ['type' => 'success', 'message' => 'Deleted successfully!']);
-    }
+
 
     // ------------------end အလုပ်အကိုင်အတွက် ထောက်ခံသူများ---------------
 
@@ -1966,102 +1924,6 @@ public $working_departments_department_name,$working_departments_from_date,$work
         $this->data = ChPostings::datas($this->ranks, $this->ministrys, $this->departments);
 
     }
-
-
-    // public function add_working_departments_modal($type, $index = null)
-    // {
-    //     if ($index !== null) {
-    //         $this->method = 'edit';
-    //         $this->editIndex = $index;
-
-    //         $id = $this->working_departments[$index]['id'];
-    //         $this->editId = $id;
-    //         $oldData = WorkingDepartment::findOrFail($id);
-    //         $this->working_departments_department_name = $oldData->department_name;
-    //         $this->working_departments_from_date = $oldData->from_date;
-    //         $this->working_departments_to_date = $oldData->to_date;
-    //     } else {
-    //         $this->working_departments_department_name = null;
-    //         $this->working_departments_from_date = null;
-    //         $this->working_departments_to_date = null;
-    //         $this->method = 'create';
-    //         $this->index = null;
-    //         $this->editId = null;
-    //     }
-
-    //     $this->data = ChWorkingDepartments::datas( $this->department_name, $this->from_date, $this->to_date);
-    //     $this->add_model = $type;
-    //     $this->submit_form = "save_working_departments_modal";
-    // }
-
-    // public function save_working_departments_modal()
-    // {
-    //     try {
-    //         $this->validate(
-    //             ChWorkingDepartments::rules(),
-    //             ChWorkingDepartments::messages()
-    //         );
-    //     } catch (ValidationException $e) {
-    //         $errors = $e->validator->errors()->all();
-    //         $this->dispatch('validation', [
-    //             'type' => 'Validation Error',
-    //             'message' => $errors[0],
-    //         ]);
-    //         return;
-    //     }
-
-    //     $chworking_departments = new ChWorkingDepartments;
-
-    //     if ($this->editIndex === null) {
-    //         $this->editId = null;
-    //     }
-    //     $working_department = $chworking_departments->workingdepartmentCreate(
-    //         $this->editId,
-    //         $this->staff->id,
-    //         $this->department_name,
-    //         $this->from_date,
-    //         $this->to_date
-    //     );
-        
-
-    //     if ($working_department) {
-    //         $display = [
-    //             'id' => $working_department->id,
-    //             'department_name' => $working_department->department_name,
-    //             'from_date' => $working_department->from_date,
-    //             'to_date' => $working_department->to_date,
-    //         ];
-
-    //         if ($this->editId === null) {
-    //             $this->working_departments[] = $display;
-    //             $this->alert_messages = 'Created Successfully!';
-    //         } else {
-    //             $this->working_departments[$this->editIndex] = $display;
-    //             $this->alert_messages = 'Updated successfully!';
-    //         }
-    //     }
-
-
-    //     $this->dispatch('alert', ['type' => 'success', 'message' => $this->alert_messages]);
-
-    //     $this->add_model = null;
-    // }
-
-    // #[On('removeworking_department')]
-    // public function removeWorkingDepartments($index, $id)
-    // {
-
-    //     $working_departments = WorkingDepartment::findOrFail($id);
-
-    //     $working_departments->delete();
-    //     $this->removeModel('working_departments', WorkingDepartment::class, $index, []);
-
-    //     $this->dispatch('alert', ['type' => 'success', 'message' => 'Deleted successfully!']);
-    // }
-
-
-
-   
     public function add_postings_modal($type, $index = null)
     {
         if ($index !== null) {
@@ -3955,9 +3817,6 @@ public function showFullText($text)
     #[on('removeMethods')]
     public function removeMethod($index, $id, $del_method)
     {
-
-
-
         if ($del_method == 'removePostings') {
             $postings = Posting::findOrFail($id);
             $postings->delete();
@@ -3980,7 +3839,8 @@ public function showFullText($text)
             $this->removeModel('recommendations', Recommendation::class, $index, []);
             $this->alert_messages = 'Recommendation deleted successfully!';
 
-        }elseif($del_method == 'removeWorkingDepartment'){
+        }
+        elseif($del_method == 'removeWorkingDepartment'){
             $working_departments = WorkingDepartment::findOrFail($id);
             $working_departments->delete();
             $this->removeModel('working_departments',WorkingDepartment::class,$index,[]);
@@ -4082,3 +3942,4 @@ public function showFullText($text)
 
 
 }//end
+

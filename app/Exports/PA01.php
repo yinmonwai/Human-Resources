@@ -94,18 +94,11 @@ class PA01 implements FromView ,WithStyles
         $highestRow = $sheet->getHighestRow()-2; // e.g. 19
 
         $highestColumn = $sheet->getHighestColumn(); // e.g. 'N'
-        $row=5;
-
+        // $row=5;
        
-        // $sheet->getHeaderFooter()->setOddHeader('&C&H&"Pyidaungsu"&11' . "ကန့်သတ်\n၂"); // Centered header text
-        // $sheet->getHeaderFooter()->setOddFooter('&C&H&"Pyidaungsu"&11' . 'ကန့်သတ်'); // Centered footer text
-       
-       
-        
-
-        $sheet->getColumnDimension('A')->setWidth(5.34);
-        $sheet->getColumnDimension('B')->setWidth(23.67);
-        $sheet->getColumnDimension('C')->setWidth(8.45);
+        $sheet->getColumnDimension('A')->setWidth(4.73);
+        $sheet->getColumnDimension('B')->setWidth(23);
+        $sheet->getColumnDimension('C')->setWidth(7.82);
         $sheet->getColumnDimension('D')->setWidth(6.34);
         $sheet->getColumnDimension('E')->setWidth(6.89);
         $sheet->getColumnDimension('F')->setWidth(6.34);
@@ -125,13 +118,12 @@ class PA01 implements FromView ,WithStyles
         $sheet->getColumnDimension('T')->setWidth(9.34);
 
         $sheet->getRowDimension(1)->setRowHeight(41.3);
-        $sheet->getRowDimension(2)->setRowHeight(21);
+        // $sheet->getRowDimension(2)->setRowHeight(21);
         $sheet->getRowDimension(3)->setRowHeight(21);
-        $sheet->getRowDimension(4)->setRowHeight(21);
+        // $sheet->getRowDimension(4)->setRowHeight(21);
         $sheet->getRowDimension(6)->setRowHeight(64.5);
         $sheet->getRowDimension(7)->setRowHeight(18.8);
-        // $sheet->getRowDimension(21)->setRowHeight(40);
-        // $sheet->getRowDimension(21)->setRowHeight(25);
+        
 
         
         $sheet->removeRow(2);
@@ -311,7 +303,6 @@ class PA01 implements FromView ,WithStyles
                 ],
             ],
         ]);
-
         $sheet->removeRow(22);
     return [];
 }

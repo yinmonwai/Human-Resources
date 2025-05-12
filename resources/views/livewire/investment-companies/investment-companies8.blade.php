@@ -47,7 +47,7 @@
                         <tbody>
                             <tr>
                                 <td class="border border-black text-center p-2">၁</td>
-                                <td class="border border-black text-center p-2">ရင်းနှီးမြှပ်နှံမှုနှင့်<br>ကုမ္ပဏီများညွှန်ကြားမှု<br>ဦးစီးဌာန</td>
+                                <td class="border border-black text-center p-2">ရင်းနှီးမြှုပ်နှံမှုနှင့်<br>ကုမ္ပဏီများညွှန်ကြားမှု<br>ဦးစီးဌာန</td>
                                 <td class="border border-black text-center p-2"></td>
                                 <td class="border border-black text-center p-2"></td>
                                 <td class="border border-black text-center p-2">-</td>
@@ -105,36 +105,7 @@
                                 @endphp
                                 <td class="border border-black text-center p-2">{{ $totalstaffcount ? en2mm($totalstaffcount) : '-'}}</td>
                             </tr>
-                            {{-- <tr>
-                                <td class="border border-black text-center p-2"></td>
-                                <td class="border border-black text-center p-2">-</td>
-                                <td class="border border-black text-center p-2"></td>
-                                <td class="border border-black text-center p-2"></td>
-                                <td class="border border-black text-center p-2">-</td>
-                                <td class="border border-black text-center p-2">-</td>
-                                <td class="border border-black text-center p-2">{{ en2mm(($first_ranks->where('id', 3)->first())->staffs->where('marital_status_id',6)->where('current_division_id',13)->count()) }}</td>
-                                <td class="border border-black text-center p-2">{{ en2mm(($first_ranks->where('id', 4)->first())->staffs->where('marital_status_id',6)->where('current_division_id',13)->count()) }}</td>
-                                <td class="border border-black text-center p-2">{{ en2mm(($first_ranks->where('id', 5)->first())->staffs->where('marital_status_id',6)->where('current_division_id',13)->count()) }}</td>
-                                <td class="border border-black text-center p-2">{{ en2mm(($first_ranks->where('id', 6)->first())->staffs->where('marital_status_id',6)->where('current_division_id',13)->count()) }}</td>
-                                <td class="border border-black text-center p-2">
-                                    {{ en2mm($first_ranks->sum(fn($rank) => $rank->staffs->where('marital_status_id',1)->where('current_division_id',13)->where('gender_id', 1)->count())) }}
-                                </td>
-                                <td class="border border-black text-center p-2">
-                                    {{ en2mm($first_ranks->sum(fn($rank) => $rank->staffs->where('marital_status_id',2)->where('current_division_id',13)->where('gender_id', 2)->count())) }}
-                                </td>
-                                <td class="border border-black text-center p-2">{{ en2mm($second_ranks->sum(fn($rank) => $rank->staffs->where('marital_status_id',6)->where('current_division_id',13)->count())) }}</td>
-                                <td class="border border-black text-center p-2">
-                                    {{ en2mm($second_ranks->sum(fn($rank) => $rank->staffs->where('marital_status_id',1)->where('current_division_id',13)->where('gender_id', 1)->count())) }}
-                                </td>
-                                <td class="border border-black text-center p-2">
-                                    {{ en2mm($second_ranks->sum(fn($rank) => $rank->staffs->where('marital_status_id',1)->where('current_division_id',13)->where('gender_id', 2)->count())) }}
-                                </td>
-                                @php
-                                $totalstaffcount=($first_ranks->where('id', 3)->first())->staffs->where('marital_status_id', 6)->where('current_division_id', 13)->count()+($first_ranks->where('id', 4)->first())->staffs->where('marital_status_id', 6)->where('current_division_id', 13)->count()+($first_ranks->where('id', 5)->first())->staffs->where('marital_status_id',6)->where('current_division_id',13)->count()+($first_ranks->where('id', 6)->first())->staffs->where('marital_status_id',6)->where('current_division_id',13)->count()+$first_ranks->sum(fn($rank) => $rank->staffs->where('marital_status_id',1)->where('current_division_id',13)->where('gender_id', 1)->count())+$first_ranks->sum(fn($rank) => $rank->staffs->where('marital_status_id',1)->where('current_division_id',13)->where('gender_id', 2)->count())+$second_ranks->sum(fn($rank) => $rank->staffs->where('marital_status_id',6)->where('current_division_id',13)->count())+$second_ranks->sum(fn($rank) => $rank->staffs->where('marital_status_id',1)->where('current_division_id',13)->where('gender_id', 1)->count())+$second_ranks->sum(fn($rank) => $rank->staffs->where('marital_status_id',2)->where('current_division_id',13)->where('gender_id', 2)->count())
-                                @endphp
-                                <td class="border border-black text-center p-2"> {{ $totalstaffcount ? en2mm($totalstaffcount):'-'}}</td>
-                            </tr>
-                          --}}
+                           
                           <tr>
                             <td class="border border-black text-center p-2"></td>
                             <td class="border border-black text-center p-2"></td>

@@ -104,7 +104,7 @@
                 @else
                     <tr>
                         <td colspan="10" class="px-6 py-4 text-sm text-center text-gray-500">
-                            No staff data available.
+                           
                         </td>
                     </tr>
                 @endif

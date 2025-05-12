@@ -72,6 +72,7 @@
                                 </tr>
                     @endif
                             @endforeach
+                            
                         @endforeach
                     @endforeach
                         <tr class="font-bold">

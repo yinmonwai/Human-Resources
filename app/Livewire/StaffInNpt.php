@@ -111,7 +111,7 @@ class StaffInNpt extends Component
 
     public function render()
     {
-        $this->staffs = Staff::where('current_address_region_id', 1)->get();
+        $this->staffs = Staff::where('current_division_id', 13)->get();
 
         return view('livewire.staff-in-npt', [
             'staffs' => $this->staffs,

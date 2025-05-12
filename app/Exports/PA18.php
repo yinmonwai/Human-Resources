@@ -15,15 +15,10 @@ class PA18 implements FromView ,WithStyles
     /**
     * @return \Illuminate\Support\Collection
     */
-    // public function collection()
-    // {
-    //     return PA18::all();
-    // }
     public function view(): View
     {
-        // $staffs = Staff::where('current_address_region_id', 1)->get();
         $staffs = Staff::with(['currentRank', 'current_department', 'marital_statuses', 'current_address_township_or_town', 'current_address_region'])
-        ->where('current_address_region_id', 1)
+        ->where('current_division_id', 13)
         ->get();
         $data = [
             'staffs' => $staffs,
@@ -70,11 +65,11 @@ class PA18 implements FromView ,WithStyles
     $sheet->getRowDimension(1)->setRowHeight(24.75);
     $sheet->getRowDimension(2)->setRowHeight(24.75);
     $sheet->getRowDimension(3)->setRowHeight(24.75);
-    $sheet->getRowDimension(4)->setRowHeight(43.5);
+    // $sheet->getRowDimension(4)->setRowHeight(43.5);
     // $sheet->removeRow(5);
     // $sheet->removeRow(9);
-     for ($row = 5; $row <= $highestRow ; $row++) {
-             $sheet->getRowDimension($row)->setRowHeight(50);
+     for ($row = 4; $row <= $highestRow ; $row++) {
+             $sheet->getRowDimension($row)->setRowHeight(60);
        }
 
     // $row=4;

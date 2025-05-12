@@ -1,32 +1,13 @@
-<div class="">
-    <div class="">
-        {{-- <table class="tabletitle">
-                    <tr>
-                        <th colspan="20" rowspan="2" >
-                           
-                            ဝန်ကြီးဌာန၊ ရင်းနှီးမြှုပ်နှံမှုနှင့် နိုင်ငံခြားစီးပွားဆက်သွယ်ရေးဝန်ကြီးဌာန<br>
-                            ဦးစီးဌာန ၊ ရင်းနှီးမြှုပ်နှံမှုကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>
-                        </th>
-                     
-                    </tr>
-                </table> --}}
-        <table class="">
+
+        <div class="">
+            <div class="">
+                <table class="">
             <tr>
                 <th colspan="20">
                     ကန့်သတ်<br>၂
                 </th>
             </tr>
-
         </table>
-        {{-- <tr>
-                    <th colspan="20">
-                        @php
-                        use Carbon\Carbon;
-                        @endphp
-                        {{formatDMYmm(Carbon::now())}}
-                    </th>
-                </tr> --}}
-
         <table class="">
             <tr>
                 <th colspan="10">
@@ -49,12 +30,9 @@
             </tr>
         </table>
 
-        <div class="">
-            {{-- <div class="title">ဦးစီးဌာန ၊ ရင်းနှီးမြှပ်နှံမှုကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန</div> --}}
-
-            <table>
-                <thead>
-                    <tr>
+                <table>
+                    <thead>
+                        <tr>
                         <th style="font-weight:bold;">အ<br>မှတ်<br>စဥ်</th>
                         <th style="font-weight:bold;">လစာနှုန်း (ကျပ်)</th>
                         <th style="font-weight:bold;">ခွင့်ပြု<br>အင်အား</th>
@@ -76,10 +54,9 @@
                         <th style="font-weight:bold;">ဧရာဝတီ</th>
                         <th style="font-weight:bold;">စုစုပေါင်း</th>
                     </tr>
-                </thead>
-                <tbody>
-
-                    <tr class="">
+                    </thead>
+                    <tbody class="text-center h-8 p-2">
+                        <tr class="">
                         <td style="font-weight:bold;">၁</td>
                         <td style="font-weight:bold;">၂</td>
                         <td style="font-weight:bold;">၃</td>
@@ -101,118 +78,153 @@
                         <td style="font-weight:bold;">၁၉</td>
                         <td style="font-weight:bold;">၂၀</td>
                     </tr>
+                        @php
+                            $totalkachinAllowQty1 = 0;
+                            $totalkayahAllowQty1 = 0;
+                            $totalkayinAllowQty1 = 0;
+                            $totalchinAllowQty1 = 0;
+                            $totalmonAllowQty1 = 0;
+                            $totalrakhineAllowQty1 = 0;
+                            $totalrakhineAllowQty1 = 0;
+                            $totalshanAllowQty1 = 0;
+                            $totalsagaingAllowQty1 = 0;
+                            $totalmdyAllowQty1 = 0;
+                            $totalnptAllowQty1 = 0;
+                            $totalygnAllowQty1 = 0;
+                            $totalmagAllowQty1 = 0;
+                            $totalpaguAllowQty1 = 0;
+                            $totaltntyAllowQty1 = 0;
+                            $totalayaAllowQty1 = 0;
+                            $firsttotalstaff = 0;
+                        @endphp
+                        @php
+                            $totalfirstAllowQty = 0;
+                        @endphp
 
-                    @php
-                        $totalkachinAllowQty1 = 0;
-                        $totalkayahAllowQty1 = 0;
-                        $totalkayinAllowQty1 = 0;
-                        $totalchinAllowQty1 = 0;
-                        $totalmonAllowQty1 = 0;
-                        $totalrakhineAllowQty1 = 0;
-                        $totalrakhineAllowQty1 = 0;
-                        $totalshanAllowQty1 = 0;
-                        $totalsagaingAllowQty1 = 0;
-                        $totalmdyAllowQty1 = 0;
-                        $totalnptAllowQty1 = 0;
-                        $totalygnAllowQty1 = 0;
-                        $totalmagAllowQty1 = 0;
-                        $totalpaguAllowQty1 = 0;
-                        $totaltntyAllowQty1 = 0;
-                        $totalayaAllowQty1 = 0;
-                        $firsttotalstaff = 0;
-                    @endphp
-                    @php
-                        $totalfirstAllowQty = 0;
-                    @endphp
-
-
-                    @foreach ($first_ranks as $rank)
-                        <tr>
-                            <td>{{ en2mm(++$count) }}</td>
-                            <td>{{ $rank->payscale->name }}</td>
-                            <td>{{ en2mm($rank->allowed_qty) }}</td>
+                        @foreach ($first_ranks as $rank)
+                            <tr>
+                                <td>{{ en2mm(++$count) }}</td>
+                                <td>{{ $rank->payscale->name }}</td>
+                                <td>{{ en2mm($rank->allowed_qty) }}</td>
+                                @php
+                                    $kachinAllowQty1 = $rank->getDivisionRankById(24)?->allowed_qty;
+                                @endphp
+                                <td>
+                                    {{ $kachinAllowQty1 ? en2mm($kachinAllowQty1) : '-' }}</td>
+                                @php
+                                    $kayahAllowQty1 = $rank->getDivisionRankById(23)?->allowed_qty;
+                                @endphp
+                                <td>
+                                    {{ $kayahAllowQty1 ? en2mm($kayahAllowQty1) : '-' }}</td>
+                                @php
+                                    $kayinAllowQty1 = $rank->getDivisionRankById(20)?->allowed_qty;
+                                @endphp
+                                <td>
+                                    {{ $kayinAllowQty1 ? en2mm($kayinAllowQty1) : '-' }}</td>
+                                @php
+                                    $chinAllowQty1 = $rank->getDivisionRankById(26)?->allowed_qty;
+                                @endphp
+                                <td>
+                                    {{ $chinAllowQty1 ? en2mm($chinAllowQty1) : '-' }}</td>
+                                @php
+                                    $monAllowQty1 = $rank->getDivisionRankById(16)?->allowed_qty;
+                                @endphp
+                                <td>
+                                    {{ $monAllowQty1 ? en2mm($monAllowQty1) : '-' }}</td>
+                                @php
+                                    $rakhineAllowQty1 = $rank->getDivisionRankById(25)?->allowed_qty;
+                                @endphp
+                                <td>
+                                    {{ $rakhineAllowQty1 ? en2mm($rakhineAllowQty1) : '-' }}</td>
+                                @php
+                                    $shanAllowQty1 = $rank->getDivisionRankById(15)?->allowed_qty;
+                                @endphp
+                                <td>
+                                    {{ $shanAllowQty1 ? en2mm($shanAllowQty1) : '-' }}</td>
+                                @php
+                                    $sagaingAllowQty1 = $rank->getDivisionRankById(18)?->allowed_qty;
+                                @endphp
+                                <td>
+                                    {{ $sagaingAllowQty1 ? en2mm($sagaingAllowQty1) : '-' }}</td>
+                                @php
+                                    $mdyAllowQty1 = $rank->getDivisionRankById(14)?->allowed_qty;
+                                @endphp
+                                <td>
+                                    {{ $mdyAllowQty1 ? en2mm($mdyAllowQty1) : '-' }}</td>
+                                @php
+                                    $nptAllowQty1 = $rank->getDivisionRankById(13)?->allowed_qty;
+                                @endphp
+                                <td>
+                                    {{ $nptAllowQty1 ? en2mm($nptAllowQty1) : '-' }}</td>
+                                @php
+                                    $ygnAllowQty1 = $rank->getDivisionRankById(12)?->allowed_qty;
+                                @endphp
+                                <td>
+                                    {{ $ygnAllowQty1 ? en2mm($ygnAllowQty1) : '-' }}</td>
+                                @php
+                                    $totalAllowQty = $rank->getRankByDivRange(1, 11)->sum('allowed_qty');
+                                @endphp
+                                <td>
+                                    {{ $totalAllowQty ? en2mm($totalAllowQty) : '-' }}</td>
+                                @php
+                                    $magAllowQty1 = $rank->getDivisionRankById(22)?->allowed_qty;
+                                @endphp
+                                <td>
+                                    {{ $magAllowQty1 ? en2mm($magAllowQty1) : '-' }}</td>
+                                @php
+                                    $paguAllowQty1 = $rank->getDivisionRankById(21)?->allowed_qty;
+                                @endphp
+                                <td>
+                                    {{ $paguAllowQty1 ? en2mm($paguAllowQty1) : '-' }}</td>
+                                @php
+                                    $tntyAllowQty1 = $rank->getDivisionRankById(19)?->allowed_qty;
+                                @endphp
+                                <td>
+                                    {{ $tntyAllowQty1 ? en2mm($tntyAllowQty1) : '-' }}</td>
+                                @php
+                                    $ayaAllowQty1 = $rank->getDivisionRankById(17)?->allowed_qty;
+                                @endphp
+                                <td>
+                                    {{ $ayaAllowQty1 ? en2mm($ayaAllowQty1) : '-' }}</td>
+                                @php
+                                    $totalFinalfirststaff =
+                                        $kachinAllowQty1 +
+                                        $kayahAllowQty1 +
+                                        $kayinAllowQty1 +
+                                        $chinAllowQty1 +
+                                        $monAllowQty1 +
+                                        $rakhineAllowQty1 +
+                                        $shanAllowQty1 +
+                                        $sagaingAllowQty1 +
+                                        $mdyAllowQty1 +
+                                        $nptAllowQty1 +
+                                        $ygnAllowQty1 +
+                                        $totalAllowQty +
+                                        $magAllowQty1 +
+                                        $paguAllowQty1 +
+                                        $tntyAllowQty1 +
+                                        $ayaAllowQty1;
+                                @endphp
+                                <td>
+                                    {{ $totalFinalfirststaff ? en2mm($totalFinalfirststaff) : '-' }}</td>
+                            </tr>
                             @php
-                                $kachinAllowQty1 = $rank->getDivisionRankById(24)?->allowed_qty;
-                            @endphp
-                            <td>
-                                {{ $kachinAllowQty1 ? en2mm($kachinAllowQty1) : '-' }}</td>
-                            @php
-                                $kayahAllowQty1 = $rank->getDivisionRankById(23)?->allowed_qty;
-                            @endphp
-                            <td>
-                                {{ $kayahAllowQty1 ? en2mm($kayahAllowQty1) : '-' }}</td>
-                            @php
-                                $kayinAllowQty1 = $rank->getDivisionRankById(20)?->allowed_qty;
-                            @endphp
-                            <td>
-                                {{ $kayinAllowQty1 ? en2mm($kayinAllowQty1) : '-' }}</td>
-                            @php
-                                $chinAllowQty1 = $rank->getDivisionRankById(26)?->allowed_qty;
-                            @endphp
-                            <td>
-                                {{ $chinAllowQty1 ? en2mm($chinAllowQty1) : '-' }}</td>
-                            @php
-                                $monAllowQty1 = $rank->getDivisionRankById(16)?->allowed_qty;
-                            @endphp
-                            <td>
-                                {{ $monAllowQty1 ? en2mm($monAllowQty1) : '-' }}</td>
-                            @php
-                                $rakhineAllowQty1 = $rank->getDivisionRankById(25)?->allowed_qty;
-                            @endphp
-                            <td>
-                                {{ $rakhineAllowQty1 ? en2mm($rakhineAllowQty1) : '-' }}</td>
-                            @php
-                                $shanAllowQty1 = $rank->getDivisionRankById(15)?->allowed_qty;
-                            @endphp
-                            <td>
-                                {{ $shanAllowQty1 ? en2mm($shanAllowQty1) : '-' }}</td>
-                            @php
-                                $sagaingAllowQty1 = $rank->getDivisionRankById(18)?->allowed_qty;
-                            @endphp
-                            <td>
-                                {{ $sagaingAllowQty1 ? en2mm($sagaingAllowQty1) : '-' }}</td>
-                            @php
-                                $mdyAllowQty1 = $rank->getDivisionRankById(14)?->allowed_qty;
-                            @endphp
-                            <td>
-                                {{ $mdyAllowQty1 ? en2mm($mdyAllowQty1) : '-' }}</td>
-                            @php
-                                $nptAllowQty1 = $rank->getDivisionRankById(13)?->allowed_qty;
-                            @endphp
-                            <td>
-                                {{ $nptAllowQty1 ? en2mm($nptAllowQty1) : '-' }}</td>
-                            @php
-                                $ygnAllowQty1 = $rank->getDivisionRankById(12)?->allowed_qty;
-                            @endphp
-                            <td>
-                                {{ $ygnAllowQty1 ? en2mm($ygnAllowQty1) : '-' }}</td>
-                            @php
-                                $totalAllowQty = $rank->getRankByDivRange(1, 11)->sum('allowed_qty');
-                            @endphp
-                            <td>
-                                {{ $totalAllowQty ? en2mm($totalAllowQty) : '-' }}</td>
-                            @php
-                                $magAllowQty1 = $rank->getDivisionRankById(22)?->allowed_qty;
-                            @endphp
-                            <td>
-                                {{ $magAllowQty1 ? en2mm($magAllowQty1) : '-' }}</td>
-                            @php
-                                $paguAllowQty1 = $rank->getDivisionRankById(21)?->allowed_qty;
-                            @endphp
-                            <td>
-                                {{ $paguAllowQty1 ? en2mm($paguAllowQty1) : '-' }}</td>
-                            @php
-                                $tntyAllowQty1 = $rank->getDivisionRankById(19)?->allowed_qty;
-                            @endphp
-                            <td>
-                                {{ $tntyAllowQty1 ? en2mm($tntyAllowQty1) : '-' }}</td>
-                            @php
-                                $ayaAllowQty1 = $rank->getDivisionRankById(17)?->allowed_qty;
-                            @endphp
-                            <td>
-                                {{ $ayaAllowQty1 ? en2mm($ayaAllowQty1) : '-' }}</td>
-                            @php
-                                $totalFinalfirststaff =
+                                $totalkachinAllowQty1 += $kachinAllowQty1;
+                                $totalkayahAllowQty1 += $kayahAllowQty1;
+                                $totalkayinAllowQty1 += $kayinAllowQty1;
+                                $totalchinAllowQty1 += $chinAllowQty1;
+                                $totalmonAllowQty1 += $monAllowQty1;
+                                $totalrakhineAllowQty1 += $rakhineAllowQty1;
+                                $totalshanAllowQty1 += $shanAllowQty1;
+                                $totalsagaingAllowQty1 += $sagaingAllowQty1;
+                                $totalmdyAllowQty1 += $mdyAllowQty1;
+                                $totalnptAllowQty1 += $nptAllowQty1;
+                                $totalygnAllowQty1 += $ygnAllowQty1;
+                                $totalmagAllowQty1 += $magAllowQty1;
+                                $totalpaguAllowQty1 += $paguAllowQty1;
+                                $totaltntyAllowQty1 += $tntyAllowQty1;
+                                $totalayaAllowQty1 += $ayaAllowQty1;
+                                $firsttotalstaff +=
                                     $kachinAllowQty1 +
                                     $kayahAllowQty1 +
                                     $kayinAllowQty1 +
@@ -224,141 +236,104 @@
                                     $mdyAllowQty1 +
                                     $nptAllowQty1 +
                                     $ygnAllowQty1 +
-                                    $totalAllowQty +
                                     $magAllowQty1 +
                                     $paguAllowQty1 +
-                                    $tntyAllowQty1 +
-                                    $ayaAllowQty1;
+                                    $tntyAllowQty1;
+                            @endphp
+
+                            @php
+                                $totalfirstAllowQty += $totalAllowQty;
+                            @endphp
+                        @endforeach
+                        <tr>
+                            <td colspan="2" style="font-weight: bold">
+                                {{ $first_ranks[0]->staff_type->name }}ပေါင်း</td>
+
+                            <td>
+                                {{ en2mm($first_ranks->sum('allowed_qty')) }}</td>
+
+                            <td>
+                                {{ $totalkachinAllowQty1 ? en2mm($totalkachinAllowQty1) : '-' }}
+                            </td>
+                            <td>
+                                {{ $totalkayahAllowQty1 ? en2mm($totalkayahAllowQty1) : '-' }}
+                            </td>
+
+                            <td>
+                                {{ $totalkayinAllowQty1 ? en2mm($totalkayinAllowQty1) : '-' }}
+                            </td>
+
+                            <td>
+                                {{ $totalchinAllowQty1 ? en2mm($totalchinAllowQty1) : '-' }}
+                            </td>
+
+                            <td>
+                                {{ $totalmonAllowQty1 ? en2mm($totalmonAllowQty1) : '-' }}
+                            </td>
+
+                            <td>
+                                {{ $totalrakhineAllowQty1 ? en2mm($totalrakhineAllowQty1) : '-' }}
+                            </td>
+
+                            <td>
+                                {{ $totalshanAllowQty1 ? en2mm($totalshanAllowQty1) : '-' }}
+                            </td>
+
+                            <td>
+                                {{ $totalsagaingAllowQty1 ? en2mm($totalsagaingAllowQty1) : '-' }}
+                            </td>
+
+                            <td>
+                                {{ $totalmdyAllowQty1 ? en2mm($totalmdyAllowQty1) : '-' }}
+                            </td>
+                            <td>
+                                {{ $totalnptAllowQty1 ? en2mm($totalnptAllowQty1) : '-' }}
+                            </td>
+                            <td>
+                                {{ $totalygnAllowQty1 ? en2mm($totalygnAllowQty1) : '-' }}
+                            </td>
+                            <td>
+                                {{ $totalfirstAllowQty ? en2mm($totalfirstAllowQty) : '-' }}
+                            </td>
+                            <td>
+                                {{ $totalmagAllowQty1 ? en2mm($totalmagAllowQty1) : '-' }}
+                            </td>
+
+                            <td>
+                                {{ $totalpaguAllowQty1 ? en2mm($totalpaguAllowQty1) : '-' }}
+                            </td>
+
+                            <td>
+                                {{ $totaltntyAllowQty1 ? en2mm($totaltntyAllowQty1) : '-' }}
+                            </td>
+                            <td>
+                                {{ $totalayaAllowQty1 ? en2mm($totalayaAllowQty1) : '-' }}
+                            </td>
+                            @php
+                                $firsttotalstaff =
+                                    $totalkachinAllowQty1 +
+                                    $totalkayahAllowQty1 +
+                                    $totalkayinAllowQty1 +
+                                    $totalchinAllowQty1 +
+                                    $totalmonAllowQty1 +
+                                    $totalrakhineAllowQty1 +
+                                    $totalshanAllowQty1 +
+                                    $totalsagaingAllowQty1 +
+                                    $totalmdyAllowQty1 +
+                                    $totalnptAllowQty1 +
+                                    $totalygnAllowQty1 +
+                                    $totalfirstAllowQty +
+                                    $totalmagAllowQty1 +
+                                    $totalpaguAllowQty1 +
+                                    $totaltntyAllowQty1 +
+                                    $totalayaAllowQty1;
                             @endphp
                             <td>
-                                {{ $totalFinalfirststaff ? en2mm($totalFinalfirststaff) : '-' }}</td>
+                                {{ $firsttotalstaff ? en2mm($firsttotalstaff) : '-' }}
+                            </td>
                         </tr>
-                        @php
-                            $totalkachinAllowQty1 += $kachinAllowQty1;
-                            $totalkayahAllowQty1 += $kayahAllowQty1;
-                            $totalkayinAllowQty1 += $kayinAllowQty1;
-                            $totalchinAllowQty1 += $chinAllowQty1;
-                            $totalmonAllowQty1 += $monAllowQty1;
-                            $totalrakhineAllowQty1 += $rakhineAllowQty1;
-                            $totalshanAllowQty1 += $shanAllowQty1;
-                            $totalsagaingAllowQty1 += $sagaingAllowQty1;
-                            $totalmdyAllowQty1 += $mdyAllowQty1;
-                            $totalnptAllowQty1 += $nptAllowQty1;
-                            $totalygnAllowQty1 += $ygnAllowQty1;
-                            $totalmagAllowQty1 += $magAllowQty1;
-                            $totalpaguAllowQty1 += $paguAllowQty1;
-                            $totaltntyAllowQty1 += $tntyAllowQty1;
-                            $totalayaAllowQty1 += $ayaAllowQty1;
-                            $firsttotalstaff +=
-                                $kachinAllowQty1 +
-                                $kayahAllowQty1 +
-                                $kayinAllowQty1 +
-                                $chinAllowQty1 +
-                                $monAllowQty1 +
-                                $rakhineAllowQty1 +
-                                $shanAllowQty1 +
-                                $sagaingAllowQty1 +
-                                $mdyAllowQty1 +
-                                $nptAllowQty1 +
-                                $ygnAllowQty1 +
-                                $magAllowQty1 +
-                                $paguAllowQty1 +
-                                $tntyAllowQty1;
-                        @endphp
 
                         @php
-                            $totalfirstAllowQty += $totalAllowQty;
-                        @endphp
-                    @endforeach
-                    <tr>
-                        <td colspan="2" style="font-weight:bold">
-                            {{ $first_ranks[0]->staff_type->name }}ပေါင်း</td>
-
-                        <td>
-                            {{ en2mm($first_ranks->sum('allowed_qty')) }}</td>
-
-                        <td>
-                            {{ $totalkachinAllowQty1 ? en2mm($totalkachinAllowQty1) : '-' }}
-                        </td>
-                        <td>
-                            {{ $totalkayahAllowQty1 ? en2mm($totalkayahAllowQty1) : '-' }}
-                        </td>
-
-                        <td>
-                            {{ $totalkayinAllowQty1 ? en2mm($totalkayinAllowQty1) : '-' }}
-                        </td>
-
-                        <td>
-                            {{ $totalchinAllowQty1 ? en2mm($totalchinAllowQty1) : '-' }}
-                        </td>
-
-                        <td>
-                            {{ $totalmonAllowQty1 ? en2mm($totalmonAllowQty1) : '-' }}
-                        </td>
-
-                        <td>
-                            {{ $totalrakhineAllowQty1 ? en2mm($totalrakhineAllowQty1) : '-' }}
-                        </td>
-
-                        <td>
-                            {{ $totalshanAllowQty1 ? en2mm($totalshanAllowQty1) : '-' }}
-                        </td>
-
-                        <td>
-                            {{ $totalsagaingAllowQty1 ? en2mm($totalsagaingAllowQty1) : '-' }}
-                        </td>
-
-                        <td>
-                            {{ $totalmdyAllowQty1 ? en2mm($totalmdyAllowQty1) : '-' }}
-                        </td>
-                        <td>
-                            {{ $totalnptAllowQty1 ? en2mm($totalnptAllowQty1) : '-' }}
-                        </td>
-                        <td>
-                            {{ $totalygnAllowQty1 ? en2mm($totalygnAllowQty1) : '-' }}
-                        </td>
-                        <td>
-                            {{ $totalfirstAllowQty ? en2mm($totalfirstAllowQty) : '-' }}
-                        </td>
-                        <td>
-                            {{ $totalmagAllowQty1 ? en2mm($totalmagAllowQty1) : '-' }}
-                        </td>
-
-                        <td>
-                            {{ $totalpaguAllowQty1 ? en2mm($totalpaguAllowQty1) : '-' }}
-                        </td>
-
-                        <td>
-                            {{ $totaltntyAllowQty1 ? en2mm($totaltntyAllowQty1) : '-' }}
-                        </td>
-                        <td>
-                            {{ $totalayaAllowQty1 ? en2mm($totalayaAllowQty1) : '-' }}
-                        </td>
-                        @php
-                            $firsttotalstaff =
-                                $totalkachinAllowQty1 +
-                                $totalkayahAllowQty1 +
-                                $totalkayinAllowQty1 +
-                                $totalchinAllowQty1 +
-                                $totalmonAllowQty1 +
-                                $totalrakhineAllowQty1 +
-                                $totalshanAllowQty1 +
-                                $totalsagaingAllowQty1 +
-                                $totalmdyAllowQty1 +
-                                $totalnptAllowQty1 +
-                                $totalygnAllowQty1 +
-                                $totalfirstAllowQty +
-                                $totalmagAllowQty1 +
-                                $totalpaguAllowQty1 +
-                                $totaltntyAllowQty1 +
-                                $totalayaAllowQty1;
-                        @endphp
-                        <td>
-                            {{ $firsttotalstaff ? en2mm($firsttotalstaff) : '-' }}
-                        </td>
-                    </tr>
-
-                    @php
                             $groupedRanks = $second_ranks->groupBy('payscale_id');
                             $count = 6;
 
@@ -408,7 +383,6 @@
                                 $count++;
                                 $payscaleName = $ranks->first()->payscale->name;
                                 $sumAllowedQty = $ranks->sum('allowed_qty');
-
                                 $divisionTotals = [];
 
                                 foreach ($divisions as $id => $key) {
@@ -438,7 +412,7 @@
                                 <td>{{ en2mm($sumAllowedQty) }}</td>
 
                                 @foreach ($divisions as $id => $key)
-                                    <td class="border border-black p-2 text-right">
+                                    <td>
                                         {{ $divisionTotals[$key] ? en2mm($divisionTotals[$key]) : '-' }}
                                     </td>
                                 @endforeach
@@ -450,20 +424,20 @@
                         @endforeach
 
                         <tr>
-                            <td colspan="2">
+                            <td colspan="2" style="font-weight: bold">
                                 {{ $second_ranks[0]->staff_type->name }} ပေါင်း
                             </td>
-                            <t>
+                            <td>
                                 {{ en2mm($totals['allowed']) }}
                             </td>
 
                             @foreach ($divisions as $id => $key)
-                                <t>
+                                <td>
                                     {{ $totals[$key] ? en2mm($totals[$key]) : '-' }}
                                 </td>
                             @endforeach
 
-                            <t>
+                            <td>
                                 {{ $totals['total'] ? en2mm($totals['total']) : '-' }}
                             </td>
                         </tr>
@@ -493,7 +467,7 @@
 
 
                         <tr>
-                            <td colspan="2">
+                            <td colspan="2" style="font-weight: bold">
                                 ပေါင်း
                             </td>
 
@@ -501,7 +475,7 @@
                                 {{ en2mm($first_ranks->sum('allowed_qty') + $second_ranks->sum('allowed_qty')) }}
                             </td>
                             @foreach ($divisions as $key)
-                                <t>
+                                <td>
                                     {{ $totals[$key] ? en2mm($totals[$key]) : '-' }}
                                 </td>
                             @endforeach
@@ -511,7 +485,6 @@
                         </tr>
                     </tbody>
                 </table>
-            </table>
+            </div>
+          
         </div>
-    </div>
-</div>

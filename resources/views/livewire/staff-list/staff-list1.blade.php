@@ -43,8 +43,7 @@
                             </td>
                             <td class="border border-black text-left p-2">{{ $division->name }}</td>
                             @php
-                            $officerstaff = $division->staffs->filter(fn($staff) => $staff->currentRank &&
-                                 $staff->currentRank->staff_type_id ==1 
+                            $officerstaff = $division->staffs->filter(fn($staff) => $staff->currentRank && $staff->currentRank->staff_type_id ==1 
                                  )->count()
                             @endphp
                             <td class="border border-black text-center p-2">
