@@ -50,6 +50,10 @@
                     placeholder='ရာထူးရွေးပါ' />
             </div>
 
+           
+        @endif
+
+         @if (isset($status) && $status == 5 )
             {{-- Retire Checkbox --}}
             <div class="relative flex items-center space-x-2">
                 <input type="checkbox" wire:model.live="retire_type_filter" id="retire_type_filter"
@@ -57,6 +61,7 @@
                 <label for="retire_type_filter" class="text-sm text-white"> ပြုန်းတီး</label>
             </div>
 
+            
             {{-- Retire Type --}}
             @if ($retire_type_filter)
                 <div class="relative">

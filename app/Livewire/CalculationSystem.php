@@ -22,6 +22,7 @@ class CalculationSystem extends Component
         return Excel::download(new CS($this->staff_id
     ), 'CS.xlsx');
     }
+    
 //     private function calc_points($diff)
 // {
 //     $points = $diff->y; // Start with years
@@ -53,11 +54,14 @@ private function calc_points($diff) {
         $today = \Carbon\Carbon::now();
         $staff = Staff::where('id', $this->staff_id)->first();
         $promotions = Promotion::where('staff_id', $this->staff_id)->get();
-        $first_promotion = $this->promotion_stages($staff->current_rank_id);
+        // $first_promotion = $this->promotion_stages($staff->current_rank_id);
+        $first_promotion = Promotion::where('staff_id', $this->staff_id)->where('rank_id', $staff->current_rank_id)->first();
+// dd($staff->current_rank_id);
         $second_promotion = $first_promotion ? $this->promotion_stages($first_promotion->previous_rank_id) : null;
-        $third_promotion = $second_promotion ? $this->promotion_stages($second_promotion->previous_rank_id) : null;
-        $fourth_promotion = $third_promotion ? $this->promotion_stages($third_promotion->previous_rank_id) : null;
+         $third_promotion = $second_promotion ? $this->promotion_stages($second_promotion->previous_rank_id) : null;
+         $fourth_promotion = $third_promotion ? $this->promotion_stages($third_promotion->previous_rank_id) : null;
         
+
         // $first_result = $this->calc_points(dateDiff($first_promotion?->promotion_date, $today));
         // $first_promotion_points = $first_result['points'];
         // $remaining_months = $first_result['remaining_months'];
@@ -88,7 +92,7 @@ private function calc_points($diff) {
                 dateDiff($staff->government_staff_started_date, \Carbon\Carbon::parse($third_promotion->promotion_date)->subDay())
             );
         } else {
-            $fourth_promotion_points = 0; // Or handle it accordingly
+            $fourth_promotion_points = 0; 
         }
         
         // dd($fourth_promotion_points);
