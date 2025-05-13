@@ -249,64 +249,64 @@
                             <td colspan="2" style="font-weight: bold">
                                 {{ $first_ranks[0]->staff_type->name }}ပေါင်း</td>
 
-                            <td>
+                            <td style="font-weight: bold">
                                 {{ en2mm($first_ranks->sum('allowed_qty')) }}</td>
 
-                            <td>
+                            <td style="font-weight: bold">
                                 {{ $totalkachinAllowQty1 ? en2mm($totalkachinAllowQty1) : '-' }}
                             </td>
-                            <td>
+                            <td style="font-weight: bold">
                                 {{ $totalkayahAllowQty1 ? en2mm($totalkayahAllowQty1) : '-' }}
                             </td>
 
-                            <td>
+                            <td style="font-weight: bold">
                                 {{ $totalkayinAllowQty1 ? en2mm($totalkayinAllowQty1) : '-' }}
                             </td>
 
-                            <td>
+                            <td style="font-weight: bold">
                                 {{ $totalchinAllowQty1 ? en2mm($totalchinAllowQty1) : '-' }}
                             </td>
 
-                            <td>
+                            <td style="font-weight: bold">
                                 {{ $totalmonAllowQty1 ? en2mm($totalmonAllowQty1) : '-' }}
                             </td>
 
-                            <td>
+                            <td style="font-weight: bold">
                                 {{ $totalrakhineAllowQty1 ? en2mm($totalrakhineAllowQty1) : '-' }}
                             </td>
 
-                            <td>
+                            <td style="font-weight: bold">
                                 {{ $totalshanAllowQty1 ? en2mm($totalshanAllowQty1) : '-' }}
                             </td>
 
-                            <td>
+                            <td style="font-weight: bold">
                                 {{ $totalsagaingAllowQty1 ? en2mm($totalsagaingAllowQty1) : '-' }}
                             </td>
 
-                            <td>
+                            <td style="font-weight: bold">
                                 {{ $totalmdyAllowQty1 ? en2mm($totalmdyAllowQty1) : '-' }}
                             </td>
-                            <td>
+                            <td style="font-weight: bold">
                                 {{ $totalnptAllowQty1 ? en2mm($totalnptAllowQty1) : '-' }}
                             </td>
-                            <td>
+                            <td style="font-weight: bold">
                                 {{ $totalygnAllowQty1 ? en2mm($totalygnAllowQty1) : '-' }}
                             </td>
-                            <td>
+                            <td style="font-weight: bold">
                                 {{ $totalfirstAllowQty ? en2mm($totalfirstAllowQty) : '-' }}
                             </td>
-                            <td>
+                            <td style="font-weight: bold">
                                 {{ $totalmagAllowQty1 ? en2mm($totalmagAllowQty1) : '-' }}
                             </td>
 
-                            <td>
+                            <td style="font-weight: bold">
                                 {{ $totalpaguAllowQty1 ? en2mm($totalpaguAllowQty1) : '-' }}
                             </td>
 
-                            <td>
+                            <td style="font-weight: bold">
                                 {{ $totaltntyAllowQty1 ? en2mm($totaltntyAllowQty1) : '-' }}
                             </td>
-                            <td>
+                            <td style="font-weight: bold">
                                 {{ $totalayaAllowQty1 ? en2mm($totalayaAllowQty1) : '-' }}
                             </td>
                             @php
@@ -328,7 +328,7 @@
                                     $totaltntyAllowQty1 +
                                     $totalayaAllowQty1;
                             @endphp
-                            <td>
+                            <td style="font-weight: bold">
                                 {{ $firsttotalstaff ? en2mm($firsttotalstaff) : '-' }}
                             </td>
                         </tr>
@@ -427,17 +427,17 @@
                             <td colspan="2" style="font-weight: bold">
                                 {{ $second_ranks[0]->staff_type->name }} ပေါင်း
                             </td>
-                            <td>
+                            <td style="font-weight: bold">
                                 {{ en2mm($totals['allowed']) }}
                             </td>
 
                             @foreach ($divisions as $id => $key)
-                                <td>
+                                <td style="font-weight: bold">
                                     {{ $totals[$key] ? en2mm($totals[$key]) : '-' }}
                                 </td>
                             @endforeach
 
-                            <td>
+                            <td style="font-weight: bold">
                                 {{ $totals['total'] ? en2mm($totals['total']) : '-' }}
                             </td>
                         </tr>
@@ -471,15 +471,15 @@
                                 ပေါင်း
                             </td>
 
-                            <td>
+                            <td style="font-weight: bold">
                                 {{ en2mm($first_ranks->sum('allowed_qty') + $second_ranks->sum('allowed_qty')) }}
                             </td>
                             @foreach ($divisions as $key)
-                                <td>
+                                <td style="font-weight: bold">
                                     {{ $totals[$key] ? en2mm($totals[$key]) : '-' }}
                                 </td>
                             @endforeach
-                            <td>
+                            <td style="font-weight: bold">
                                 {{ $totals['total'] ? en2mm($totals['total']) : '-' }}
                             </td>
                         </tr>
