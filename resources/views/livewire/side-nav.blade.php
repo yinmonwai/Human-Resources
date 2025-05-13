@@ -104,14 +104,14 @@
                     count="" />
             </li>
             @endif
-            {{-- <li>
+            <li>
                 <livewire:side-nav-button label="နေ့စား"
                     icon='
                         <i class="fa-solid fa-user size-2 text-yellow-300 group-hover:text-yellow-500"></i>
                     '
                     route_name="labour"
                     count="" />
-            </li> --}}
+            </li>
             @if(isAdmins())
             <li>
                 @php
