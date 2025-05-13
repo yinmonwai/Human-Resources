@@ -385,6 +385,7 @@ class PA02 implements FromView ,WithStyles
                 ],
             ],
         ]);
+        $sheet->removeRow(23);
     return [];
 }
 }

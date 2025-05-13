@@ -486,5 +486,15 @@
                     </tbody>
                 </table>
             </div>
+             <table>
+                <tr>
+                    <th colspan="20" rowspan="4">
+                        <br>
+                        <br>
+                        ကန့်သတ်
+                        <br>
+                    </th>
+                </tr>
+            </table> 
           
         </div>
