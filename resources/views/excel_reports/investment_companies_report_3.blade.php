@@ -63,12 +63,12 @@
                     @php
                     $firsttotalAllowQty=$first_ranks->sum('allowed_qty')
                     @endphp
-                    <td>{{ $firsttotalAllowQty ? en2mm($firsttotalAllowQty) : '-'}}</td>
+                    <td style="font-weight: bold">{{ $firsttotalAllowQty ? en2mm($firsttotalAllowQty) : '-'}}</td>
                     @php
                     $firsttotalStaff=$first_ranks->sum(fn($rank) => $rank->staffs->count())
                     @endphp
-                    <td>{{ $firsttotalStaff ? en2mm($firsttotalStaff) : '-'}}</td>
-                    <td>{{ en2mm( - $first_ranks->sum('allowed_qty') + $first_ranks->sum(fn($rank) => $rank->staffs->count())) }}</td>
+                    <td style="font-weight: bold">{{ $firsttotalStaff ? en2mm($firsttotalStaff) : '-'}}</td>
+                    <td style="font-weight: bold">{{ en2mm( - $first_ranks->sum('allowed_qty') + $first_ranks->sum(fn($rank) => $rank->staffs->count())) }}</td>
                 </tr>
                 @foreach ($second_ranks as $rank)
                     <tr>
@@ -94,20 +94,20 @@
                 @endforeach
                 <tr>
                     <td colspan="3" style="font-weight: bold">{{$second_ranks[0]->staff_type->name}}စုစုပေါင်း</td>
-                    <td>{{ en2mm($second_ranks->sum('allowed_qty')) }}</td>
-                    <td>{{ en2mm($second_ranks->sum(fn($rank) => $rank->staffs->count())) }}</td>
-                    <td>{{ en2mm( - $second_ranks->sum('allowed_qty') +  $second_ranks->sum(fn($rank) => $rank->staffs->count())) }}</td>
+                    <td style="font-weight: bold">{{ en2mm($second_ranks->sum('allowed_qty')) }}</td>
+                    <td style="font-weight: bold">{{ en2mm($second_ranks->sum(fn($rank) => $rank->staffs->count())) }}</td>
+                    <td style="font-weight: bold">{{ en2mm( - $second_ranks->sum('allowed_qty') +  $second_ranks->sum(fn($rank) => $rank->staffs->count())) }}</td>
                 </tr>
 
                 <tr>
                     <td colspan="3" style="font-weight:bold">စုစုပေါင်း</td>
-                    <td>{{ en2mm($first_ranks->sum('allowed_qty') + $second_ranks->sum('allowed_qty')) }}</td>
-                    <td>{{ en2mm($first_ranks->sum(fn($rank) => $rank->staffs->count()) + $second_ranks->sum(fn($rank) => $rank->staffs->count())) }}</td>
+                    <td style="font-weight: bold">{{ en2mm($first_ranks->sum('allowed_qty') + $second_ranks->sum('allowed_qty')) }}</td>
+                    <td style="font-weight: bold">{{ en2mm($first_ranks->sum(fn($rank) => $rank->staffs->count()) + $second_ranks->sum(fn($rank) => $rank->staffs->count())) }}</td>
                     @php
                     $totalstaff=$second_ranks->sum(fn($rank) => $rank->staffs->count()) - $second_ranks->sum('allowed_qty') + $first_ranks->sum(fn($rank) => $rank->staffs->count()) - $first_ranks->sum('allowed_qty')
                     @endphp
 
-                    <td>{{ $totalstaff ? en2mm($totalstaff) : '-'}}</td>
+                    <td style="font-weight: bold">{{ $totalstaff ? en2mm($totalstaff) : '-'}}</td>
                 </tr>
             </tbody>
         </table>

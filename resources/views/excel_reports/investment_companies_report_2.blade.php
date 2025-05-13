@@ -1856,7 +1856,7 @@
                             <tr>
                                 <td colspan="2" style="font-weight:bold">
                                     {{ $third_payscales[0]->staff_type->name }}</td>
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ en2mm($third_payscales->sum(fn($scale) => $scale->staff->count())) }}</td>
                                 @php
                                     $thirdkachincount1 = $kachin_staffs
@@ -1864,7 +1864,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdkachincount1 ? en2mm($thirdkachincount1) : '-' }}
                                 </td>
                                 @php
@@ -1873,7 +1873,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdkachincount2 ? en2mm($thirdkachincount2) : '-' }}
                                 </td>
                                 @php
@@ -1882,7 +1882,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdkayahcount1 ? en2mm($thirdkayahcount1) : '-' }}
                                 </td>
                                 @php
@@ -1891,7 +1891,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdkayahcount2 ? en2mm($thirdkayahcount2) : '-' }}
                                 </td>
                                 @php
@@ -1900,7 +1900,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdkayincount1 ? en2mm($thirdkayincount1) : '-' }}
                                 </td>
                                 @php
@@ -1909,7 +1909,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdkayincount2 ? en2mm($thirdkayincount2) : '-' }}
                                 </td>
                                 @php
@@ -1918,7 +1918,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdchincount1 ? en2mm($thirdchincount1) : '-' }}
                                 </td>
                                 @php
@@ -1927,7 +1927,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdchincount2 ? en2mm($thirdchincount2) : '-' }}
                                 </td>
                                 @php
@@ -1936,7 +1936,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdmoncount1 ? en2mm($thirdmoncount) : '-' }}
                                 </td>
                                 @php
@@ -1945,7 +1945,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdmoncount2 ? en2mm($thirdmoncount2) : '-' }}
                                 </td>
                                 @php
@@ -1954,7 +1954,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdrakhinecount1 ? en2mm($thirdrakhinecount1) : '-' }}
                                 </td>
                                 @php
@@ -1963,7 +1963,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdrakhinecount2 ? en2mm($thirdrakhinecount2) : '-' }}
                                 </td>
                                 @php
@@ -1972,7 +1972,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdshancount1 ? en2mm($thirdshancount1) : '-' }}
                                 </td>
                                 @php
@@ -1981,7 +1981,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdshancount2 ? en2mm($thirdshancount2) : '-' }}
                                 </td>
                                 @php
@@ -1990,7 +1990,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdsagaingcount1 ? en2mm($thirdsagaingcount1) : '-' }}
                                 </td>
                                 @php
@@ -1999,7 +1999,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdsagaingcount2 ? en2mm($thirdsagaingcount2) : '-' }}
                                 </td>
                                 @php
@@ -2008,7 +2008,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdmdycount1 ? en2mm($thirdmdycount1) : '-' }}
                                 </td>
                                 @php
@@ -2017,7 +2017,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdmdycount2 ? en2mm($thirdmdycount2) : '-' }}
                                 </td>
                                 @php
@@ -2026,7 +2026,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdnptcount1 ? en2mm($thirdnptcount1) : '-' }}
                                 </td>
                                 @php
@@ -2035,7 +2035,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdnptcount2 ? en2mm($thirdnptcount2) : '-' }}
                                 </td>
                                 @php
@@ -2044,7 +2044,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdygncount1 ? en2mm($thirdygncount1) : '-' }}
                                 </td>
                                 @php
@@ -2053,7 +2053,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdygncount2 ? en2mm($thirdygncount2) : '-' }}
                                 </td>
                                 @php
@@ -2062,7 +2062,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdheadcount1 ? en2mm($thirdheadcount1) : '-' }}
                                 </td>
                                 @php
@@ -2071,7 +2071,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdheadcount2 ? en2mm($thirdheadcount2) : '-' }}
                                 </td>
                                 @php
@@ -2080,7 +2080,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdmagcount1 ? en2mm($thirdmagcount1) : '-' }}
                                 </td>
                                 @php
@@ -2089,7 +2089,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdmagcount2 ? en2mm($thirdmagcount2) : '-' }}
                                 </td>
                                 @php
@@ -2098,7 +2098,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdpagucount1 ? en2mm($thirdpagucount1) : '-' }}
                                 </td>
                                 @php
@@ -2107,7 +2107,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdpagucount2 ? en2mm($thirdpagucount2) : '-' }}
                                 </td>
                                 @php
@@ -2116,7 +2116,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdtntycount1 ? en2mm($thirdtntycount1) : '-' }}
                                 </td>
                                 @php
@@ -2125,7 +2125,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdtntycount2 ? en2mm($thirdtntycount2) : '-' }}
                                 </td>
                                 @php
@@ -2134,7 +2134,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdayacount1 ? en2mm($thirdayacount1) : '-' }}
                                 </td>
                                 @php
@@ -2143,7 +2143,7 @@
                                         ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                         ->count();
                                 @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdayacount2 ? en2mm($thirdayacount2) : '-' }}
                                 </td>
                                 @php
@@ -2158,7 +2158,7 @@
                                      ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                      ->count();
                              @endphp
-                                <td>
+                                <td style="font-weight:bold">
                                     {{ $thirdtotalstaffcount1+$thirdtotalstaffcount2 ? en2mm($thirdtotalstaffcount1+$thirdtotalstaffcount2): '-' }}
                                 </td>
                                

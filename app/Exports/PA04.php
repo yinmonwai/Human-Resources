@@ -170,22 +170,6 @@ class PA04 implements FromView ,WithStyles
                     ],
                 ],
             ]);
-
-        
-        // // Auto-size columns based on dynamic range
-        // foreach (range('A', $highestColumn) as $column) {
-        //     $sheet->getColumnDimension($column)->setAutoSize(true);
-        // }
-
-        // // Set row heights manually for dynamic rows
-        // foreach (range(3, $highestRow) as $row) {
-        //     $sheet->getRowDimension($row)->setRowHeight(35); // Auto-adjust height
-        // }
-
-        // // Define the print area dynamically
-        // $sheet->getPageSetup()->setPrintArea("A1:$highestColumn$highestRow");
-
-        // Set a margin for better printing output
         $sheet->getPageMargins()->setTop(0.748031496062992);
         $sheet->getPageMargins()->setRight(right: 0.590551181102362);
         $sheet->getPageMargins()->setLeft(1.10236220472441);

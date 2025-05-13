@@ -219,21 +219,6 @@ class PA03 implements  FromView ,WithStyles
                     ],
                 ],
             ]);
-            // $sheet->getStyle("A$highestRow:$highestRow$highestColumn")->applyFromArray([
-            //     'font' => [
-            //         'name' => 'Pyidaungsu',
-            //         'size' => 13,
-            //     ],
-            //     'alignment' => [
-            //         'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT,
-            //         'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
-            //     ],
-            //     'borders' => [
-            //         'allBorders' => [
-            //             'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_NONE,
-            //             'color' => ['argb' => 'FF000000'], // Black border
-            //         ],
-            //     ],
-            // ]);
+            
     }
 }
