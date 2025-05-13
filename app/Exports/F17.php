@@ -43,9 +43,8 @@ class F17 implements FromView ,WithStyles
     $sheet->getPageSetup()->setScale(95);
     $sheet->setShowGridlines(true);
     $highestRow = $sheet->getHighestRow(); // e.g. 19
-    $highestColumn = $sheet->getHighestColumn(); // e.g. 'N'
     $sheet->getColumnDimension('A')->setWidth(6.67);
-    $sheet->getColumnDimension('B')->setWidth(30.11);
+    $sheet->getColumnDimension('B')->setWidth(29.55);
     $sheet->getColumnDimension('C')->setWidth(10.67);
     $sheet->getColumnDimension('D')->setWidth(9.11);
     $sheet->getColumnDimension('E')->setWidth(8.67);

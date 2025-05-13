@@ -76,7 +76,6 @@ private function calc_points($diff) {
         // $remaining_days += $fourth_result['remaining_days'];
         // $total_points = $first_promotion_points + $second_promotion_points +         $third_promotion_points + $fourth_promotion_points;
 
-
         $first_promotion_points = $this->calc_points(dateDiff($first_promotion?->promotion_date, $today));
         $second_promotion_points = $second_promotion ? $this->calc_points(dateDiff($second_promotion->promotion_date, \Carbon\Carbon::parse($first_promotion->promotion_date)->subDay())) : 0;
 

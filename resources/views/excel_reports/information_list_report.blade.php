@@ -109,43 +109,59 @@
                 <tr>
                     <td>{{ en2mm($loop->index + 1) }}</td>
                     <td>{{ $payscale->ranks[0]->name }}နှင့်အဆင့်တူ</td>
-                    <td>{{ en2mm($payscale->staff->count()) }}</td>
-                    <td>{{ en2mm($payscale->staff->where('gender_id', 1)->count()) }}</td>
-                    <td>{{ en2mm($payscale->staff->where('gender_id', 2)->count()) }}</td>
-                    <td>
-                        {{ en2mm(
-                            $payscale->staff->filter(
+                    @php
+                    $staffcount = $payscale->staff->count();
+                    @endphp
+                    <td>{{ $staffcount ? en2mm($staffcount):'-'}}</td>
+                    @php
+                    $malestaff = $payscale->staff->where('gender_id', 1)->count()
+                    @endphp
+                    <td>{{ $malestaff ? en2mm($malestaff) :'-'  }}</td>
+                    @php
+                    $femalestaff = $payscale->staff->where('gender_id', 2)->count()
+                    @endphp
+                    <td>{{ $femalestaff ? en2mm($femalestaff) :'-' }}</td>
+                    @php
+                    $eighteentothirty = $payscale->staff->filter(
                                     fn($staff) => \Carbon\Carbon::parse($staff->dob)->age >= 18 &&
                                         \Carbon\Carbon::parse($staff->dob)->age <= 30,
-                                )->count(),
-                        ) }}
-                    </td>
+                                )->count()
+                    @endphp
                     <td>
-                        {{ en2mm(
-                            $payscale->staff->filter(
+                        {{ $eighteentothirty ? en2mm($eighteentothirty):'-' }}
+                    </td>
+                    @php
+                    $thirtyonetofourty = $payscale->staff->filter(
                                     fn($staff) => \Carbon\Carbon::parse($staff->dob)->age >= 31 &&
                                         \Carbon\Carbon::parse($staff->dob)->age <= 40,
-                                )->count(),
-                        ) }}
-                    </td>
+                                )->count()
+                    @endphp
                     <td>
-                        {{ en2mm(
-                            $payscale->staff->filter(
+                        {{ $thirtyonetofourty ? en2mm($thirtyonetofourty):'-' }}
+                    </td>
+                    @php
+                    $fourtyonetofifty = $payscale->staff->filter(
                                     fn($staff) => \Carbon\Carbon::parse($staff->dob)->age >= 41 &&
                                         \Carbon\Carbon::parse($staff->dob)->age <= 50,
-                                )->count(),
-                        ) }}
-                    </td>
+                                )->count()
+                    @endphp
                     <td>
-                        {{ en2mm(
-                            $payscale->staff->filter(
+                        {{ $fourtyonetofifty ? en2mm($fourtyonetofifty):'-' }}
+                    </td>
+                    @php
+                    $fiftyonetosixty = $payscale->staff->filter(
                                     fn($staff) => \Carbon\Carbon::parse($staff->dob)->age >= 51 &&
                                         \Carbon\Carbon::parse($staff->dob)->age <= 60,
-                                )->count(),
-                        ) }}
-                    </td>
+                                )->count()
+                    @endphp
                     <td>
-                        {{ en2mm($payscale->staff->filter(fn($staff) => \Carbon\Carbon::parse($staff->dob)->age >= 61)->count()) }}
+                        {{ $fiftyonetosixty ? en2mm($fiftyonetosixty):'-' }}
+                    </td>
+                    @php
+                    $sixtyoneabove = $payscale->staff->filter(fn($staff) => \Carbon\Carbon::parse($staff->dob)->age >= 61)->count()
+                    @endphp
+                    <td>
+                        {{ $sixtyoneabove ? en2mm($sixtyoneabove):'-' }}
                     </td>
                     <td></td>
                     <td></td>

@@ -78,47 +78,53 @@ class LocalTrainingReport extends Component
     
 
     $this->staffs = $query->get();
-
-    // Get selected rank name
     $selectedRankName = $this->selectedRankId
         ? Rank::find($this->selectedRankId)?->name ?? 'ရာထူးအားလုံး'
         : 'ရာထူးအားလုံး';
-
-    // Create a new PHPWord instance
     $phpWord = new PhpWord();
 
-    $section = $phpWord->addSection([
-        'orientation'  => 'landscape',
-        'pageSizeW'    => Converter::inchToTwip(11),  // Letter width (landscape)
-        'pageSizeH'    => Converter::inchToTwip(8.5), // Letter height (landscape)
-        'marginLeft'   => Converter::inchToTwip(0.8), // 0.8 inch
-        'marginRight'  => Converter::inchToTwip(0.8), // 0.8 inch
-        'marginTop'    => Converter::inchToTwip(1),   // 1 inch
-        'marginBottom' => Converter::inchToTwip(1),   // 1 inch
-    ]);
+    // $section = $phpWord->addSection([
+    //     'orientation'  => 'landscape',
+    //     'pageSizeW'    => Converter::inchToTwip(11),  // Letter width (landscape)
+    //     'pageSizeH'    => Converter::inchToTwip(8.5), // Letter height (landscape)
+    //     'marginLeft'   => Converter::inchToTwip(0.8), // 0.8 inch
+    //     'marginRight'  => Converter::inchToTwip(0.8), // 0.8 inch
+    //     'marginTop'    => Converter::inchToTwip(1),   // 1 inch
+    //     'marginBottom' => Converter::inchToTwip(1),   // 1 inch
+    // ]);
+   $section = $phpWord->addSection([
+    'paperSize' => 'A4',
+    'orientation' => 'landscape',
+    'marginTop' => \PhpOffice\PhpWord\Shared\Converter::inchToTwip(1),
+    'marginBottom' => \PhpOffice\PhpWord\Shared\Converter::inchToTwip(1),
+    'marginLeft' => \PhpOffice\PhpWord\Shared\Converter::inchToTwip(0.8),
+    'marginRight' => \PhpOffice\PhpWord\Shared\Converter::inchToTwip(0.8),
+]);
+
+
     $phpWord->setDefaultFontSize(12);
     $pStyle_7=array('align' => 'center', 'spaceAfter' => 0, 'spaceBefore' => 0);
     $pStyle_8=array('align' => 'left', 'spaceAfter' => 0, 'spaceBefore' => 0);
 
     // Title styles
-    $phpWord->addTitleStyle(1, ['bold' => true, 'size' => 12], ['alignment' => 'center', 'spaceBefore' => 200]);
+    $phpWord->addTitleStyle(1, ['bold' => true, 'size' => 12], ['alignment' => 'center', 'spaceBefore' => 0,'spaceAfter'=>0]);
     $phpWord->addTitleStyle(2, ['bold' => true, 'size' => 12], ['alignment' => 'center']);
 
     // Add Titles
     $section->addTitle('ရင်းနှီးမြှုပ်နှံမှုနှင့်နိုင်ငံခြားစီးပွားဆက်သွယ်ရေးဝန်ကြီးဌာန', 1);
     $section->addTitle('ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန', 1);
-    $section->addTitle($this->From . "မှ" . $this->To . "အတွင်းတက်ရောက်ခဲ့သည့်သင်တန်း Report", 2);
-
+    // $section->addTitle($this->From . "မှ" . $this->To . "အတွင်းတက်ရောက်ခဲ့သည့်သင်တန်း Report", 2);
+    $section->addTitle('တက်ရောက်ခဲ့သည့်သင်တန်းများ', 2);
     $table = $section->addTable(['borderSize' => 6, 'cellMargin' => 4]);
     $table->addRow(50,array('tblHeader' => true));
-    $table->addCell(1000)->addText('စဉ်', ['bold' => true],$pStyle_7);
-    $table->addCell(5000)->addText("အမည်", ['bold' => true],$pStyle_7);
-    $table->addCell(4500)->addText('ရာထူး', ['bold' => true],$pStyle_7);
-    $table->addCell(4000)->addText('သင်တန်းအမည်', ['bold' => true],$pStyle_7);
-    $table->addCell(3000)->addText("သင်တန်း\nကာလ(မှ)", ['bold' => true],$pStyle_7);
-    $table->addCell(3000)->addText("သင်တန်း\nကာလ(အထိ)", ['bold' => true],$pStyle_7);
-    $table->addCell(3000)->addText('သင်တန်းနေရာ/ဒေသ', ['bold' => true],$pStyle_7);
-    $table->addCell(3000)->addText('သင်တန်းအမျိုးအစား', ['bold' => true],$pStyle_7);
+    $table->addCell(1000)->addText('စဉ်',['bold'=>true], ['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
+    $table->addCell(5000)->addText("အမည်",['bold'=>true], ['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
+    $table->addCell(4500)->addText('ရာထူး',['bold'=>true],['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
+    $table->addCell(4000)->addText('သင်တန်းအမည်',['bold'=>true],['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
+    $table->addCell(3000)->addText("သင်တန်း\nကာလ(မှ)",['bold'=>true],['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
+    $table->addCell(3000)->addText("သင်တန်း\nကာလ(အထိ)",['bold'=>true],['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
+    $table->addCell(3000)->addText('သင်တန်းနေရာ/ဒေသ',['bold'=>true],['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
+    $table->addCell(3000)->addText("သင်တန်း\nအမျိုးအစား",['bold'=>true],['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
     foreach ($this->staffs as $index => $staff) {
         $isFirstTraining = true;
 
@@ -126,9 +132,9 @@ class LocalTrainingReport extends Component
             $table->addRow();
 
             if ($isFirstTraining) {
-                $table->addCell(1000, ['vMerge' => 'restart'])->addText(en2mm($index + 1),null,$pStyle_8);
-                $table->addCell(5000, ['vMerge' => 'restart'])->addText($staff->name,null,$pStyle_8);
-                $table->addCell(4000, ['vMerge' => 'restart'])->addText($staff->currentRank->name ?? '',null,$pStyle_8);
+                $table->addCell(1000, ['vMerge' => 'restart'])->addText(en2mm($index + 1),null, ['alignment' => 'center', 'spaceBefore'=> 50]);
+                $table->addCell(5000, ['vMerge' => 'restart'])->addText($staff->name, null, ['indentation' => ['left' => 100], 'alignment' => 'left', 'spaceBefore'=> 0,'spaceAfter'=>0]);
+                $table->addCell(4000, ['vMerge' => 'restart'])->addText($staff->currentRank->name ?? '',null, ['indentation' => ['left' => 100], 'alignment' => 'left', 'spaceBefore'=> 0,'spaceAfter'=>0]);
                 $isFirstTraining = false;
             } else {
                 $table->addCell(1000, ['vMerge' => 'continue']);
@@ -137,15 +143,13 @@ class LocalTrainingReport extends Component
             }
 
             // Add training details
-            $table->addCell(4000)->addText($training->training_type->name == 'အခြား' ? $training->diploma_name : $training->training_type->name,null,$pStyle_7);
-            $table->addCell(2500)->addText(formatDMYmm($training->from_date),null,$pStyle_7);
-            $table->addCell(2500)->addText(formatDMYmm($training->to_date),null,$pStyle_7);
-            $table->addCell(3000)->addText($training->location,null,$pStyle_7);
-            $table->addCell(3000)->addText($training->training_location?->name ?? '',null,$pStyle_7);
+            $table->addCell(4000)->addText($training->training_type->name == 'အခြား' ? $training->diploma_name : $training->training_type->name,null, ['indentation' => ['left' => 100], 'alignment' => 'left', 'spaceBefore'=> 0,'spaceAfter'=>0]);
+            $table->addCell(2500)->addText(formatDMYmm($training->from_date),null, ['indentation' => ['left' => 100], 'alignment' => 'left', 'spaceBefore'=> 0,'spaceAfter'=>0]);
+            $table->addCell(2500)->addText(formatDMYmm($training->to_date),null, ['indentation' => ['left' => 100], 'alignment' => 'left', 'spaceBefore'=> 0,'spaceAfter'=>0]);
+            $table->addCell(3000)->addText($training->location,null, ['indentation' => ['left' => 100], 'alignment' => 'left', 'spaceBefore'=> 0,'spaceAfter'=>0]);
+            $table->addCell(3000)->addText($training->training_location?->name ?? '',null, ['indentation' => ['left' => 100], 'alignment' => 'left', 'spaceBefore'=> 0,'spaceAfter'=>0]);
         }
     }
-
-    // Save and return file
     $fileName = 'local_training_report.docx';
     $tempFile = tempnam(sys_get_temp_dir(), 'word');
     $objWriter = IOFactory::createWriter($phpWord, 'Word2007');
@@ -153,9 +157,6 @@ class LocalTrainingReport extends Component
 
     return response()->download($tempFile, $fileName)->deleteFileAfterSend(true);
 }
-
-
-
 public function render()
 {
     $query = Staff::whereHas('trainings', function ($query) {

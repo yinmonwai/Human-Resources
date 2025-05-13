@@ -71,8 +71,8 @@ class CS implements FromView ,WithStyles
 
         $third_promotion_points = $third_promotion ? $this->calc_points(dateDiff($third_promotion?->promotion_date, \Carbon\Carbon::parse($second_promotion->promotion_date)->subDay())) : 0;
        
-        $fourth_promotion_points=$this->calc_points(dateDiff($staff->government_staff_started_date, \Carbon\Carbon::parse($third_promotion?->promotion_date)->subDay()));
-        // dd($fourth_promotion_points);
+        $fourth_promotion_points=$this->calc_points(dateDiff($staff->government_staff_started_date, \Carbon\Carbon::parse($third_promotion->promotion_date)->subDay()));
+                        // dd($fourth_promotion_points);
         $total_points = $first_promotion_points + $second_promotion_points + $third_promotion_points + $fourth_promotion_points;
         return view('excel_reports.calculation_system',[
             'staff' => $staff,

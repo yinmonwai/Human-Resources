@@ -9,9 +9,6 @@ use Livewire\Component;
 use Mccarlosen\LaravelMpdf\Facades\LaravelMpdf as PDF;
 use PhpOffice\PhpWord\PhpWord;
 use Maatwebsite\Excel\Facades\Excel;
-
-
-
 class InvestmentCompanies11 extends Component
 {
 
@@ -44,12 +41,9 @@ class InvestmentCompanies11 extends Component
         $low_dlimit_staffs = $date_limit_query->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))->count();
 
         $new_query = Staff::where('join_date', '>', $date_limit)->where('join_date', '<=', $ten_years_ago);
+        
         $high_new_staffs = $new_query->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->count();
         $low_new_staffs = $new_query->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))->count();
-
-
-
-
         $high_transfer_new_staffs = $high_q
             ->where('is_newly_appointed', false)
             ->where('join_date', '<=', $ten_years_ago)->count();
@@ -367,15 +361,14 @@ $table->addCell(2000, ['vMerge' => 'continue']);
         $date_limit_carbon = Carbon::parse($date_limit);
         $_date_limit_carbon = Carbon::parse($_date_limit);
 
-        // Get the date 10 years ago from both dates
-        $date_limit_ten_years_ago = $date_limit_carbon->subYears(10);
-        $_date_limit_ten_years_ago = $_date_limit_carbon->subYears(10);
-
         //over 10 years
         $date_limit_query = Staff::where('join_date', '<=', $date_limit)->where('join_date', '<', $ten_years_ago);
         $high_q = Staff::where('join_date', '<', $ten_years_ago)->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1));
+
         $low_q = Staff::where('join_date', '<', $ten_years_ago)->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]));
+
         $high_dlimit_staffs = $date_limit_query->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->count();
+
         $low_dlimit_staffs = $date_limit_query->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))->count();
 
         $new_query = Staff::where('join_date', '>', $date_limit)->where('join_date', '<=', $ten_years_ago);
@@ -406,7 +399,6 @@ $table->addCell(2000, ['vMerge' => 'continue']);
         $low_q2 =  Staff::where('join_date', '>', $ten_years_ago)->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]));
         $high_dlimit_staffs2 = $date_limit_query2->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->count();
         $low_dlimit_staffs2 = $date_limit_query2->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))->count();
-
         $new_query2 = Staff::where('join_date', '>', $date_limit)->where('join_date', '>', $ten_years_ago);
         $high_new_staffs2 = $new_query2->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->count();
         $low_new_staffs2 = $new_query2->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))->count();
