@@ -45,7 +45,7 @@ class LocalTrainingReport2 extends Component
             'marginTop'   => \PhpOffice\PhpWord\Shared\Converter::inchToTwip(0.5),   // 0.5 inch
             'marginBottom'=> \PhpOffice\PhpWord\Shared\Converter::inchToTwip(0.5),   // 0.5 inch
         ]);
-        $phpWord->setDefaultFontSize(12);
+        $phpWord->setDefaultFontSize(13);
         $pStyle_7=array('align' => 'center', 'spaceAfter' => 0, 'spaceBefore' => 0);
         $pStyle_8=array('align' => 'left', 'spaceAfter' => 0, 'spaceBefore' => 0);
 

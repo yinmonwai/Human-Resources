@@ -102,13 +102,13 @@ class LocalTrainingReport extends Component
 ]);
 
 
-    $phpWord->setDefaultFontSize(12);
+    $phpWord->setDefaultFontSize(13);
     $pStyle_7=array('align' => 'center', 'spaceAfter' => 0, 'spaceBefore' => 0);
     $pStyle_8=array('align' => 'left', 'spaceAfter' => 0, 'spaceBefore' => 0);
 
     // Title styles
-    $phpWord->addTitleStyle(1, ['bold' => true, 'size' => 12], ['alignment' => 'center', 'spaceBefore' => 0,'spaceAfter'=>0]);
-    $phpWord->addTitleStyle(2, ['bold' => true, 'size' => 12], ['alignment' => 'center']);
+    $phpWord->addTitleStyle(1, ['bold' => true, 'size' => 13], ['alignment' => 'center', 'spaceBefore' => 0,'spaceAfter'=>0]);
+    $phpWord->addTitleStyle(2, ['bold' => true, 'size' => 13], ['alignment' => 'center']);
 
     // Add Titles
     $section->addTitle('ရင်းနှီးမြှုပ်နှံမှုနှင့်နိုင်ငံခြားစီးပွားဆက်သွယ်ရေးဝန်ကြီးဌာန', 1);
