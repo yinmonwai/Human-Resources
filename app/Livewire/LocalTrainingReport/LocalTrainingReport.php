@@ -117,13 +117,13 @@ class LocalTrainingReport extends Component
     $section->addTitle('တက်ရောက်ခဲ့သည့်သင်တန်းများ', 2);
     $table = $section->addTable(['borderSize' => 6, 'cellMargin' => 4]);
     $table->addRow(50,array('tblHeader' => true));
-    $table->addCell(1000)->addText('စဉ်',['bold'=>true], ['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
+    $table->addCell(1300)->addText('စဉ်',['bold'=>true], ['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
     $table->addCell(5000)->addText("အမည်",['bold'=>true], ['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
     $table->addCell(4500)->addText('ရာထူး',['bold'=>true],['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
     $table->addCell(4000)->addText('သင်တန်းအမည်',['bold'=>true],['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
-    $table->addCell(3000)->addText("သင်တန်း\nကာလ(မှ)",['bold'=>true],['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
-    $table->addCell(3000)->addText("သင်တန်း\nကာလ(အထိ)",['bold'=>true],['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
-    $table->addCell(3000)->addText('သင်တန်းနေရာ/ဒေသ',['bold'=>true],['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
+    $table->addCell(4000)->addText("သင်တန်း\nကာလ(မှ)",['bold'=>true],['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
+    $table->addCell(4000)->addText("သင်တန်း\nကာလ(အထိ)",['bold'=>true],['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
+    $table->addCell(4000)->addText('သင်တန်းနေရာ/ဒေသ',['bold'=>true],['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
     $table->addCell(3000)->addText("သင်တန်း\nအမျိုးအစား",['bold'=>true],['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
     foreach ($this->staffs as $index => $staff) {
         $isFirstTraining = true;
