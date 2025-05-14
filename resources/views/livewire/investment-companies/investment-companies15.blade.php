@@ -109,21 +109,36 @@
 
                     @foreach ($ranks as $rank)
                         @php
-                            $count_yangon = $rank->staffs->where('current_division_id', 12)->count();
-                            $count_nay_pyi_thaw =$rank->staffs->where('current_division_id', 13)->count() ;
-                            $count_mandalay = $rank->staffs->where('current_division_id', 14)->count();
-                            $count_shan = $rank->staffs->where('current_division_id', 15)->count();
-                            $count_mon = $rank->staffs->where('current_division_id', 16)->count();
-                            $count_aya = $rank->staffs->where('current_division_id', 17)->count();
-                            $count_sagaing = $rank->staffs->where('current_division_id', 18)->count();
-                            $count_tanindaryi = $rank->staffs->where('current_division_id', 19)->count();
-                            $count_kayin = $rank->staffs->where('current_division_id', 20)->count();
-                            $count_bago = $rank->staffs->where('current_division_id', 21)->count();
-                            $count_magway = $rank->staffs->where('current_division_id', 22)->count();
-                            $count_kayah = $rank->staffs->where('current_division_id', 23)->count();
-                            $count_kachin = $rank->staffs->where('current_division_id', 24)->count();
-                            $count_rakhine = $rank->staffs->where('current_division_id', 25)->count();
-                            $count_chin = $rank->staffs->where('current_division_id', 26)->count();
+                            $withRetireType1 = $rank->staffs->where('current_division_id', 12)->whereNotNull('retire_type_id')->count();
+                            $count_yangon = $rank->staffs->where('current_division_id', 12)->count()-$withRetireType1;
+                            $withRetireType2 = $rank->staffs->where('current_division_id', 13)->whereNotNull('retire_type_id')->count();
+                            $count_nay_pyi_thaw =$rank->staffs->where('current_division_id', 13)->count()-$withRetireType2 ;
+                            $withRetireType3 = $rank->staffs->where('current_division_id', 14)->whereNotNull('retire_type_id')->count();
+                            $count_mandalay = $rank->staffs->where('current_division_id', 14)->count()-$withRetireType3;
+                             $withRetireType4 = $rank->staffs->where('current_division_id', 15)->whereNotNull('retire_type_id')->count();
+                            $count_shan = $rank->staffs->where('current_division_id', 15)->count()-$withRetireType4;
+                             $withRetireType5 = $rank->staffs->where('current_division_id', 16)->whereNotNull('retire_type_id')->count();
+                            $count_mon = $rank->staffs->where('current_division_id', 16)->count()-$withRetireType5;
+                            $withRetireType6 = $rank->staffs->where('current_division_id', 17)->whereNotNull('retire_type_id')->count();
+                            $count_aya = $rank->staffs->where('current_division_id', 17)->count()-$withRetireType6;
+                            $withRetireType7 = $rank->staffs->where('current_division_id', 18)->whereNotNull('retire_type_id')->count();
+                            $count_sagaing = $rank->staffs->where('current_division_id', 18)->count()-$withRetireType7;
+                             $withRetireType8 = $rank->staffs->where('current_division_id', 19)->whereNotNull('retire_type_id')->count();
+                            $count_tanindaryi = $rank->staffs->where('current_division_id', 19)->count()-$withRetireType8;
+                            $withRetireType9 = $rank->staffs->where('current_division_id', 20)->whereNotNull('retire_type_id')->count();
+                            $count_kayin = $rank->staffs->where('current_division_id', 20)->count()-$withRetireType9;
+                            $withRetireType10 = $rank->staffs->where('current_division_id', 21)->whereNotNull('retire_type_id')->count();
+                            $count_bago = $rank->staffs->where('current_division_id', 21)->count()-$withRetireType10;
+                            $withRetireType11 = $rank->staffs->where('current_division_id', 22)->whereNotNull('retire_type_id')->count();
+                            $count_magway = $rank->staffs->where('current_division_id', 22)->count()-$withRetireType11;
+                            $withRetireType12 = $rank->staffs->where('current_division_id', 23)->whereNotNull('retire_type_id')->count();
+                            $count_kayah = $rank->staffs->where('current_division_id', 23)->count()-$withRetireType12;
+                            $withRetireType13 = $rank->staffs->where('current_division_id', 24)->whereNotNull('retire_type_id')->count();
+                            $count_kachin = $rank->staffs->where('current_division_id', 24)->count()-$withRetireType13;
+                            $withRetireType14 = $rank->staffs->where('current_division_id', 25)->whereNotNull('retire_type_id')->count();
+                            $count_rakhine = $rank->staffs->where('current_division_id', 25)->count()-$withRetireType14;
+                            $withRetireType15 = $rank->staffs->where('current_division_id', 26)->whereNotNull('retire_type_id')->count();
+                            $count_chin = $rank->staffs->where('current_division_id', 26)->count()-$withRetireType15;
                             $count_total =$count_yangon+$count_nay_pyi_thaw+ $count_mandalay+$count_shan+$count_mon+$count_aya+$count_sagaing+$count_tanindaryi+$count_kayin+$count_bago+ $count_magway+$count_kayah+$count_kachin+$count_rakhine+$count_chin;
                         @endphp
                         @php

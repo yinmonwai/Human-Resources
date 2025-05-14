@@ -95,7 +95,7 @@ class PA02 implements FromView ,WithStyles
         $highestRow = $sheet->getHighestRow()-3;
         
         $highestColumn = $sheet->getHighestColumn(); // e.g. 'N'
-        // $row=5;
+        $row=5;
 
 
         // $sheet->getHeaderFooter()->setOddFooter('&C&H&"Pyidaungsu"&12' . 'ကန့်သတ်'); 
@@ -384,7 +384,22 @@ class PA02 implements FromView ,WithStyles
                 ],
             ],
         ]);
-        $sheet->removeRow(23);
+         $sheet->mergeCells("A24:AJ24");
+$sheet->setCellValue("A24", "ကန့်သတ်");
+$sheet->getStyle("A24")->applyFromArray([
+    'font' => [
+        'name' => 'Pyidaungsu',
+        'bold' => true,
+        'size' => 11,
+    ],
+    'alignment' => [
+        'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+        'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+    ],
+]);
+        $sheet->removeRow(22);
+        
+       
     return [];
 }
 }

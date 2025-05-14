@@ -7,12 +7,11 @@ use Livewire\Component;
 class Pension extends Component
 {
     public $reports = [];
-
     public function mount()
     {
         $this->reports = [
-            ['id' => 1, 'name' => 'ပင်စင်ကိစ္စ(မနှင်းစု)'],
-            ['id' => 2, 'name' => 'ပင်စင်ပြည့်ဝန်ထမ်းများစာရင်း'],
+            // ['id' => 1, 'name' => 'ပင်စင်ကိစ္စ(မနှင်းစု)'],
+            // ['id' => 2, 'name' => 'ပင်စင်ပြည့်ဝန်ထမ်းများစာရင်း'],
             ['id' => 3, 'name' => 'ပင်စင်ခံစားခဲ့သူများစာရင်း'],
             ['id' => 4, 'name' => 'မိသားစုပင်စင်ခံစားခဲ့သူများစာရင်း'],
             ['id' => 5, 'name' => 'အသက်(၆၂)ပြည့်ပင်စင်ခံစားမည့်စာရင်း'],
@@ -23,8 +22,8 @@ class Pension extends Component
     public function showReport($id)
     {
         $routes = [
-            1=>route('staff_report2'),
-            2 =>route('staff_report3'),
+            // 1=>route('staff_report2'),
+            // 2 =>route('staff_report3'),
             3 =>route('pension_list'),
             4 =>route('pension_family'),
             5 =>route('finance_pension_age62'),

@@ -7,19 +7,19 @@
             <h1 class="font-bold text-center text-base mb-2">ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန
             </h1>
             <h2 class="font-bold text-center text-base mb-2">
-                {{en2mm($startDate)}}
-                
-                -       
-                
-                {{en2mm($endDate)}}
+                {{ en2mm($startDate) }}
 
-                 ဘဏ္ဍာရေးနှစ်တွင် အသက် (၆၂)ပြည့်
+                -
+
+                {{ en2mm($endDate) }}
+
+                ဘဏ္ဍာရေးနှစ်တွင် အသက် (၆၂)ပြည့်
                 ပင်စင်ခံစားမည့်စာရင်း</h2>
-            
 
-        <input type="text"  wire:model.live='startDate'>
-        <input type="text"  wire:model.live='endDate'><br><br>
-        
+
+            <input type="text" wire:model.live='startDate'>
+            <input type="text" wire:model.live='endDate'><br><br>
+
 
             <table class="md:w-full">
                 <thead>
@@ -33,19 +33,28 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach($staffs as $staff)
-                    <tr>
-                        <td class="border border-black text-center p-2">{{ $loop->index+1}}</td>
-                        <td class="border border-black text-left p-2">{{ $staff->name}}/{{ $staff->currentRank?->name}}</td>
-                        <td class="border border-black text-center p-2">{{ formatDMYmm($staff->dob)}}</td>
-                        <td class="border border-black text-center p-2">{{ formatDMYmm($staff->join_date)}}</td>
-                        <td class="border border-black text-center p-2">            {{
-                      en2mm(   \Carbon\Carbon::parse($staff->dob)->addYears(62)->subMonths(4)->format('d-m-y')) }} မှ  {{ 
-                      en2mm(\Carbon\Carbon::parse($staff->dob)->addYears(62)->subDay()->format('Y-m-d')) }}ထိ 
-                        </td>
-                        <td class="border border-black text-center p-2">{{ en2mm(\Carbon\Carbon::parse($staff->dob)->addYears(62)->format('d-m-y')) }}</td>
-                    </tr>
+                    @foreach ($staffs as $staff)
+                        @php
+                            $dob = \Carbon\Carbon::parse($staff->dob);
+                            $retire_start = $dob->copy()->addYears(62)->subMonths(4);
+                            $retire_end = $dob->copy()->addYears(62)->subDay();
+                            $retire_date = $dob->copy()->addYears(62);
+                        @endphp
+                        <tr>
+                            <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
+                            <td class="border border-black text-left p-2">
+                                {{ $staff->name }}<br>{{ $staff->currentRank?->name }}
+                            </td>
+                            <td class="border border-black text-center p-2">{{ formatDMYmm($dob) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ formatDMYmm($staff->government_staff_started_date) }}</td>
+                            <td class="border border-black text-center p-2">
+                                {{ formatDMYmm($retire_start) }} မှ {{ formatDMYmm($retire_end) }} ထိ
+                            </td>
+                            <td class="border border-black text-center p-2">{{ formatDMYmm($retire_date) }}</td>
+                        </tr>
                     @endforeach
+
                 </tbody>
             </table>
 

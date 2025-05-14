@@ -83,20 +83,36 @@
                     @endphp
                     @foreach ($ranks as $rank)
                                          @php
-                                        //  $count_si_man = $rank->payscale->staff->count();
-                                        $count_si_man = $rank->staffs->where('current_division_id', 1)->count();
-                                            // $count_yinn_1 = $yinn_1->where('id', $rank->id)->count();
-                                            $count_yinn_1=$rank->staffs->where('current_division_id', 2)->count();
-                                            $count_yinn_2 = $rank->staffs->where('current_division_id', 3)->count();
-                                            $count_yinn_3 = $rank->staffs->where('current_division_id', 4)->count();
-                                            $count_yinn_4 = $rank->staffs->where('current_division_id', 5)->count();
-                                            $count_mu_warda = $rank->staffs->where('current_division_id', 6)->count();
-                                            $count_yinn_mhyint_tin =$rank->staffs->where('current_division_id', 7)->count() ;
-                                            $count_yinn_kyee_kyat = $rank->staffs->where('current_division_id',8)->count();
+                                         $withRetireType1 = $rank->staffs->where('current_division_id', 1)->whereNotNull('retire_type_id')->count();
+                                        $count_si_man = $rank->staffs->where('current_division_id', 1)->count()- $withRetireType1;
+                                        // $count_yinn_1 = $yinn_1->where('id', $rank->id)->count();
+                                      
+                                        $withRetireType2 = $rank->staffs->where('current_division_id', 2)->whereNotNull('retire_type_id')->count();
+                                        $count_yinn_1=$rank->staffs->where('current_division_id', 2)->count() - $withRetireType2;
+                                            
+                                            $withRetireType3 = $rank->staffs->where('current_division_id', 3)->whereNotNull('retire_type_id')->count();
+                                            $count_yinn_2 = $rank->staffs->where('current_division_id', 3)->count()-$withRetireType3;
+                                              
+                                            $withRetireType4 = $rank->staffs->where('current_division_id', 4)->whereNotNull('retire_type_id')->count();
+                                            $count_yinn_3 = $rank->staffs->where('current_division_id', 4)->count()-$withRetireType4;
+
+                                            $withRetireType5 = $rank->staffs->where('current_division_id', 5)->whereNotNull('retire_type_id')->count();
+                                            $count_yinn_4 = $rank->staffs->where('current_division_id', 5)->count()-$withRetireType5;
+
+                                            $withRetireType6 = $rank->staffs->where('current_division_id', 6)->whereNotNull('retire_type_id')->count();
+                                            $count_mu_warda = $rank->staffs->where('current_division_id', 6)->count()-$withRetireType6;
+
+                                            $withRetireType7 = $rank->staffs->where('current_division_id', 7)->whereNotNull('retire_type_id')->count();
+                                            $count_yinn_mhyint_tin =$rank->staffs->where('current_division_id', 7)->count()-$withRetireType7;
+                                            $withRetireType8 = $rank->staffs->where('current_division_id', 8)->whereNotNull('retire_type_id')->count();
+                                            $count_yinn_kyee_kyat = $rank->staffs->where('current_division_id',8)->count()-$withRetireType8;
                                             // $count_si_man_kaine = $si_man_kaine->where('id', $rank->id)->count();
-                                            $count_si_man_kaine=$rank->staffs->where('current_division_id',9)->count();
-                                            $count_company =$rank->staffs->where('current_division_id',10)->count() ;
-                                            $count_hr =$rank->staffs->where('current_division_id',11)->count() ;
+                                            $withRetireType9 = $rank->staffs->where('current_division_id', 9)->whereNotNull('retire_type_id')->count();
+                                            $count_si_man_kaine=$rank->staffs->where('current_division_id',9)->count()-$withRetireType9;
+                                             $withRetireType10 = $rank->staffs->where('current_division_id', 10)->whereNotNull('retire_type_id')->count();
+                                            $count_company =$rank->staffs->where('current_division_id',10)->count()-$withRetireType10 ;
+                                            $withRetireType11 = $rank->staffs->where('current_division_id', 11)->whereNotNull('retire_type_id')->count();
+                                            $count_hr =$rank->staffs->where('current_division_id',11)->count()-$withRetireType11 ;
                                             $count_total =$count_si_man+$count_yinn_1+$count_yinn_2+$count_yinn_3+$count_yinn_4+$count_mu_warda+$count_yinn_mhyint_tin+$count_yinn_kyee_kyat+$count_si_man_kaine+$count_company+$count_hr ;
                                         @endphp 
                                         <tr>

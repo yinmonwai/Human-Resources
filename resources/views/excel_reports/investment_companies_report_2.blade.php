@@ -2164,20 +2164,20 @@
                                
                               
                             </tr>
-
-
-                    </tbody>
-                </table>
-            </div>
-            <table>
-                <tr>
+                            {{-- <tr>
                     <th colspan="36" rowspan="4">
                         <br>
                         <br>
                         ကန့်သတ်
                         <br>
                     </th>
-                </tr>
-            </table> 
+                </tr> --}}
+
+
+                    </tbody>
+                </table>
+                
+            </div>
+           
         </div>
 

@@ -49,58 +49,63 @@
                         <td>-</td>
                     </tr>
 
+                     @php
+                                $filteredPayscales = $payscales->filter(function ($payscale) {
+                                    $rankName = $payscale->ranks[0]->name;
+                                    return $rankName !== 'နေ့စား' && !Str::contains($rankName, 'နှင့် အဆင့်တူ');
+                                });
 
-                    @php
-                        $filteredPayscales = $payscales->filter(function ($payscale) {
-                            $rankName = $payscale->ranks[0]->name;
-                            return $rankName !== 'နေ့စား' && !Str::contains($rankName, 'နှင့် အဆင့်တူ');
-                        });
+                                $totalAllowedQty = $filteredPayscales->sum('allowed_qty');
+                                $totalStaffCount = $filteredPayscales->sum(fn($payscale) => $payscale->staff->count());
+                                   $withRetireType = $filteredPayscales->flatMap->staff->whereNotNull('retire_type_id')->count();
+                                $finalStaffCount = $totalStaffCount-$withRetireType;
 
-                        $totalAllowedQty = $filteredPayscales->sum('allowed_qty');
-                        $totalStaffCount = $filteredPayscales->sum(fn($payscale) => $payscale->staff->count());
-                    @endphp
-                    @php
-                        $count = 1;
-                    @endphp
-
-                    @foreach ($filteredPayscales as $index => $payscale)
-                        @php
-                            $rankName = $payscale->ranks[0]->name;
-                        @endphp
-
-                        <tr>
-                            <td>{{ en2mm(++$count) }}</td>
-                            <td>
-                                @if ($index == 0)
-                                    {{ $rankName }} /<br> ဦးဆောင်ညွှန်ကြားရေးမှူးနှင့်အဆင့်တူ
-                                @else
-                                    {{ $rankName }}နှင့်အဆင့်တူ
-                                @endif
-                            </td>
-                            <td>{{ en2mm($payscale->allowed_qty) }}</td>
-                            @php
-                            $staffcount=$payscale->staff->count()
                             @endphp
-                            <td>{{ $staffcount ? en2mm($staffcount):'-'}}</td>
                             @php
-                            $staffVacancy =$payscale->staff->count() - $payscale->allowed_qty
+                                $count = 1;
                             @endphp
-                            <td>
-                               {{ $staffVacancy ? en2mm($staffVacancy):'-'}}</td>
-                        </tr>
-                    @endforeach
 
-                    <tr>
-                        <td colspan="2" style="font-weight: bold;">စုစုပေါင်း
-                        </td>
+                            @foreach ($filteredPayscales as $index => $payscale)
+                                @php
+                                    $rankName = $payscale->ranks[0]->name;
+                                @endphp
 
-                        <td style="font-weight:bold;">
-                            {{ $totalAllowedQty ? en2mm($totalAllowedQty) : '-' }}</td>
-                        <td style="font-weight:bold;">
-                            {{ $totalStaffCount ? en2mm($totalStaffCount) : '-' }}</td>
-                        <td style="font-weight:bold;">
-                            {{ en2mm($totalStaffCount - $totalAllowedQty) }}</td>
-                    </tr>
+                                <tr>
+                                    <td>{{ en2mm(++$count) }}</td>
+                                    <td>
+                                        @if ($index == 0)
+                                            {{ $rankName }} /<br> ဦးဆောင်ညွှန်ကြားရေးမှူးနှင့်အဆင့်တူ
+                                        @else
+                                            {{ $rankName }}နှင့်အဆင့်တူ
+                                        @endif
+                                    </td>
+                                    <td>{{ en2mm($payscale->allowed_qty) }}</td>
+                                     @php
+                             // Total staff
+                               $totalStaff = $payscale->staff->count();
+                              $withRetireType = $payscale->staff->whereNotNull('retire_type_id')->count();
+                             $staffcount = $totalStaff - $withRetireType;
+                                 @endphp
+                                    <td>{{ $staffcount ? en2mm($staffcount):'-'}}</td>
+                                    @php
+                                    $staffVacancy =$staffcount - $payscale->allowed_qty
+                                    @endphp
+                                    <td>
+                                       {{ $staffVacancy ? en2mm($staffVacancy):'-'}}</td>
+                                </tr>
+                            @endforeach
+
+                            <tr>
+                                <td colspan="2" style="font-weight: bold;">စုစုပေါင်း
+                                </td>
+
+                                <td style="font-weight:bold;">
+                                    {{ $totalAllowedQty ? en2mm($totalAllowedQty) : '-' }}</td>
+                                <td style="font-weight:bold;">
+                                    {{ $finalStaffCount ? en2mm($finalStaffCount) : '-' }}</td>
+                                <td style="font-weight:bold;">
+                                    {{ en2mm($finalStaffCount - $totalAllowedQty) }}</td>
+                            </tr>
                 </tbody>
             </table>
         </div>

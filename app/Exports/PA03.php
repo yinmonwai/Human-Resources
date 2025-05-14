@@ -7,22 +7,15 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 use Maatwebsite\Excel\Concerns\FromView;
 use Illuminate\Contracts\View\View;
 use Maatwebsite\Excel\Concerns\WithStyles;
-
-
 class PA03 implements  FromView ,WithStyles
 {
-    /**
-    * @return \Illuminate\Support\Collection
-    */
     public $count=0;
     public $year, $month, $filterRange;
     public $previousYear, $previousMonthDate, $previousMonth;
     public function __construct($year , $month,
     $filterRange ,
     $previousMonthDate,
-    $previousMonth,
-
-    )
+    $previousMonth,)
     {
          $this->filterRange = $filterRange ;
          $this->year  =  $year;
@@ -70,12 +63,7 @@ class PA03 implements  FromView ,WithStyles
         $sheet->getPageSetup()->setFitToHeight(0);
 
         $sheet->getPageSetup()->setScale(85);
-
-        // Enable gridlines for unbordered areas
         $sheet->setShowGridlines(true);
-        // $sheet->setPrintGridlines(true);
-
-        // Dynamically calculate the highest row and column
         $highestRow = $sheet->getHighestRow()-2; // e.g. 19
         $highestColumn = $sheet->getHighestColumn(); // e.g. 'N'
 
