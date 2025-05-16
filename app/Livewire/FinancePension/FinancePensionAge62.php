@@ -49,7 +49,7 @@ class FinancePensionAge62 extends Component
         ]);
 
         $section->addText('ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန', ['bold' => true, 'size' => 14], ['align' => 'center', 'spaceAfter' => 0]);
-        $section->addText(en2mm(Carbon::parse($startDate)->year) . '-' . en2mm(Carbon::parse($this->endDate)->year) . ' ဘဏ္ဍာရေးနှစ်တွင် အသက် (၆၂) ပြည့်ပင်စင်ခံစားမည့် ဝန်ထမ်းများစာရင်း', ['bold' => true, 'size' => 14], ['align' => 'center', 'spaceAfter' => 240]);
+        $section->addText(en2mm(Carbon::parse($startDate)->year) . '-' . en2mm(Carbon::parse($endDate)->year) . ' ဘဏ္ဍာရေးနှစ်တွင် အသက် (၆၂) ပြည့်ပင်စင်ခံစားမည့် ဝန်ထမ်းများစာရင်း', ['bold' => true, 'size' => 14], ['align' => 'center', 'spaceAfter' => 240]);
         $pStyle_1 = ['align' => 'right', 'spaceAfter' => 0, 'spaceBefore' => 0, 'right' => -0.75];
         $pStyle_2 = ['align' => 'center', 'spaceAfter' => 0, 'spaceBefore' => 0];
         $pStyle_3 = ['align' => 'left', 'spaceAfter' => 0, 'spaceBefore' => 0, 'indentation' => ['left' => 100]];
@@ -84,7 +84,7 @@ class FinancePensionAge62 extends Component
             $retire_date = $dob->copy()->addYears(62);
             $table->addRow();
             $table->addCell(2000)->addText(en2mm($index + 1), null, ['align' => 'center']);
-            $table->addCell(4000)->addText($staff->name, null . "\n" . $staff->currentRank?->name ?? '', null, $pStyle_6);
+            $table->addCell(4000)->addText($staff->name, null . "\n" .  $staff->currentRank?->name, null, $pStyle_6);
 
             $table->addCell(4000)->addText(formatDMYmm($staff->dob),null, ['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
             $table->addCell(4000)->addText(formatDMYmm($staff->government_staff_started_date),null, ['alignment' => 'center', 'spaceBefore'=> 50]);
