@@ -48,7 +48,7 @@ class ForeignReport extends Component
             $table->addCell(3500)->addText('သွားရောက်သည့်နိုင်ငံ',['bold'=>true],['alignment'=>'center','spaceBefore'=>50]);
             $table->addCell(2500)->addText('သွားရောက်သည့်နေ့',['bold'=>true],['alignment'=>'center','spaceBefore'=>50]);
             $table->addCell(2500)->addText('ပြန်ရောက်သည့်နေ့',['bold'=>true],['alignment'=>'center','spaceBefore'=>50]);
-           
+
             foreach ($staffs as $index => $staff) {
                 $isFirstAbroad = true;
                 foreach ($staff->abroads as $abroadIndex => $abroad) {
@@ -66,12 +66,16 @@ class ForeignReport extends Component
                     $table->addCell(2500)->addText(formatDMYmm($abroad->from_date), null, ['indentation' => ['left' => 100]]);
                     $table->addCell(2500)->addText(formatDMYmm($abroad->to_date), null, ['indentation' => ['left' => 100]]);
                     }
-                  
+
                 }
-       
-            $fileName = 'E06.docx';
-        $phpWord->save($fileName, 'Word2007');
-        return response()->download($fileName)->deleteFileAfterSend(true);
+
+        //     $fileName = 'E06.docx';
+        // $phpWord->save($fileName, 'Word2007');
+        // return response()->download($fileName)->deleteFileAfterSend(true);
+        $fileName = 'E06.docx';
+        $tempFile = tempnam(sys_get_temp_dir(), 'E06') . '.docx';
+        $phpWord->save($tempFile, 'Word2007');
+        return response()->download($tempFile, $fileName)->deleteFileAfterSend(true);
     }
 public function render()
 {
@@ -79,7 +83,7 @@ public function render()
     $currentPage = $staffs->currentPage();
     $perPage = $staffs->perPage();
     $startIndex = ($currentPage - 1) * $perPage + 1;
-    return view('livewire.reports.foreign-report',[ 
+    return view('livewire.reports.foreign-report',[
         'staffs' => $staffs,
         'startIndex'=>$startIndex,
     ]);

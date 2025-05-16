@@ -12,7 +12,7 @@ use PhpOffice\PhpWord\PhpWord;
 class PunishmentReport extends Component
 {
     use WithPagination;
-    public $search = ''; 
+    public $search = '';
     public function go_pdf(){
         $staffs = Staff::get();
         $data = [
@@ -59,11 +59,12 @@ class PunishmentReport extends Component
             $table->addCell(5000)->addText(  $staff->punishments->pluck('penalty_type.name')->join(', ') ?? '',null,['indentation' => ['left' => 100],'spaceBefore'=>100]);
             $table->addCell(2000)->addText('',null,['indentation' => ['left' => 100],'spaceBefore'=>100]);
         }
-        $filePath = 'E08.docx';
-        $phpWord->save($filePath, 'Word2007');
-
-        // Return the file as a download response
-        return response()->download($filePath)->deleteFileAfterSend(true);
+        // $filePath = 'E08.docx';
+        // $phpWord->save($filePath, 'Word2007');
+        $fileName = 'E08.docx';
+        $tempFile = tempnam(sys_get_temp_dir(), 'E08') . '.docx';
+        $phpWord->save($tempFile, 'Word2007');
+        return response()->download($tempFile, $fileName)->deleteFileAfterSend(true);
     }
 
 public function render()
@@ -74,7 +75,7 @@ public function render()
         $startIndex = ($currentPage - 1) * $perPage + 1;
 
 
-    return view('livewire.reports.punishment-report',[ 
+    return view('livewire.reports.punishment-report',[
         'staffs' => $staffs,
         'startIndex' => $startIndex,
     ]);

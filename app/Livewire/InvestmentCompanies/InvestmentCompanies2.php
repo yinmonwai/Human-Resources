@@ -11,6 +11,7 @@ use PhpOffice\PhpWord\PhpWord;
 class InvestmentCompanies2 extends Component
 {
     public $count=0;
+    public $firskayincount1 = 0;
     public function go_pdf(){
         $count=0;
         $kachin_staffs = Staff::where('current_division_id', 12)->get();
@@ -60,12 +61,12 @@ class InvestmentCompanies2 extends Component
             echo $pdf->output();
         }, 'investment_companies_pdf_2.pdf');
     }
-    public function go_excel() 
+    public function go_excel()
     {
         return Excel::download(new PA02(
     ), 'PA02.xlsx');
     }
-  
+
     public function go_word()
 {
     $kachin_staffs = Staff::where('current_division_id', 12)->get();
@@ -85,16 +86,16 @@ class InvestmentCompanies2 extends Component
         $tnty_staffs = Staff::where('current_division_id', 17)->get();
         $aya_staffs = Staff::where('current_division_id', 25)->get();
         $total_staffs = Staff::whereIn('current_division_id', [1, 2, 12, 13, 14, 15, 21, 22, 24, 16, 20, 26, 23, 19, 18, 17, 25])->get();
-   
-    
+
+
     $first_payscales = Payscale::where('staff_type_id', 1)->get();
     $second_payscales =Payscale::where('staff_type_id', 2)->get();
     $third_payscales=Payscale::where('staff_type_id',3)->get();
-   
 
-    
+
+
     $phpWord = new PhpWord();
-    $section = $phpWord->addSection(['orientation' => 'landscape', 'margin' => 800]); 
+    $section = $phpWord->addSection(['orientation' => 'landscape', 'margin' => 800]);
     $phpWord->addTitleStyle(1, ['bold' => true, 'size' => 13], ['alignment' => 'center']);
     $section->addTitle('ဝန်ကြီးဌာန၊ရင်းနှီးမြှုပ်နှံမှုနှင့် နိုင်ငံခြားစီးပွားဆက်သွယ်ရေးဝန်ကြီးဌာန', 1);
     $section->addTitle('ဦးစီးဌာန ၊ ရင်းနှီးမြှပ်နှံမှုကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန', 1);
@@ -121,7 +122,7 @@ class InvestmentCompanies2 extends Component
     $table->addCell(3000, ['gridSpan' => 2, 'valign' => 'center'])->addText('ဧရာဝတီ');
     $table->addCell(3000, ['gridSpan' => 2, 'valign' => 'center'])->addText('စုစုပေါင်း
 ');
-   
+
 
     $table->addRow();
     $table->addCell(2000, ['vMerge' => 'continue']);
@@ -200,7 +201,7 @@ class InvestmentCompanies2 extends Component
         $table->addCell(1500)->addText(en2mm($aya_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count()));
         $table->addCell(1500)->addText(en2mm($total_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count()));
         $table->addCell(1500)->addText(en2mm($total_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count()));
-       
+
     }
             $table->addRow();
             $table->addCell(2000,['gridSpan' => 2])->addText($first_payscales[0]->staff_type->name.'စုစုပေါင်း');
@@ -278,7 +279,7 @@ class InvestmentCompanies2 extends Component
                 $table->addCell(1500)->addText(en2mm($aya_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count()));
                 $table->addCell(1500)->addText(en2mm($total_staffs->where('gender_id', 1)->where('payscale_id', $payscale->id)->count()));
                 $table->addCell(1500)->addText(en2mm($total_staffs->where('gender_id', 2)->where('payscale_id', $payscale->id)->count()));
-               
+
             }
             $table->addRow();
             $table->addCell(2000,['gridSpan' => 2])->addText(en2mm($second_payscales[0]->staff_type->name).'စုစုပေါင်း');
@@ -317,10 +318,10 @@ class InvestmentCompanies2 extends Component
             $table->addCell(1500)->addText(en2mm($aya_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()));
             $table->addCell(1500)->addText(en2mm($total_staffs->where('gender_id', 1)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()));
             $table->addCell(1500)->addText(en2mm($total_staffs->where('gender_id', 2)->whereIn('payscale_id', $second_payscales->pluck('id'))->count()));
-          
 
 
-         
+
+
             $table->addRow();
             $table->addCell(2000,['gridSpan' => 2])->addText('ပေါင်း');
             $table->addCell(2000)->addText( en2mm($second_payscales->sum('allowed_qty')+$first_payscales->sum('allowed_qty')) );
@@ -399,7 +400,7 @@ class InvestmentCompanies2 extends Component
             $table->addCell(1500)->addText(en2mm($total_staffs->where('gender_id', 2)->whereIn('payscale_id', $third_payscales->pluck('id'))->count()));
             $phpWord->addTitleStyle(1, ['bold' => true, 'size' => 16], ['alignment' => 'center']);
     $section->addTitle('ကန့်သတ်', 1);
-  
+
     $filePath = storage_path('app/public/investment_companies_report.docx');
     $phpWord->save($filePath, 'Word2007');
     return response()->download($filePath)->deleteFileAfterSend(true);
@@ -450,7 +451,7 @@ class InvestmentCompanies2 extends Component
         ]);
     }
 
-    
+
 }
 
 

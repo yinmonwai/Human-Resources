@@ -6,15 +6,15 @@
             <x-primary-button type="button" wire:click="go_excel()">Excel</x-primary-button>
             <br><br>
             <input type="month" wire:model.live='filterRange'>
-            
+
             <h1 class="font-semibold text-base mb-2 text-center">ရင်နှီးမြှုပ်နှံမှုနှင့်နိုင်ငံခြားစီးပွားဆက်သွယ်ရေးဝန်ကြီးဌာန</h1>
             <h1 class="font-semibold text-base mb-2 text-center">ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန</h1>
             <h1 class="font-semibold text-base mb-2 text-center">
                 {{ mmDateFormat($year, $month) }}ရှိ ဝန်ထမ်းအင်အားစာရင်း</h1>
             <br><br>
             <div class="w-full mb-4">
-              
-                
+
+
                 <div class="w-full rounded-lg">
                     <table class="w-full text-center">
                         <thead>
@@ -43,7 +43,7 @@
                                 <td class="border border-black p-2">{{ $staffcount1 ? en2mm($staffcount1): '-'}}</td>
                                 @php
                                 $totalcount1=- $rank->allowed_qty + $staffcount1
-                                $totalcount1=- $rank->allowed_qty + $staffcount1
+                                // $totalcount1=- $rank->allowed_qty + $staffcount1
                                 @endphp
                                 <td class="border border-black p-2">{{ $totalcount1  ? en2mm($totalcount1) : '-'}}</td>
                             </tr>
@@ -55,9 +55,9 @@
                                 @endphp
 
                                 <td class="border border-black p-2 font-semibold">{{ $firsttotalAllowQty ? en2mm($firsttotalAllowQty) : '-'}}</td>
-                              
+
                                 @php
-  
+
                                    $firstrankstaffcount1 = $first_ranks->sum(fn($rank) => $rank->staffs->count());
 
                                     // Retired staff in all first payscales
@@ -81,15 +81,15 @@
                              $staffcount2 = $totalStaff - $withRetireType;
                                  @endphp
                                     <td class="border border-black p-2">{{ $staffcount2 ? en2mm($staffcount2) : '-'}}</td>
-                                  
+
                                     @php
                                     $result = -$rank->allowed_qty + $staffcount2;
                                 @endphp
-                                
+
                                 <td class="border border-black p-2">
                                     {{$result ? en2mm($result) : '-'}}
                                 </td>
-                                
+
 
                                 </tr>
                             @endforeach
@@ -98,7 +98,7 @@
                                 <td class="border border-black p-2 font-semibold">{{ en2mm($second_ranks->sum('allowed_qty')) }}</td>
 
                                  @php
-  
+
                                    $secondrankstaffcount = $second_ranks->sum(fn($rank) => $rank->staffs->count());
 
                                     // Retired staff in all first payscales
