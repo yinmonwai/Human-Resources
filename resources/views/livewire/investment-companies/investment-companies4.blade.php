@@ -30,9 +30,9 @@
                                     <td class="border border-black p-2">{{en2mm($payscale->allowed_qty)}}</td>
                                   @php
                              // Total staff
-                               $totalStaff = $payscale->staff->count();
-                              $withRetireType = $payscale->staff->whereNotNull('retire_type_id')->count();
-                             $firststaffcount1 = $totalStaff - $withRetireType;
+                                $totalStaff = $payscale->staff->count();
+                                $withRetireType = $payscale->staff->whereNotNull('retire_type_id')->count();
+                                $firststaffcount1 = $totalStaff - $withRetireType;
                                  @endphp
                                    
                                     <td class="border border-black p-2">{{ $firststaffcount1 ? en2mm($firststaffcount1):'-'}}</td>
@@ -71,7 +71,7 @@
                                     @php
                              // Total staff
                                $totalStaff = $payscale->staff->count();
-                              $withRetireType = $payscale->staff->whereNotNull('retire_type_id')->count();
+                               $withRetireType = $payscale->staff->whereNotNull('retire_type_id')->count();
                              $secondstaffcount = $totalStaff - $withRetireType;
                                  @endphp
                                     <td class="border border-black p-2">{{ $secondstaffcount ? en2mm($secondstaffcount) : '-'}}</td>
@@ -87,10 +87,11 @@
                                  @php
   
                                    $secondpayscalestaffcount1 = $second_payscales->sum(fn($scale) => $scale->staff->count());
+                                    // $retiredCount = $second_payscales->sum(fn($scale) => $scale->staff->whereNotNull('retire_type_id')->count());
                                     $retiredCount = $second_payscales->sum(fn($scale) => $scale->staff->whereNotNull('retire_type_id')->count());
-                                     $activeStaffCount2 = $secondpayscalestaffcount1 - $retiredCount;
+                                    $activeStaffCount2 = $secondpayscalestaffcount1 - $retiredCount;
                                         @endphp
-                                <td class="border border-black p-2 font-semibold">{{  $activeStaffCount2 ? en2mm($activeStaffCount2):'-'}}</td>
+                                ggg{{-- <td class="border border-black p-2 font-semibold">{{  $activeStaffCount2 ? en2mm($activeStaffCount2):'-'}}</td> --}}
                                 @php
                                 $secondVancancy =  $activeStaffCount2 - $second_payscales->sum('allowed_qty');
                                 @endphp

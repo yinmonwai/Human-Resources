@@ -86,7 +86,7 @@ class ReligionReport extends Component
             $table->addRow();
             $table->addCell(1500)->addText(en2mm($index + 1),null,$pStyle_1); 
             $table->addCell(3000)->addText($staff->name,null,$pStyle_1); 
-            $table->addCell(5000)->addText($staff->current_rank->name,null,$pStyle_1); 
+            $table->addCell(5000)->addText($staff->current_rank->name ?? '',null,$pStyle_1); 
             $religions = [
                 'Buddhist' => 1,
                 'Christian' => 2,

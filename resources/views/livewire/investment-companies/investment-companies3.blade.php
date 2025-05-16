@@ -39,11 +39,15 @@
                                $totalStaff = $rank->staffs->count();
                               $withRetireType = $rank->staffs->whereNotNull('retire_type_id')->count();
                              $staffcount1 = $totalStaff - $withRetireType;
+                             
                                  @endphp
                                 <td class="border border-black p-2">{{ $staffcount1 ? en2mm($staffcount1): '-'}}</td>
                                 @php
                                 $totalcount1=- $rank->allowed_qty + $staffcount1
+<<<<<<< Updated upstream
                                 // $totalcount1=- $rank->allowed_qty + $staffcount1
+=======
+>>>>>>> Stashed changes
                                 @endphp
                                 <td class="border border-black p-2">{{ $totalcount1  ? en2mm($totalcount1) : '-'}}</td>
                             </tr>
