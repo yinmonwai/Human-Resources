@@ -191,7 +191,7 @@
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     @endphp
-                                    <td class="border border-black p-2">{{ $firstmoncount1 ? en2mm($moncount1) : '-' }}
+                                    <td class="border border-black p-2">{{ $firstmoncount1 ? en2mm($firstmoncount1) : '-' }}
                                     </td>
                                     @php
                                         $firstmoncount2 = $mon_staffs
