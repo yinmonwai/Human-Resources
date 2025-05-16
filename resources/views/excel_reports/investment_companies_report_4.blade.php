@@ -118,8 +118,8 @@
                                 </tr>
                             @endforeach
                             <tr>
-                                <td colspan="2">{{$first_payscales[0]->staff_type->name}}ပေါင်း</td>
-                                <td>{{ en2mm($first_payscales->sum('allowed_qty')) }}</td>
+                                <td colspan="2" style="font-weight: bold">{{$first_payscales[0]->staff_type->name}}ပေါင်း</td>
+                                <td style="font-weight: bold">{{ en2mm($first_payscales->sum('allowed_qty')) }}</td>
                                 @php
   
                                    $firstpayscalestaffcount1 = $first_payscales->sum(fn($scale) => $scale->staff->count());
@@ -130,11 +130,11 @@
                                        // Staff excluding retired
                                      $activeStaffCount1 = $firstpayscalestaffcount1 - $retiredCount;
                                         @endphp
-                                <td>{{  $activeStaffCount1 ? en2mm( $activeStaffCount1):'-'}}</td>
+                                <td style="font-weight: bold">{{  $activeStaffCount1 ? en2mm( $activeStaffCount1):'-'}}</td>
                                 @php
                                 $firstVacancy =$activeStaffCount1 - $first_payscales->sum('allowed_qty')
                                 @endphp
-                                <td>{{ $firstVacancy ? en2mm($firstVacancy):'-'}}</td>
+                                <td style="font-weight: bold">{{ $firstVacancy ? en2mm($firstVacancy):'-'}}</td>
                             </tr>
 
                             @foreach ($second_payscales as $payscale)
@@ -157,26 +157,26 @@
                                 </tr>
                             @endforeach
                             <tr>
-                                <td colspan="2">{{$second_payscales[0]->staff_type->name}}ပေါင်း</td>
-                                <td>{{ en2mm($second_payscales->sum('allowed_qty')) }}</td>
+                                <td colspan="2" style="font-weight: bold">{{$second_payscales[0]->staff_type->name}}ပေါင်း</td>
+                                <td style="font-weight: bold">{{ en2mm($second_payscales->sum('allowed_qty')) }}</td>
                                  @php
   
                                    $secondpayscalestaffcount1 = $second_payscales->sum(fn($scale) => $scale->staff->count());
                                     $retiredCount = $second_payscales->sum(fn($scale) => $scale->staff->whereNotNull('retire_type_id')->count());
                                      $activeStaffCount2 = $secondpayscalestaffcount1 - $retiredCount;
                                         @endphp
-                                <td>{{  $activeStaffCount2 ? en2mm($activeStaffCount2):'-'}}</td>
+                                <td style="font-weight: bold">{{  $activeStaffCount2 ? en2mm($activeStaffCount2):'-'}}</td>
                                 @php
                                 $secondVancancy =  $activeStaffCount2 - $second_payscales->sum('allowed_qty');
                                 @endphp
-                                <td>{{ $secondVancancy ? en2mm($secondVancancy):'-'}}</td>
+                                <td style="font-weight: bold">{{ $secondVancancy ? en2mm($secondVancancy):'-'}}</td>
                             </tr>
 
                             <tr>
-                                <td colspan="2">ပေါင်း</td>
-                                <td>{{ en2mm($second_payscales->sum('allowed_qty') + $first_payscales->sum('allowed_qty')) }}</td>
-                                <td>{{$firststaffcount1+ $secondstaffcount ? en2mm($firststaffcount1+ $secondstaffcount):'-'}}</td>
-                                <td>{{$secondVancancy +  $firstVacancy ? en2mm($secondVancancy +  $firstVacancy):'-' }}</td>
+                                <td colspan="2" style="font-weight: bold">ပေါင်း</td>
+                                <td style="font-weight: bold">{{ en2mm($second_payscales->sum('allowed_qty') + $first_payscales->sum('allowed_qty')) }}</td>
+                                <td style="font-weight: bold">{{$firststaffcount1+ $secondstaffcount ? en2mm($firststaffcount1+ $secondstaffcount):'-'}}</td>
+                                <td style="font-weight: bold">{{$secondVancancy +  $firstVacancy ? en2mm($secondVancancy +  $firstVacancy):'-' }}</td>
                             </tr>
 
 

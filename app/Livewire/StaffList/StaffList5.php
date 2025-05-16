@@ -128,9 +128,9 @@ class StaffList5 extends Component
        $table->addRow();
         $table->addCell(700)->addText('',null,['alignment'=>'center','spaceBefore'=> 0,'spaceAfter'=>0]);
         $table->addCell(3500)->addText('စုစုပေါင်း အရာထမ်း',['bold'=>true],$pStyle_1);
-        $table->addCell(1500)->addText($OfficerMaleStaff ? en2mm($OfficerMaleStaff):'-',null,['alignment'=>'center','spaceBefore'=> 0,'spaceAfter'=>0]);
-        $table->addCell(1500)->addText($OfficerFemaleStaff ? en2mm($OfficerFemaleStaff):'-',null,['alignment'=>'center','spaceBefore'=> 0,'spaceAfter'=>0]);
-        $table->addCell(2000)->addText($OfficerMaleFemaleStaff ? en2mm($OfficerMaleFemaleStaff):'-',null,['alignment'=>'center','spaceBefore'=> 0,'spaceAfter'=>0]);
+        $table->addCell(1500)->addText($OfficerMaleStaff ? en2mm($OfficerMaleStaff):'-',['bold'=>true],['alignment'=>'center','spaceBefore'=> 0,'spaceAfter'=>0]);
+        $table->addCell(1500)->addText($OfficerFemaleStaff ? en2mm($OfficerFemaleStaff):'-',['bold'=>true],['alignment'=>'center','spaceBefore'=> 0,'spaceAfter'=>0]);
+        $table->addCell(2000)->addText($OfficerMaleFemaleStaff ? en2mm($OfficerMaleFemaleStaff):'-',['bold'=>true],['alignment'=>'center','spaceBefore'=> 0,'spaceAfter'=>0]);
 
 
         $index = 1;
@@ -183,9 +183,9 @@ class StaffList5 extends Component
         $table->addRow();
         $table->addCell(700)->addText('',null,['alignment'=>'center','spaceBefore'=> 0,'spaceAfter'=>0]);
         $table->addCell(3500)->addText('စုစုပေါင်း အမှုထမ်း',['bold'=>true],$pStyle_1);
-        $table->addCell(1500)->addText($EmployeeMaleStaff ? en2mm($EmployeeMaleStaff):'-', null,['alignment'=>'center','spaceBefore'=> 0,'spaceAfter'=>0]);
-        $table->addCell(1500)->addText($EmployeeFemaleStaff ? en2mm($EmployeeFemaleStaff): '-', null,['alignment'=>'center','spaceBefore'=> 0,'spaceAfter'=>0]);
-        $table->addCell(2000)->addText( $EmployeeMaleFemaleStaff ? en2mm($EmployeeMaleFemaleStaff):'-' ,null,['alignment'=>'center','spaceBefore'=> 0,'spaceAfter'=>0]);
+        $table->addCell(1500)->addText($EmployeeMaleStaff ? en2mm($EmployeeMaleStaff):'-', ['bold'=>true],['alignment'=>'center','spaceBefore'=> 0,'spaceAfter'=>0]);
+        $table->addCell(1500)->addText($EmployeeFemaleStaff ? en2mm($EmployeeFemaleStaff): '-', ['bold'=>true],['alignment'=>'center','spaceBefore'=> 0,'spaceAfter'=>0]);
+        $table->addCell(2000)->addText( $EmployeeMaleFemaleStaff ? en2mm($EmployeeMaleFemaleStaff):'-' ,['bold'=>true],['alignment'=>'center','spaceBefore'=> 0,'spaceAfter'=>0]);
          
         $male = $third_ranks->sum(
                             fn($rank) => $rank->staffs
@@ -221,9 +221,9 @@ class StaffList5 extends Component
         $table->addRow();
         $table->addCell(700)->addText('',null,['alignment'=>'center','spaceBefore'=> 0,'spaceAfter'=>0]);
         $table->addCell(3000)->addText('စုစုပေါင်း ဝန်ထမ်းဦးရေ',['bold'=>true],$pStyle_1);
-        $table->addCell(2000)->addText($male ? en2mm($male) : '-',null,['alignment'=>'center','spaceBefore'=> 0,'spaceAfter'=>0]);
-        $table->addCell(2000)->addText($female ? en2mm($female):'-',null,['alignment'=>'center','spaceBefore'=> 0,'spaceAfter'=>0]);
-        $table->addCell(2000)->addText($total ? en2mm($total):'-',null,['alignment'=>'center','spaceBefore'=> 0,'spaceAfter'=>0]);
+        $table->addCell(2000)->addText($male ? en2mm($male) : '-',['bold'=>true],['alignment'=>'center','spaceBefore'=> 0,'spaceAfter'=>0]);
+        $table->addCell(2000)->addText($female ? en2mm($female):'-',['bold'=>true],['alignment'=>'center','spaceBefore'=> 0,'spaceAfter'=>0]);
+        $table->addCell(2000)->addText($total ? en2mm($total):'-',['bold'=>true],['alignment'=>'center','spaceBefore'=> 0,'spaceAfter'=>0]);
         }
         $fileName = 'staff_list.docx';
         $objWriter = IOFactory::createWriter($phpWord, 'Word2007');

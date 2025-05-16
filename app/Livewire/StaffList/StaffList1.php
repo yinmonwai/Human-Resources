@@ -106,7 +106,7 @@ public $divisionTypes ;
                 return $staff->currentRank && $staff->currentRank->staff_type_id == 1;
             })->count();
         });
-        $table->addCell(2300)->addText($divisionStaffCount ? en2mm($divisionStaffCount) : '-', null, ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
+        $table->addCell(2300)->addText($divisionStaffCount ? en2mm($divisionStaffCount) : '-', ['bold'=>true], ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
 
         $secondPayscale = $divisions->sum(function($division) {
 
@@ -115,8 +115,8 @@ public $divisionTypes ;
             })->count();
         });
 
-        $table->addCell(2000)->addText($secondPayscale ? en2mm($secondPayscale):'-', null, ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
-        $table->addCell(2000)->addText( $divisionStaffCount  + $secondPayscale ? en2mm($divisionStaffCount  + $secondPayscale):'-', null, ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
+        $table->addCell(2000)->addText($secondPayscale ? en2mm($secondPayscale):'-', ['bold'=>true], ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
+        $table->addCell(2000)->addText( $divisionStaffCount  + $secondPayscale ? en2mm($divisionStaffCount  + $secondPayscale):'-',['bold'=>true], ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
 
         $labour = $divisions->sum(function($division) {
 
@@ -124,7 +124,7 @@ public $divisionTypes ;
                 return $staff->currentRank && $staff->currentRank->staff_type_id ==3;
             })->count();
         });
-        $table->addCell(1500)->addText( $labour ? en2mm($labour) : '-', null, ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
+        $table->addCell(1500)->addText( $labour ? en2mm($labour) : '-', ['bold'=>true], ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
         $table->addCell(2000)->addText('', null, ['alignment' => 'right', 'spaceBefore'=> 50]);
 
         // Save the file

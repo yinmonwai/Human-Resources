@@ -10,7 +10,6 @@ use Illuminate\Http\Request;
 use Livewire\Component;
 use Mccarlosen\LaravelMpdf\Facades\LaravelMpdf as PDF;
 use PhpOffice\PhpWord\SimpleType\Jc;
-
 class VacancyOverByDivision extends Component
 {
     public $letter_types;
@@ -91,7 +90,7 @@ public function go_word()
             }) as $rank) {
                 $allowed = $rank->divisionRanks->where('division_id', $this->selectedDivisionId)->sum('allowed_qty');
                 $count = $rank->staffs->where('current_division_id', $this->selectedDivisionId)->count();
-                $diff = $allowed - $count;
+                $diff = $count - $allowed;
 
                 if ($allowed || $count) {
                     $table->addRow();
@@ -115,7 +114,7 @@ public function go_word()
     $table->addCell(5000)->addText('ပေါင်း', ['bold' => true], ['indentation' => ['left' => 100], 'alignment' => 'left', 'spaceBefore'=> 0,'spaceAfter'=>0]);
     $table->addCell(3000)->addText(en2mm($totalAllowed), ['bold' => true],['indentation' => ['left' => 100], 'alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
     $table->addCell(4000)->addText(en2mm($totalStaff), ['bold' => true],['indentation' => ['left' => 100], 'alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
-    $table->addCell(4000)->addText(en2mm($totalStaff - $totalAllowed), ['bold' => true], ['indentation' => ['left' => 100], 'alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
+    $table->addCell(4000)->addText(en2mm($totalAllowed-$totalStaff), ['bold' => true], ['indentation' => ['left' => 100], 'alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
     $table->addCell(2000)->addText('', null, ['indentation' => ['left' => 100], 'alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
 
        $writer = \PhpOffice\PhpWord\IOFactory::createWriter($phpWord, 'Word2007');

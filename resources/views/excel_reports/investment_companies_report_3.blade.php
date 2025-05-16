@@ -62,11 +62,11 @@
                             </tr>
                             @endforeach
                             <tr>
-                                <td colspan="3">{{$first_ranks[0]->staff_type->name}}စုစုပေါင်း</td>
+                                <td colspan="3" style="font-weight: bold">{{$first_ranks[0]->staff_type->name}}စုစုပေါင်း</td>
                                 @php
                                 $firsttotalAllowQty=$first_ranks->sum('allowed_qty')
                                 @endphp
-                                <td>{{ $firsttotalAllowQty ? en2mm($firsttotalAllowQty) : '-'}}</td>
+                                <td style="font-weight: bold">{{ $firsttotalAllowQty ? en2mm($firsttotalAllowQty) : '-'}}</td>
                               
                                 @php
   
@@ -76,9 +76,9 @@
                                     $retiredCount = $first_ranks->sum(fn($rank) => $rank->staffs->whereNotNull('retire_type_id')->count());
                                      $firsttotalStaff = $firstrankstaffcount1 - $retiredCount;
                                         @endphp
-                                <td>{{ $firsttotalStaff ? en2mm($firsttotalStaff) : '-'}}</td>
+                                <td style="font-weight: bold">{{ $firsttotalStaff ? en2mm($firsttotalStaff) : '-'}}</td>
 
-                                <td>{{ en2mm( - $firsttotalAllowQty + $firsttotalStaff) }}</td>
+                                <td style="font-weight: bold">{{ en2mm( - $firsttotalAllowQty + $firsttotalStaff) }}</td>
                             </tr>
                             @foreach ($second_ranks as $rank)
                                 <tr>
@@ -106,8 +106,8 @@
                                 </tr>
                             @endforeach
                             <tr>
-                                <td colspan="3">{{$second_ranks[0]->staff_type->name}}စုစုပေါင်း</td>
-                                <td>{{ en2mm($second_ranks->sum('allowed_qty')) }}</td>
+                                <td colspan="3" style="font-weight: bold">{{$second_ranks[0]->staff_type->name}}စုစုပေါင်း</td>
+                                <td style="font-weight: bold">{{ en2mm($second_ranks->sum('allowed_qty')) }}</td>
 
                                  @php
   
@@ -117,19 +117,19 @@
                                     $retiredCount = $second_ranks->sum(fn($rank) => $rank->staffs->whereNotNull('retire_type_id')->count());
                                      $secondtotalStaff = $secondrankstaffcount - $retiredCount;
                                         @endphp
-                                <td>{{ $secondtotalStaff ? en2mm($secondtotalStaff):'-'}}</td>
-                                <td>{{ en2mm( - $second_ranks->sum('allowed_qty') +$secondtotalStaff  ) }}</td>
+                                <td style="font-weight: bold">{{ $secondtotalStaff ? en2mm($secondtotalStaff):'-'}}</td>
+                                <td style="font-weight: bold">{{ en2mm( - $second_ranks->sum('allowed_qty') +$secondtotalStaff  ) }}</td>
                             </tr>
 
                             <tr>
-                                <td colspan="3">စုစုပေါင်း</td>
-                                <td>{{ en2mm($first_ranks->sum('allowed_qty') + $second_ranks->sum('allowed_qty')) }}</td>
-                                <td>{{ $secondtotalStaff+$firsttotalStaff ? en2mm($secondtotalStaff+$firsttotalStaff):'-' }}</td>
+                                <td colspan="3" style="font-weight: bold">စုစုပေါင်း</td>
+                                <td style="font-weight: bold">{{ en2mm($first_ranks->sum('allowed_qty') + $second_ranks->sum('allowed_qty')) }}</td>
+                                <td style="font-weight: bold">{{ $secondtotalStaff+$firsttotalStaff ? en2mm($secondtotalStaff+$firsttotalStaff):'-' }}</td>
                                 @php
                                 $totalstaff=$firsttotalStaff-$firsttotalAllowQty +$secondtotalStaff-$second_ranks->sum('allowed_qty');
                                 @endphp
 
-                                <td>{{ $totalstaff ? en2mm($totalstaff) : '-'}}</td>
+                                <td style="font-weight: bold">{{ $totalstaff ? en2mm($totalstaff) : '-'}}</td>
                             </tr>
             </tbody>
         </table>

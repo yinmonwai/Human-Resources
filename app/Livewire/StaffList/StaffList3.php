@@ -113,11 +113,11 @@ class StaffList3 extends Component
         $table->addCell(700)->addText('',['bold' => true],['alignment'=>'center','spaceBefore'=> 0,'spaceAfter'=>0,'indentation' => ['left' => 100]]);
         $table->addCell(5000)->addText('အရာထမ်းပေါင်း',['bold'=>true],$pStyle_1);
         $totalfirstmaleStaff = $first_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 1)->count());
-        $table->addCell(2000)->addText($totalfirstmaleStaff ? en2mm($totalfirstmaleStaff):'-', null,['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
+        $table->addCell(2000)->addText($totalfirstmaleStaff ? en2mm($totalfirstmaleStaff):'-', ['bold'=>true],['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
         $totalfirstfemaleStaff = $first_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 2)->count());
-        $table->addCell(2000)->addText($totalfirstfemaleStaff ? en2mm($totalfirstfemaleStaff): '-', null,['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
+        $table->addCell(2000)->addText($totalfirstfemaleStaff ? en2mm($totalfirstfemaleStaff): '-', ['bold'=>true],['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
         $totalfirstmalefemaleStaff =$first_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 1)->count() + $rank->staffs->where('gender_id', 2)->count()); 
-        $table->addCell(2000)->addText($totalfirstmalefemaleStaff ? en2mm($totalfirstmalefemaleStaff) :'-', null,['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
+        $table->addCell(2000)->addText($totalfirstmalefemaleStaff ? en2mm($totalfirstmalefemaleStaff) :'-', ['bold'=>true],['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
     
        
         foreach ($second_ranks as  $rank) {

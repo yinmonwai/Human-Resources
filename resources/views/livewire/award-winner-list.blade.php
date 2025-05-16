@@ -45,8 +45,8 @@
                                         <tr>
                                             <td class="border border-black text-center p-1">{{ en2mm($counter) }}</td>
                                             <td class="border border-black text-left p-1">
-                                                {{ $staff->name }}<br>
-                                                {{ $staff->currentRank->name }}
+                                                {{ $staff?->name }}<br>
+                                                {{ $staff->currentRank?->name }}
                                             </td>
                                             <td class="border border-black text-left p-1">
                                                 {{ $staff->current_division->name ?? '' }}</td>
