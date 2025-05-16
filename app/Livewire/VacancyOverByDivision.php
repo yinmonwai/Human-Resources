@@ -90,7 +90,7 @@ public function go_word()
             }) as $rank) {
                 $allowed = $rank->divisionRanks->where('division_id', $this->selectedDivisionId)->sum('allowed_qty');
                 $count = $rank->staffs->where('current_division_id', $this->selectedDivisionId)->count();
-                $diff = $count - $allowed;
+                $diff = $allowed-$count;
 
                 if ($allowed || $count) {
                     $table->addRow();
