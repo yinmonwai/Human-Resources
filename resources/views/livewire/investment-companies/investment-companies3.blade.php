@@ -43,6 +43,7 @@
                                 <td class="border border-black p-2">{{ $staffcount1 ? en2mm($staffcount1): '-'}}</td>
                                 @php
                                 $totalcount1=- $rank->allowed_qty + $staffcount1
+                                $totalcount1=- $rank->allowed_qty + $staffcount1
                                 @endphp
                                 <td class="border border-black p-2">{{ $totalcount1  ? en2mm($totalcount1) : '-'}}</td>
                             </tr>
@@ -50,8 +51,9 @@
                             <tr>
                                 <td class="border border-black p-2 font-semibold" colspan="3">{{$first_ranks[0]->staff_type->name}}စုစုပေါင်း</td>
                                 @php
-                                $firsttotalAllowQty=$first_ranks->sum('allowed_qty')
+                                $firsttotalAllowQty= $first_ranks->sum('allowed_qty')
                                 @endphp
+
                                 <td class="border border-black p-2 font-semibold">{{ $firsttotalAllowQty ? en2mm($firsttotalAllowQty) : '-'}}</td>
                               
                                 @php

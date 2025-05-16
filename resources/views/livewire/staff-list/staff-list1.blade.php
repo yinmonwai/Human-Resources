@@ -49,16 +49,20 @@
                             <td class="border border-black text-center p-2">
                                 {{ $officerstaff  ? en2mm($officerstaff) : '-' }}
                             </td>
+                            
                             @php
                             $Employeestaff = $division->staffs->filter(fn($staff) => $staff->currentRank && $staff->currentRank->staff_type_id == 2)->count()
                             @endphp
                             <td class="border border-black text-center p-2">
                                 {{ $Employeestaff ? en2mm($Employeestaff) : '-'}}
                             </td>
+                            
                             @php
-                            $totalstaff = $division->staffs->count() 
+                            // $totalstaff = $division->staffs->count() 
+                            $totalstaff = $Employeestaff + $officerstaff
                             @endphp
                             <td class="border border-black text-center p-2">{{ $totalstaff ? en2mm($totalstaff) : '-'}}</td>
+                            
                             @php
                             $labourstaff = $division->staffs->filter(fn($staff) => $staff->currentRank && $staff->currentRank->staff_type_id == 3)->count()
                             @endphp

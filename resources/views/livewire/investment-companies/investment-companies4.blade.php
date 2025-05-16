@@ -38,6 +38,7 @@
                                     <td class="border border-black p-2">{{ $firststaffcount1 ? en2mm($firststaffcount1):'-'}}</td>
                                     @php
                                     $firsttotalstaff1=$firststaffcount1  - $payscale->allowed_qty
+                                    $firsttotalstaff1=$firststaffcount1  - $payscale->allowed_qty
                                         
                                     @endphp
                                     <td class="border border-black p-2">{{ $firsttotalstaff1 ? en2mm($firsttotalstaff1):'-'}}</td>
