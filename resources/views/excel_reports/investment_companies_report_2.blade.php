@@ -467,7 +467,7 @@
                                         ->count();
                                 @endphp
                                 <td style="font-weight:bold">
-                                    {{ $firstkayincount1 ? en2mm($firskayincount1) : '-' }}
+                                    {{ $firstkayincount1 ? en2mm($firstkayincount1) : '-' }}
                                 </td>
                                 @php
                                     $firstkayincount2 = $kayin_staffs
