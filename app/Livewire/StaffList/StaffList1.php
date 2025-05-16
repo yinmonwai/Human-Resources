@@ -42,9 +42,7 @@ public $divisionTypes ;
         $phpWord->addTitleStyle(1, ['bold' => true, 'size' => 13], ['alignment' => 'center','spaceBefore' => 200]);
         $phpWord->addTitleStyle(2, ['bold' => false, 'size' => 13], ['alignment' => 'center']);
         $phpWord->addTitleStyle(3, ['bold' => false, 'font'=>'Pyidaungsu Number', 'size' => 13], ['alignment' => 'right']);
-        // $phpWord->addTitleStyle(2, ['bold' => true, 'size' => 10], ['alignment' => 'center']);
         $section->addTitle('ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုးဦးစီးဌာန', 1);
-        // dd($this->selsectedDivisionTypeId );
         if ($this->selsectedDivisionTypeId == 1) {
             $divisionTitle = 'ရုံးချုပ် ဌာနခွဲ';
         } elseif ($this->selsectedDivisionTypeId == 2) {
@@ -84,7 +82,9 @@ public $divisionTypes ;
             $table->addCell(2100)->addText($officerstaff ? en2mm($officerstaff): '-', null, ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
             $Employeestaff = $division->staffs->filter(fn($staff) => $staff->currentRank && $staff->currentRank->staff_type_id == 2)->count();
             $table->addCell(2000)->addText($Employeestaff ? en2mm($Employeestaff):'-', null, ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
-            $totalstaff = $division->staffs->count();
+            // $totalstaff = $division->staffs->count();
+            $totalstaff = $officerstaff+$Employeestaff;
+            
             $table->addCell(1800)->addText($totalstaff ? en2mm($totalstaff): '-', null, ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
             $labourstaff = $division->staffs->filter(fn($staff) => $staff->currentRank && $staff->currentRank->staff_type_id == 3)->count();
             $table->addCell(1800)->addText($labourstaff ? en2mm($labourstaff):'-', null, ['indentation' => ['right' => 100],'alignment' => 'right', 'spaceBefore'=> 50]);
