@@ -25,8 +25,6 @@
                             <option value="{{ $education_type->id }}">{{ $education_type->name }}</option>
                         @endforeach
                     </select>
-
-
                 </div>
                 <div class="w-96 mr-6">
                     <select wire:model.live="education_group_id"
@@ -38,8 +36,6 @@
                     </select>
                 </div>
             </div>
-
-
             <table class="md:w-full">
                 <thead>
                     <tr>

@@ -43,7 +43,7 @@
                             @foreach ($staff->abroads as $index => $abroad)
                                 <tr>
                                     <td class="border border-black {{$loop->last ? '' : 'border-b-0'}} border-t-0 text-center p-2">
-                                        {{ $index == 0 ? $serialNumber++ : null }}
+                                        {{ en2mm($index == 0 ? $serialNumber++ : null) }}
                                     </td> <!-- Use and increment serialNumber -->
                                     <td class="border border-black {{$loop->last ? '' : 'border-b-0'}} border-t-0 text-center p-2">
                                         {{ $index == 0 ? $staff->name : null }}

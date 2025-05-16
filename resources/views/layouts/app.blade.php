@@ -12,6 +12,7 @@
         <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+
     </head>
     <body class="font-sans antialiased min-h-screen overflow-y-hidden">
         <div class="overflow-y-hidden min:h-screen bg-gray-100 dark:bg-gray-900">

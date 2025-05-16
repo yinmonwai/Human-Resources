@@ -80,7 +80,6 @@ foreach ($staffs as $staff) {
                 $table->addCell(3500)->addText($staff->name,null,['indentation' => ['left' => 100]]);
                 $table->addCell(3500)->addText($staff->current_rank?->name,null,['indentation' => ['left' => 100]]);
             } else {
-                // Add empty cells for subsequent abroad entries
                 $table->addCell(1000);
                 $table->addCell(3500);
                 $table->addCell(3500);
@@ -97,29 +96,6 @@ foreach ($staffs as $staff) {
         }
     }
 }
-        // foreach ($staffs as $index => $staff) {
-        //     foreach ($staff->abroads as $key => $abroad) {
-
-        //         $table->addRow();
-
-        //         if ($key == 0) {
-        //             $table->addCell(2000)->addText($index);
-        //             $table->addCell(2000)->addText($staff->name);
-
-        //             $table->addCell(2000)->addText($staff->current_rank?->name);
-        //         } else {
-        //             $table->addCell(2000);
-        //             $table->addCell(2000);
-        //             $table->addCell(2000);
-        //         }
-        //         $table->addCell(2000)->addText($abroad->from_date);
-        //         $table->addCell(2000)->addText($abroad->to_date);
-        //         $table->addCell(2000)->addText($abroad->country?->name);
-        //         $table->addCell(2000)->addText($abroad->particular);
-        //         $table->addCell(2000)->addText($abroad->sponser);
-        //         $table->addCell(2000)->addText('');
-        //     }
-        // }
         $fileName = 'foreign_training_report.docx';
         $filePath = storage_path('app/' . $fileName);
         $phpWord->save($filePath);
