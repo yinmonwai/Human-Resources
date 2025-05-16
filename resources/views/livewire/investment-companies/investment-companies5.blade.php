@@ -86,6 +86,19 @@
                                 <td style="font-weight:bold;" class="border border-black p-2">
                                     {{ $totalAllowedQty ? en2mm($totalAllowedQty) : '-' }}</td>
                                 <td style="font-weight:bold;" class="border border-black p-2">
+
+                                    @php
+
+                                   $firstpayscalestaffcount1 = 
+                                   $filteredPayscales->sum(fn($scale) => $scale->staff->count());
+
+                                    // Retired staff in all first payscales
+                                    $retiredCount = 
+                                    $filteredPayscales->sum(fn($scale) => $scale->staff->whereNotNull('retire_type_id')->count());
+
+                                       // Staff excluding retired
+                                     $finalStaffCount = $firstpayscalestaffcount1 - $retiredCount;
+                                        @endphp
                                     {{ $finalStaffCount ? en2mm($finalStaffCount) : '-' }}</td>
                                 <td style="font-weight:bold;" class="border border-black p-2">
                                     {{ en2mm($finalStaffCount - $totalAllowedQty) }}</td>
