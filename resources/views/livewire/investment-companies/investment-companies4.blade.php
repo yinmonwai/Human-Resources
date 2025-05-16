@@ -91,7 +91,7 @@
                                     $retiredCount = $second_payscales->sum(fn($scale) => $scale->staff->whereNotNull('retire_type_id')->count());
                                     $activeStaffCount2 = $secondpayscalestaffcount1 - $retiredCount;
                                         @endphp
-                                ggg{{-- <td class="border border-black p-2 font-semibold">{{  $activeStaffCount2 ? en2mm($activeStaffCount2):'-'}}</td> --}}
+                                <td class="border border-black p-2 font-semibold">{{  $activeStaffCount2 ? en2mm($activeStaffCount2):'-'}}</td>
                                 @php
                                 $secondVancancy =  $activeStaffCount2 - $second_payscales->sum('allowed_qty');
                                 @endphp

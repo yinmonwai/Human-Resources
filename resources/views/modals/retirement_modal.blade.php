@@ -50,7 +50,7 @@
 
                     <div class="mb-4">
                         <label for="family_pension_inheritor" class="block mb-1 text-gray-600 dark:text-green-500 font-arial">မိသားစုပင်စင်ဆက်ခံသူ</label>
-                        <input required type="text" wire:model="family_pension_inheritor" id="family_pension_inheritor" class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
+                        <input type="text" wire:model="family_pension_inheritor" id="family_pension_inheritor" class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                         @error('family_pension_inheritor') <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span> @enderror
                     </div>
 
@@ -95,10 +95,10 @@
                         @error('retire_date') <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span> @enderror
                     </div>
                 @endif
-
+{{-- require --}}
                 <div class="mb-4">
                     <label for="retire_remark" class="block mb-1 text-gray-600 dark:text-green-500 font-arial">မှတ်ချက်</label>
-                    <input required type="text" wire:model="retire_remark" id="retire_remark" class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
+                    <input type="text" wire:model="retire_remark" id="retire_remark" class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                     @error('retire_remark') <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span> @enderror
                 </div>
 
