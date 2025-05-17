@@ -362,9 +362,7 @@ $table->addCell(2000, ['vMerge' => 'continue']);
 
         $date_limit = $this->filterRange;
         $_date_limit = $this->filterRangeTo;
-
         $ten_years_ago = Carbon::now()->subYears(10);
-
         $date_limit_carbon = Carbon::parse($date_limit);
         $_date_limit_carbon = Carbon::parse($_date_limit);
 
@@ -382,6 +380,8 @@ $table->addCell(2000, ['vMerge' => 'continue']);
 
         $new_query = Staff::where('join_date', '>', $date_limit)->where('join_date', '<=', $ten_years_ago);
         $high_new_staffs = $new_query->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->count();
+        
+
         // $low_new_staffs = $new_query->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))->count();
         $low_new_staffs = $new_query->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 2))->count();
 
@@ -420,10 +420,12 @@ $table->addCell(2000, ['vMerge' => 'continue']);
         // $high_transfer_new_staffs2 = $high_q2
         //     ->where('is_newly_appointed', false)
         //     ->where('join_date', '>', $ten_years_ago)->count();
+        
           $high_transfer_new_staffs2 = $high_q2->where('is_newly_appointed', false)->whereDate('join_date', '<=', $ten_years_ago)->whereYear('join_date', $year)->whereMonth('join_date', $month)->count();
         // $low_transfer_new_staffs2 = $low_q2
         //     ->where('is_newly_appointed', false)
         //     ->where('join_date', '>', $ten_years_ago)->count();
+        
          $low_transfer_new_staffs2 = $low_q2->where('is_newly_appointed', false)->whereDate('join_date', '<=', $ten_years_ago)->whereYear('join_date', $year)->whereMonth('join_date', $month)->count();
 
         $high_leave_staffs2 = $high_q2
@@ -434,7 +436,10 @@ $table->addCell(2000, ['vMerge' => 'continue']);
             ->where('join_date', '>', $ten_years_ago)->count();
 
         $high_dlimit2_staffs2 = $_date_limit_query->where('join_date', '>', $ten_years_ago)->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->count();
+
+
         // $low_dlimit2_staffs2 = $_date_limit_query->where('join_date', '>', $ten_years_ago)->whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))->count();
+
         $low_dlimit2_staffs2 = $_date_limit_query->where('join_date', '>', $ten_years_ago)->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 2))->count();
 
         return view('livewire.investment-companies.investment-companies11', [

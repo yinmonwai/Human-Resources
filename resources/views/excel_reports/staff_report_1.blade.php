@@ -103,16 +103,20 @@
                                 </td>
                                 @php
                                 $dob = \Carbon\Carbon::parse($staff->dob);
-                                $diff = $dob->diff(\Carbon\Carbon::now());
-                                $age =  $diff->y . ' နှစ် ၊'  . $diff->m . ' လ';
+                                $now = \Carbon\Carbon::now();
+                                $years = $dob->diff($now)->y;
+                                $months = ceil($dob->copy()->addYears($years)->diffInMonths($now));
+                                $age = $years . ' နှစ် ၊ ' . $months . ' လ';
                             @endphp
                                 <td>
                                     {{formatDMYmm($staff->dob) }}<br>{{ en2mm($age)}}
                                 </td>
                                 @php
-                                $government_staff_started_date = \Carbon\Carbon::parse($staff->government_staff_started_date);
-                                $diff = $government_staff_started_date->diff(\Carbon\Carbon::now());
-                                $age =  $diff->y . ' နှစ် ၊'  . $diff->m . ' လ';
+                                $government_staff_started_date = \Carbon\Carbon::parse($staff->government_staff_started_date,);
+                                    $now = \Carbon\Carbon::now();
+                                    $years = $government_staff_started_date->diff($now)->y;
+                                    $months = ceil($government_staff_started_date->copy()->addYears($years)->diffInMonths($now));
+                                    $age = $years . ' နှစ် ၊ ' . $months . ' လ';
                             @endphp
                                 <td>
                                     {{ formatDMYmm($staff->government_staff_started_date) }}
@@ -121,8 +125,10 @@
                                 </td>
                                 @php
                                 $current_rank_date = \Carbon\Carbon::parse($staff->current_rank_date);
-                                $diff = $current_rank_date->diff(\Carbon\Carbon::now());
-                                $age =  $diff->y . ' နှစ် ၊'  . $diff->m . ' လ';
+                                $now = \Carbon\Carbon::now();
+                                $years = $current_rank_date->diff($now)->y;
+                                $months = ceil($current_rank_date->copy()->addYears($years)->diffInMonths($now));
+                                $age = $years . ' နှစ် ၊ ' . $months . ' လ';
                             @endphp
                                 <td>
                                     {{ formatDMYmm($staff->current_rank_date)}}
@@ -130,8 +136,10 @@
                                 </td>
                                 @php
                                 $join_date = \Carbon\Carbon::parse($staff->join_date);
-                                $diff = $join_date->diff(\Carbon\Carbon::now());
-                                $age =  $diff->y . ' နှစ် ၊'  . $diff->m . ' လ';
+                                $now = \Carbon\Carbon::now();
+                                $years = $join_date->diff($now)->y;
+                                $months = ceil($join_date->copy()->addYears($years)->diffInMonths($now));
+                                $age = $years . ' နှစ် ၊ ' . $months . ' လ';
                             @endphp
                                 <td>
                                    {{ formatDMYmm($staff->join_date)}}<br>

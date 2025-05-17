@@ -134,7 +134,8 @@ class StaffReport2 extends Component
 
     public function render()
     {
-        $staffQuery = Staff::query();
+        $staffQuery = Staff::query()
+        ->whereNull('retire_type_id');
 
         // Apply rank filter
         if ($this->rankId) {
