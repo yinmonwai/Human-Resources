@@ -117,10 +117,15 @@
                         'ဌာန',
                         'ဌာနခွဲ',
                         'လုပ်ဆောင်ချက်',
-                        ((Auth::user()->role_id == 1 || Auth::user()->role_id == 2 || Auth::user()->role_id == 3 || Auth::user()->role_id == 5) ? 
-            ($status == 5 ? 'ဆောင်ရွက်ချက်' : (in_array($status, [3, 4]) ? 'မှတ်ချက်' : null)) 
+                        ((Auth::user()->role_id == 1 || Auth::user()->role_id == 2 || Auth::user()->role_id == 3 || Auth::user()->role_id == 5 && !$retire_type_filter) ? 
+            ($status == 5 && !$retire_type_filter? 'ဆောင်ရွက်ချက်' : (in_array($status, [3, 4]) ? 'မှတ်ချက်' : null)) 
             : null),
-                        
+            ((Auth::user()->role_id == 1 || Auth::user()->role_id == 2 || Auth::user()->role_id == 3 || Auth::user()->role_id == 5 && $retire_type_filter) ? 
+            ($status == 5 && $retire_type_filter? 'Retire date' : (in_array($status, [3, 4]) ? 'မှတ်ချက်' : null)) 
+            : null),
+                        ((Auth::user()->role_id == 1 || Auth::user()->role_id == 2 || Auth::user()->role_id == 3 || Auth::user()->role_id == 5 && $retire_type_filter) ? 
+            ($status == 5 && $retire_type_filter? 'ပြုန်းတီးအမျိုးအစား' : (in_array($status, [3, 4]) ? 'မှတ်ချက်' : null)) 
+            : null),
                         $status == 5 || $status == 2 ? 'မှတ်ချက်' : null,
                     ]),
                     'column_vals' => ['name', 'currentRank', 'current_department', 'current_division'],

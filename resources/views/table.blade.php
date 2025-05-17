@@ -189,7 +189,7 @@
                         </td>
                         @if ($title == 'ဝန်ထမ်း')
                             
-                            @if (Auth::user()->role_id == 1 || Auth::user()->role_id == 2 || Auth::user()->role_id == 3 ||  Auth::user()->role_id == 5)
+                            @if (Auth::user()->role_id == 1 || Auth::user()->role_id == 2 || Auth::user()->role_id == 3 ||  Auth::user()->role_id == 5 && !$retire_type_filter)
                             <td>
                                 <a class="font-arial text-green-600 dark:text-green-500 hover:underline"
                                     href="{{ route('staff_leave', [$value->id]) }}" wire:navigate>ခွင့်</a> |

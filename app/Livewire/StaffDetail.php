@@ -1398,6 +1398,7 @@ public $payscale;
             }
             $staff_create['status_id'] = $_status;
         }
+        
         // $staff = Staff::updateOrCreate(['id' => $this->staff_id,'created_by'=>Auth::user()->id,'updated_by'=>Auth::user()->id], $staff_create);
         $staff = Staff::updateOrCreate(
             ['id' => $this->staff_id],
@@ -1408,6 +1409,7 @@ public $payscale;
             ])
             
         );
+    
         $this->staff_id = $staff->id;
         $this->staff_photo = $staff->staff_photo;
         $this->staff_nrc_front = $staff->nrc_front;
@@ -1416,7 +1418,16 @@ public $payscale;
 
         switch ($this->tab) {
             case 'personal_info':
-                
+            $nrcValidate = Staff::where('nrc_code', $staff_create['nrc_code'])
+        ->where('nrc_sign_id', $staff_create['nrc_sign_id'])
+        ->where('nrc_township_code_id', $staff_create['nrc_township_code_id'])
+        ->where('nrc_region_id_id', $staff_create['nrc_region_id_id'])
+        ->first();
+
+        
+        if ($nrcValidate) {
+            $this->message = 'Staff with this NRC already exists!';
+        }
                 break;
 
             case 'job_info':
@@ -2751,6 +2762,26 @@ public function removeWorkingDepartment($index, $id)
         $this->educations_education_group = $eduG->id;
     }
 
+    public $awardings_award_type_text, $awardings_award_text;
+    // public function handleAwardUpdate($index){
+    //     $awarding = Awarding::findOrFail($index);
+    //     $awardT = $awarding->award_type;
+    //     $award = $awarding->award;
+    //     $this->awardings_award_type_text = $awardT->name;
+    //     $this->awardings_award_text = $award->name;
+    //     $this->awardings_award_type = $awardT->id;
+    //     $this->awardings_award = $award->id;
+    // }
+public function handleAwardUpdate($value)
+    {
+        // $dept = Department::where('ministry_id', $value)->get();
+        // $this->departments = $dept;
+        // $this->data = ChPostings::datas($this->ranks, $this->ministrys, $this->departments);
+        $award = Award::where('award_type_id', $value)->get();
+        $this->award_id = $award;
+        $this->data = ChAwards::datas($this->award_types, $this->award_id);
+
+    }
     // public function deleteEducationCertificate($index)
     // {
     //     if (!isset($this->educations[$index])) {
