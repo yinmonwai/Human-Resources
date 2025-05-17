@@ -2762,21 +2762,8 @@ public function removeWorkingDepartment($index, $id)
         $this->educations_education_group = $eduG->id;
     }
 
-    public $awardings_award_type_text, $awardings_award_text;
-    // public function handleAwardUpdate($index){
-    //     $awarding = Awarding::findOrFail($index);
-    //     $awardT = $awarding->award_type;
-    //     $award = $awarding->award;
-    //     $this->awardings_award_type_text = $awardT->name;
-    //     $this->awardings_award_text = $award->name;
-    //     $this->awardings_award_type = $awardT->id;
-    //     $this->awardings_award = $award->id;
-    // }
 public function handleAwardUpdate($value)
     {
-        // $dept = Department::where('ministry_id', $value)->get();
-        // $this->departments = $dept;
-        // $this->data = ChPostings::datas($this->ranks, $this->ministrys, $this->departments);
         $award = Award::where('award_type_id', $value)->get();
         $this->award_id = $award;
         $this->data = ChAwards::datas($this->award_types, $this->award_id);

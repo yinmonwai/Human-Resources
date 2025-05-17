@@ -249,12 +249,16 @@
                                     @endif
                                 @else
                                     <td>{{ $value->retire_date ?? '-' }}</td>
-                                    <td>{{ $value->retire->name ?? '-' }}</td>
+                                    <td>{{ $value->retire->name ?? '-' }}
+                                    </td>
                                 @endif
                             @endif
+
+                            @if (!$retire_type_filter)
                             @if (
                                 $value['comment'] != null &&
                                     ($value['status_id'] == 3 || $value['status_id'] == 4 || $value['status_id'] == 5 || $value['status_id'] == 2))
+                                
                                 <td class="">
                                     <button type="button"
                                         class="font-arial text-green-600 dark:text-green-500 hover:underline"
@@ -313,6 +317,12 @@
                                         No Comment
                                     </button>
                                 </td>
+                            @endif
+
+                            @else
+                            <td><a class="font-arial text-green-600 dark:text-green-500 hover:underline"
+                                                href="{{ route('staff_retirement', [$value->id]) }}"
+                                                wire:navigate>View Details</a>
                             @endif
                         </tr>
                     @endforeach
