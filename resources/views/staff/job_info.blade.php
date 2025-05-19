@@ -4,9 +4,8 @@
         <x-radio-input id1="parent_citizen_1" id2="parent_citizen_2" wire="is_parents_citizen_when_staff_born" required/>
         <x-input-error class="mt-2" :messages="$errors->get('is_parents_citizen_when_staff_born')" />
     </div>
-    <div>
+    {{-- <div>
         <x-input-label for="လက်ရှိအလုပ်အကိုင်နှင့်အဆင့်" :value="__('လက်ရှိအလုပ်အကိုင်နှင့်အဆင့်')" />
-        {{-- <x-searchable-select property="current_rank_id" :values="$ranks" placeholder="လက်ရှိအလုပ်အကိုင်နှင့်အဆင့်ရွေးပါ" id="current_rank_id" name="current_rank_id" class="block w-full p-2 text-sm border rounded font-arial mt-1" required/> --}}
         <x-searchable-select
     wire:model="current_rank_id"
     property="current_rank_id"
@@ -24,7 +23,7 @@
         <x-input-label for="လက်ရှိရာထူးရသည့်နေ့" :value="__('လက်ရှိရာထူးရသည့်နေ့ (ရက် ၊ လ ၊ နှစ်)')" />
         <x-date-select wire:model="current_rank_date" id="current_rank_date" class="mt-1 block w-full" required/>
         <x-input-error class="mt-2" :messages="$errors->get('current_rank_date')" />
-    </div>
+    </div> --}}
 
     <div>
         <x-input-label for="ဝန်ထမ်းအဖြစ်စတင်ခန့်အပ်သည့်‌နေ့" :value="__('ဝန်ထမ်းအဖြစ်စတင်ခန့်အပ်သည့်‌နေ့  (ရက် ၊ လ ၊ နှစ်)')" />
@@ -160,21 +159,7 @@
         <x-input-error class="mt-2" :messages="$errors->get('is_direct_appointed')" />
     </div>
 
-    <div>
-        <x-input-label for="လစာဝင်ငွေ" :value="__('လစာဝင်ငွေ')" />
-        {{-- <x-select
-            wire:model="payscale_id"
-            :values="$payscales"
-            placeholder="လစာဝင်ငွေရွေးပါ"
-            name="payscale_id"
-            class="mt-1 block w-full"
-            required
-        /> --}}
-        <input type="text" wire:model.live="payscale"  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500
-        w-full p-2.5 font-arial" readonly/>
-
-        <x-input-error class="mt-2" :messages="$errors->get('payscale_id')" />
-    </div>
+    
     <div>
         <x-input-label for="လက်ရှိလစာ" :value="__('လက်ရှိလစာ')" />
         <x-text-input wire:model="current_salary" id="current_salary" class="mt-1 block w-full" type="number" required/> {{--don't wanna write with burmese lang--}}
