@@ -18,7 +18,12 @@ class F17 implements FromView ,WithStyles
     public function view(): View
     {
         $staffs = Staff::get();
-        $payscales = Payscale::get();
+        // $payscales = Payscale::get();
+
+        $payscales = Payscale::with(['staff' => function ($query) {
+            $query->whereNull('retire_type_id');
+        }])->get();
+
         $data = [
             'staffs' => $staffs,
             'payscales' => $payscales,
@@ -97,11 +102,7 @@ class F17 implements FromView ,WithStyles
     $sheet->setMergeCells([
         'A1:L1',
         'A2:L2',
-        'A3:B4',
-        'A5:B5',
-        'C3:L3',
-        'C4:L4',
-        'C5:L5',
+        'A3:L3', 
         'A7:A8',
         'B7:B8',
         'C7:C8',
@@ -174,7 +175,6 @@ class F17 implements FromView ,WithStyles
             ],
         ],
     ]);
-    $sheet->setCellValue('C3', '1.4.A Women holding senior positions in the Civil Service (Director Level or equivalent and '. "\n" .' Above Posts) as (a) A Percentage of Total Senior Civil Servants and, (b) Increase in Percentage'. "\n" .' points from previous year');
 
     $sheet->getStyle('C3')->applyFromArray([
         'font' => [
@@ -195,7 +195,6 @@ class F17 implements FromView ,WithStyles
         ],
     ]);
        
-    $sheet->setCellValue('C4','1.4.B Proportion of Positions by (a) Sex, (b) Age, (c)Persons with disabilities, in public institutions'. "\n" .'compared to national distribution');
     $sheet->getStyle('C4')->applyFromArray([
         'font' => [
             'name' => 'Pyidaungsu',

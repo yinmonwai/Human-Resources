@@ -59,49 +59,32 @@
     <table class="table">
         <thead>
             <tr>
-                <th rowspan="2">Indicator(s)</th>
-                <th colspan="10">
-                    1.4.A Women holding senior positions in the Civil Service (Director Level or equivalent and<br> Above
-                    Posts)
-                    as (a) A Percentage of Total Senior Civil Servants and, (b) Increase in Percentage<br> points from
-                    previous year
-                </th>
-            </tr>
-            <tr>
-                <th colspan="12">1.4.B Proportion of Positions by (a) Sex, (b) Age, (c)Persons with disabilities, in
-                    public institutions<br>compared to national distribution</th>
+                <th colspan="12">ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>ရာထူးအလိုက် အသက်အုပ်စုစာရင်း</th>
             </tr>
         </thead>
-        <thead>
-            <tr>
-                <th colspan="2">Director of Investment and <br>Company adminitration</th>
-                <th colspan="11"></th>
-            </tr>
-        </thead>
-        <thead>
+        {{-- <thead>
             <tr>
                 
             </tr>
-        </thead>
+        </thead> --}}
         <thead>
             <tr>
-                <th rowspan="2">Sr No.</th>
-                <th rowspan="2">Level of Position and Same<br> Level</th>
-                <th rowspan="2">Total<br>Number</th>
-                <th colspan="2">Gender</th>
-                <th colspan="5">Age Group</th>
-                <th colspan="2">Person with disabilities</th>
+                <th rowspan="3">စဉ်</th>
+                <th rowspan="3">ရာထူး</th>
+                <th rowspan="3">ခန့်ပြီးအင်အား</th>
+                <th rowspan="3">ကျား</th>
+                <th rowspan="3">မ</th>
+                <th colspan="5">အသက်အုပ်စု</th>
+                <th colspan="2">မသန်စွမ်း</th>
             </tr>
             <tr>
-                <th>Male</th>
-                <th>Female</th>
-                <th>18 - 30</th>
-                <th>31 - 40</th>
-                <th>41 - 50</th>
-                <th>51 - 60</th>
-                <th>61 Above</th>
-                <th>Male</th>
-                <th>Female</th>
+                <th>၁၈ - ၃၀</th>
+                <th>၃၁ - ၄၀</th>
+                <th>၄၁ - ၅၀</th>
+                <th>၅၁ - ၆၀</th>
+                <th>၆၁ အထက်</th>
+                <th>ကျား</th>
+                <th>မ</th>
             </tr>
         </thead>
         <tbody>

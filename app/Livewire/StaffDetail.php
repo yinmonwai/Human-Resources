@@ -398,6 +398,7 @@ class StaffDetail extends Component
     }
 
 
+//validation for NRC duplicate
 public function validateNrc()
 {
    

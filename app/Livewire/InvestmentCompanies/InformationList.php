@@ -33,56 +33,53 @@ class InformationList extends Component
   
     public function go_word()
     {
-        $payscales = Payscale::with('ranks', 'staff')->get();
+        // $payscales = Payscale::with('ranks', 'staff')->get();
+
+        // $staffs = Staff::get();
+        $payscales = Payscale::with(['staff' => function ($query) {
+            $query->whereNull('retire_type_id');
+        }])->get();
+
         $phpWord = new PhpWord();
         $section = $phpWord->addSection(['orientation' => 'landscape', 'margin' => 600]);
-        $section->addTitle('Information List Report', 1);
+        $section->addTitle('ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန', 1);
+        $section->addTitle('ရာထူးအလိုက် အသက်အုပ်စုစာရင်း', 1 );
         $table = $section->addTable([
             'borderSize' => 6,
             'borderColor' => '000000',
             'cellMargin' => 80,
+            'align' => 'center'
         ]);
+        
         $table->addRow();
-        $table->addCell(2000, ['vMerge' => 'restart', 'valign' => 'center'])->addText('Indicator(s)', ['bold' => true]);
-        $table->addCell(12000, ['gridSpan' => 12, 'valign' => 'center'])->addText('1.4.A Women holding senior positions in the Civil Service (Director Level or equivalent and Above Posts)...', ['bold' => true]);
+        $table->addCell(300, ['vMerge' => 'restart', 'valign' => 'center'])->addText('စဉ်', ['bold' => true]);
+        $table->addCell(3500, ['vMerge' => 'restart', 'valign' => 'center'])->addText('ရာထူး', ['bold' => true]);
+        $table->addCell(1000, ['vMerge' => 'restart', 'valign' => 'center'])->addText('ခန့်ပြီးအင်အား', ['bold' => true]);
+        $table->addCell(1000, ['vMerge' => 'restart', 'valign' => 'center'])->addText('ကျား', ['bold' => true]);
+        $table->addCell(1000, ['vMerge' => 'restart', 'valign' => 'center'])->addText('မ', ['bold' => true]);
 
-        $table->addRow();
-        $table->addCell(null, ['vMerge' => 'continue']);
-        $table->addCell(null, ['gridSpan' => 12, 'valign' => 'center'])->addText('1.4.B Proportion of Positions by (a) Sex, (b) Age, (c) Persons with disabilities...', ['bold' => true]);
-
-        // Additional headers
-        $table->addRow();
-        $table->addCell(3000, ['gridSpan' => 2, 'valign' => 'center'])->addText('Name of Ministries/Organizations', ['bold' => true]);
-        $table->addCell(10000, ['gridSpan' => 11, 'valign' => 'center'])->addText('');
-
-        // Define data headers
-        $table->addRow();
-        $table->addCell(500, ['vMerge' => 'restart', 'valign' => 'center'])->addText('Sr No.', ['bold' => true]);
-        $table->addCell(2000, ['vMerge' => 'restart', 'valign' => 'center'])->addText('Level of Position and Same Level', ['bold' => true]);
-        $table->addCell(1000, ['vMerge' => 'restart', 'valign' => 'center'])->addText('Total Number', ['bold' => true]);
-        $table->addCell(1000, ['gridSpan' => 2, 'valign' => 'center'])->addText('Gender', ['bold' => true]);
-        $table->addCell(5000, ['gridSpan' => 5, 'valign' => 'center'])->addText('Age Group', ['bold' => true]);
-        $table->addCell(2000, ['gridSpan' => 2, 'valign' => 'center'])->addText('Person with disabilities', ['bold' => true]);
+        $table->addCell(5000, ['gridSpan' => 5, 'valign' => 'center', 'align' => 'center'])->addText('အသက်အုပ်စု', ['bold' => true]);
+        $table->addCell(2000, ['gridSpan' => 2, 'align' => 'center', 'spaceAfter' => 0, 'spaceBefore' => 200])->addText('မသန်စွမ်း', ['bold' => true]);
 
         // Sub-headers for gender, age, and disability
         $table->addRow();
         $table->addCell(null, ['vMerge' => 'continue']);
         $table->addCell(null, ['vMerge' => 'continue']);
         $table->addCell(null, ['vMerge' => 'continue']);
-        $table->addCell(1000)->addText('Male', ['bold' => true]);
-        $table->addCell(1000)->addText('Female', ['bold' => true]);
-        $table->addCell(1000)->addText('18 - 30', ['bold' => true]);
-        $table->addCell(1000)->addText('31 - 40', ['bold' => true]);
-        $table->addCell(1000)->addText('41 - 50', ['bold' => true]);
-        $table->addCell(1000)->addText('51 - 60', ['bold' => true]);
-        $table->addCell(1000)->addText('61 Above', ['bold' => true]);
-        $table->addCell(1000)->addText('Male', ['bold' => true]);
-        $table->addCell(1000)->addText('Female', ['bold' => true]);
+        $table->addCell(1000)->addText('ကျား', ['bold' => true,]);
+        $table->addCell(1000)->addText('မ', ['bold' => true]);
+        $table->addCell(2000)->addText('၁၈ - ၃၀', ['bold' => true]);
+        $table->addCell(2000)->addText('၃၁ - ၄၀', ['bold' => true]);
+        $table->addCell(2000)->addText('၄၁ - ၅၀', ['bold' => true]);
+        $table->addCell(2000)->addText('၅၁ - ၆၀', ['bold' => true]);
+        $table->addCell(2000)->addText('၆၁ အထက်', ['bold' => true]);
+        $table->addCell(1000)->addText('ကျား', ['bold' => true]);
+        $table->addCell(1000)->addText('မ', ['bold' => true]);
 
         foreach ($payscales as $index => $payscale) {
             $table->addRow();
             $table->addCell(2000)->addText($index + 1);
-            $table->addCell(3000)->addText(en2mm($payscale->ranks[0]->name . 'နှင့်အဆင့်တူ'));
+            $table->addCell(3000)->addText(en2mm($payscale->ranks[0]->name ));
             $table->addCell(2000)->addText(en2mm($payscale->staff->count()));
 
             $maleCount = $payscale->staff->where('gender_id', 1)->count();
@@ -127,7 +124,10 @@ class InformationList extends Component
     public function render()
     {
         $staffs = Staff::get();
-        $payscales = Payscale::get();
+        // $payscales = Payscale::get();
+        $payscales = Payscale::with(['staff' => function ($query) {
+            $query->whereNull('retire_type_id');
+        }])->get();
         return view('livewire.investment-companies.information-list', [
             'staffs' => $staffs,
             'payscales' => $payscales,
