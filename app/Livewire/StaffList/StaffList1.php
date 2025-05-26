@@ -1,7 +1,6 @@
 <?php
 
 namespace App\Livewire\StaffList;
-
 use App\Models\Division;
 use App\Models\DivisionType;
 use App\Models\Staff;
@@ -151,8 +150,7 @@ public $divisionTypes ;
          );
          }
               $divisions =     $divisions->get();
-
-                  $testDivision = Division::all();
+              $testDivision = Division::all();
         return view('livewire.staff-list.staff-list1',[
             'divisions' => $divisions,
 
