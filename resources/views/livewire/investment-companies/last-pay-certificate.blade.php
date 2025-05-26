@@ -16,14 +16,14 @@
 
     @if ($currentPage == 1)
         <div class=" mx-auto p-6 bg-white border border-gray-300 shadow-md w-full h-[83vh] overflow-y-auto mt-16">
-            <x-primary-button type="button" wire:click="go_pdf()">PDF</x-primary-button>
-            <x-primary-button type="button" wire:click="go_word()">WORD</x-primary-button><br>
+            <x-primary-button type="button" wire:click="go_pdf({{$staff->id}})">PDF</x-primary-button>
+            {{-- <x-primary-button type="button" wire:click="go_word()">WORD</x-primary-button><br> --}}
             <h1 class="text-center font-bold text-xl mb-4">Last Pay Certificate</h1>
 
             <div class="mb-2">
                 <label class="block font-semibold">
                     Certificate of
-                    {{ $staff->gender->id == 1 ? 'ဦး' : 'ေဒါ်' }}
+                    {{-- {{ $staff->gender->id == 1 ? 'ဦး' : 'ဒေါ်' }} --}}
                     {{ $staff->name }}
 
                     ({{ $staff->currentRank->name ?? '' }} )
@@ -197,7 +197,7 @@
 
             <div class="mb-2">
                 <label class="block font-semibold">Nature of recovery
-                    {{ $staff->gender->id == 1 ? 'ဦး' : 'ေဒါ်' }} /
+                    {{-- {{ $staff->gender->id == 1 ? 'ဦး' : 'ေဒါ်' }} / --}}
                     {{ $staff->name }}
 
                     ({{ $staff->current_rank->name ?? '' }} )

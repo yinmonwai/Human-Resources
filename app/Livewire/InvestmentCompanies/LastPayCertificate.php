@@ -30,20 +30,55 @@ class LastPayCertificate extends Component
 
     ;
     //form 
+    // public function go_pdf($id){
+    //     $staffs = Staff::get();
+    //     dd($staffs->gender_id);
+    //     $data = [
+    //         'staffs' => $staffs,
+    //     ];
 
 
-    public function go_pdf(){
-        $staffs = Staff::get();
-        $data = [
-            'staffs' => $staffs,
-        ];
+    //     $pdf = PDF::loadView('pdf_reports.last_pay_certificate_report', $data);
+    //     return response()->streamDownload(function() use ($pdf) {
+    //         echo $pdf->output();
+    //     }, 'last_pay_certificate_report_pdf.pdf');
+    // }
+public function go_pdf($id)
+{
+    $staff = Staff::with(['gender', 'currentRank'])->findOrFail($id); 
 
-
-        $pdf = PDF::loadView('pdf_reports.last_pay_certificate_report', $data);
-        return response()->streamDownload(function() use ($pdf) {
-            echo $pdf->output();
-        }, 'last_pay_certificate_report_pdf.pdf');
+    $toDivisionName = null;
+    if ($this->to_division_id) {
+        $toDivisionName = ModelsDivision::findOrFail($this->to_division_id)->name;
     }
+
+    $data = [
+        'staff' => $staff,
+        'toDivisionName' => $toDivisionName,
+        'year' => $this->year(),
+        'ordered_date' => $this->ordered_date,
+        'order_no' => $this->order_no,
+        'paid_up_to_date' => $this->paid_up_to_date,
+        'amount' => $this->amount,
+        'actualAmount' => $this->actualAmount,
+        'actualaddition'=> $this->actualaddition,
+        'actual_current_salary' => $this->actual_current_salary,
+        'actualTax' => $this->actualTax,
+        'actualgratuity' => $this->actualgratuity,
+        'addition' => $this->addition,
+        'tax' => $this->tax,
+        'gratuity' => $this->gratuity,
+        
+    ];
+
+    $pdf = PDF::loadView('pdf_reports.last_pay_certificate_report', $data);
+
+    return response()->streamDownload(function () use ($pdf) {
+        echo $pdf->output();
+    }, 'last_pay_certificate_report_pdf.pdf');
+}
+
+
     
     
     public function render()
@@ -215,6 +250,7 @@ class LastPayCertificate extends Component
             ->whereMonth('salary_month', '=', Carbon::parse($this->paid_up_to_date)->month)
             ->sum('addition'), 2, '.', ',');
 
+            
             $this->actualTax = number_format(Salary::where('staff_id', $staff_id)
             ->whereYear('salary_month', '=', Carbon::parse($this->paid_up_to_date)->year)
             ->whereMonth('salary_month', '=', Carbon::parse($this->paid_up_to_date)->month)

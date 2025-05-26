@@ -8,7 +8,7 @@
         </h1>
         <x-primary-button type="button" wire:click="go_excel()">Excel</x-primary-button>
         <div class="flex flex-wrap gap-4 justify-center mb-6">
-            <x-select wire:model.live="selectedRankId" :values="$ranks" placeholder='ရာထူးများအားလုံး' />
+            <x-select-nrc wire:model.live="selectedRankId" :values="$ranks" placeholder='ရာထူးများအားလုံး' />
             <div class="flex items-center mr-6">
                 <x-input-label value="လက်ရှိအဆင့်ရလုပ်သက်" />
                 <x-text-input wire:model.live="age" class="!w-48 !border-2 rounded-md" />

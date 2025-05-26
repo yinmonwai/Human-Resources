@@ -22,6 +22,7 @@ class OfficeSalary extends Component
     public $office_salary_search,
     $office_salary_id;
 
+    public $retire_type_filter;
     public $total_salary=0;
     public $modal_title, $submit_button_text, $cancel_action, $submit_form;
     public $status, $payscales, $payscale,$salaries;
