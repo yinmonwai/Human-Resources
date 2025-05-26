@@ -261,6 +261,7 @@ class Staff extends Component
         if ($this->selectedRetireType) {
             $staffQuery->where('retire_type_id', $this->selectedRetireType);
         }
+
         if ($this->retire_type_filter && $this->selectedRetireType == 5 && $this->selectedPensionType) {
             $staffQuery->where('pension_type_id', $this->selectedPensionType);
         }

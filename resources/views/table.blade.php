@@ -61,9 +61,6 @@
                 <div class="relative">
                     <x-select wire:model.live="selectedRetireType" :values="$retire_type" id="selectedRetireType" placeholder='ပြုန်းတီးရွေးပါ' />
                 </div>
-                {{-- <div class="relative text-white">
-                    Selected Retire Type ID: {{ var_dump($selectedRetireType) }}
-                </div> --}}
             @endif
         
             {{-- Pension Type --}}

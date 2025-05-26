@@ -254,10 +254,10 @@
                                 @endif
                             @endif
 
-                            @if (!$retire_type_filter)
+                            {{-- @if (!$retire_type_filter) --}}
                             @if (
-                                $value['comment'] != null &&
-                                    ($value['status_id'] == 3 || $value['status_id'] == 4 || $value['status_id'] == 5 || $value['status_id'] == 2))
+                                $value['comment'] != null && !$retire_type_filter &&
+                                    ($value['status_id'] == 3 || $value['status_id'] == 4 || $value['status_id'] == 5 || $value['status_id'] == 2) )
                                 
                                 <td class="">
                                     <button type="button"
@@ -317,7 +317,7 @@
                                         No Comment
                                     </button>
                                 </td>
-                            @endif
+                            {{-- @endif --}}
 
                             @else
                             <td><a class="font-arial text-green-600 dark:text-green-500 hover:underline"
