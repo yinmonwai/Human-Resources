@@ -119,7 +119,7 @@ class LocalTrainingReport extends Component
     $table->addRow(50,array('tblHeader' => true));
     $table->addCell(1300)->addText('စဉ်',['bold'=>true], ['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
     $table->addCell(6500)->addText("အမည်",['bold'=>true], ['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
-    $table->addCell(6500)->addText('ရာထူး',['bold'=>true],['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
+    $table->addCell(6700)->addText('ရာထူး',['bold'=>true],['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
     $table->addCell(3500)->addText('သင်တန်းအမည်',['bold'=>true],['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
     $table->addCell(4800)->addText("သင်တန်း\nကာလ(မှ)",['bold'=>true],['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
     $table->addCell(4800)->addText("သင်တန်း\nကာလ(အထိ)",['bold'=>true],['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
