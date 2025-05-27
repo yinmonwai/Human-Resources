@@ -123,7 +123,7 @@
                     <label for="" class="md:w-5">-</label>
 
                     <label for="name" class="md:w-3/5">
-                        {{$staff->current_address_house_no.$staff->current_address_street.'၊'.$staff->current_address_ward.'၊'.$staff->current_address_township_or_town->name.'မြို့နယ်၊'.$staff->current_address_region->name.'ဒေသကြီး။'}}
+                        {{$staff->current_address_house_no.$staff->current_address_street.'၊'.$staff->current_address_ward.'၊'.$staff->current_address_township_or_town->name.'မြို့နယ်၊'.$staff->current_address_region->name}}
                     </label>
                                     </div>
 
@@ -134,7 +134,7 @@
                     <label for="" class="md:w-5">-</label>
 
                         <label for="name"
-                            class="md:w-3/5">{{$staff->permanent_address_house_no.$staff->permanent_address_street.'၊'.$staff->permanent_address_ward.'၊'.$staff->permanent_address_township_or_town->name.'မြို့နယ်၊'.$staff->permanent_address_region->name.'ဒေသကြီး။'}}</label>
+                            class="md:w-3/5">{{$staff->permanent_address_house_no.$staff->permanent_address_street.'၊'.$staff->permanent_address_ward.'၊'.$staff->permanent_address_township_or_town->name.'မြို့နယ်၊'.$staff->permanent_address_region->name}}</label>
                             </div>
                 <div class="flex justify-between w-full mb-4">
                     <label for="" class="md:w-5">၁၆။ </label>
@@ -268,7 +268,7 @@
                                 $staff->father_address_street,
                                 $staff->father_address_ward,
                                 $staff->father_address_township_or_town?->name.'မြို့နယ်',
-                                $staff->father_address_region?->name.'ဒေသကြီး',
+                                $staff->father_address_region?->name,
                             ])->filter()->implode('၊') }}
 
                             </label>
@@ -303,7 +303,7 @@
                                 $staff->mother_address_street,
                                 $staff->mother_address_ward,
                                 $staff->mother_address_township_or_town?->name.'မြို့နယ်',
-                                $staff->mother_address_region?->name.'ဒေသကြီး',
+                                $staff->mother_address_region?->name,
                             ])->filter()->implode('၊') }}
                         </label>
                                     </div>
