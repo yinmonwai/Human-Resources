@@ -43,7 +43,7 @@
             class="font-arial text-md uppercase text-white bg-green-700 py-3 px-6 font-semibold flex flex-row justify-between items-center">
             <div class="flex flex-row gap-3">
 
-                @if ((isset($status) && $status == 5) || $status == 2)
+                @if (isset($status))
                     <div class="relative">
                         {{-- Division --}}
                         <x-select wire:model.live="{{ $selectedDivision }}" :values="$divisions"

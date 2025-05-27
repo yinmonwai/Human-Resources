@@ -492,7 +492,7 @@ public function validateNrc()
 
                 $this->posts = Post::all();
                 // $this->ranks = $this->withoutScopeRanks;
-                // $this->ranks = Rank::all();
+                $this->ranks = Rank::where('is_dica', 1)->get();
 
                 $this->ministrys = Ministry::all();
                 $this->departments = Department::all();
@@ -500,6 +500,7 @@ public function validateNrc()
 
                 $this->current_department_id = Department::where('id', 129)->first()->id;
 
+                // $rank = Rank::where('is_dica', 1)->get();
 
                 $this->divisions = Division::all();
                 // $rank = Rank::with('payscale')->find($this->current_rank_id);

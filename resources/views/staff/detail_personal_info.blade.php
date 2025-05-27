@@ -548,7 +548,7 @@
 
 <div class="w-full h-auto py-5">
     <div class="pb-2 flex flex-row items-center gap-2 mb-3 font-arial font-semibold text-sm">
-        <x-input-label :value="__('ဆုတံဆိပ်များ')" class="font-semibold" />
+        <x-input-label :value="__('ပြည်တွင်း/ပြည်ပသင်တန်းတွင် ရရှိခဲ့သည့် ဆုတံဆိပ်များ')" class="font-semibold" />
         <button wire:click='add_staff_rewards_modal("multiple_modal")' type="button"
             class="text-green-500 bg-transparent border border-gray-300 hover:bg-green-200 hover:text-green-700 focus:ring-2 focus:outline-none focus:ring-green-300 font-medium rounded-full text-sm p-2.5 text-center inline-flex items-center dark:text-green-800 dark:border-gray-200 dark:hover:text-green-700 dark:focus:ring-green-700 dark:hover:bg-green-200 dark:bg-gray-200">
             <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" stroke-width="2"
