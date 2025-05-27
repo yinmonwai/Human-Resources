@@ -102,8 +102,9 @@
                     $work_diff = dateDiff($workStartDate, $workEndDate);
                 @endphp
 
-                <td>{{ formatDMYmm($workEndDate) }}</td>
+                
                 <td>{{ formatDMYmm($workStartDate) }}</td>
+                <td>{{ formatDMYmm($workEndDate) }}</td>
                 <td>{{ $work_diff->y > 0 ? en2mm($work_diff->y) . ' နှစ် ' : '-' }}</td>
                 <td>{{ $work_diff->m > 0 ? en2mm($work_diff->m) . ' လ ' : en2mm('0') }}</td>
                 <td>{{ $work_diff->d > 0 ? en2mm($work_diff->d) . ' ရက် ' : en2mm('0') }}</td>
