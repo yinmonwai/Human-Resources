@@ -1571,20 +1571,8 @@ public function validateNrc()
     }
     public function setStaffStatus($status)
     { 
-        $nrcValidate = Staff::where('nrc_code', $this->nrc_code)
-            ->where('nrc_sign_id', $this->nrc_sign_id)
-            ->where('nrc_township_code_id', $this->nrc_township_code_id)
-            ->where('nrc_region_id_id', $this->nrc_region_id)
-            ->first();
-
-
-        if ($nrcValidate) {
-            $this->message = '';
-            session()->flash('message', 'Staff with this NRC already exists!');
-        } else {
-            $this->staff_status_id = $status;
-            session()->flash('message', 'Staff status updated successfully.');
-        }
+        $this->staff_status_id = $status;
+        session()->flash('message', 'Staff status updated successfully.');
     }
 
     public function showConfirmStatus($status)
