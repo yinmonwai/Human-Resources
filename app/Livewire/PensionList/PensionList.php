@@ -50,8 +50,8 @@ class PensionList extends Component
         $pStyle_3 = ['align' => 'center', 'spaceAfter' => 100, 'spaceBefore' => 100];
         $table->addRow(50, ['tblHeader' => true]);
         $table->addCell(1000)->addText('စဉ်',['bold' => true], $pStyle_1);
-        $table->addCell(2000)->addText('အမည်', ['bold' => true],$pStyle_1);
-        $table->addCell(3000)->addText("တာဝန်ထမ်း\nဆောင်ခဲ့သည့်\nရာထူး", ['bold' => true],$pStyle_2);
+        $table->addCell(3000)->addText('အမည်', ['bold' => true],$pStyle_1);
+        $table->addCell(4500)->addText("တာဝန်ထမ်း\nဆောင်ခဲ့သည့်\nရာထူး", ['bold' => true],$pStyle_2);
         $table->addCell(4000)->addText("တာဝန်ထမ်းဆောင်ခဲ့\nသည့်ဌာနခွဲ", ['bold' => true],$pStyle_2);
         $table->addCell(3000)->addText('မွေးနေ့သက္ကရာဇ်', ['bold' => true],$pStyle_2);
         $table->addCell(2000)->addText("စုစုပေါင်း\nလုပ်သက်", ['bold' => true],$pStyle_2);
@@ -70,8 +70,8 @@ class PensionList extends Component
             $table->addRow();
             $table->addCell(1000)->addText(en2mm($index + 1),null,$pStyle_1);
             $table->addCell(2000)->addText($staff->name,null,$pStyle_1);
-            $table->addCell(3000)->addText($staff->postings->sortByDesc('to_date')->first()?->rank?->name,null,$pStyle_2);
-            $table->addCell(4000)->addText($staff->postings->sortByDesc('to_date')->first()?->division?->name,null,$pStyle_2);
+            $table->addCell(3000)->addText($staff->current_rank?->name,null,$pStyle_2);
+            $table->addCell(4000)->addText($staff->current_division?->name,null,$pStyle_2);
 
             $table->addCell(3000)->addText(en2mm(formatDMYmm($staff->dob)),null,$pStyle_2);
 
@@ -79,8 +79,8 @@ class PensionList extends Component
             $rankDate = \Carbon\Carbon::parse($staff->current_rank_date);
             $diff = $rankDate->diff($currentDate);
             $duration = ($diff->y > 0 ? en2mm($diff->y) . ' နှစ် ' : '') .
-                ($diff->m > 0 ? en2mm($diff->m) . ' လ ' : '') .
-                ($diff->d > 0 ? en2mm($diff->d) . ' ရက်' : '');
+                ($diff->m > 0 ? en2mm($diff->m) . ' လ ' : '');
+                // ($diff->d > 0 ? en2mm($diff->d) . ' ရက်' : '');
             $table->addCell(2000)->addText($duration,null,$pStyle_2);
 
             $table->addCell(3000)->addText($staff->pension_type->name ?? '',null,$pStyle_1);

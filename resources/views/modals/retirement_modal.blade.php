@@ -54,11 +54,11 @@
                         @error('family_pension_inheritor') <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span> @enderror
                     </div>
 
-                    <div class="mb-4">
+                    {{-- <div class="mb-4">
                         <label for="family_pension_date" class="block mb-1 text-gray-600 dark:text-green-500 font-arial">မိသားစုပင်စင်ရက်စွဲ (ရက် ၊ လ ၊ နှစ်)</label>
                         <x-date-select wire:model="family_pension_date" id="family_pension_date" name="family_pension_date" class="mt-1 block w-full"/>
                         @error('family_pension_date') <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span> @enderror
-                    </div>
+                    </div> --}}
                 @endif
 
                 @if ($retire_type_id)
@@ -96,11 +96,11 @@
                     </div>
                 @endif
 {{-- require --}}
-                <div class="mb-4">
+                {{-- <div class="mb-4">
                     <label for="retire_remark" class="block mb-1 text-gray-600 dark:text-green-500 font-arial">မှတ်ချက်</label>
                     <input type="text" wire:model="retire_remark" id="retire_remark" class="font-arial bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
                     @error('retire_remark') <span class="mt-1 text-red-500 text-xs font-arial font-semibold">{{ $message }}</span> @enderror
-                </div>
+                </div> --}}
 
                 <div class="mb-4">
                     <label for="retire_remar_attach" class="block mb-1 text-gray-600 dark:text-green-500 font-arial">Remark Attachment</label>

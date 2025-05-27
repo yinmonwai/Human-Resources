@@ -48,7 +48,8 @@
                                     {{-- {{$staff->postings->map(function ($posting) {
                                         return $posting->rank?->name;
                                     })->join(', ')}} --}}
-                                    {{$staff->postings->sortByDesc('to_date')->first()?->rank?->name}}
+                                    {{-- {{$staff->postings->sortByDesc('to_date')->first()?->rank?->name}} --}}
+                                    {{$staff->current_rank?->name}}
 
                                 </td>
                                 @php
@@ -57,7 +58,7 @@
                                 <td class="border border-black text-right p-1">
                                    
                                    
-                                    {{$latestposting->division?->name}}
+                                    {{$staff->current_division?->name }}
                                 </td>
                                 <td class="border border-black text-right p-1">{{ en2mm(Carbon\Carbon::parse($staff->dob)->format('d-m-y')) }}</td>
                                 <td class="border border-black text-right p-1"> @php
@@ -65,7 +66,7 @@
                                     $rankDate = Carbon\Carbon::parse($staff->government_staff_started_date);
                                     $diff = $rankDate->diff($currentDate);
                                 @endphp
-                                {{ $diff->y == 0 ? '' : en2mm($diff->y) .' နှစ်'}} {{ $diff->m == 0 ? '' : en2mm($diff->m) .' လ' }} {{ $diff->d == 0 ? '' : en2mm($diff->d) .' ရက်' }}</td>
+                                {{ $diff->y == 0 ? '' : en2mm($diff->y) .' နှစ်'}} {{ $diff->m == 0 ? '' : en2mm($diff->m) .'၊ လ' }}</td>
                                 <td class="border border-black text-right p-1">  {{ $staff->pension_type?->name}}</td>
                                 <td class="border border-black text-right p-1">{{ formatDMYmm($staff->retire_date)}}</td>
                                 <td class="border border-black text-right p-1">{{ en2mm($staff->pension_salary)}}</td>
