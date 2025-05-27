@@ -77,7 +77,7 @@
     <br>
     <div class="flex flex-row justify-left gap-4">
         <div class="w-1/3">
-            <x-text-input wire:model="father_address_ward" placeholder="ရပ်ကွက်" id="father_address_ward" name="father_address_ward" type="text" class="mt-1 block w-1/3" />
+            <x-text-input wire:model="father_address_ward" placeholder="ရပ်ကွက်/ရွာ" id="father_address_ward" name="father_address_ward" type="text" class="mt-1 block w-1/3" />
             <x-input-error class="mt-2" :messages="$errors->get('father_address_ward')" />
         </div>
         <div class="w-1/3">
@@ -155,7 +155,7 @@
 <br>
 <div class="flex flex-row justify-left gap-4">
     <div class="w-1/3">
-        <x-text-input wire:model="mother_address_ward" placeholder="ရပ်ကွက်" id="mother_address_ward" name="mother_address_ward" type="text" class="mt-1 block w-full" />
+        <x-text-input wire:model="mother_address_ward" placeholder="ရပ်ကွက်/ရွာ" id="mother_address_ward" name="mother_address_ward" type="text" class="mt-1 block w-full" />
         <x-input-error class="mt-2" :messages="$errors->get('mother_address_ward')" />
     </div>
     <div class="w-1/3">
