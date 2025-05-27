@@ -3,6 +3,7 @@
 namespace App\Livewire\StaffList;
 use App\Exports\SSL02;
 use App\Models\Rank;
+use App\Models\Staff;
 use Carbon\Carbon;
 use Livewire\Component;
 use Maatwebsite\Excel\Facades\Excel;
@@ -78,13 +79,24 @@ class StaffList3 extends Component
         $table->addCell(2000)->addText('ကျား',['bold' => true, 'size' => 13],['alignment' => 'center', 'spaceBefore'=> 50]);
         $table->addCell(2000)->addText('မ',['bold' => true, 'size' => 13],['alignment' => 'center', 'spaceBefore'=> 50]);
         $table->addCell(2000)->addText('စုစုပေါင်း',['bold' => true, 'size' => 13],['alignment' => 'center', 'spaceBefore'=> 50]);
-        $first_ranks = Rank::where('staff_type_id', 1)->where('is_dica', 1)->withCount('staffs')->get();
+        $first_ranks = Rank::where('staff_type_id', 1)->where('is_dica', 1)->withCount('staffs')
+        ->with(['staffs' => function ($query) {
+            $query->whereNull('retire_type_id');
+        }])
+        ->get();
     
-    $second_ranks = Rank::where('staff_type_id', 2)->where('is_dica', 1)->withCount('staffs')->get();
+    $second_ranks = Rank::where('staff_type_id', 2)->where('is_dica', 1)->withCount('staffs')
+        ->with(['staffs' => function ($query) {
+            $query->whereNull('retire_type_id');
+        }])
+    ->get();
     
     $first_second_ranks = Rank::whereIn('staff_type_id', [1, 2])
         ->where('is_dica', 1)
         ->withCount('staffs')
+        ->with(['staffs' => function ($query) {
+            $query->whereNull('retire_type_id');
+        }])
         ->get();
     
     $third_ranks = Rank::where('staff_type_id', 3)
@@ -176,7 +188,8 @@ class StaffList3 extends Component
 
     public function render()
     {
-        
+        $staff = Staff::all();
+
         $first_ranks = Rank::where('staff_type_id', 1)
     ->where('is_dica', 1)
     ->withCount('staffs')
@@ -207,6 +220,7 @@ $all_ranks = Rank::where('is_dica', 1)
             'first_second_ranks' => $first_second_ranks,
             'third_ranks' => $third_ranks,
             'all_ranks' => $all_ranks,
+            'staff' => $staff,
         ]);
     }
 }

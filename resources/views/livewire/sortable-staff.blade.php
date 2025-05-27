@@ -4,7 +4,7 @@
 
 
    <div class=" flex  gap-x-4   mt-10   justify-around">
-    <x-select
+    <x-select-nrc
     wire:model.live="selectedRankId"
 
 
@@ -62,7 +62,6 @@ placeholder="Select..."
                     class="flex border-b p-2 items-center cursor-pointer
                            {{ $selectedStaffId === $staffId ? 'bg-green-200' : 'hover:bg-gray-100' }}">
                     <div class="w-12 text-center border-r">{{ $index + 1 }}</div>
-                    {{-- <div class="w-12 text-center border-r">{{ $member->sort_no }}</div> --}}
                     <div class="flex-1 px-2 border-r">{{ $member->name }}</div>
                     <div class="flex-1 px-2 border-r">{{ $member->current_rank->name }}</div>
                     <div class="flex-1 px-2 border-r">{{ $member->current_department?->name }}</div>

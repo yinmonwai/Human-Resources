@@ -23,13 +23,12 @@ class SortableStaff extends Component
 $this->loadStaffs();
     }
 
+
     public function loadStaffs()
     {
         $query  = Staff::query()
         ->orderBy('sort_no')
-
-
-        ->orderBy('current_rank_date');
+        ->orderBy('current_rank_date', 'desc');
 
         if ($this->selectedRankId) {
             $query->where('current_rank_id', $this->selectedRankId);

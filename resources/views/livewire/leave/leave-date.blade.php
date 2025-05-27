@@ -74,8 +74,8 @@
                         $work_diff = dateDiff($workStartDate, $workEndDate);
                     @endphp
 
+                    <td class="border border-black p-2"> {{ formatDMYmm($workEndDate) }}</td>
                     <td class="border border-black p-2">{{ formatDMYmm($workStartDate) }}</td>
-                        <td class="border border-black p-2"> {{ formatDMYmm($workEndDate) }}</td>
                     <td class="border border-black p-2">
                         {{ $work_diff->y > 0 ? en2mm($work_diff->y) . ' နှစ် ' : '-' }}
                     </td>
