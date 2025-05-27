@@ -1,4 +1,4 @@
-<div class="w-full">
+{{-- <div class="w-full"> --}}
     <div class="flex justify-center w-full h-[83vh] overflow-y-auto">
         <div class="w-full mx-auto px-3 py-4">
             {{-- <x-primary-button type="button" wire:click="go_pdf()">PDF</x-primary-button> --}}
@@ -351,7 +351,7 @@
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     @endphp
-                                    <td class="border border-black p-2">{{ $firsttntycount1 ? en2mm($tntycount1) : '-' }}
+                                    <td class="border border-black p-2">{{ $firsttntycount1 ? en2mm($firsttntycount1) : '-' }}
                                     </td>
                                     @php
                                         $firsttntycount2 = $tnty_staffs
@@ -2090,4 +2090,4 @@
             </div>
         </div>
     </div>
-</div>
+{{-- </div> --}}

@@ -60,13 +60,17 @@
                                    
                                     {{$staff->current_division?->name }}
                                 </td>
-                                <td class="border border-black text-right p-1">{{ en2mm(Carbon\Carbon::parse($staff->dob)->format('d-m-y')) }}</td>
-                                <td class="border border-black text-right p-1"> @php
-                                    $currentDate = $staff->retire_date;
-                                    $rankDate = Carbon\Carbon::parse($staff->government_staff_started_date);
-                                    $diff = $rankDate->diff($currentDate);
+                                <td class="border border-black text-right p-1">{{ en2mm(Carbon\Carbon::parse($staff->dob)->format('m-y')) }}</td>
+                                <td class="border border-black text-right p-1"> 
+                                    @php
+                                    $currentDateM = Carbon\Carbon::parse($staff->retire_date)->format('m');
+                                    $rankDateM = Carbon\Carbon::parse($staff->government_staff_started_date)->format('m');
+                                    $diffM = $currentDateM - $rankDateM;
+                                    $currentDatY = Carbon\Carbon::parse($staff->retire_date)->format('Y');
+                                    $rankDateY = Carbon\Carbon::parse($staff->government_staff_started_date)->format('Y');
+                                    $diffY = $currentDatY - $rankDateY;
                                 @endphp
-                                {{ $diff->y == 0 ? '' : en2mm($diff->y) .' နှစ်'}} {{ $diff->m == 0 ? '' : en2mm($diff->m) .'၊ လ' }}</td>
+                                {{ $diffY == 0 ? '' : en2mm($diffY) .' နှစ်'}} {{ $diffM == 0 ? '' : en2mm($diff->m) .'၊ လ' }}</td>
                                 <td class="border border-black text-right p-1">  {{ $staff->pension_type?->name}}</td>
                                 <td class="border border-black text-right p-1">{{ formatDMYmm($staff->retire_date)}}</td>
                                 <td class="border border-black text-right p-1">{{ en2mm($staff->pension_salary)}}</td>

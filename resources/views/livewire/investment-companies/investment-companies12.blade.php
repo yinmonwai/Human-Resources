@@ -63,7 +63,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr class="">
+                    {{-- <tr class="">
                         <td class="p-2 border border-black text-center">၁</td>
                       
                         <td class="p-2 border border-black text-center">၃</td>
@@ -87,7 +87,7 @@
                         <td class="p-2 border border-black text-center">၂၁</td>
                         <td class="p-2 border border-black text-center">၂၂</td>
                         <td class="p-2 border border-black text-center">၂၃</td>
-                    </tr>
+                    </tr> --}}
 
                     @php
                         $count1 = $high_q->where('retire_type_id', 5)->count();

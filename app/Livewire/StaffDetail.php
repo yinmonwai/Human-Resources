@@ -3892,7 +3892,7 @@ public function validateNrc()
             $this->removeModel('recommendations', Recommendation::class, $index, []);
             $this->alert_messages = 'Recommendation deleted successfully!';
 
-        } elseif ($del_method == 'removeWorkingDepartment') {
+        } elseif ($del_method == 'removeWorkingDepartments') {
             $working_departments = WorkingDepartment::findOrFail($id);
             $working_departments->delete();
             $this->removeModel('working_departments', WorkingDepartment::class, $index, []);
