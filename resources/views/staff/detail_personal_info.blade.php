@@ -158,7 +158,7 @@
             for="ဝါသနာပါပြီး၊ လေ့လာလိုက်စားခဲ့သော ကျန်းမာရေး၊ ကစားခုန်းစားမှုများ၊ အနုပညာဆိုင်ရာ အတီးအမှုတ်များ၊ ပညာရေး၊ စက်မှုလက်မှု"
             :value="__('ဝါသနာပါပြီး၊ လေ့လာလိုက်စားခဲ့သော ကျန်းမာရေး၊ ကစားခုန်းစားမှုများ၊ အနုပညာဆိုင်ရာ အတီးအမှုတ်များ၊ ပညာရေး၊ စက်မှုလက်မှု')" />
         <x-text-input :NoneedValidate=true wire:model="habit" id="habit" name="habit" type="text"
-            class="mt-1 block w-full" />
+            class="mt-16 block w-full" />
         <x-input-error class="mt-2" :messages="$errors->get('habit')" />
     </div>
     <div>
@@ -189,7 +189,7 @@
             for="အမှုထမ်းနေစဉ်(သို့)ကိုယ်ပိုင်အလုပ်အကိုင်ဆောင်ရွက်နေစဉ် နိုင်ငံရေး မြို့/ရွာရေး ဆောင်ရွက်မှုများ၊ ဆောင်ရွက်နေစဉ် အဆင့်အတန်းနှင့် တာဝန်"
             :value="__('အမှုထမ်းနေစဉ်(သို့)ကိုယ်ပိုင်အလုပ်အကိုင်ဆောင်ရွက်နေစဉ် နိုင်ငံရေး မြို့/ရွာရေး ဆောင်ရွက်မှုများ၊ ဆောင်ရွက်နေစဉ် အဆင့်အတန်းနှင့် တာဝန်')" />
         <x-text-input :NoneedValidate=true wire:model="during_work_political_social" id="during_work_political_social"
-            name="during_work_political_social" type="text" class="mt-1 block w-full" />
+            name="during_work_political_social" type="text" class="mt-16 block w-full" />
         <x-input-error class="mt-2" :messages="$errors->get('during_work_political_social')" />
     </div>
 </div>
@@ -385,7 +385,7 @@
             :value="__('မိမိအား ထောက်ခံသည့် ပုဂ္ဂိုလ် (စစ်ဘက်/နယ်ဘက် အရာရှိ၊ မြို့နယ်/ကျေးရွာ/ရပ်ကွက်အုပ်ချုပ်ရေးမှူး)')" />
         <x-text-input :NoneedValidate=true wire:model="recommended_by_military_person"
             id="recommended_by_military_person" name="recommended_by_military_person" type="text"
-            class="mt-1 block w-full" />
+            class="mt-16 block w-full" />
         <x-input-error class="mt-2" :messages="$errors->get('recommended_by_military_person')" />
     </div>
 </div>
