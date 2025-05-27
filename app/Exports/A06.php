@@ -200,6 +200,7 @@ class A06 implements FromView ,WithStyles
         'font' => [
             'name' => 'Pyidaungsu',
             'size' => 12,
+            'wrapText' => true,
         ],
         'alignment' => [
             'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
