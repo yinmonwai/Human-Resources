@@ -32,7 +32,7 @@ class PensionFamily extends Component
             echo $pdf->output();
         }, 'pension_family_report_pdf.pdf');
     }
-   
+
 
     public function go_word()
     {
@@ -42,19 +42,19 @@ class PensionFamily extends Component
         }
         $staffsQuery->whereHas('pension_type');
         $staffs =  $staffsQuery->get();
-        
-        $phpWord = new PhpWord(); 
-        
+
+        $phpWord = new PhpWord();
+
         $section = $phpWord->addSection([
-            'pageSizeW'    => Converter::inchToTwip(14),  
-            'pageSizeH'    => Converter::inchToTwip(8.5), 
+            'pageSizeW'    => Converter::inchToTwip(14),
+            'pageSizeH'    => Converter::inchToTwip(8.5),
             'orientation'  => 'landscape',
             'marginTop'    => Converter::inchToTwip(0.5),
             'marginBottom' => Converter::inchToTwip(0.5),
             'marginLeft'   => Converter::inchToTwip(1),
             'marginRight'  => Converter::inchToTwip(0.5),
         ]);
-        $phpWord->setDefaultFontSize(11); 
+        $phpWord->setDefaultFontSize(11);
         $section->addText('ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန', ['bold' => true, 'size' => 11], ['align' => 'center']);
         $section->addText('မိသားစုပင်စင်ခံစားခဲ့သည့်စာရင်း', ['bold' => true, 'size' => 11], ['align' => 'center']);
         $table = $section->addTable(['borderSize' => 6, 'cellMargin' => 4]);
@@ -70,7 +70,7 @@ class PensionFamily extends Component
         $table->addCell(2000)->addText("လုပ်သက်", ['bold' => true],$pStyle_2);
         $textContent_1 = "အိမ်ထောင်\nသားစု\nပင်စင်အကျိုး\nခံစားခွင့်ရှိ\nသည့်အမည်";
         $table->addCell(3000, ['vMerge' => 'restart'])->addText($textContent_1, ['bold' => true], $pStyle_2);
-       
+
         $textContent_2 = "ဝန်ထမ်း/\nပင်စင်စား\nကွယ်လွန်\nသည့်နေ့";
         $table->addCell(3000, ['vMerge' => 'restart'])->addText($textContent_2, ['bold' => true], $pStyle_2);
         $textContent_3 = "ကွယ်လွန်သူ\nသည်\nပင်စင်စားဖြစ်လျှင်\nပင်စင်ယူ\nသောနေ့";
@@ -88,7 +88,7 @@ class PensionFamily extends Component
             $table->addCell(3000)->addText($staff->postings->sortByDesc('to_date')->first()?->rank?->name,null,$pStyle_2);
             $table->addCell(3000)->addText(formatDMYmm($staff->join_date),null,$pStyle_2);
             $table->addCell(3000)->addText(formatDMYmm($staff->retire_date),null,$pStyle_2);
-            $table->addCell(2000)->addText($this->calculateExperience($staff),null,$pStyle_2); 
+            $table->addCell(2000)->addText($this->calculateExperience($staff),null,$pStyle_2);
             $table->addCell(3000)->addText(formatDMYmm($staff->date_of_death),null,$pStyle_2);
             $table->addCell(3000)->addText(formatDMYmm($staff->family_pension_date),null,$pStyle_2);
             $table->addCell(3000)->addText($staff->family_pension_inheritor,null,$pStyle_2);
@@ -98,11 +98,23 @@ class PensionFamily extends Component
             $table->addCell(3000)->addText($staff->pension_salary . "\n" . $staff->gratuity,null,$pStyle_2);
             $table->addCell(4000)->addText($this->getContactInfo($staff),null,$pStyle_2);
         }
-        $filePath = 'P04.docx';
-        $objWriter = IOFactory::createWriter($phpWord, 'Word2007');
-        $objWriter->save($filePath);
+        // $filePath = 'P04.docx';
+        // $objWriter = IOFactory::createWriter($phpWord, 'Word2007');
+        // $objWriter->save($filePath);
+// Save the document in memory
+        $fileName = 'P04.docx';
+        $objWriter = \PhpOffice\PhpWord\IOFactory::createWriter($phpWord, 'Word2007');
 
-        return response()->download($filePath)->deleteFileAfterSend(true);
+        // Output the Word file
+        return response()->stream(function() use ($objWriter) {
+            $objWriter->save('php://output');
+        }, 200, [
+            'Content-Type' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'Content-Disposition' => 'attachment; filename="' . $fileName . '"',
+        ]);
+
+
+        // return response()->download($filePath)->deleteFileAfterSend(true);
     }
     private function calculateExperience($staff)
     {
@@ -124,7 +136,7 @@ class PensionFamily extends Component
     public function render()
 {
     $staffQuery = Staff::query()
-        ->where('pension_type_id', 6); 
+        ->where('pension_type_id', 6);
 
     if ($this->searchName) {
         $staffQuery->where('name', 'like', '%' . $this->searchName . '%');
