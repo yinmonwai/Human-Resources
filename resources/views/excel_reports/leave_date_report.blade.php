@@ -91,65 +91,106 @@
     </thead>
     <tbody>
         @php
-            $workStartDate = $staff->join_date;
-            $previous_total_leave_months = 0;
-            $previous_total_leave_days = 0;
-        @endphp
-        @foreach ($leaves as $leave)
-            <tr>
+                $workStartDate = $staff->join_date;
+                $previous_total_leave_months = 0;
+                $previous_total_leave_days = 0;
+            @endphp
+            @foreach ($leaves as $leave)
+                <tr>
+                    @php
+                        $workEndDate = Carbon\Carbon::parse($leave->from_date)->subDay()->toDateString();
+                        $work_diff = dateDiff($workStartDate, $workEndDate);
+                    @endphp
+                    <td>{{ formatDMYmm($workStartDate) }}</td>
+                    <td> {{ formatDMYmm($workEndDate) }}</td>
+                    <td>
+                        {{ $work_diff->y > 0 ? en2mm($work_diff->y) . ' နှစ် ' : '-' }}
+                    </td>
+                    <td>
+                        {{ $work_diff->m > 0 ? en2mm($work_diff->m) . ' လ ' : en2mm('0') }}
+                    </td>
+                    <td>
+                        {{ $work_diff->d > 0 ? en2mm($work_diff->d) . ' ရက် ' : en2mm('0')}}
+                    </td>
+                    @php
+                        $total_days_worked = Carbon\Carbon::parse($workStartDate)->diffInDays(Carbon\Carbon::parse($workEndDate));
+
+                        $free_leave_days = floor($total_days_worked / 11); //floor is to change float numbers to round numbers
+
+                        $free_leave_months = floor($free_leave_days / 30);
+                        $remaining_free_leave_days = $free_leave_days % 30; // Remaining days after extracting full months
+                    @endphp
+                    <td>{{ $free_leave_months > 0 ? en2mm($free_leave_months).' လ' : '-' }}</td>
+                    <td>{{ $remaining_free_leave_days > 0 ? en2mm($remaining_free_leave_days).' ရက်' : '-' }}</td>
+                    @php
+                        $leave_diff = dateDiff($leave->from_date, $leave->to_date);
+
+                        $total_leave_months = $previous_total_leave_months + $free_leave_months;
+                        $total_leave_days = $previous_total_leave_days + $remaining_free_leave_days;
+
+                        $diff_leave_months = $total_leave_months - $leave_diff->m;
+
+                        $diff_leave_days = $total_leave_days - $leave_diff->d;
+
+                        if($diff_leave_days < 0){
+                            --$diff_leave_months ;
+                            $diff_leave_days = $total_leave_days - $leave_diff->d + 30 ;
+                        }
+                        $previous_total_leave_months = $diff_leave_months;
+                        $previous_total_leave_days = $diff_leave_days;
+
+                    @endphp
+                    <td>
+                        {{ $total_leave_months > 0 ? en2mm($total_leave_months) . ' လ ' : '-' }}
+                    </td>
+                    <td>
+                        {{ $total_leave_days > 0 ? en2mm($total_leave_days) . ' ရက် ' : '-' }}
+                    </td>
+                    <td>{{formatDMYmm($leave->from_date)}}</td>
+                    <td>{{formatDMYmm($leave->to_date)}}</td>
+                    <td>
+                        {{ $leave_diff->m > 0 ? en2mm($leave_diff->m) . ' လ ' : '-' }}
+                    </td>
+                    <td>
+                        {{ $leave_diff->d > 0 ? en2mm($leave_diff->d + 1    ) . ' ရက် ' : '-' }}
+                    </td>
+                    <td>
+                        {{ $diff_leave_months > 0 ? en2mm($diff_leave_months) . ' လ' : '-' }}
+                    </td>
+                    <td>
+                        {{ $diff_leave_days > 0 ? en2mm($diff_leave_days  - 1 ) . ' ရက်' : '-' }}
+                    </td>
+
+
+                    <td>
+                    </td>
+                    <td>
+                    </td>
+                    <td>
+                    </td>
+                    <td>
+                    </td>
+                    <td>
+                    </td>
+                    <td>
+                    </td>
+                    <td>
+                    </td>
+                    <td>
+                    </td>
+                    <td>
+                    </td>
+                    <td>
+                    </td>
+                    <td>
+                    </td>
+                    <td>
+                    </td>
+                </tr>
                 @php
-                    $workEndDate = Carbon\Carbon::parse($leave->from_date)->subDay()->toDateString();
-                    $work_diff = dateDiff($workStartDate, $workEndDate);
+                    $workStartDate = Carbon\Carbon::parse($leave->to_date)->addDay()->toDateString();
                 @endphp
-
-                
-                <td>{{ formatDMYmm($workStartDate) }}</td>
-                <td>{{ formatDMYmm($workEndDate) }}</td>
-                <td>{{ $work_diff->y > 0 ? en2mm($work_diff->y) . ' နှစ် ' : '-' }}</td>
-                <td>{{ $work_diff->m > 0 ? en2mm($work_diff->m) . ' လ ' : en2mm('0') }}</td>
-                <td>{{ $work_diff->d > 0 ? en2mm($work_diff->d) . ' ရက် ' : en2mm('0') }}</td>
-
-                @php
-                    $total_days_worked = Carbon\Carbon::parse($workStartDate)->diffInDays(Carbon\Carbon::parse($workEndDate));
-                    $free_leave_days = floor($total_days_worked / 11);
-                    $free_leave_months = floor($free_leave_days / 30);
-                    $remaining_free_leave_days = $free_leave_days % 30;
-                @endphp
-
-                <td>{{ $free_leave_months > 0 ? en2mm($free_leave_months).' လ' : '-' }}</td>
-                <td>{{ $remaining_free_leave_days > 0 ? en2mm($remaining_free_leave_days).' ရက်' : '-' }}</td>
-
-                @php
-                    $leave_diff = dateDiff($leave->from_date, $leave->to_date);
-                    $total_leave_months = $previous_total_leave_months + $free_leave_months;
-                    $total_leave_days = $previous_total_leave_days + $remaining_free_leave_days;
-                    $diff_leave_months = $total_leave_months - $leave_diff->m;
-                    $diff_leave_days = $total_leave_days - $leave_diff->d;
-                    $previous_total_leave_months = $diff_leave_months;
-                    $previous_total_leave_days = $diff_leave_days;
-                @endphp
-
-                <td>{{ $total_leave_months > 0 ? en2mm($total_leave_months) . ' လ ' : '-' }}</td>
-                <td>{{ $total_leave_days > 0 ? en2mm($total_leave_days) . ' ရက် ' : '-' }}</td>
-                <td>{{ formatDMYmm($leave->from_date) }}</td>
-                <td>{{ formatDMYmm($leave->to_date) }}</td>
-                <td>{{ $leave_diff->m > 0 ? en2mm($leave_diff->m) . ' လ ' : '-' }}</td>
-                <td>{{ $leave_diff->d > 0 ? en2mm($leave_diff->d + 1) . ' ရက် ' : '-' }}</td>
-                <td>{{ $diff_leave_months > 0 ? en2mm($diff_leave_months) . ' လ' : '-' }}</td>
-                <td>{{ $diff_leave_days > 0 ? en2mm($diff_leave_days - 1) . ' ရက်' : '-' }}</td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-            </tr>
-        @endforeach
+            @endforeach
     </tbody>
 </table>
 </body>

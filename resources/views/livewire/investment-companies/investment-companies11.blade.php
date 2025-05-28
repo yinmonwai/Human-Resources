@@ -38,55 +38,33 @@
                         <th colspan="3" class="border border-black p-2 text-center">{{en2mm((int)$toDay)}}-{{mmMonth($Tomonth)}}-{{en2mm($Toyear)}}ထိအင်အားစုစုပေါင်း</th>
                         <th rowspan="2" class="border border-black p-2 text-center">မှတ်ချက်</th>
                     </tr>
-                    <tr>
-                        <th class="border border-black text-center p-2">ရာ</th>
-                        <th class="border border-black text-center p-2">မှု</th>
-                        <th class="border border-black text-center p-2">ပေါင်း</th>
-                        <th class="border border-black text-center p-2">ရာ</th>
-                        <th class="border border-black text-center p-2">မှု</th>
-                        <th class="border border-black text-center p-2">ရာ</th>
-                        <th class="border border-black text-center p-2">မှု</th>
-                        <th class="border border-black text-center p-2">ရာ</th>
-                        <th class="border border-black text-center p-2">မှု</th>
-                        <th class="border border-black text-center p-2">ရာ</th>
-                        <th class="border border-black text-center p-2">မှု</th>
-                        <th class="border border-black text-center p-2">ရာ</th>
-                        <th class="border border-black text-center p-2">မှု</th>
-                        <th class="border border-black text-center p-2">ရာ</th>
-                        <th class="border border-black text-center p-2">မှု</th>
-                        <th class="border border-black text-center p-2">ရာ</th>
-                        <th class="border border-black text-center p-2">မှု</th>
-                        <th class="border border-black text-center p-2">ရာ</th>
-                        <th class="border border-black text-center p-2">မှု</th>
-                        <th class="border border-black text-center p-2">ပေါင်း</th>
-                    </tr>
+                <tr>
+                    <th class="border border-black p-2 text-center">ရာ</th>
+                    <th class="border border-black p-2 text-center">မှု</th>
+                    <th class="border border-black p-2 text-center">ပေါင်း</th>
+                    <th class="border border-black p-2 text-center">ရာ</th>
+                    <th class="border border-black p-2 text-center">မှု</th>
+                    <th class="border border-black p-2 text-center">ရာ</th>
+                    <th class="border border-black p-2 text-center">မှု</th>
+                    <th class="border border-black p-2 text-center">ရာ</th>
+                    <th class="border border-black p-2 text-center">မှု</th>
+                    <th class="border border-black p-2 text-center">ရာ</th>
+                    <th class="border border-black p-2 text-center">မှု</th>
+                    <th class="border border-black p-2 text-center">ရာ</th>
+                    <th class="border border-black p-2 text-center">မှု</th>
+                    <th class="border border-black p-2 text-center">ရာ</th>
+                    <th class="border border-black p-2 text-center">မှု</th>
+                    <th class="border border-black p-2 text-center">ရာ</th>
+                    <th class="border border-black p-2 text-center">မှု</th>
+                    <th class="border border-black p-2 text-center">ရာ</th>
+                    <th class="border border-black p-2 text-center">မှု</th>
+                    <th class="border border-black p-2 text-center">ပေါင်း</th>
+                </tr>
                 </thead>
                 <tbody>
-                    <tr class="">
-                        <td class="p-2 border border-black text-center">၁</td>
-                        <td class="p-2 border border-black text-center">၂</td>
-                        <td class="p-2 border border-black text-center">၃</td>
-                        <td class="p-2 border border-black text-center">၄</td>
-                        <td class="p-2 border border-black text-center">၅</td>
-                        <td class="p-2 border border-black text-center">၆</td>
-                        <td class="p-2 border border-black text-center">၇</td>
-                        <td class="p-2 border border-black text-center">၈</td>
-                        <td class="p-2 border border-black text-center">၉</td>
-                        <td class="p-2 border border-black text-center">၁၀</td>
-                        <td class="p-2 border border-black text-center">၁၁</td>
-                        <td class="p-2 border border-black text-center">၁၂</td>
-                        <td class="p-2 border border-black text-center">၁၃</td>
-                        <td class="p-2 border border-black text-center">၁၄</td>
-                        <td class="p-2 border border-black text-center">၁၅</td>
-                        <td class="p-2 border border-black text-center">၁၆</td>
-                        <td class="p-2 border border-black text-center">၁၇</td>
-                        <td class="p-2 border border-black text-center">၁၈</td>
-                        <td class="p-2 border border-black text-center">၁၉</td>
-                        <td class="p-2 border border-black text-center">၂၀</td>
-                        <td class="p-2 border border-black text-center">၂၁</td>
-                        <td class="p-2 border border-black text-center">၂၂</td>
-                        <td class="p-2 border border-black text-center">၂၃</td>
-                    </tr>
+
+                    {{-- @dd($low_q->where('retire_type_id', 5)->count()) --}}
+                    
                     <tr>
                         <td rowspan="2" class="border border-black text-center p-2">၁</td>
                         <td class="border border-black text-center p-2">လုပ်သက်၁၀နှစ်အထက်</td>

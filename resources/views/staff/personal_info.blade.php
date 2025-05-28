@@ -17,8 +17,8 @@
         <x-input-error class="mt-1" :messages="$errors->get('photo')" />
     </div>
     <div>
-        <x-input-label for="အမည်" :value="__('အမည်')" />
-        <x-text-input wire:model="name" id="name" name="name" type="text" class="block w-full mt-1"
+        <x-input-label for="အမည်" :value="__('အမည်')"/>
+        <x-text-input wire:model="name" id="name" name="name" type="text" class="block w-full mt-1 required"
             required />
         <x-input-error class="mt-2" :messages="$errors->get('name')" required />
     </div>

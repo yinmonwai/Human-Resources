@@ -63,32 +63,6 @@
                     </tr>
                 </thead>
                 <tbody>
-                    {{-- <tr class="">
-                        <td class="p-2 border border-black text-center">၁</td>
-                      
-                        <td class="p-2 border border-black text-center">၃</td>
-                        <td class="p-2 border border-black text-center">၄</td>
-                        <td class="p-2 border border-black text-center">၅</td>
-                        <td class="p-2 border border-black text-center">၆</td>
-                        <td class="p-2 border border-black text-center">၇</td>
-                        <td class="p-2 border border-black text-center">၈</td>
-                        <td class="p-2 border border-black text-center">၉</td>
-                        <td class="p-2 border border-black text-center">၁၀</td>
-                        <td class="p-2 border border-black text-center">၁၁</td>
-                        <td class="p-2 border border-black text-center">၁၂</td>
-                        <td class="p-2 border border-black text-center">၁၃</td>
-                        <td class="p-2 border border-black text-center">၁၄</td>
-                        <td class="p-2 border border-black text-center">၁၅</td>
-                        <td class="p-2 border border-black text-center">၁၆</td>
-                        <td class="p-2 border border-black text-center">၁၇</td>
-                        <td class="p-2 border border-black text-center">၁၈</td>
-                        <td class="p-2 border border-black text-center">၁၉</td>
-                        <td class="p-2 border border-black text-center">၂၀</td>
-                        <td class="p-2 border border-black text-center">၂၁</td>
-                        <td class="p-2 border border-black text-center">၂၂</td>
-                        <td class="p-2 border border-black text-center">၂၃</td>
-                    </tr> --}}
-
                     @php
                         $count1 = $high_q->where('retire_type_id', 5)->count();
                         $count2 = $high_q->where('retire_type_id', 2)->count();
@@ -167,10 +141,14 @@
                         <td class="border border-black text-center p-2">
                             {{ en2mm($high_dlimit_staffs + $low_dlimit_staffs + ($high_dlimit_staffs2 + $low_dlimit_staffs2)) }}
                         </td>
+
+
                         <td class="border border-black text-center p-2">
                             {{ en2mm($high_new_staffs + $high_new_staffs2) }}</td>
                         <td class="border border-black text-center p-2">{{ en2mm($low_new_staffs + $low_new_staffs2) }}
                         </td>
+
+                        
                         <td class="border border-black text-center p-2">
                             {{ en2mm($high_transfer_new_staffs + $high_transfer_new_staffs2) }}</td>
                         <td class="border border-black text-center p-2">

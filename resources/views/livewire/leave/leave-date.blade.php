@@ -45,7 +45,7 @@
                 <th class="border border-black p-2">ရက်</th>
                 <th class="border border-black p-2"></th>
             </tr>
-            <tr>
+            {{-- <tr>
                 <th class="border border-black p-2" colspan="2">(၁)</th>
                 <th class="border border-black p-2" colspan="3">(၂)</th>
                 <th class="border border-black p-2" colspan="2">(၃)</th>
@@ -59,7 +59,7 @@
                 <th class="border border-black p-2" colspan="2">(၁၁)</th>
                 <th class="border border-black p-2" colspan="2">(၁၂)</th>
                  <th class="border border-black p-2">(၁၃)</th>
-            </tr>
+            </tr> --}}
         </thead>
         <tbody>
             @php

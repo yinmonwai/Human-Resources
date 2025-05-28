@@ -30,7 +30,8 @@ class L4 implements FromView ,WithStyles
 
     public function view(): View
     {
-        $staff = Staff::find($this->staff_id);
+        // $staff = Staff::find($this->staff_id);
+        $staff = Staff::where('id', $this->staff_id)->first();
         // $leaves = Leave::where('staff_id', $this->staff_id)
         //     ->where('leave_type_id', 2)
         //     ->get();
