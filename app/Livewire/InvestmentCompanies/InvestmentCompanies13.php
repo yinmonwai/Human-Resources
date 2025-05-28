@@ -18,6 +18,7 @@ class InvestmentCompanies13 extends Component
 {
     public $education_id , $education_type_id , $education_group_id ;
     public $education_types , $education_groups , $educations;
+    public $country_filter = '';
     public function mount(){
     $this->education_types = EducationType::all();
     $this->education_groups = EducationGroup::all();
@@ -61,6 +62,16 @@ class InvestmentCompanies13 extends Component
             $q->where('education_id', $this->education_id)
         )
     )
+    ->when($this->country_filter === 'local', function ($query) {
+            $query->whereHas('staff_educations', function ($q) {
+                $q->where('country_id', 28); // local
+            });
+        })
+        ->when($this->country_filter === 'foreign', function ($query) {
+            $query->whereHas('staff_educations', function ($q) {
+                $q->where('country_id', '!=', 28); // foreign
+            });
+        })
 
     // Eager load relationships WITHOUT filters
     ->with([
@@ -160,86 +171,52 @@ class InvestmentCompanies13 extends Component
 }
 public function render()
 {
-
-
-    // $staffs = Staff::where('current_rank_id', '!=', 23)
-    //     ->whereNull('retire_type_id')
-    //     ->whereNull('retire_date')
-    //     ->whereHas('staff_educations')
-    //     ->when($this->education_group_id, fn($query) =>
-    //         $query->whereHas('staff_educations.education', fn($q) =>
-    //             $q->where('education_group_id', $this->education_group_id)
-    //         )
-    //     )
-    //     ->when($this->education_type_id, fn($query) =>
-    //         $query->whereHas('staff_educations.education', fn($q) =>
-    //             $q->where('education_type_id', $this->education_type_id)
-    //         )
-    //     )
-    //     ->when($this->education_id, function($query) {
-
-    //         $currentSelectedEducation = Education::find($this->education_id);
-    //         $this->education_group_id  = $currentSelectedEducation->education_group_id;
-    //         $this->education_type_id = $currentSelectedEducation->education_type_id ;
-
-    //       return   $query->whereHas('staff_educations', fn($q) =>
-    //         $q->where('education_id', $this->education_id)
-    //     );
-    //     }
-
-
-    //     )
-    //     ->with([
-    //         'current_rank',
-    //         'staff_educations.education',
-    //         'abroads.countries'
-    //     ])
-    //     ->distinct()
-    //     ->get();
     $staffs = Staff::where('current_rank_id', '!=', 23)
-    ->whereNull('retire_type_id')
-    ->whereNull('retire_date')
-    ->whereHas('staff_educations')
+        ->whereNull('retire_type_id')
+        ->whereNull('retire_date')
+        ->whereHas('staff_educations') // Must have at least one education
 
-    ->when($this->education_group_id, fn($query) =>
-        $query->whereHas('staff_educations.education', fn($q) =>
-            $q->where('education_group_id', $this->education_group_id)
-        )
-    )
+        // Filter by Education Group
+        ->when($this->education_group_id, function ($query) {
+            $query->whereHas('staff_educations.education', function ($q) {
+                $q->where('education_group_id', $this->education_group_id);
+            });
+        })
 
-    ->when($this->education_type_id, fn($query) =>
-        $query->whereHas('staff_educations.education', fn($q) =>
-            $q->where('education_type_id', $this->education_type_id)
-        )
-    )
+        // Filter by Education Type
+        ->when($this->education_type_id, function ($query) {
+            $query->whereHas('staff_educations.education', function ($q) {
+                $q->where('education_type_id', $this->education_type_id);
+            });
+        })
 
-    ->when($this->education_id, fn($query) =>
-        $query->whereHas('staff_educations', fn($q) =>
-            $q->where('education_id', $this->education_id)
-        )
-    )
+        // Filter by Specific Education
+        ->when($this->education_id, function ($query) {
+            $query->whereHas('staff_educations', function ($q) {
+                $q->where('education_id', $this->education_id);
+            });
+        })
 
-    ->with([
-        'current_rank',
-        'staff_educations.education',
-        'abroads.countries'
-    ])
-    ->distinct()
-    ->get();
+        // Filter by Country (local or foreign)
+        ->when($this->country_filter === 'local', function ($query) {
+            $query->whereHas('staff_educations', function ($q) {
+                $q->where('country_id', 28); // local
+            });
+        })
+        ->when($this->country_filter === 'foreign', function ($query) {
+            $query->whereHas('staff_educations', function ($q) {
+                $q->where('country_id', '!=', 28); // foreign
+            });
+        })
 
-    // $staff_ids = StaffEducation::with([
-    //     'education',
-    //     'staff'
-    // ])
-    // ->whereHas('staff')
-    // ->whereHas('education', function($query) {
-    //     $query->where('education_group_id', 1);
-    // })
-    // ->pluck('staff_id')
-    // ->unique()
-    // ->toArray();
-
-    // dd($staff_ids);
+        ->with([
+            'current_rank',
+            'staff_educations.education',
+            'staff_educations.country',
+            'abroads.countries'
+        ])
+        ->distinct()
+        ->get();
     return view('livewire.investment-companies.investment-companies13', [
         'staffs' => $staffs,
     ]);
