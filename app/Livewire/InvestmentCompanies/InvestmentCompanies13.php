@@ -7,6 +7,7 @@ use App\Models\Education;
 use App\Models\EducationGroup;
 use App\Models\EducationType;
 use App\Models\Staff;
+use App\Models\StaffEducation;
 use Livewire\Component;
 use Maatwebsite\Excel\Facades\Excel;
 use Mccarlosen\LaravelMpdf\Facades\LaravelMpdf as PDF;
@@ -39,38 +40,38 @@ class InvestmentCompanies13 extends Component
     }
     public function go_word()
 {
-    $staffs = Staff::where('current_rank_id', '!=', 23)->whereNull('retire_type_id')
-->whereNull('retire_date')
-->whereHas('staff_educations')
+    $staffs = Staff::where('current_rank_id', '!=', 23)
+    ->whereNull('retire_type_id')
+    ->whereNull('retire_date')
+    ->whereHas('staff_educations')
 
-// Main filters
-->when($this->education_group_id, fn($query) =>
-    $query->whereHas('staff_educations.education', fn($q) =>
-        $q->where('education_group_id', $this->education_group_id)
+    // Independent filters
+    ->when($this->education_group_id, fn($query) =>
+        $query->whereHas('staff_educations.education', fn($q) =>
+            $q->where('education_group_id', $this->education_group_id)
+        )
     )
-)
-->when($this->education_type_id, fn($query) =>
-    $query->whereHas('staff_educations.education', fn($q) =>
-        $q->where('education_type_id', $this->education_type_id)
+    ->when($this->education_type_id, fn($query) =>
+        $query->whereHas('staff_educations.education', fn($q) =>
+            $q->where('education_type_id', $this->education_type_id)
+        )
     )
-)
-->when($this->education_id, fn($query) =>
-    $query->whereHas('staff_educations', fn($q) =>
-        $q->where('education_id', $this->education_id)
+    ->when($this->education_id, fn($query) =>
+        $query->whereHas('staff_educations', fn($q) =>
+            $q->where('education_id', $this->education_id)
+        )
     )
-)->with(['staff_educations' => function ($q) {
-    $q->with(['education' => function ($query) {
-        if ($this->education_group_id) {
-            $query->where('education_group_id', $this->education_group_id);
-        }
-        if ($this->education_type_id) {
-            $query->where('education_type_id', $this->education_type_id);
-        }
-        if ($this->education_id) {
-            $query->where('id', $this->education_id);
-        }
-    }]);
-}])->distinct()->get();
+
+    // Eager load relationships WITHOUT filters
+    ->with([
+        'current_rank',
+        'staff_educations.country',
+        'staff_educations.education',
+    ])
+
+    ->distinct()
+    ->get();
+
     $phpWord = new PhpWord();
     //
     $section = $phpWord->addSection([
@@ -89,39 +90,69 @@ class InvestmentCompanies13 extends Component
     $table = $section->addTable(['borderSize' => 8, 'cellMargin' => 4]);
     $table->addRow(50, ['tblHeader' => true]);
     $table->addCell(700)->addText('စဥ်', ['bold' => true],['alignment'=>'center','spaceBefore'=>100]);
-    $table->addCell(3500)->addText('အမည်', ['bold' => true],['alignment'=>'center','spaceBefore'=>100]);
-    $table->addCell(3500)->addText('ရာထူး', ['bold' => true],['alignment'=>'center','spaceBefore'=>100]);
-    $table->addCell(2800)->addText('ပညာအရည်အချင်း', ['bold' => true],['alignment'=>'center','spaceBefore'=>100]);
+    $table->addCell(3500)->addText('အမည်/ရာထူး', ['bold' => true],['alignment'=>'center','spaceBefore'=>100]);
+    $table->addCell(3500)->addText('ရရှိသောဘွဲ့', ['bold' => true],['alignment'=>'center','spaceBefore'=>100]);
+    $table->addCell(2000)->addText('ခုနှစ်', ['bold' => true],['alignment'=>'center','spaceBefore'=>100]);
     $table->addCell(2000)->addText('နိုင်ငံ', ['bold' => true],['alignment'=>'center','spaceBefore'=>100]);
-    $table->addCell(1500)->addText('မှတ်ချက်', ['bold' => true],['alignment'=>'center','spaceBefore'=>100]);
+    $table->addCell(1500)->addText('တက္ကသိုလ်/ကျောင်း', ['bold' => true],['alignment'=>'center','spaceBefore'=>100]);
     $serialNumber = 1;
 
 
     foreach ($staffs as $staff) {
+    $educations = $staff->staff_educations;
+    $schools = $staff->schools->where('education_type_id', '<', 11)->values(); // Reset keys
+
+    $eduCount = $educations->count();
+    $schoolCount = $schools->count();
+    $maxRows = max($eduCount, $schoolCount);
+
+    if ($maxRows === 0) {
         $table->addRow();
-
-        // Add Serial Number
         $table->addCell(700)->addText(en2mm($serialNumber++));
-
-        // Add Staff Name
-        $table->addCell(3500)->addText($staff->name);
-
-        // Add Current Rank
-        $table->addCell(3500)->addText($staff->current_rank ? $staff->current_rank->name : null);
-
-        // Add Education and Major
-        $table->addCell(2800)->addText($staff->staff_educations->isNotEmpty()
-        ? $staff->refresh()->staff_educations->pluck('education.name')->filter()->implode(', ')
-        : null);
-
-        // Add Country
-        $table->addCell(2000)->addText($staff->abroads->isNotEmpty()
-        ? $staff->refresh()->abroads->flatMap(function ($abroad) {
-            return $abroad->countries->pluck('name');
-        })->implode('၊ ')
-        : null );
+        $table->addCell(3500)->addText($staff->name . "\n" . optional($staff->current_rank)->name);
+        $table->addCell(3500)->addText('-');
+        $table->addCell(2000)->addText('-');
+        $table->addCell(2000)->addText('-');
+        $table->addCell(2000)->addText('-');
         $table->addCell(1500)->addText('');
+    } else {
+        for ($i = 0; $i < $maxRows; $i++) {
+            $table->addRow();
+
+            // Merge Serial and Name columns
+            if ($i === 0) {
+                $table->addCell(700, ['vMerge' => 'restart'])->addText(en2mm($serialNumber++), ['alignment' => 'center']);
+                $table->addCell(3500, ['vMerge' => 'restart'])->addText(
+                    $staff->name . "\n" . optional($staff->current_rank)->name,
+                    ['alignment' => 'center']
+                );
+            } else {
+                $table->addCell(700, ['vMerge' => 'continue']);
+                $table->addCell(3500, ['vMerge' => 'continue']);
+            }
+
+            // Date
+            $schools = $staff->schools->where('education_type_id', '<', 11)->values(); // Reset keys
+
+           
+            // Education Info
+            $education = $educations[$i] ?? null;
+            $table->addCell(3500)->addText(optional($education?->education)->name ?? '', ['alignment' => 'center']);
+
+             $schools = $schools[$i] ?? null;
+
+            $toDate = optional($schools)->to_date ?? '';
+            $table->addCell(2000)->addText(en2mm($toDate), ['alignment' => 'center']); 
+            // $table->addCell(1500)->addText('');
+
+            $table->addCell(2000)->addText(optional($education?->country)->name ?? '', ['alignment' => 'center']);
+
+            $table->addCell(2000)->addText(optional($schools)->school_name ?? '', ['alignment' => 'center']);
+        }
     }
+}
+
+
     $writer = IOFactory::createWriter($phpWord, 'Word2007');
     return response()->streamDownload(function() use ($writer) {
         $writer->save('php://output');
@@ -131,43 +162,84 @@ public function render()
 {
 
 
+    // $staffs = Staff::where('current_rank_id', '!=', 23)
+    //     ->whereNull('retire_type_id')
+    //     ->whereNull('retire_date')
+    //     ->whereHas('staff_educations')
+    //     ->when($this->education_group_id, fn($query) =>
+    //         $query->whereHas('staff_educations.education', fn($q) =>
+    //             $q->where('education_group_id', $this->education_group_id)
+    //         )
+    //     )
+    //     ->when($this->education_type_id, fn($query) =>
+    //         $query->whereHas('staff_educations.education', fn($q) =>
+    //             $q->where('education_type_id', $this->education_type_id)
+    //         )
+    //     )
+    //     ->when($this->education_id, function($query) {
+
+    //         $currentSelectedEducation = Education::find($this->education_id);
+    //         $this->education_group_id  = $currentSelectedEducation->education_group_id;
+    //         $this->education_type_id = $currentSelectedEducation->education_type_id ;
+
+    //       return   $query->whereHas('staff_educations', fn($q) =>
+    //         $q->where('education_id', $this->education_id)
+    //     );
+    //     }
+
+
+    //     )
+    //     ->with([
+    //         'current_rank',
+    //         'staff_educations.education',
+    //         'abroads.countries'
+    //     ])
+    //     ->distinct()
+    //     ->get();
     $staffs = Staff::where('current_rank_id', '!=', 23)
-        ->whereNull('retire_type_id')
-        ->whereNull('retire_date')
-        ->whereHas('staff_educations')
-        ->when($this->education_group_id, fn($query) =>
-            $query->whereHas('staff_educations.education', fn($q) =>
-                $q->where('education_group_id', $this->education_group_id)
-            )
-        )
-        ->when($this->education_type_id, fn($query) =>
-            $query->whereHas('staff_educations.education', fn($q) =>
-                $q->where('education_type_id', $this->education_type_id)
-            )
-        )
-        ->when($this->education_id, function($query) {
+    ->whereNull('retire_type_id')
+    ->whereNull('retire_date')
+    ->whereHas('staff_educations')
 
-            $currentSelectedEducation = Education::find($this->education_id);
-            $this->education_group_id  = $currentSelectedEducation->education_group_id;
-            $this->education_type_id = $currentSelectedEducation->education_type_id ;
+    ->when($this->education_group_id, fn($query) =>
+        $query->whereHas('staff_educations.education', fn($q) =>
+            $q->where('education_group_id', $this->education_group_id)
+        )
+    )
 
-          return   $query->whereHas('staff_educations', fn($q) =>
+    ->when($this->education_type_id, fn($query) =>
+        $query->whereHas('staff_educations.education', fn($q) =>
+            $q->where('education_type_id', $this->education_type_id)
+        )
+    )
+
+    ->when($this->education_id, fn($query) =>
+        $query->whereHas('staff_educations', fn($q) =>
             $q->where('education_id', $this->education_id)
-        );
-        }
-
-
         )
-        ->with([
-            'current_rank',
-            'staff_educations.education',
-            'abroads.countries'
-        ])
-        ->distinct()
-        ->get();
+    )
 
+    ->with([
+        'current_rank',
+        'staff_educations.education',
+        'abroads.countries'
+    ])
+    ->distinct()
+    ->get();
 
+    // $staff_ids = StaffEducation::with([
+    //     'education',
+    //     'staff'
+    // ])
+    // ->whereHas('staff')
+    // ->whereHas('education', function($query) {
+    //     $query->where('education_group_id', 1);
+    // })
+    // ->pluck('staff_id')
+    // ->unique()
+    // ->toArray();
 
+    // dd($staff_ids);
     return view('livewire.investment-companies.investment-companies13', [
         'staffs' => $staffs,
     ]);
