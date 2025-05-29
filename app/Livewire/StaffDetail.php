@@ -611,7 +611,7 @@ public function validateNrc()
                         'to_date' => Carbon::parse($post->to_date)->format('d/m/Y'),
 
                         // 'post' => $post->post_id,
-                        'ministry' => $post->ministry->name,
+                        'ministry' => $post->ministry->name ?? "",
                         'department' => $post->department?->name,
                         // 'departments' => Department::where('ministry_id', $post->ministry_id)->get(),
                         'sub_department' => $post->sub_department,
