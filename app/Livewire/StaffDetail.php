@@ -1545,7 +1545,7 @@ public function validateNrc()
         };
 
         $this->reset('request_attach');
-        $this->displayAlertBox = false;
+        $this->displayAlertBox = true;
         return $this->redirectRoute('staff', ['status' => $status], navigate: true);
 
     }
