@@ -83,6 +83,9 @@ class InvestmentCompanies13 extends Component
     ->distinct()
     ->get();
 
+    $educationGroup = EducationGroup::find($this->education_group_id);
+
+    $group = $this->education_group_id ? $educationGroup->name : 'ဘွဲ့';
     $phpWord = new PhpWord();
     //
     $section = $phpWord->addSection([
@@ -97,7 +100,8 @@ class InvestmentCompanies13 extends Component
     $phpWord->addTitleStyle(1, ['bold' => true, 'size' => 13], ['alignment' => 'center','spaceBefore' => 200]);
     $phpWord->addTitleStyle(2, ['bold' => true, 'size' => 13], ['alignment' => 'center']);
     $section->addTitle('ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန', 1);
-    $section->addTitle('ဘွဲ့ရရှိသူများစာရင်း', 2);
+    // $section->addTitle($group, 2);
+    $section->addTitle($group.'ရရှိသူများစာရင်း', 2);
     $table = $section->addTable(['borderSize' => 8, 'cellMargin' => 4]);
     $table->addRow(50, ['tblHeader' => true]);
     $table->addCell(700)->addText('စဥ်', ['bold' => true],['alignment'=>'center','spaceBefore'=>100]);
@@ -217,8 +221,12 @@ public function render()
         ])
         ->distinct()
         ->get();
+        $educationGroup = EducationGroup::find($this->education_group_id);
+        $educationType = EducationType::find($this->education_type_id);
     return view('livewire.investment-companies.investment-companies13', [
         'staffs' => $staffs,
+        'educationGroup' => $educationGroup,
+        'educationType' => $educationType
     ]);
 }
 

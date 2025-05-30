@@ -5,7 +5,9 @@
             {{-- <x-primary-button type="button" wire:click="go_excel()">Excel</x-primary-button> --}}
             <br><br>
             <h2 class="font-semibold text-base text-center">ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန</h2>
-            <h2 class="font-semibold text-base text-center">ဘွဲ့ရရှိသူများစာရင်း</h2>
+            
+            
+            <h2 class="font-semibold text-base text-center">{{ $education_group_id? $educationGroup->name : "ဘွဲ့" }} ရရှိသူများစာရင်း</h2>
             <br>
             <div class="flex justify-around my-3">
                 <div class=" w-96 mr-6">
