@@ -54,15 +54,15 @@ class PensionList extends Component
         $table->addCell(4500)->addText("တာဝန်ထမ်း\nဆောင်ခဲ့သည့်\nရာထူး", ['bold' => true],$pStyle_2);
         $table->addCell(4000)->addText("တာဝန်ထမ်းဆောင်ခဲ့\nသည့်ဌာနခွဲ", ['bold' => true],$pStyle_2);
         $table->addCell(3000)->addText('မွေးနေ့သက္ကရာဇ်', ['bold' => true],$pStyle_2);
-        $table->addCell(2000)->addText("စုစုပေါင်း\nလုပ်သက်", ['bold' => true],$pStyle_2);
+        $table->addCell(3000)->addText("စုစုပေါင်း\nလုပ်သက်", ['bold' => true],$pStyle_2);
         $textContent_1 = "ပင်စင်\nအမျိုးအစား";
         $table->addCell(3000, ['vMerge' => 'restart'])->addText($textContent_1, ['bold' => true], $pStyle_2);
        
         $textContent_2 = "ပင်စင်ခံစား\nသည့်ရက်စွဲ";
         $table->addCell(3000, ['vMerge' => 'restart'])->addText($textContent_2, ['bold' => true], $pStyle_2);
-        $table->addCell(2000)->addText('ပင်စင်လစာ', ['bold' => true],$pStyle_2);
-        $table->addCell(2000)->addText('ဆုငွေ', ['bold' => true],$pStyle_2);
-        $table->addCell(3000)->addText("ထုတ်ယူသည့်\nဘဏ်", ['bold' => true],$pStyle_2);
+        $table->addCell(3000)->addText('ပင်စင်လစာ', ['bold' => true],$pStyle_2);
+        $table->addCell(2500)->addText('ဆုငွေ', ['bold' => true],$pStyle_2);
+        $table->addCell(2000)->addText("ထုတ်ယူသည့်\nဘဏ်", ['bold' => true],$pStyle_2);
         $table->addCell(3000)->addText("ပင်စင်ရုံး၏\nခွင့်ပြုမိန့်", ['bold' => true],$pStyle_2);
         $table->addCell(3000)->addText("ဆက်သွယ်\nရန်လိပ်စာ\nတယ်လီ\nဖုန်းနံပါတ်", ['bold' => true],$pStyle_3);
         // Add table rows
@@ -77,10 +77,17 @@ class PensionList extends Component
 
             $currentDate = \Carbon\Carbon::now();
             $rankDate = \Carbon\Carbon::parse($staff->current_rank_date);
-            $diff = $rankDate->diff($currentDate);
-            $duration = ($diff->y > 0 ? en2mm($diff->y) . ' နှစ် ' : '') .
-                ($diff->m > 0 ? en2mm($diff->m) . ' လ ' : '');
-                // ($diff->d > 0 ? en2mm($diff->d) . ' ရက်' : '');
+            // 
+            $currentDateM = \Carbon\Carbon::parse($staff->retire_date)->format('m');
+            $rankDateM = \Carbon\Carbon::parse($staff->government_staff_started_date)->format('m');
+            $diffM = abs($currentDateM - $rankDateM);
+            $currentDatY = \Carbon\Carbon::parse($staff->retire_date)->format('Y');
+            $rankDateY = \Carbon\Carbon::parse($staff->government_staff_started_date)->format('Y');
+            $diffY = $currentDatY - $rankDateY;
+            $duration = ($diffY > 0 ? en2mm($diffY) . ' နှစ် ' : '') . ($diffM > 0 ? en2mm($diffM) . ' လ ' : '');
+            // $duration = ($diff->y > 0 ? en2mm($diff->y) . ' နှစ် ' : '') .
+            //     ($diff->m > 0 ? en2mm($diff->m) . ' လ ' : '');
+
             $table->addCell(2000)->addText($duration,null,$pStyle_2);
 
             $table->addCell(3000)->addText($staff->pension_type->name ?? '',null,$pStyle_1);

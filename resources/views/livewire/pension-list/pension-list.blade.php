@@ -14,9 +14,10 @@
                 <x-text-input wire:model.live='nameSearch' class=" w-5/6"/>
                 </div> --}}
                 <div   class=" w-44">
-                    <x-text-input 
+                    {{-- <x-text-input 
                         wire:model.live='searchName'
-                    />
+                    /> --}}
+                    <x-text-input wire:model.live="nameSearch" placeholder="အမည်ဖြင့်ရှာရန်"/>
                 </div>
 
             <div class="overflow-x-auto mt-5">
@@ -60,7 +61,7 @@
                                    
                                     {{$staff->current_division?->name }}
                                 </td>
-                                <td class="border border-black text-right p-1">{{ en2mm(Carbon\Carbon::parse($staff->dob)->format('m-y')) }}</td>
+                                <td class="border border-black text-right p-1">{{ en2mm(Carbon\Carbon::parse($staff->dob)->format('d-m-y')) }}</td>
                                 <td class="border border-black text-right p-1"> 
                                     @php
                                     $currentDateM = Carbon\Carbon::parse($staff->retire_date)->format('m');
@@ -70,7 +71,7 @@
                                     $rankDateY = Carbon\Carbon::parse($staff->government_staff_started_date)->format('Y');
                                     $diffY = $currentDatY - $rankDateY;
                                 @endphp
-                                {{ $diffY == 0 ? '' : en2mm($diffY) .' နှစ်'}} {{ $diffM == 0 ? '' : en2mm($diff->m) .'၊ လ' }}</td>
+                                {{ $diffY == 0 ? '' : en2mm($diffY) .' နှစ်'}} {{ $diffM == 0 ? '' : en2mm($diffM) .'၊ လ' }}</td>
                                 <td class="border border-black text-right p-1">  {{ $staff->pension_type?->name}}</td>
                                 <td class="border border-black text-right p-1">{{ formatDMYmm($staff->retire_date)}}</td>
                                 <td class="border border-black text-right p-1">{{ en2mm($staff->pension_salary)}}</td>
