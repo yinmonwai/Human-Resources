@@ -200,3 +200,37 @@ SELECT abroad_id , country_id from abroad_countries GROUP BY abroad_id , country
 
 
 ပုဒ်ကလေး ပုဒ်မ / dica   မှထည့်မည် 
+
+
+need paginateion or scrollable features at /sortable 
+and also we lost nav section at sortable 
+
+age-filter  -> filter lote nae ui is not ok prr 
+
+we need to export database btn in dashbaord
+
+
+
+
+SELECT *
+FROM staff
+WHERE nrc_code IN (
+    SELECT nrc_code
+    FROM staff
+    GROUP BY nrc_code
+    HAVING COUNT(*) > 1
+)
+ORDER BY nrc_code;
+
+
+SELECT s.*
+FROM staff s
+JOIN (
+    SELECT nrc_code, MAX(created_at) AS latest_created_at
+    FROM staff
+    GROUP BY nrc_code
+    HAVING COUNT(*) > 1
+) dup ON s.nrc_code = dup.nrc_code AND s.created_at = dup.latest_created_at
+ORDER BY s.nrc_code;
+
+
