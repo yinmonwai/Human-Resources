@@ -926,6 +926,7 @@ public function validateNrc()
         $this->current_rank_date = $staff->current_rank_date;
         $this->payscale_id = $staff->payscale_id;
         $this->payscale = $staff->payscale->name ?? "";
+       
     }
 
     private function fillJobInfo($staff)
@@ -1440,7 +1441,13 @@ public function validateNrc()
                     Storage::disk('upload')->delete($staff->request_attach);
                 }
             }
+
             $staff_create['status_id'] = $_status;
+        //      if($this->current_rank_id == 23){
+        //    $staff_create['status_id'] = 5;
+        // }else{
+        //     $staff_create['status_id'] = $_status;
+        // }
         }
 
         // $staff = Staff::updateOrCreate(['id' => $this->staff_id,'created_by'=>Auth::user()->id,'updated_by'=>Auth::user()->id], $staff_create);

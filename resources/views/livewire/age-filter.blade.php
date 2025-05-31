@@ -2,58 +2,63 @@
     <div class="flex justify-center w-full h-[83vh] overflow-y-auto">
         <div class="w-full mx-auto px-4 py-6">
             <!-- Buttons for PDF and Word export -->
-            <div class="flex justify-center gap-x-4 mb-4">
+            <div class="mb-4">
                 {{-- <x-primary-button type="button" wire:click="go_pdf()" class="w-32">PDF</x-primary-button> --}}
                 <x-primary-button type="button" wire:click="go_word()" class="w-32">WORD</x-primary-button>
             </div>
 
 
-            <!-- Title Section -->
-            <h1 class="font-bold text-center text-2xl mb-4 text-gray-800">Age Report</h1>
+            <div class="bg-white p-6 rounded-lg shadow-md">
+    <h2 class="text-2xl font-bold text-center mb-6">Age Report</h2>
 
-            <!-- Filter Section -->
-            <div class="flex flex-wrap gap-4 justify-center mb-6">
-                <!-- Age Input -->
-                <div class="flex items-center">
-                    <x-input-label value="အသက်" />
-                    <x-text-input wire:model.live="age" class="!w-48 !border-2 rounded-md" />
-                </div>
-                မှ
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Age Range -->
+        <div class="flex flex-col">
+            <label class="text-sm font-semibold mb-1">အသက် (မှ)</label>
+            <x-text-input wire:model.live="age" class="!w-full !border-2 rounded-md" />
+        </div>
 
-                <!-- Age Two Input -->
-                <div class="flex items-center">
-                    <x-text-input wire:model.live="ageTwo" class="!w-48 !border-2 rounded-md" />
-                </div>
-                ထိ
-                <!-- Sign Selector -->
-                <div class="flex items-center">
-                    <x-input-label value="အသက်အပိုင်းအခြားရွေးပါ" />
-                    <select wire:model.live="signID"
-                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg p-2.5">
+        <div class="flex flex-col">
+            <label class="text-sm font-semibold mb-1">အသက် (ထိ)</label>
+            <x-text-input wire:model.live="ageTwo" class="!w-full !border-2 rounded-md" />
+        </div>
 
-                        <option value="all">အားလုံး</option>
-                        <option value="between">ကြား</option>
+        <!-- Sign Selector -->
+        <div class="flex flex-col">
+            <label class="text-sm font-semibold mb-1">အသက်အပိုင်းအခြားရွေးပါ</label>
+            <select wire:model.live="signID"
+                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-md p-2.5">
+                <option value="all">အားလုံး</option>
+                <option value="between">ကြား</option>
+                <option value=">">အထက်</option>
+                <option value="=">ညီမျှသော</option>
+                <option value="<">အောက်</option>
+            </select>
+        </div>
 
-                        <option value=">">အထက်</option>
-                        <option value="=">ညီမျှသော</option>
+        <!-- Gender Selector -->
+        <div class="flex flex-col">
+            <label class="text-sm font-semibold mb-1">ကျား/မ</label>
+            <x-select wire:model.live="gender_id" placeholder="ကျား/မ အားလုံး" :values="$genders"
+                class="!w-full !border-2 rounded-md" />
+        </div>
 
-                        <option value="<">အောက်</option>
-                    </select>
-                </div>
+        <!-- Division Selector -->
+        <div class="flex flex-col">
+            <label class="text-sm font-semibold mb-1">ဌာနခွဲ</label>
+            <x-select wire:model.live="division_id" :values="$divisions" placeholder="ဌာနခွဲများအားလုံး"
+                class="!w-full !border-2 rounded-md" />
+        </div>
 
-                <!-- Division Selector -->
-                <div class="flex items-center">
-                    <x-select wire:model.live="division_id" :values="$divisions" placeholder="ဌာနခွဲများအားလုံး"
-                        class="!w-48 !border-2 rounded-md" />
-                </div>
+        <!-- Rank Selector -->
+        <div class="flex flex-col">
+            <label class="text-sm font-semibold mb-1">ရာထူး</label>
+            <x-select wire:model.live="selectedRankId" :values="$ranks" placeholder="ရာထူးများအားလုံး"
+                class="!w-full !border-2 rounded-md" />
+        </div>
+    </div>
+</div>
 
-                <!-- Gender Selector -->
-                <div class="flex items-center">
-                    <x-select wire:model.live="gender_id" placeholder="ကျား/မ အားလုံး" :values="$genders"
-                        class="!w-48 !border-2 rounded-md" />
-                </div>
-                <x-select wire:model.live="selectedRankId" :values="$ranks" placeholder='ရာထူးများအားလုံး' />
-            </div>
 
 
             <!-- Staff Table -->
