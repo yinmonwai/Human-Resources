@@ -397,7 +397,7 @@ $sheet->getStyle("A24")->applyFromArray([
         'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
     ],
 ]);
-        $sheet->removeRow(22);
+        // $sheet->removeRow(22);
         
        
     return [];

@@ -9,7 +9,7 @@
             <h1 class="text-center font-bold text-sm mb-2">Report - 1</h1>
             <div class=" w-52 ">
 
-                <x-text-input wire:model.live='nameSearch' />
+                <x-text-input wire:model.live='nameSearch' placeholder="အမည်ဖြင့်ရှာရန်"/>
             </div>
             <table class="md:w-full mt-6">
                 <thead>

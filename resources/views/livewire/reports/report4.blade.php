@@ -28,15 +28,15 @@
                     </tr>
                 </thead>
                 <tbody>
+                    @php $serial = 1; @endphp
                      @foreach($staffs as $staff)
                         @php
                             $maxRows = $staff->abroads->count();
                         @endphp
-                
                         @for($i = 0; $i < $maxRows; $i++)
                         <tr>
                             @if($i == 0)
-                                <td class="border border-black text-center p-2" rowspan="{{ $maxRows }}">{{ en2mm($loop->index + 1) }}</td>
+                                <td class="border border-black text-center p-2" rowspan="{{ $maxRows }}">{{ en2mm($serial++) }}</td>
                                 <td class="border border-black text-center p-2" rowspan="{{ $maxRows }}">{{ $staff->name }}</td>
                                 <td class="border border-black text-center p-2" rowspan="{{ $maxRows }}">{{ $staff->currentRank?->name }}</td>
                             @endif

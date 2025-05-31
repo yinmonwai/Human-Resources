@@ -46,7 +46,7 @@
                 @if (isset($status))
                     <div class="relative">
                         {{-- Division --}}
-                        <x-select wire:model.live="{{ $selectedDivision }}" :values="$divisions"
+                        <x-select-nrc wire:model.live="{{ $selectedDivision }}" :values="$divisions"
                             id="{{ $selectedDivision }}" class="w-52" placeholder='ဌာနခွဲရွေးပါ' />
                     </div>
 
