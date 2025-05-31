@@ -201,5 +201,11 @@ SELECT abroad_id , country_id from abroad_countries GROUP BY abroad_id , country
 
 ပုဒ်ကလေး ပုဒ်မ / dica   မှထည့်မည် 
 
-
-
+ဦးမျိုးမင်းလတ်
+ဒေါ်အိအိခင်
+ဒေါ်ဖြူဖြူဝင်း
+ဒေါ်အိသူအောင်
+ဒေါ်ဆုယမင်းတင်
+ဒေါ်သူသူ
+ဒေါ်မာမာလေး
+gender null

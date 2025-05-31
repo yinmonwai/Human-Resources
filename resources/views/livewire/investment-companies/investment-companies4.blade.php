@@ -101,7 +101,8 @@
                             <tr>
                                 <td class="border border-black p-2 font-semibold" colspan="2">ပေါင်း</td>
                                 <td class="border border-black p-2 font-semibold">{{ en2mm($second_payscales->sum('allowed_qty') + $first_payscales->sum('allowed_qty')) }}</td>
-                                <td class="border border-black p-2 font-semibold">{{$firststaffcount1+ $secondstaffcount ? en2mm($firststaffcount1+ $secondstaffcount):'-'}}</td>
+                                {{-- @dd($activeStaffCount1,$activeStaffCount2) --}}
+                                <td class="border border-black p-2 font-semibold">{{$activeStaffCount1+ $activeStaffCount2 ? en2mm($activeStaffCount1+ $activeStaffCount2):'-'}}</td>
                                 <td class="border border-black p-2 font-semibold">{{$secondVancancy +  $firstVacancy ? en2mm($secondVancancy +  $firstVacancy):'-' }}</td>
                             </tr>
 

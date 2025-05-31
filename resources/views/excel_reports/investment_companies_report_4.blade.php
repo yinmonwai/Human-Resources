@@ -174,7 +174,7 @@
                             <tr>
                                 <td colspan="2" style="font-weight: bold">ပေါင်း</td>
                                 <td style="font-weight: bold">{{ en2mm($second_payscales->sum('allowed_qty') + $first_payscales->sum('allowed_qty')) }}</td>
-                                <td style="font-weight: bold">{{$firststaffcount1+ $secondstaffcount ? en2mm($firststaffcount1+ $secondstaffcount):'-'}}</td>
+                                <td style="font-weight: bold">{{$activeStaffCount1+ $activeStaffCount2 ? en2mm($activeStaffCount1+ $activeStaffCount2):'-'}}</td>
                                 <td style="font-weight: bold">{{$secondVancancy +  $firstVacancy ? en2mm($secondVancancy +  $firstVacancy):'-' }}</td>
                             </tr>
 

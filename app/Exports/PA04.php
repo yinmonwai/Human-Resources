@@ -152,6 +152,14 @@ class PA04 implements FromView ,WithStyles
                 ],
             ],
         ]);
+
+        $sheet->getStyle("A18:E18")->applyFromArray([
+             'font' => [
+                'name' => 'Pyidaungsu',
+                'size' => 13,
+                'bold' => true,
+            ],
+        ]);
         $range = "C5:E$highestRow";
 
             $sheet->getStyle($range)->applyFromArray([

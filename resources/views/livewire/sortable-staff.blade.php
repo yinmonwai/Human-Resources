@@ -1,38 +1,11 @@
-<div  class=" w-screen">
+<div class="w-full">
+    <div class="flex justify-center w-full h-[83vh] overflow-y-auto">
+        <div class="w-full mx-auto px-3 py-4">
+            
+            <x-select-nrc wire:model.live="selectedRankId"  :values="$ranks" placeholder="Select..."/>
 
-   <div class=" w-96  ms-7">
-
-
-   <div class=" flex  gap-x-4   mt-10   justify-around">
-    <x-select-nrc
-    wire:model.live="selectedRankId"
-
-
-    class="block w-full p-2 text-sm border rounded"
-    :values="$ranks"
-    placeholder="Select..."
-/>
-
-
-{{--
-<x-select
-wire:model.live="selectDivisionId"
-
-
-class="block w-full p-2 text-sm border rounded"
-:values="$divisions"
-placeholder="Select..."
-/> --}}
-   </div>
-
-
-
-
-
-   </div>
-
-<div class="mt-5 flex justify-center items-center">
-    <div class="w-screen border border-gray-300">
+            <div class="mt-5">
+        <div class=" border border-gray-300">
 
         <!-- Move Up / Down & Save Buttons -->
         <div class="flex justify-start gap-x-4 items-center p-2 bg-gray-100">
@@ -78,4 +51,6 @@ placeholder="Select..."
         @endif
     </div>
 </div>
-
+        </div>
+    </div>
+</div>
