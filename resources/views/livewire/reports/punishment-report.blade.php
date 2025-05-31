@@ -5,10 +5,15 @@
             <x-primary-button type="button" wire:click="go_word()">WORD</x-primary-button>
             <h1 class="font-bold text-center text-base mb-1">ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန</h1>
             <h1 class="font-bold text-center text-base mb-1">Punishment Report</h1>
-             <div   class=" w-44">
+            <div class="flex items-center gap-2">
+                <div class="w-36">
                 <x-text-input 
                     wire:model.live='search'  placeholder="Search by Name"
+                    
                 />
+                </div>
+                <input type="month" wire:model.live="start_date"  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block p-2.5 font-arial"/>
+                <input type="month" wire:model.live="end_date"  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block p-2.5 font-arial"/>
             </div>
             <br>
             <table class="md:w-full">

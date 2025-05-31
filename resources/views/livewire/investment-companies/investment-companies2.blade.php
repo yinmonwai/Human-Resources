@@ -126,170 +126,203 @@
                                     $firstkachincount1 = $kachin_staffs
                                         ->where('gender_id', 1)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $firstkachincount2 = $kachin_staffs
                                         ->where('gender_id', 2)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $firstkayahcount1 = $kayah_staffs
                                         ->where('gender_id', 1)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $firstkayahcount2 = $kayah_staffs
                                         ->where('gender_id', 2)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $firstkayincount1 = $kayin_staffs
                                         ->where('gender_id', 1)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $firstkayincount2 = $kayin_staffs
                                         ->where('gender_id', 2)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $firstchincount1 = $chin_staffs
                                         ->where('gender_id', 1)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $firstchincount2 = $chin_staffs
                                         ->where('gender_id', 2)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $firstmoncount1 = $mon_staffs
                                         ->where('gender_id', 1)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $firstmoncount2 = $mon_staffs
                                         ->where('gender_id', 2)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $firstrakhinecount1 = $rakhine_staffs
                                         ->where('gender_id', 1)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $firstrakhinecount2 = $rakhine_staffs
                                         ->where('gender_id', 2)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $firstshancount1 = $shan_staffs
                                         ->where('gender_id', 1)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $firstsagaingcount1 = $sagaing_staffs
                                         ->where('gender_id', 1)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $firstshancount2 = $shan_staffs
                                         ->where('gender_id', 2)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $firstnptcount1 = $npt_staffs
                                         ->where('gender_id', 1)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $firstmdycount2 = $mdy_staffs
                                         ->where('gender_id', 2)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $firstmdycount1 = $mdy_staffs
                                         ->where('gender_id', 1)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $firstsagaingcount2 = $sagaing_staffs
                                         ->where('gender_id', 2)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $firstygncount2 = $ygn_staffs
                                         ->where('gender_id', 2)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $firstygncount1 = $ygn_staffs
                                         ->where('gender_id', 1)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $firstnptcount2 = $npt_staffs
                                         ->where('gender_id', 2)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $firstmagcount1 = $mag_staffs
                                         ->where('gender_id', 1)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $firstheadcount2 = $head_staffs
                                         ->where('gender_id', 2)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
                                     $firstheadcount1 = $head_staffs
                                         ->where('gender_id', 1)
                                         ->where('payscale_id', $payscale->id)
-                                        ->count();
-
+                                        ->whereNull('retire_type_id')
+                                        ->count();  
                                     $firstpagucount2 = $pagu_staffs
                                         ->where('gender_id', 2)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $firstpagucount1 = $pagu_staffs
                                         ->where('gender_id', 1)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $firstmagcount2 = $mag_staffs
                                         ->where('gender_id', 2)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $firstayacount2 = $aya_staffs
                                         ->where('gender_id', 2)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $firstayacount1 = $aya_staffs
                                         ->where('gender_id', 1)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $firsttntycount2 = $tnty_staffs
                                         ->where('gender_id', 2)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $firsttntycount1 = $tnty_staffs
                                         ->where('gender_id', 1)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $total_staffscount2 = $total_staffs
                                         ->where('gender_id', 2)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $total_staffscount1 = $total_staffs
                                         ->where('gender_id', 1)
                                         ->where('payscale_id', $payscale->id)
+                                        ->whereNull('retire_type_id')
                                         ->count();
                                 @endphp
 
@@ -414,150 +447,184 @@
                                 $firstkachincount1 = $kachin_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $firstkachincount2 = $kachin_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
 
                                 $firstkayahcount1 = $kayah_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
 
                                 $firstkayahcount2 = $kayah_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
 
                                 $firstkayincount1 = $kayin_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
 
                                 $firstkayincount2 = $kayin_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
 
                                 $firstchincount1 = $chin_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
 
                                 $firstchincount2 = $chin_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
 
                                 $firstmoncount1 = $mon_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
 
                                 $firstmoncount2 = $mon_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
 
                                 $firstrakhinecount1 = $rakhine_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
 
                                 $firstrakhinecount2 = $rakhine_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
 
                                 $firstshancount1 = $shan_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
 
                                 $firstshancount2 = $shan_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $firstsagaingcount1 = $sagaing_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $firstsagaingcount2 = $sagaing_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $firstmdycount1 = $mdy_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $firstmdycount2 = $mdy_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $firstnptcount1 = $npt_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $firstnptcount2 = $npt_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $firstygncount1 = $ygn_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $firstygncount2 = $ygn_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $firstheadcount1 = $head_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $firstheadcount2 = $head_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $firstmagcount1 = $mag_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $firstmagcount2 = $mag_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $firstpagucount1 = $pagu_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $firstpagucount2 = $pagu_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $firsttntycount1 = $tnty_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $firsttntycount2 = $tnty_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $firstayacount1 = $aya_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $firstayacount2 = $aya_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $firsttotalstaff1 = $total_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $firsttotalstaff2 = $total_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                             @endphp
 
@@ -693,20 +760,24 @@
                                     foreach ($regions as $key => $collection) {
                                         $counts[$key][1] = $collection
                                             ->where('gender_id', 1)
+                                            ->whereNull('retire_type_id')
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                         $counts[$key][2] = $collection
                                             ->where('gender_id', 2)
+                                            ->whereNull('retire_type_id')
                                             ->where('payscale_id', $payscale->id)
                                             ->count();
                                     }
 
                                     $total_staffscount1 = $total_staffs
                                         ->where('gender_id', 1)
+                                        ->whereNull('retire_type_id')
                                         ->where('payscale_id', $payscale->id)
                                         ->count();
                                     $total_staffscount2 = $total_staffs
                                         ->where('gender_id', 2)
+                                        ->whereNull('retire_type_id')
                                         ->where('payscale_id', $payscale->id)
                                         ->count();
                                 @endphp
@@ -734,154 +805,188 @@
                                 $secondkachincount1 = $kachin_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $secondkachincount2 = $kachin_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
 
                                 $secondkayahcount1 = $kayah_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $secondkayahcount2 = $kayah_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
 
                                 $secondkayincount1 = $kayin_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $secondkayincount2 = $kayin_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
 
                                 $secondchincount1 = $chin_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $secondchincount2 = $chin_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
 
                                 $secondmoncount1 = $mon_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $secondmoncount2 = $mon_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
 
                                 $secondrakhinecount1 = $rakhine_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $secondrakhinecount2 = $rakhine_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
 
                                 $secondshancount1 = $shan_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $secondshancount2 = $shan_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
 
                                 $secondsagaingcount1 = $sagaing_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $secondsagaingcount2 = $sagaing_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
 
                                 $secondmdycount1 = $mdy_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $secondmdycount2 = $mdy_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
 
                                 $secondnptcount1 = $npt_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $secondnptcount2 = $npt_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
 
                                 $secondygncount1 = $ygn_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $secondygncount2 = $ygn_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
 
                                 $secondheadcount1 = $head_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $secondheadcount2 = $head_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
 
                                 $secondmagcount1 = $mag_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $secondmagcount2 = $mag_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
 
                                 $secondpagucount1 = $pagu_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $secondpagucount2 = $pagu_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
 
                                 $secondtntycount1 = $tnty_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $secondtntycount2 = $tnty_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
 
                                 $secondayacount1 = $aya_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $secondayacount2 = $aya_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
 
                                 $secondtotalstaff1 = $total_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                 $secondtotalstaff2 = $total_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                             @endphp
 
@@ -996,338 +1101,406 @@
                                     $kachin_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $kachin_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
                                      $totalkachinecount2 =
                                     $kachin_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $kachin_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $totalkayahcount1 =
                                     $kayah_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $kayah_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $totalkayahcount2 =
                                     $kayah_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $kayah_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $totalkayincount1 =
                                     $kayin_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $kayin_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $totalkayincount2 =
                                     $kayin_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $kayin_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $totalchincount1 =
                                     $chin_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $chin_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $totalmoncount1 =
                                     $mon_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $mon_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
                                     
                                     $totalchincount2 =
                                     $chin_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $chin_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $totalmoncount2 =
                                     $mon_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $mon_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $totalrakhinecount1 =
                                     $rakhine_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $rakhine_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $totalrakinecount2 =
                                     $rakhine_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $rakhine_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $totalshancount1 =
                                     $shan_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $shan_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                         $totalshancount2 =
                                     $shan_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $shan_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                      $totalsagaingcount1 =
                                     $sagaing_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $sagaing_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $totalsagaingcount2 =
                                     $sagaing_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $sagaing_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $totalmdycount1 =
                                     $mdy_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $mdy_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $totalmdycount2 =
                                     $mdy_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $mdy_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $totalnptcount1 =
                                     $npt_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $npt_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
                                     $totalnptcount2 =
                                     $npt_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $npt_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $totalygncount1 =
                                     $ygn_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $ygn_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $totalygncount2 =
                                     $ygn_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $ygn_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $totalheadcount1 =
                                     $head_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $head_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $totalheadcount2 =
                                     $head_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $head_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $totalmagcount1 =
                                     $mag_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $mag_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $totalmagcount2 =
                                     $mag_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $mag_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $totalpagucount1 =
                                     $pagu_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $pagu_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $totalpagucount2 =
                                     $pagu_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $pagu_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $totaltntycount1 =
                                     $tnty_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $tnty_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $totaltntycount2 =
                                     $tnty_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $tnty_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $totalayacount1 =
                                     $aya_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $aya_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $totalayacount2 =
                                     $aya_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $aya_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $totalstaffcount1 =
                                     $total_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $total_staffs
                                         ->where('gender_id', 1)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                                     $totalstaffcount2 =
                                     $total_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $second_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count() +
                                     $total_staffs
                                         ->where('gender_id', 2)
                                         ->whereIn('payscale_id', $first_payscales->pluck('id'))
+                                        ->whereNull('retire_type_id')
                                         ->count();
 
                             @endphp
@@ -1442,138 +1615,172 @@
                                 $thirdkachincount1 = $kachin_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                     $thirdkachincount2 = $kachin_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                     $thirdkayahcount1 = $kayah_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                     $thirdkayahcount2 = $kayah_staffs
                                     ->where('gender_id', 2)
+                                    ->whereNull('retire_type_id')
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                     ->count();
                                     $thirdkayincount1 = $kayin_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                     $thirdkayincount2 = $kayin_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                     $thirdchincount1 = $chin_staffs
                                     ->where('gender_id', 1)
+                                    ->whereNull('retire_type_id')
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                     ->count();
                                     $thirdchincount2 = $chin_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                     $thirdmoncount1 = $mon_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                     $thirdmoncount2 = $mon_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                     $thirdrakhinecount1 = $rakhine_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                     $thirdrakhinecount2 = $rakhine_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                     $thirdshancount1 = $shan_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                     $thirdshancount2 = $shan_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                     $thirdsagaingcount1 = $sagaing_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                     $thirdsagaingcount2 = $sagaing_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                     $thirdmdycount1 = $mdy_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                     $thirdmdycount2 = $mdy_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                     $thirdnptcount1 = $npt_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                     $thirdnptcount2 = $npt_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                     $thirdygncount1 = $ygn_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                     $thirdygncount2 = $ygn_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                     $thirdheadcount1 = $head_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                     $thirdheadcount2 = $head_staffs
                                     ->where('gender_id', 2)
+                                    ->whereNull('retire_type_id')
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
                                     ->count();
                                     $thirdmagcount1 = $mag_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                     $thirdmagcount2 = $mag_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                     $thirdpagucount1 = $pagu_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                     $thirdpagucount2 = $pagu_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                     $thirdtntycount1 = $tnty_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                     $thirdtntycount2 = $tnty_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                     $thirdayacount1 = $aya_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                     $thirdayacount2 = $aya_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                     $thirdtotalstaffcount1 = $total_staffs
                                     ->where('gender_id', 1)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                                     $thirdtotalstaffcount2 = $total_staffs
                                     ->where('gender_id', 2)
                                     ->whereIn('payscale_id', $third_payscales->pluck('id'))
+                                    ->whereNull('retire_type_id')
                                     ->count();
                             @endphp
                             <td class="border border-black p-2 font-semibold">

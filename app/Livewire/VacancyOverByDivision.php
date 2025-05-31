@@ -58,15 +58,14 @@ public function go_word()
         'marginBottom' => \PhpOffice\PhpWord\Shared\Converter::inchToTwip(0.7),
     ]);
 
-    if (!is_null($this->selectedDivisionId)) {
-        $divisionName = getDivisionBy($this->selectedDivisionId)->name;
-        $section->addText($divisionName, ['bold' => true, 'size' => 14], ['align' => 'center']);
-    }
-
     $phpWord->addTitleStyle(1, ['bold' => true, 'size' => 13], ['alignment' => 'center']);
     $phpWord->addTitleStyle(2, ['bold' => false, 'size' => 13], ['alignment' => 'center']);
     $phpWord->addTitleStyle(3, ['bold' => false, 'font' => 'Pyidaungsu Number', 'size' => 13], ['alignment' => 'right']);
     $section->addTitle('ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုးဦးစီးဌာန', 1);
+    if (!is_null($this->selectedDivisionId)) {
+        $divisionName = getDivisionBy($this->selectedDivisionId)->name;
+        $section->addText($divisionName, ['bold' => true, 'size' => 13], ['align' => 'center']);
+    }
     $section->addTitle('ဖွဲ့စည်းပုံ ၊ ခွင့်ပြု ၊ လစ်လပ်အင်အားစာရင်း', 2);
     $section->addTitle(formatDMYmm(Carbon::now()), 3);
 

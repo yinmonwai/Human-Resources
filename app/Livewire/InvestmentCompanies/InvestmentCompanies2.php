@@ -422,6 +422,7 @@ class InvestmentCompanies2 extends Component
         $npt_staffs = Staff::where('current_division_id', 13)->get();
         $ygn_staffs = Staff::where('current_division_id', 12)->get();
         $head_staffs = Staff::whereHas('current_division', fn ($query) => $query->where('division_type_id', 1))->get();
+       
         $mag_staffs = Staff::where('current_division_id', 22)->get();
         $pagu_staffs = Staff::where('current_division_id', 21)->get();
         $tnty_staffs = Staff::where('current_division_id', 19)->get();

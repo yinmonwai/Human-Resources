@@ -13,6 +13,8 @@ class PunishmentReport extends Component
 {
     use WithPagination;
     public $search = '';
+    public $start_date;
+    public $end_date;
     public function go_pdf(){
         $staffs = Staff::get();
         $data = [
@@ -25,9 +27,29 @@ class PunishmentReport extends Component
     }
     public function go_word()
     {
-        $staffs = Staff::with(['punishments.penalty_type', 'currentRank'])
+        // $staffs = Staff::with(['punishments.penalty_type', 'currentRank'])
+        // ->where('name', 'like', '%' . $this->search . '%')
+        // ->whereHas('punishments')
+        // ->get();
+
+        $staffs = Staff::with(['punishments.penalty_type'])
         ->where('name', 'like', '%' . $this->search . '%')
-        ->whereHas('punishments')
+        ->whereHas('punishments', function ($query) {
+            if ($this->start_date && $this->end_date) {
+                [$startYear, $startMonth] = explode('-', $this->start_date);
+                [$endYear, $endMonth] = explode('-', $this->end_date);
+                $query->whereRaw('YEAR(from_date) * 100 + MONTH(from_date) BETWEEN ? AND ?', [
+                    $startYear * 100 + $startMonth,
+                    $endYear * 100 + $endMonth,
+                ]);
+            } elseif ($this->start_date) {
+                [$year, $month] = explode('-', $this->start_date);
+                $query->whereRaw('YEAR(from_date) = ? AND MONTH(from_date) = ?', [$year, $month]);
+            } elseif ($this->end_date) {
+                [$year, $month] = explode('-', $this->end_date);
+                $query->whereRaw('YEAR(from_date) = ? AND MONTH(from_date) = ?', [$year, $month]);
+            }
+        })
         ->get();
         $phpWord = new PhpWord();
         $section = $phpWord->addSection([
@@ -67,15 +89,37 @@ class PunishmentReport extends Component
         return response()->download($tempFile, $fileName)->deleteFileAfterSend(true);
     }
 
+
 public function render()
 {
-    $staffs = Staff::with(['punishments.penalty_type'])->where('name', 'like', '%' . $this->search . '%')->whereHas('punishments')->paginate(20);
-        $currentPage = $staffs->currentPage();
-        $perPage = $staffs->perPage();
-        $startIndex = ($currentPage - 1) * $perPage + 1;
+    $staffs = Staff::with(['punishments.penalty_type'])
+        ->where('name', 'like', '%' . $this->search . '%')
+        ->whereHas('punishments', function ($query) {
+            if ($this->start_date && $this->end_date) {
+                $start = explode('-', $this->start_date);
+                $end = explode('-', $this->end_date);
 
+                $query->where(function ($q) use ($start, $end) {
+                    $q->whereRaw('YEAR(from_date) * 100 + MONTH(from_date) BETWEEN ? AND ?', [
+                        $start[0] * 100 + $start[1],
+                        $end[0] * 100 + $end[1]
+                    ]);
+                });
+            } elseif ($this->start_date) {
+                $start = explode('-', $this->start_date);
+                $query->whereRaw('YEAR(from_date) = ? AND MONTH(from_date) = ?', [$start[0], $start[1]]);
+            } elseif ($this->end_date) {
+                $end = explode('-', $this->end_date);
+                $query->whereRaw('YEAR(from_date) = ? AND MONTH(from_date) = ?', [$end[0], $end[1]]);
+            }
+        })
+        ->paginate(20);
 
-    return view('livewire.reports.punishment-report',[
+    $currentPage = $staffs->currentPage();
+    $perPage = $staffs->perPage();
+    $startIndex = ($currentPage - 1) * $perPage + 1;
+
+    return view('livewire.reports.punishment-report', [
         'staffs' => $staffs,
         'startIndex' => $startIndex,
     ]);
