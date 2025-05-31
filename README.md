@@ -200,3 +200,6 @@ SELECT abroad_id , country_id from abroad_countries GROUP BY abroad_id , country
 
 
 ပုဒ်ကလေး ပုဒ်မ / dica   မှထည့်မည် 
+
+
+

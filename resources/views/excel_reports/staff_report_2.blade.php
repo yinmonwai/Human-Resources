@@ -44,10 +44,9 @@
                             <td>{{$staff->nrc_region_id?->name . $staff->nrc_township_code?->name . $staff->nrc_sign?->name .en2mm( $staff->nrc_code ) }}</td>
                             @php
                                     $dob = \Carbon\Carbon::parse($staff->dob);
-                                    $now = \Carbon\Carbon::now();
-                                    $years = $dob->diff($now)->y;
-                                    $months = ceil($dob->copy()->addYears($years)->diffInMonths($now));
-                                    $age = $years . ' နှစ် ၊ ' . $months . ' လ';
+                                   $now = \Carbon\Carbon::now()->endOfMonth();
+                                     $diff = $dob->diff($now);
+                                    $age = $diff->y . ' နှစ် ၊ ' . $diff->m . ' လ';
                                 @endphp
                             <td>
                                 {{formatDMYmm($staff->dob)}}
@@ -56,10 +55,9 @@
                             </td>
                             @php
                                     $government_staff_started_date = \Carbon\Carbon::parse($staff->government_staff_started_date,);
-                                    $now = \Carbon\Carbon::now();
-                                    $years = $government_staff_started_date->diff($now)->y;
-                                    $months = ceil($government_staff_started_date->copy()->addYears($years)->diffInMonths($now));
-                                    $age = $years . ' နှစ် ၊ ' . $months . ' လ';
+                                   $now = \Carbon\Carbon::now()->endOfMonth();
+                                     $diff = $government_staff_started_date->diff($now);
+                                    $age = $diff->y . ' နှစ် ၊ ' . $diff->m . ' လ';
                                 @endphp
                             <td>
                                 {{formatDMYmm($staff->government_staff_started_date)}}
@@ -68,10 +66,9 @@
                             </td>
                             @php
                                     $current_rank_date = \Carbon\Carbon::parse($staff->current_rank_date);
-                                    $now = \Carbon\Carbon::now();
-                                    $years = $current_rank_date->diff($now)->y;
-                                    $months = ceil($current_rank_date->copy()->addYears($years)->diffInMonths($now));
-                                    $age = $years . ' နှစ် ၊ ' . $months . ' လ';
+                                   $now = \Carbon\Carbon::now()->endOfMonth();
+                                     $diff = $current_rank_date->diff($now);
+                                    $age = $diff->y . ' နှစ် ၊ ' . $diff->m . ' လ';
 
                                 @endphp
                             <td>
@@ -90,16 +87,16 @@
                                 @foreach ($staff->staff_educations as  $key=>  $edu)
                                     <div class="mb-2">
                                         <span>{{ $edu->education?->name }}</span>
-                                        @if($key > 0 ) 
+                                        @if($key > 0 )
                                         ,
-                                        @endif 
+                                        @endif
                                     </div>
                                 @endforeach
                             </td>
                              <td>
                                 {{ formatDMYmm(Carbon\Carbon::parse($staff->dob)->addYears($pension)->format('d-m-Y')) }}
-                            </td> 
-                            
+                            </td>
+
                         </tr>
                       @endforeach
                     </tbody>
