@@ -94,10 +94,6 @@
                             <td class="border border-black text-center p-2">{{ $firstTraining->location }}</td>
                             <td class="border border-black text-center p-2">{{ $firstTraining->remark }}
                             </td>
-
-                            {{-- <td class="border border-black text-center p-2">
-                                {{ $firstTraining->remark }}
-                            </td> --}}
                         </tr>
 
                         <!-- For remaining trainings, create new rows -->
@@ -120,19 +116,14 @@
                                 <td class="border border-black text-center p-2">{{formatDMYmm($training->to_date)}}</td>
                                 <td class="border border-black text-center p-2">{{ $training->location }}</td>
                                 <td class="border border-black text-center p-2">{{ $training->remark }}</td>
-                                {{-- <td class="border border-black text-center p-2">
-                                    {{ $training->remark }}
-                                </td> --}}
+                              
                             </tr>
                         @endforeach
                     @endif
                 @endforeach
-
-
-
                 </tbody>
 
-                {{-- <tbody>
+                <tbody>
                     @foreach($staffs as $staff)
                     <tr>
                         <td class="border border-black text-center p-2">{{ $loop->index+1}}</td>
@@ -164,7 +155,7 @@
                         </td>
                     </tr>
                     @endforeach
-                </tbody> --}}
+                </tbody>
                 
 
 

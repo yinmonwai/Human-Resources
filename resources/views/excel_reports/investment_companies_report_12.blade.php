@@ -107,7 +107,7 @@
                         $count4 = $low_q->where('retire_type_id', 1)->count();
 
                         $total2 =
-                            ($low_dlimit_staffs2 +
+                            ($low_dlimit_staffs +
                             $low_new_staffs2 +
                             $low_transfer_new_staffs) -
                             ($low_leave_staffs2 +
@@ -140,7 +140,6 @@
                         $count4 = $low_q2->where('retire_type_id', 1)->count();
                         $total4 =
                             ($low_dlimit_staffs2 +
-                            $low_dlimit_staffs2 +
                             $low_new_staffs2 +
                             $low_transfer_new_staffs2) -
                             ($low_leave_staffs2 +
