@@ -89,7 +89,7 @@ public function go_word()
             }) as $rank) {
                 $allowed = $rank->divisionRanks->where('division_id', $this->selectedDivisionId)->sum('allowed_qty');
                 $count = $rank->staffs->where('current_division_id', $this->selectedDivisionId)->count();
-                $diff = $allowed-$count;
+                $diff = $count-$allowed;
 
                 if ($allowed || $count) {
                     $table->addRow();
@@ -97,7 +97,7 @@ public function go_word()
                     $table->addCell(5000)->addText($rank->name, null, ['indentation' => ['left' => 100], 'alignment' => 'left', 'spaceBefore'=> 0,'spaceAfter'=>0]);
                     $table->addCell(3000)->addText($allowed ? en2mm($allowed) : '-', null, ['indentation' => ['center' => 100], 'alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
                     $table->addCell(4000)->addText($count ? en2mm($count) : '-', null, ['indentation' => ['center' => 100], 'alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
-                    $table->addCell(4000)->addText($diff ? en2mm($diff) : '-', null, ['indentation' => ['center' => 100], 'alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
+                    $table->addCell(4000)->addText($diff ?$diff > 0? '(+)'.en2mm($diff):en2mm($diff) :'-', null, ['indentation' => ['center' => 100], 'alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
                     $table->addCell(2000)->addText('', null, ['indentation' => ['left' => 100], 'alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
                 }
 
@@ -113,7 +113,7 @@ public function go_word()
     $table->addCell(5000)->addText('ပေါင်း', ['bold' => true], ['indentation' => ['left' => 100], 'alignment' => 'left', 'spaceBefore'=> 0,'spaceAfter'=>0]);
     $table->addCell(3000)->addText(en2mm($totalAllowed), ['bold' => true],['indentation' => ['left' => 100], 'alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
     $table->addCell(4000)->addText(en2mm($totalStaff), ['bold' => true],['indentation' => ['left' => 100], 'alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
-    $table->addCell(4000)->addText(en2mm($totalAllowed-$totalStaff), ['bold' => true], ['indentation' => ['left' => 100], 'alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
+    $table->addCell(4000)->addText(en2mm($totalStaff - $totalAllowed), ['bold' => true], ['indentation' => ['left' => 100], 'alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
     $table->addCell(2000)->addText('', null, ['indentation' => ['left' => 100], 'alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
 
        $writer = \PhpOffice\PhpWord\IOFactory::createWriter($phpWord, 'Word2007');
