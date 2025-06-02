@@ -22,20 +22,6 @@ class CalculationSystem extends Component
         return Excel::download(new CS($this->staff_id
     ), 'CS.xlsx');
     }
-    
-//     private function calc_points($diff)
-// {
-//     $points = $diff->y; // Start with years
-
-//     if ($diff->m >= 6) {
-//         $points++; // Add 1 if months >= 6
-//     } else {
-//         // The months & days will be carried over to the next lower position
-//         return ['points' => $points, 'remaining_months' => $diff->m, 'remaining_days' => $diff->d];
-//     }
-
-//     return ['points' => $points, 'remaining_months' => 0, 'remaining_days' => 0];
-// }
 private function calc_points($diff) {
     $points = 0;
 
@@ -96,7 +82,6 @@ private function calc_points($diff) {
     $staff = Staff::where('id', $this->staff_id)->first();
     $promotions = Promotion::where('staff_id', $this->staff_id)->get();
 
-    // Build promotion chain
     $promotion_chain = [];
     $current_rank_id = $staff->current_rank_id;
 
@@ -111,7 +96,6 @@ private function calc_points($diff) {
         $current_rank_id = $promotion->previous_rank_id;
     }
 
-    // Fill segments
     $points_segments = [];
 
     for ($i = 0; $i < count($promotion_chain); $i++) {
@@ -123,7 +107,6 @@ private function calc_points($diff) {
         $points_segments[] = $this->calc_points(dateDiff($start, $end));
     }
 
-    // Fill next segment if gov start date is available and promotions < 4
     if (count($promotion_chain) < 4 && count($promotion_chain) > 0) {
         $last_promo_date = \Carbon\Carbon::parse(end($promotion_chain)->promotion_date)->subDay();
         $points_segments[] = $this->calc_points(
@@ -131,7 +114,6 @@ private function calc_points($diff) {
         );
     }
 
-    // Pad with 0s to make 4 segments
     while (count($points_segments) < 4) {
         $points_segments[] = 0;
     }
@@ -153,6 +135,4 @@ private function calc_points($diff) {
         'total_points' => $total_points,
     ]);
 }
-
-
 }

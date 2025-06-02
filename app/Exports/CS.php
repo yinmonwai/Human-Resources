@@ -60,34 +60,60 @@ class CS implements FromView ,WithStyles
     {
        
         $today = \Carbon\Carbon::now();
-        $staff = Staff::where('id', $this->staff_id)->first();
-        $promotions = Promotion::where('staff_id', $this->staff_id)->get();
-        $first_promotion = $this->promotion_stages($staff->current_rank_id);
-        $second_promotion = $first_promotion ? $this->promotion_stages($first_promotion->previous_rank_id) : null;
-        $third_promotion = $second_promotion ? $this->promotion_stages($second_promotion?->previous_rank_id) : null;
-        $fourth_promotion = $third_promotion ? $this->promotion_stages($third_promotion->previous_rank_id) : null;
-        $first_promotion_points = $this->calc_points(dateDiff($first_promotion?->promotion_date, $today));
-        $second_promotion_points = $second_promotion ? $this->calc_points(dateDiff($second_promotion?->promotion_date, \Carbon\Carbon::parse($first_promotion?->promotion_date)->subDay())) : 0;
+    $staff = Staff::where('id', $this->staff_id)->first();
+    $promotions = Promotion::where('staff_id', $this->staff_id)->get();
 
-        $third_promotion_points = $third_promotion ? $this->calc_points(dateDiff($third_promotion?->promotion_date, \Carbon\Carbon::parse($second_promotion->promotion_date)->subDay())) : 0;
-       
-        $fourth_promotion_points=$this->calc_points(dateDiff($staff->government_staff_started_date, \Carbon\Carbon::parse($third_promotion->promotion_date)->subDay()));
-                        // dd($fourth_promotion_points);
-        $total_points = $first_promotion_points + $second_promotion_points + $third_promotion_points + $fourth_promotion_points;
+    $promotion_chain = [];
+    $current_rank_id = $staff->current_rank_id;
+
+    while ($current_rank_id && count($promotion_chain) < 4) {
+        $promotion = Promotion::where('staff_id', $this->staff_id)
+                              ->where('rank_id', $current_rank_id)
+                              ->first();
+
+        if (!$promotion) break;
+
+        $promotion_chain[] = $promotion;
+        $current_rank_id = $promotion->previous_rank_id;
+    }
+
+    $points_segments = [];
+
+    for ($i = 0; $i < count($promotion_chain); $i++) {
+        $start = $promotion_chain[$i]->promotion_date;
+        $end = $i === 0 
+            ? $today 
+            : \Carbon\Carbon::parse($promotion_chain[$i - 1]->promotion_date)->subDay();
+
+        $points_segments[] = $this->calc_points(dateDiff($start, $end));
+    }
+
+    if (count($promotion_chain) < 4 && count($promotion_chain) > 0) {
+        $last_promo_date = \Carbon\Carbon::parse(end($promotion_chain)->promotion_date)->subDay();
+        $points_segments[] = $this->calc_points(
+            dateDiff($staff->government_staff_started_date, $last_promo_date)
+        );
+    }
+
+    while (count($points_segments) < 4) {
+        $points_segments[] = 0;
+    }
+
+    $total_points = array_sum($points_segments);
+
         return view('excel_reports.calculation_system',[
             'staff' => $staff,
-            'promotions' => $promotions,
-            'today' => $today,
-            'first_promotion' => $first_promotion,
-            'second_promotion' => $second_promotion,
-            'third_promotion' => $third_promotion,
-            'fourth_promotion' => $fourth_promotion,
-            'first_promotion_points' => $first_promotion_points,
-            'second_promotion_points' => $second_promotion_points,
-            'third_promotion_points' => $third_promotion_points,
-            'fourth_promotion_points' => $fourth_promotion_points,
-            'total_points' => $total_points,
-
+        'promotions' => $promotions,
+        'today' => $today,
+        'first_promotion' => $promotion_chain[0] ?? null,
+        'second_promotion' => $promotion_chain[1] ?? null,
+        'third_promotion' => $promotion_chain[2] ?? null,
+        'fourth_promotion' => $promotion_chain[3] ?? null,
+        'first_promotion_points' => $points_segments[0],
+        'second_promotion_points' => $points_segments[1],
+        'third_promotion_points' => $points_segments[2],
+        'fourth_promotion_points' => $points_segments[3],
+        'total_points' => $total_points,
         ]);
     }
     public function styles(Worksheet $sheet)
@@ -114,7 +140,7 @@ class CS implements FromView ,WithStyles
         // $sheet->setPrintGridlines(true);
 
         // Dynamically calculate the highest row and column
-        $highestRow = $sheet->getHighestRow() - 1; // e.g. 19
+        $highestRow = $sheet->getHighestRow(); // e.g. 19
         $highestColumn = $sheet->getHighestColumn(); // e.g. 'N'
 
         $sheet->getColumnDimension('A')->setWidth(30);
