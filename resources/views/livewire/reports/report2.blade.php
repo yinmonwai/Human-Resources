@@ -1,4 +1,4 @@
-<div class="w-full">
+{{-- <div class="w-full"> --}}
     <div class="flex justify-center w-full h-[83vh] overflow-y-auto">
         <div class="w-full mx-auto px-3 py-4">
             {{-- <x-primary-button type="button" wire:click="go_pdf()">PDF</x-primary-button> --}}
@@ -160,7 +160,7 @@
 
         </div>
     </div>
-</div>
+{{-- </div> --}}
 
 @push('styles')
     <link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.css" rel="stylesheet">
