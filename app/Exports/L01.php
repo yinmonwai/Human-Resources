@@ -96,12 +96,18 @@ class L01 implements FromView ,WithStyles
     
     public function staffCount($division)
     {
-        return Staff::where("current_division_id", $division)->count();
+        return Staff::where("current_division_id", $division)
+        ->where('current_rank_id', '!=', 23)
+        ->whereNull('retire_type_id')
+        ->count();
     }
     public function leaveCount($division)
     {
         $totalLeaveCount = 0;
-        $staffs = Staff::where("current_division_id", $division)->get();
+        $staffs = Staff::where("current_division_id", $division)
+        ->where('current_rank_id', '!=', 23)
+        ->whereNull('retire_type_id')
+        ->get();
         
         foreach ($staffs as $staff) {
             
@@ -122,7 +128,10 @@ class L01 implements FromView ,WithStyles
     public function leaveType($division, $leave_type_id)
     {
         $totalCount = 0;
-        $staffs = Staff::where("current_division_id", $division)->get();
+        $staffs = Staff::where("current_division_id", $division)
+        ->where('current_rank_id', '!=', 23)
+        ->whereNull('retire_type_id')
+        ->get();
 
         foreach ($staffs as $staff) {
             $leaveCount = Leave::where('staff_id', $staff->id)
