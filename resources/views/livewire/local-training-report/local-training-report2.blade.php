@@ -4,13 +4,8 @@
     </x-slot>
     <div class="flex justify-center w-full h-[83vh] overflow-y-auto">
         <div class="w-full mx-auto px-3 py-4">
-            {{-- <x-primary-button type="button" wire:click="go_pdf()">PDF</x-primary-button> --}}
             <x-primary-button type="button" wire:click="go_word()">WORD</x-primary-button>
             <br><br>
-            {{-- <div class=" w-52">
-                <x-text-input wire:model.live='nameSearch' />
-
-            </div> --}}
             <div class=" mt-9"> <x-select : wire:model.live='trainingLocation' :values="[
 
         ['id' => 3, 'name' => 'အားလုံး'],
@@ -21,16 +16,8 @@
 
     ]" />
             </div>
-            {{-- <div class="w-1/3">
-                <x-select wire:model="letter_type_id" :values="$letter_types" placeholder="စာအဆင့်အတန်းရွေးပါ"
-                    id="letter_type_id" name="letter_type_id" class="mt-11 block w-full" required />
-
-                <x-input-error class="mt-2" :messages="$errors->get('letter_type_id')" />
-            </div>
-            <br> --}}
             <h1 class="text-center text-sm font-bold">ရင်းနှီးမြှုပ်နှံမှုနှင့်နိုင်ငံခြားစီးပွားဆက်သွယ်ရေးဝန်ကြီးဌာန</h1>
             <h1 class="text-center text-sm font-bold">ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန</h1>
-            {{-- <h1 class="text-center text-sm font-bold">Local Training Report2</h1> --}}
 
 
             <table class="md:w-full mt-9">
@@ -65,17 +52,11 @@
                     
                         <tr>
                             <td class="border border-black text-center p-1">
-                                {{-- {{ en2mm($loop->index + 1) }} --}}
                                 {{ en2mm(++$count) }}
                             </td>
                             <td class="border border-black  text-left p-1">
                                 {{ $staff->name }}<br>{{$staff->currentRank?->name}}
                             </td>
-                            {{-- <td class="border border-black border-b-0 text-left p-1">
-                                {{  }}
-                            </td>  --}}
-
-                            <!-- First training record -->
                             
                                     <td class="border border-black text-center p-2">
                                         {{ $staff->staff_educations->map(function ($education) {
@@ -96,7 +77,6 @@
                             </td>
                         </tr>
 
-                        <!-- For remaining trainings, create new rows -->
                         @foreach($staff->trainings->whereIn('training_location_id', $trainingLocation == 3 ? [1, 2] : $trainingLocation
                             )->skip(1) as $training)
                             <tr>
@@ -123,12 +103,12 @@
                 @endforeach
                 </tbody>
 
-                <tbody>
+                {{-- <tbody>
                     @foreach($staffs as $staff)
                     <tr>
                         <td class="border border-black text-center p-2">{{ $loop->index+1}}</td>
                         <td class="border border-black text-center p-2">{{ $staff->name}}</td>
-                        <td class="border border-black text-center p-2">{{ $staff->current_rank->name}}</td>
+                        <td class="border border-black text-center p-2">{{ $staff->current_rank?->name}}</td>
 
                         <td class="border border-black text-center p-2">
                             @foreach($staff->abroads as $abroad){{ $abroad->from_date}}
@@ -147,16 +127,16 @@
                         <td class="border border-black text-left p-1">
                             @foreach ($staff->staff_educations as $edu)
                             <div>
-                                <span>{{ $edu->education_group->name }}</span>
-                                <span>{{ $edu->education_type->name }}</span>
-                                <span>{{ $edu->education->name }}</span>
+                                <span>{{ $edu->education_group?->name }}</span>
+                                <span>{{ $edu->education_type?->name }}</span>
+                                <span>{{ $edu->education?->name }}</span>
                             </div>
                             @endforeach
                         </td>
                     </tr>
                     @endforeach
                 </tbody>
-                
+                 --}}
 
 
             </table>

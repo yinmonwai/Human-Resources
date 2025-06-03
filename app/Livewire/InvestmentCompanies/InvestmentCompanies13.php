@@ -98,18 +98,18 @@ class InvestmentCompanies13 extends Component
         'marginBottom'=> \PhpOffice\PhpWord\Shared\Converter::inchToTwip(0.5),   // 0.5 inch
     ]);
     $phpWord->addTitleStyle(1, ['bold' => true, 'size' => 13], ['alignment' => 'center','spaceBefore' => 200]);
-    $phpWord->addTitleStyle(2, ['bold' => true, 'size' => 13], ['alignment' => 'center']);
+    $phpWord->addTitleStyle(2, ['bold' => true, 'size' => 13], ['alignment'=>'center','spaceBefore'=>0, 'spaceAfter'=>0, 'lineHeight' => 1.0]);
     $section->addTitle('ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန', 1);
     // $section->addTitle($group, 2);
     $section->addTitle($group.'ရရှိသူများစာရင်း', 2);
     $table = $section->addTable(['borderSize' => 8, 'cellMargin' => 4]);
     $table->addRow(50, ['tblHeader' => true]);
-    $table->addCell(700)->addText('စဥ်', ['bold' => true],['alignment'=>'center','spaceBefore'=>100]);
-    $table->addCell(3500)->addText('အမည်/ရာထူး', ['bold' => true],['alignment'=>'center','spaceBefore'=>100]);
-    $table->addCell(3500)->addText('ရရှိသောဘွဲ့', ['bold' => true],['alignment'=>'center','spaceBefore'=>100]);
-    $table->addCell(2000)->addText('ခုနှစ်', ['bold' => true],['alignment'=>'center','spaceBefore'=>100]);
-    $table->addCell(2000)->addText('နိုင်ငံ', ['bold' => true],['alignment'=>'center','spaceBefore'=>100]);
-    $table->addCell(1500)->addText('တက္ကသိုလ်/ကျောင်း', ['bold' => true],['alignment'=>'center','spaceBefore'=>100]);
+    $table->addCell(700)->addText('စဥ်', ['bold' => true],['alignment'=>'center','spaceBefore'=>0, 'spaceAfter'=>0, 'lineHeight' => 1.0]);
+    $table->addCell(4000)->addText('အမည်/ရာထူး', ['bold' => true],['alignment'=>'center','spaceBefore'=>0, 'spaceAfter'=>0 , 'lineHeight' => 1.0]);
+    $table->addCell(3500)->addText('ရရှိသောဘွဲ့', ['bold' => true],['alignment'=>'center','spaceBefore'=>0, 'spaceAfter'=>0 , 'lineHeight' => 1.0]);
+    $table->addCell(2000)->addText('ခုနှစ်', ['bold' => true],['alignment'=>'center','spaceBefore'=>0, 'spaceAfter'=>0 , 'lineHeight' => 1.0]);
+    $table->addCell(2000)->addText('နိုင်ငံ', ['bold' => true],['alignment'=>'center','spaceBefore'=>0, 'spaceAfter'=>0 , 'lineHeight' => 1.0]);
+    $table->addCell(1500)->addText('တက္ကသိုလ်/ကျောင်း', ['bold' => true],['alignment'=>'center','spaceBefore'=>0, 'spaceAfter'=>0 , 'lineHeight' => 1.0]);
     $serialNumber = 1;
 
 
@@ -136,10 +136,10 @@ class InvestmentCompanies13 extends Component
 
             // Merge Serial and Name columns
             if ($i === 0) {
-                $table->addCell(700, ['vMerge' => 'restart'])->addText(en2mm($serialNumber++), ['alignment' => 'center']);
+                $table->addCell(700, ['vMerge' => 'restart'])->addText(en2mm($serialNumber++), ['bold' => false],['alignment'=>'center','spaceBefore'=>0, 'spaceAfter'=>0, 'lineHeight' => 1.0]);
                 $table->addCell(3500, ['vMerge' => 'restart'])->addText(
-                    $staff->name . "\n" . optional($staff->current_rank)->name,
-                    ['alignment' => 'center']
+                    $staff->name . "\n" . optional($staff->current_rank)->name,['bold' => false],
+                    ['alignment'=>'center','spaceBefore'=>0, 'spaceAfter'=>0, 'lineHeight' => 1.0]
                 );
             } else {
                 $table->addCell(700, ['vMerge' => 'continue']);
@@ -152,17 +152,17 @@ class InvestmentCompanies13 extends Component
            
             // Education Info
             $education = $educations[$i] ?? null;
-            $table->addCell(3500)->addText(optional($education?->education)->name ?? '', ['alignment' => 'center']);
+            $table->addCell(3500)->addText(optional($education?->education)->name ?? '', ['bold' => false],['alignment'=>'center','spaceBefore'=>0, 'spaceAfter'=>0, 'lineHeight' => 1.0]);
 
              $schools = $schools[$i] ?? null;
 
             $toDate = optional($schools)->to_date ?? '';
-            $table->addCell(2000)->addText(en2mm($toDate), ['alignment' => 'center']); 
+            $table->addCell(2000)->addText(en2mm($toDate), ['bold' => false],['alignment'=>'center','spaceBefore'=>0, 'spaceAfter'=>0, 'lineHeight' => 1.0]); 
             // $table->addCell(1500)->addText('');
 
-            $table->addCell(2000)->addText(optional($education?->country)->name ?? '', ['alignment' => 'center']);
+            $table->addCell(2000)->addText(optional($education?->country)->name ?? '', ['bold' => false],['alignment'=>'center','spaceBefore'=>0, 'spaceAfter'=>0, 'lineHeight' => 1.0]);
 
-            $table->addCell(2000)->addText(optional($schools)->school_name ?? '', ['alignment' => 'center']);
+            $table->addCell(2000)->addText(optional($schools)->school_name ?? '', ['bold' => false],['alignment'=>'center','spaceBefore'=>0, 'spaceAfter'=>0, 'lineHeight' => 1.0]);
         }
     }
 }
