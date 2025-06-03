@@ -161,9 +161,15 @@
                                  class="font-medium text-yellow-600 dark:text-yellow-500 hover:underline">Reports</button> |
                                 @endif
 
+                                @if ($is_labour ?? false)
                                     <button type="button" wire:click='edit_modal({{ $value->id }})'
                                         class=" font-medium text-green-600 dark:text-green-500 hover:underline">Edit</button>
                                     
+                                @else
+
+                                    <button type="button" wire:click='edit_modal({{ $value->id }})'
+                                        class=" font-medium text-green-600 dark:text-green-500 hover:underline">Edit</button>
+                                @endif
                                     @if(!(request()->is(patterns: 'staff*')))
                                         @if (!($disabledMode ?? false) == 'toggle')
                                         |
@@ -202,7 +208,7 @@
     @endif
                             
                         @endif
-                        @if (
+                        {{-- @if (
                             $value['comment'] != null &&
                                 ($value['status_id'] == 3 || $value['status_id'] == 4 || $value['status_id'] == 5 || $value['status_id'] == 2))
                             <td class="">
@@ -253,7 +259,7 @@
                         @elseif (
                             $value['comment'] == null &&
                                 ($value['status_id'] == 2 || $value['status_id'] == 3 || $value['status_id'] == 4 || $value['status_id'] == 5)|| 
-                                (isset($is_labour) && $is_labour === true))
+                                (isset($is_labour) && $is_labour === false))
 
                             <td>
                                 <button type="button"
@@ -261,7 +267,7 @@
                                     No Comment
                                 </button>
                             </td>
-                        @endif
+                        @endif --}}
                     </tr>
                 @endforeach
             </tbody>

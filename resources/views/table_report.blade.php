@@ -28,17 +28,6 @@
                 </button>
             </div>
         @endif
-
-        {{-- @if ($errors->any())
-        <div class="mb-4">
-            <ul class="list-disc list-inside text-red-500">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif --}}
-
         <div
             class="font-arial text-md uppercase text-white bg-green-700 py-3 px-6 font-semibold flex flex-row justify-between items-center">
             <div class="flex flex-row gap-3">
@@ -57,7 +46,7 @@
                     </div>
                 @endif
 
-                @if (isset($status) && $status == 5)
+                @if (isset($status) && $status == 5  )
                     {{-- Retire Checkbox --}}
                     <div class="relative flex items-center space-x-2">
                         <input type="checkbox" wire:model.live="retire_type_filter" id="retire_type_filter"

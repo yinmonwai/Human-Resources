@@ -149,13 +149,27 @@
                         <x-confirm-button confirm-status="2"> Submit </x-confrm-button>
                         @break
                         @case(5)
+                        @if($staff && $staff->current_rank_id != 23)
                         <x-secondary-button wire:click="commentStaff(true)"> Request </x-primary-button>
+                        @elseif($staff && $staff->current_rank_id == 23 && $staff->status_id == 5)
+                         <x-primary-button wire:click="setStaffStatus({{$staff->status_id}})"
+                            wire:loading.attr="disabled"> Save </x-primary-button>
+                        <x-confirm-button confirm-status="2"> Submit </x-confrm-button>
+                        @endif
                             @break
                             @endswitch
                             @else
                             <x-primary-button wire:click="setStaffStatus(1)"> Save Draft </x-primary-button>
                             @endif
                             @endif
+
+                    {{-- @if($staff && $staff->current_rank_id == 23 && $staff->status_id == 5 && auth()->user()->role_id != 2 && auth()->user()->role_id != 1)
+                    
+                         <x-primary-button wire:click="setLabourStatus"
+                            wire:loading.attr="disabled"> Save </x-primary-button>
+
+                        <x-confirm-button confirm-status="5"> Submit </x-confrm-button>
+                    @endif --}}
                     </div>
                 </div>
             </form>

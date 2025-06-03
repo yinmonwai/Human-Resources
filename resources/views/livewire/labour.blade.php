@@ -9,7 +9,7 @@
             'comment',
             'is_labour' => true ,
             'search_id' => 'staff_search',
-            'columns' => ['စဉ်', 'အမည်' ,'လုပ်ဆောင်ချက်','မှတ်ချက်'],
+            'columns' => ['စဉ်', 'အမည်' ,'လုပ်ဆောင်ချက်'],
             'column_vals' => [ 'name' ],
         ])
 
