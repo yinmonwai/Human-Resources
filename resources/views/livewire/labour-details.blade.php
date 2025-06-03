@@ -1,6 +1,6 @@
- <div class='ms-20 w-full h-[83vh] overflow-y-auto'>
+ <div class=' w-full   '>
 
-     <div>
+     <div class="h-[83vh] overflow-y-auto">
 
     <div class="grid grid-cols-4 gap-x-6 gap-y-4 py-5 px-10">
     <div class="col-span-4 cursor-pointer relative" x-data="{ isUploading: false }"
@@ -344,9 +344,10 @@
     
 </div>
 
+ @if(Auth::user()->role_id ==4)
+         <x-primary-button wire:click='submit' class="mt-4 ms-4">{{ $staff ? 'Update' : 'Save' }}</x-primary-button>
+     @endif
+
  </div>
 
-
-         <x-primary-button wire:click='submit' class="mt-4">{{ $staff ? 'Update' : 'Save' }}</x-primary-button>
-     </div>
  </div>

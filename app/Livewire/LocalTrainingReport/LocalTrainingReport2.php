@@ -29,13 +29,14 @@ class LocalTrainingReport2 extends Component
 
     public function go_word()
     {
-         $staffs = Staff::where('name', 'like', '%' . $this->nameSearch . '%')->whereHas('trainings', function ($query) {
+        $staffs = Staff::where('name', 'like', '%' . $this->nameSearch . '%')->whereHas('trainings', function ($query) {
         if ($this->trainingLocation == 3) {
             $query->whereIn('training_location_id', [1, 2]);
         } elseif (!empty($this->trainingLocation)) {
             $query->where('training_location_id', $this->trainingLocation);
         }
        })->with('trainings') ->get();
+
         $phpWord = new PhpWord();
     
             $section = $phpWord->addSection([
@@ -67,7 +68,7 @@ class LocalTrainingReport2 extends Component
         $table->addCell(3000)->addText('သင်တန်းနေရာ/ဒေသ', ['bold'=>true], ['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
         $table->addCell(3000)->addText("ရရှိခဲ့သည့်\nအဆင့်", ['bold'=>true], ['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
        $count = 1;
-        foreach ($this->staffs as  $staff) {
+        foreach ($staffs as  $staff) {
             
             $isFirstTraining = true;
     
