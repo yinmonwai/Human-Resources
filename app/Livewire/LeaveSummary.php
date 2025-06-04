@@ -87,7 +87,10 @@ $this->divisionTypes = DivisionType::all();
     public function leaveCount($division)
     {
         $totalLeaveCount = 0;
-        $staffs = Staff::where("current_division_id", $division)->get();
+        $staffs = Staff::where("current_division_id", $division)
+        ->whereNull('retire_type_id')
+        ->where('current_rank_id', '!=', 23)
+        ->get();
         
         foreach ($staffs as $staff) {
             
@@ -109,7 +112,10 @@ $this->divisionTypes = DivisionType::all();
     public function leaveType($division, $leave_type_id)
     {
         $totalCount = 0;
-        $staffs = Staff::where("current_division_id", $division)->get();
+        $staffs = Staff::where("current_division_id", $division)
+        ->whereNull('retire_type_id')
+        ->where('current_rank_id', '!=', 23)
+        ->get();
 
         foreach ($staffs as $staff) {
             $leaveCount = Leave::where('staff_id', $staff->id)

@@ -90,7 +90,10 @@ class Division extends Model
     }
 
     public function staffCountTotal(){
-        return   Staff::where("current_division_id", $this->id)->count();
+        return   Staff::where("current_division_id", $this->id)
+        ->whereNull('retire_type_id')
+        ->where('current_rank_id', '!=', 23)
+        ->count();
     }
     public function leaves()
 {
