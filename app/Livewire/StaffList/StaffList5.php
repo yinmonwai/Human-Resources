@@ -84,14 +84,14 @@ class StaffList5 extends Component
         $table->addCell(2000)->addText('စုစုပေါင်း',['bold' => true, 'size' => 13],['alignment' => 'center', 'spaceBefore'=> 50]);
         $count = 1;
         foreach ($first_ranks as $index => $rank) {
-            $male = $rank->staffs->where('current_division_id', $this->selectedDivisionId)->where('gender_id', 1)->count();
-            $female = $rank->staffs->where('current_division_id', $this->selectedDivisionId)->where('gender_id', 2)->count();
+            $male = $rank->staffs->where('current_division_id', $this->selectedDivisionId)->where('gender_id', 1)->whereNull('retire_type_id')->count();
+            $female = $rank->staffs->where('current_division_id', $this->selectedDivisionId)->where('gender_id', 2)->whereNull('retire_type_id')->count();
             $total = $male + $female;
 
             $includefirstRank = false;
             if ($this->selectedDivisionId == 1) {
                 $includefirstRank = true;
-            } elseif ($rank->staffs->whereNotIn('current_rank_id', [1, 2])->isNotEmpty()) {
+            } elseif ($rank->staffs->whereNull('retire_type_id')->whereNotIn('current_rank_id', [1, 2])->isNotEmpty()) {
                 $includefirstRank = true;
             }
 
@@ -121,9 +121,9 @@ class StaffList5 extends Component
                 ]);
             }
         }
-        $OfficerMaleStaff = $first_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id', $this->selectedDivisionId)->where('gender_id', 1)->count());
-        $OfficerFemaleStaff = $first_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id', $this->selectedDivisionId)->where('gender_id', 2)->count());
-        $OfficerMaleFemaleStaff =$first_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id', $this->selectedDivisionId)->whereIn('gender_id', [1, 2])->count()); 
+        $OfficerMaleStaff = $first_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id', $this->selectedDivisionId)->where('gender_id', 1)->whereNull('retire_type_id')->count());
+        $OfficerFemaleStaff = $first_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id', $this->selectedDivisionId)->where('gender_id', 2)->whereNull('retire_type_id')->count());
+        $OfficerMaleFemaleStaff =$first_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id', $this->selectedDivisionId)->whereIn('gender_id', [1, 2])->whereNull('retire_type_id')->count()); 
 
        $table->addRow();
         $table->addCell(700)->addText('',null,['alignment'=>'center','spaceBefore'=> 0,'spaceAfter'=>0]);
@@ -135,14 +135,14 @@ class StaffList5 extends Component
 
         $index = 1;
         foreach ($second_ranks as  $rank) {
-            $male = $rank->staffs->where('current_division_id', $this->selectedDivisionId)->where('gender_id', 1)->count();
-            $female = $rank->staffs->where('current_division_id', $this->selectedDivisionId)->where('gender_id', 2)->count();
+            $male = $rank->staffs->where('current_division_id', $this->selectedDivisionId)->where('gender_id', 1)->whereNull('retire_type_id')->count();
+            $female = $rank->staffs->where('current_division_id', $this->selectedDivisionId)->where('gender_id', 2)->whereNull('retire_type_id')->count();
             $total = $male + $female;
 
             $includesecondRank = false;
             if ($this->selectedDivisionId == 1) {
                 $includesecondRank = true;
-            } elseif ($rank->staffs->whereNotIn('current_rank_id', [1, 2])->isNotEmpty()) {
+            } elseif ($rank->staffs->whereNull('retire_type_id')->whereNotIn('current_rank_id', [1, 2])->isNotEmpty()) {
                 $includesecondRank = true;
             }
 
@@ -176,9 +176,9 @@ class StaffList5 extends Component
                 ]);
             }
         }
-         $EmployeeMaleStaff = $second_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id', $this->selectedDivisionId)->where('gender_id', 1)->count());
-        $EmployeeFemaleStaff = $second_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id', $this->selectedDivisionId)->where('gender_id', 2)->count());
-        $EmployeeMaleFemaleStaff =$second_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id', $this->selectedDivisionId)->whereIn('gender_id', [1, 2])->count()); 
+         $EmployeeMaleStaff = $second_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id', $this->selectedDivisionId)->where('gender_id', 1)->whereNull('retire_type_id')->count());
+        $EmployeeFemaleStaff = $second_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id', $this->selectedDivisionId)->where('gender_id', 2)->whereNull('retire_type_id')->count());
+        $EmployeeMaleFemaleStaff =$second_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id', $this->selectedDivisionId)->whereIn('gender_id', [1, 2])->whereNull('retire_type_id')->count()); 
         
         $table->addRow();
         $table->addCell(700)->addText('',null,['alignment'=>'center','spaceBefore'=> 0,'spaceAfter'=>0]);
@@ -191,12 +191,14 @@ class StaffList5 extends Component
                             fn($rank) => $rank->staffs
                                 ->where('current_division_id', $this->selectedDivisionId)
                                 ->where('gender_id', 1)
+                                ->whereNull('retire_type_id')
                                 ->count(),
                         );
                         $female = $third_ranks->sum(
                             fn($rank) => $rank->staffs
                                 ->where('current_division_id', $this->selectedDivisionId)
                                 ->where('gender_id', 2)
+                                ->whereNull('retire_type_id')
                                 ->count(),
                         );
                         $Labourtotal = $male + $female;
@@ -214,8 +216,8 @@ class StaffList5 extends Component
         $table->addCell(2000)->addText('-', null,['alignment'=>'center','spaceBefore'=> 0,'spaceAfter'=>0]);
         $table->addCell(2000)->addText('-', null,['alignment'=>'center','spaceBefore'=> 0,'spaceAfter'=>0]);
         $table->addCell(2000)->addText('-', null,['alignment'=>'center','spaceBefore'=> 0,'spaceAfter'=>0]);
-         $male = $first_second_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id', $this->selectedDivisionId)->where('gender_id', 1)->count(),);
-        $female = $first_second_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id', $this->selectedDivisionId)->where('gender_id', 2)->count(),);
+         $male = $first_second_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id', $this->selectedDivisionId)->where('gender_id', 1)->whereNull('retire_type_id')->count(),);
+        $female = $first_second_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id', $this->selectedDivisionId)->where('gender_id', 2)->whereNull('retire_type_id')->count(),);
         $total = $male + $female;
         if ($total > 0){
         $table->addRow();

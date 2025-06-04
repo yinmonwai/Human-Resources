@@ -41,10 +41,12 @@
                              $male = $rank->staffs
                                 ->where('current_division_id', $selectedDivisionId)
                                 ->where('gender_id', 1)
+                                ->whereNull('retire_type_id')
                                 ->count();
                             $female = $rank->staffs
                                 ->where('current_division_id', $selectedDivisionId)
                                 ->where('gender_id', 2)
+                                ->whereNull('retire_type_id')
                                 ->count();
                             $total = $male + $female;
 
@@ -73,19 +75,19 @@
                         <td class="border border-black text-center p-2"></td>
                         <td class="border border-black text-center p-2">စုစုပေါင်း အရာထမ်း</td>
                         @php
-                        $OfficerMaleStaff = $first_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id', $selectedDivisionId)->where('gender_id', 1)->count());
+                        $OfficerMaleStaff = $first_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id', $selectedDivisionId)->where('gender_id', 1)->whereNull('retire_type_id')->count());
                         @endphp
                         <td class="border border-black text-center p-2">
                             {{ $OfficerMaleStaff ? en2mm($OfficerMaleStaff) :'-' }}
                         </td>
                         @php
-                            $OfficerFemaleStaff = $first_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id', $selectedDivisionId)->where('gender_id', 2)->count());
+                            $OfficerFemaleStaff = $first_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id', $selectedDivisionId)->where('gender_id', 2)->whereNull('retire_type_id')->count());
                         @endphp
                         <td class="border border-black text-center p-2">
                             {{ $OfficerFemaleStaff ? en2mm($OfficerFemaleStaff) : '-'}}
                         </td>
                         @php
-                        $OfficerMaleFemaleStaff =$first_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id', $selectedDivisionId)->whereIn('gender_id', [1, 2])->count()); 
+                        $OfficerMaleFemaleStaff =$first_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id', $selectedDivisionId)->whereIn('gender_id', [1, 2])->whereNull('retire_type_id')->count()); 
                         @endphp
                         <td class="border border-black text-center p-2">
                             {{ $OfficerMaleFemaleStaff ? en2mm($OfficerMaleFemaleStaff) :'-' }}
@@ -99,10 +101,12 @@
                              $male = $rank->staffs
                                 ->where('current_division_id', $selectedDivisionId)
                                 ->where('gender_id', 1)
+                                ->whereNull('retire_type_id')
                                 ->count();
                             $female = $rank->staffs
                                 ->where('current_division_id', $selectedDivisionId)
                                 ->where('gender_id', 2)
+                                ->whereNull('retire_type_id')
                                 ->count();
                             $total = $male + $female;
 
@@ -157,12 +161,14 @@
                             fn($rank) => $rank->staffs
                                 ->where('current_division_id', $selectedDivisionId)
                                 ->where('gender_id', 1)
+                                ->whereNull('retire_type_id')
                                 ->count(),
                         );
                         $female = $third_ranks->sum(
                             fn($rank) => $rank->staffs
                                 ->where('current_division_id', $selectedDivisionId)
                                 ->where('gender_id', 2)
+                                ->whereNull('retire_type_id')
                                 ->count(),
                         );
                         $Labourtotal = $male + $female;
@@ -189,12 +195,14 @@
                             fn($rank) => $rank->staffs
                                 ->where('current_division_id', $selectedDivisionId)
                                 ->where('gender_id', 1)
+                                ->whereNull('retire_type_id')
                                 ->count(),
                         );
                         $female = $first_second_ranks->sum(
                             fn($rank) => $rank->staffs
                                 ->where('current_division_id', $selectedDivisionId)
                                 ->where('gender_id', 2)
+                                ->whereNull('retire_type_id')
                                 ->count(),
                         );
                         $total = $male + $female;
