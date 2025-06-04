@@ -6,23 +6,7 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title>Leave 2</title>
     <style type="text/css">
-        /* page{
-            background: white;
-        }
-
-        page[size="A4"] {
-            width: 210mm;
-            height: 297mm;
-        } */
-
-        /* @media print {
-            body, page {
-                margin: 0;
-                box-shadow: 0;
-            }
-        } */
-
-        body {
+                body {
            font-family: 'pyidaungsu', sans-serif !important;
             font-size: 13px;
         }
@@ -86,41 +70,23 @@
             </tr>
         </thead>
         <tbody>
-            @foreach ($divisions as $index=>  $division)
-                   
-            <tr>
-             <td >     
-                 {{en2mm($index+1)}}
-             </td>   
-             {{-- <td style="text-align:left">
-                {{$division->name}}
-             </td> --}}
-             <td style="text-align:left; width: 200px;">
-                {{$division->name}}
-            </td>
-            
-             @foreach ($months as $YearMonth)
-                     
-             <td >
-                 {{en2mm($division->leaveCount($division->id, $YearMonth ))}}
-                 
-             </td>
-                 @endforeach
-             
-     
-                 <td >
-                    @php
-                            $totalLeaveCount =  0 ;
-                    foreach ($months as $YearMonth) {
-                        $totalLeaveCount = $division->leaveCount($division->id, $YearMonth );
+            @foreach ($divisions as $index => $division)
+<tr>
+    <td>{{ en2mm($index + 1) }}</td>
+    <td style="text-align:left; width: 200px;">{{ $division->name }}</td>
 
-                    }
-                            @endphp
-                    {{en2mm($totalLeaveCount)}}
-                </td>
-         </tr>
-                
-            @endforeach
+    @php $total = 0; @endphp
+    @foreach ($months as $month)
+        @php
+            $count = $leave_counts[$division->id][$month] ?? 0;
+            $total += $count;
+        @endphp
+        <td>{{ en2mm($count) }}</td>
+    @endforeach
+
+    <td>{{ en2mm($total) }}</td>
+</tr>
+@endforeach
         </tbody>
     </table>
 

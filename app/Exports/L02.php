@@ -2,6 +2,8 @@
 
 namespace App\Exports;
 
+use App\Models\Division;
+use App\Models\Leave;
 use App\Models\Staff;
 use Carbon\Carbon;
 use Maatwebsite\Excel\Concerns\FromView;
@@ -33,23 +35,72 @@ class L02 implements FromView ,WithStyles
         $this->monthly_leaves = $monthly_leaves;
     }
     public function view(): View
-    {
-        return view('excel_reports.leave_nuber_percent_report2', [
-            'startYr' => $this->startYr,
-            'startMonth' => $this->startMonth,
-            'endYr' => $this->endYr,
-            'endMonth' => $this->endMonth,
-            'months' => $this->months,
-            'divisions' => $this->divisions,
-            'monthly_leaves' => $this->monthly_leaves
-        ]);
+{
+    $staff = Staff::first();
+    $fromDate = Carbon::parse($this->fromDateRange);
+    $toDate = Carbon::parse($this->toDateRange);
+    $this->startYr = $fromDate->format('Y');
+    $this->startMonth = $fromDate->format('m');
+    $this->endYr = $toDate->format('Y');
+    $this->endMonth = $toDate->format('m');
+
+    $this->divisions = Division::where('division_type_id', $this->dep_category)->get();
+
+    $months = [];
+    while ($fromDate->lte($toDate)) {
+        $months[] = $fromDate->format('Y-m');
+        $fromDate->addMonth();
     }
+
+    $this->months = $months;
+
+    $leave_counts = [];
+
+    foreach ($this->divisions as $division) {
+        $division_id = $division->id;
+        foreach ($months as $month) {
+            $leave_counts[$division_id][$month] = $this->leaveCount($division_id, $month);
+        }
+    }
+
+    return view('excel_reports.leave_nuber_percent_report2', [
+        'startYr' => $this->startYr,
+        'startMonth' => $this->startMonth,
+        'endYr' => $this->endYr,
+        'endMonth' => $this->endMonth,
+        'months' => $this->months,
+        'divisions' => $this->divisions,
+        'monthly_leaves' => $this->monthly_leaves,
+        'leave_counts' => $leave_counts,
+        'staff' => $staff
+    ]);
+}
+
+
+    public function leaveCount($division, $YearMonth)
+    {
+
+        [$year, $month] = explode('-', $YearMonth);
+        $totalLeaveCount = 0;
+        $staffs = Staff::where("current_division_id", $division)
+        ->where('current_rank_id', '!=', 23)
+        ->whereNull('retire_type_id')
+        ->get();
+
+       
+        foreach ($staffs as $staff) {
+            $leave = Leave::where('staff_id', $staff->id)->whereYear('created_at', $year)->whereMonth('created_at', $month)->count();
+            $totalLeaveCount += $leave;
+        }
+        return $totalLeaveCount;
+    }
+
     public function styles(Worksheet $sheet)
     {
 
     // Set paper size and orientation
-    $sheet->getPageSetup()->setPaperSize(PageSetup::PAPERSIZE_LEGAL); // Set paper size to A4
-    $sheet->getPageSetup()->setOrientation(PageSetUp::ORIENTATION_LANDSCAPE); // Set orientation to Landscape
+    $sheet->getPageSetup()->setPaperSize(PageSetup::PAPERSIZE_LEGAL); 
+    $sheet->getPageSetup()->setOrientation(PageSetUp::ORIENTATION_LANDSCAPE);
 
     // Fit to page width
     $sheet->getPageSetup()->setFitToWidth(1);
@@ -95,7 +146,7 @@ class L02 implements FromView ,WithStyles
     // $sheet->getRowDimension(8)->setRowHeight(110);
 
 
-    $sheet->removeRow(4);
+    // $sheet->removeRow(4);
     // $sheet->removeRow(9);
 
     $row=4;
