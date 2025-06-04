@@ -209,3 +209,13 @@ SELECT abroad_id , country_id from abroad_countries GROUP BY abroad_id , country
 ဒေါ်သူသူ
 ဒေါ်မာမာလေး
 gender null
+
+
+4.6.2025
+ဦးသန်းနိုင်
+ဦးရဲဝင်းစိုး
+ဒေါ်နှင်းလဲ့ရည်
+ဦးလင်းထက်ကျော်
+Gender Null /current_rank_id = 23
+
+

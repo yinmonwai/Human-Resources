@@ -205,9 +205,14 @@ $first_second_ranks = Rank::whereIn('staff_type_id', [1, 2])
     ->withCount('staffs')
     ->get();
 
-$third_ranks = Rank::where('staff_type_id', 3)
-    ->where('is_dica', 1)
-    ->withCount('staffs')
+// $third_ranks = Rank::where('staff_type_id', 3)
+//     ->where('is_dica', 1)
+//     ->withCount('staffs')
+//     ->get();
+
+$third_ranks = Staff::whereHas('currentRank', function ($query) {
+        $query->where('staff_type_id', 3);
+    })
     ->get();
 
 $all_ranks = Rank::where('is_dica', 1)

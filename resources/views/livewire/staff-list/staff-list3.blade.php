@@ -147,19 +147,19 @@
                         <td class="border border-black text-center p-2"></td>
                         <td class="border border-black text-center p-2">နေ့စား</td>
                         @php
-                            $labourmaleStaff = $third_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 1)->count())
+                            $labourmaleStaff = $third_ranks->where('gender_id', 1)->count()
                         @endphp
                         <td class="border border-black text-center p-2">
                             {{ $labourmaleStaff ? en2mm($labourmaleStaff) :'-' }}
                         </td>
                         @php
-                        $labourfemaleStaff = $third_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 2)->count())
+                        $labourfemaleStaff = $third_ranks->where('gender_id', 2)->count()
                         @endphp
                         <td class="border border-black text-center p-2">
                             {{ $labourfemaleStaff ? en2mm($labourfemaleStaff) :'-' }}
                         </td>
                         @php
-                        $labourmalefemaleStaff = $third_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 1)->count() + $rank->staffs->where('gender_id', 2)->count())
+                        $labourmalefemaleStaff = $labourmaleStaff + $labourfemaleStaff
                         @endphp
                         <td class="border border-black text-center p-2">
                             {{ $labourmalefemaleStaff ? en2mm($labourmalefemaleStaff) :'-' }}
