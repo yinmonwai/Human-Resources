@@ -1,6 +1,6 @@
-{{-- 
+
         <div>
-            <div> --}}
+            <div>
                 <table>
             <tr>
                 <th colspan="20">
@@ -485,6 +485,5 @@
                         </tr>
                     </tbody>
                     </table>
-                {{-- </div>
+                </div>
             </div>        
-        </div> --}}
