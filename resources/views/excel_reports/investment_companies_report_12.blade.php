@@ -123,7 +123,7 @@
                         $count4 = $high_q2->where('retire_type_id', 1)->count();
                         $total3 =
                             ($high_dlimit_staffs2 +
-                            $low_dlimit_staffs2 +
+                           
                             $high_new_staffs2 +
                             $high_transfer_new_staffs2) -
                             ($high_leave_staffs2 +
