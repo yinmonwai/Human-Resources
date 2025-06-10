@@ -59,49 +59,32 @@
     <table class="table">
         <thead>
             <tr>
-                <th rowspan="2">Indicator(s)</th>
-                <th colspan="10">
-                    1.4.A Women holding senior positions in the Civil Service (Director Level or equivalent and<br> Above
-                    Posts)
-                    as (a) A Percentage of Total Senior Civil Servants and, (b) Increase in Percentage<br> points from
-                    previous year
-                </th>
-            </tr>
-            <tr>
-                <th colspan="12">1.4.B Proportion of Positions by (a) Sex, (b) Age, (c)Persons with disabilities, in
-                    public institutions<br>compared to national distribution</th>
+                <th colspan="12">ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>ရာထူးအလိုက် အသက်အုပ်စုစာရင်း</th>
             </tr>
         </thead>
-        <thead>
-            <tr>
-                <th colspan="2">Director of Investment and <br>Company adminitration</th>
-                <th colspan="11"></th>
-            </tr>
-        </thead>
-        <thead>
+        {{-- <thead>
             <tr>
                 
             </tr>
-        </thead>
+        </thead> --}}
         <thead>
             <tr>
-                <th rowspan="2">Sr No.</th>
-                <th rowspan="2">Level of Position and Same<br> Level</th>
-                <th rowspan="2">Total<br>Number</th>
-                <th colspan="2">Gender</th>
-                <th colspan="5">Age Group</th>
-                <th colspan="2">Person with disabilities</th>
+                <th rowspan="3">စဉ်</th>
+                <th rowspan="3">ရာထူး</th>
+                <th rowspan="3">ခန့်ပြီးအင်အား</th>
+                <th rowspan="3">ကျား</th>
+                <th rowspan="3">မ</th>
+                <th colspan="5">အသက်အုပ်စု</th>
+                <th colspan="2">မသန်စွမ်း</th>
             </tr>
             <tr>
-                <th>Male</th>
-                <th>Female</th>
-                <th>18 - 30</th>
-                <th>31 - 40</th>
-                <th>41 - 50</th>
-                <th>51 - 60</th>
-                <th>61 Above</th>
-                <th>Male</th>
-                <th>Female</th>
+                <th>၁၈ - ၃၀</th>
+                <th>၃၁ - ၄၀</th>
+                <th>၄၁ - ၅၀</th>
+                <th>၅၁ - ၆၀</th>
+                <th>၆၁ အထက်</th>
+                <th>ကျား</th>
+                <th>မ</th>
             </tr>
         </thead>
         <tbody>
@@ -109,43 +92,59 @@
                 <tr>
                     <td>{{ en2mm($loop->index + 1) }}</td>
                     <td>{{ $payscale->ranks[0]->name }}နှင့်အဆင့်တူ</td>
-                    <td>{{ en2mm($payscale->staff->count()) }}</td>
-                    <td>{{ en2mm($payscale->staff->where('gender_id', 1)->count()) }}</td>
-                    <td>{{ en2mm($payscale->staff->where('gender_id', 2)->count()) }}</td>
-                    <td>
-                        {{ en2mm(
-                            $payscale->staff->filter(
+                    @php
+                    $staffcount = $payscale->staff->count();
+                    @endphp
+                    <td>{{ $staffcount ? en2mm($staffcount):'-'}}</td>
+                    @php
+                    $malestaff = $payscale->staff->where('gender_id', 1)->count()
+                    @endphp
+                    <td>{{ $malestaff ? en2mm($malestaff) :'-'  }}</td>
+                    @php
+                    $femalestaff = $payscale->staff->where('gender_id', 2)->count()
+                    @endphp
+                    <td>{{ $femalestaff ? en2mm($femalestaff) :'-' }}</td>
+                    @php
+                    $eighteentothirty = $payscale->staff->filter(
                                     fn($staff) => \Carbon\Carbon::parse($staff->dob)->age >= 18 &&
                                         \Carbon\Carbon::parse($staff->dob)->age <= 30,
-                                )->count(),
-                        ) }}
-                    </td>
+                                )->count()
+                    @endphp
                     <td>
-                        {{ en2mm(
-                            $payscale->staff->filter(
+                        {{ $eighteentothirty ? en2mm($eighteentothirty):'-' }}
+                    </td>
+                    @php
+                    $thirtyonetofourty = $payscale->staff->filter(
                                     fn($staff) => \Carbon\Carbon::parse($staff->dob)->age >= 31 &&
                                         \Carbon\Carbon::parse($staff->dob)->age <= 40,
-                                )->count(),
-                        ) }}
-                    </td>
+                                )->count()
+                    @endphp
                     <td>
-                        {{ en2mm(
-                            $payscale->staff->filter(
+                        {{ $thirtyonetofourty ? en2mm($thirtyonetofourty):'-' }}
+                    </td>
+                    @php
+                    $fourtyonetofifty = $payscale->staff->filter(
                                     fn($staff) => \Carbon\Carbon::parse($staff->dob)->age >= 41 &&
                                         \Carbon\Carbon::parse($staff->dob)->age <= 50,
-                                )->count(),
-                        ) }}
-                    </td>
+                                )->count()
+                    @endphp
                     <td>
-                        {{ en2mm(
-                            $payscale->staff->filter(
+                        {{ $fourtyonetofifty ? en2mm($fourtyonetofifty):'-' }}
+                    </td>
+                    @php
+                    $fiftyonetosixty = $payscale->staff->filter(
                                     fn($staff) => \Carbon\Carbon::parse($staff->dob)->age >= 51 &&
                                         \Carbon\Carbon::parse($staff->dob)->age <= 60,
-                                )->count(),
-                        ) }}
-                    </td>
+                                )->count()
+                    @endphp
                     <td>
-                        {{ en2mm($payscale->staff->filter(fn($staff) => \Carbon\Carbon::parse($staff->dob)->age >= 61)->count()) }}
+                        {{ $fiftyonetosixty ? en2mm($fiftyonetosixty):'-' }}
+                    </td>
+                    @php
+                    $sixtyoneabove = $payscale->staff->filter(fn($staff) => \Carbon\Carbon::parse($staff->dob)->age >= 61)->count()
+                    @endphp
+                    <td>
+                        {{ $sixtyoneabove ? en2mm($sixtyoneabove):'-' }}
                     </td>
                     <td></td>
                     <td></td>

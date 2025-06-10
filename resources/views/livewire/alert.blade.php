@@ -1,8 +1,8 @@
 <div class="fixed w-screen h-screen inset-0 flex items-center justify-center bg-gray-600 bg-opacity-75 z-50">
     <div class="bg-white p-6 rounded-lg shadow-lg w-full max-w-lg">
-        <h2 class="text-lg font-semibold mb-4">Please enter your input:</h2>
+        <h2 class="text-lg font-semibold mb-4">Please enter your Comment:</h2>
         <textarea
-            wire:model="comment" type="text" class="border p-2 w-full h-32 mb-4 rounded-md focus:ring focus:ring-blue-500" placeholder="Enter something...">
+            wire:model="comment"  @keydown.enter.prevent type="text" class="border p-2 w-full h-32 mb-4 rounded-md focus:ring focus:ring-blue-500" placeholder="Enter something...">
         </textarea>
         @if ($staff_status_id == 5)
             <h2 class="text-lg font-semibold">Attachment: </h2>

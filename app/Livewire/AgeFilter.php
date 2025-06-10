@@ -87,27 +87,6 @@ class AgeFilter extends Component
 
     public function go_word($ageText = null, $ageTwo = null, $signID = null, $selectedRankId = null, $selectedRankName = null)
     {
-
-        // $now = Carbon::now();
-        // $query = Staff::query();
-    
-        // if (!empty($this->age) && is_numeric($this->age)) {
-        //     $birthDate = $now->copy()->subYears($this->age);
-            
-        //     if ($this->signID) {
-        //         if ($this->signID == '>') {
-        //             $query->whereYear('dob', '<=', $birthDate->year);
-        //         } elseif ($this->signID == '<') {
-        //             $query->whereYear('dob', '>', $birthDate->year);
-        //         } elseif ($this->signID == '=') {
-        //             $query->whereYear('dob', '=', $birthDate->year);
-        //         } elseif ($this->signID == 'between' && !empty($this->ageTwo) && is_numeric($this->ageTwo)) {
-        //             $birthDateFrom = $now->copy()->subYears($this->age);
-        //             $birthDateTo = $now->copy()->subYears($this->ageTwo);
-        //             $query->whereBetween('dob', [$birthDateTo, $birthDateFrom]);
-        //         }
-        //     }
-        // }
         $now = Carbon::now();
         $query = Staff::query();
         if (!empty($this->age) && is_numeric($this->age)) {
@@ -137,17 +116,8 @@ class AgeFilter extends Component
         }
 
         $staffs = $query->with('currentRank', 'gender')->get();
-
         $phpWord = new PhpWord();
-        $section = $phpWord->addSection();
-        $tableStyle = [
-            'borderSize' => 6,
-            'borderColor' => '000000',
-            'cellMargin' => 50,
-        ];
-        // $firstRowStyle = ['bgColor' => 'f2f2f2'];
-
-        $phpWord = new PhpWord();
+        $phpWord->setDefaultFontSize(11);
         $section = $phpWord->addSection([
             'orientation' => 'portrait',
             'marginLeft'  => \PhpOffice\PhpWord\Shared\Converter::inchToTwip(0.5),     // 1 inch
@@ -155,49 +125,28 @@ class AgeFilter extends Component
             'marginTop'   => \PhpOffice\PhpWord\Shared\Converter::inchToTwip(0.5),   // 0.5 inch
             'marginBottom'=> \PhpOffice\PhpWord\Shared\Converter::inchToTwip(0.5),   // 0.5 inch
         ]);
-        // 
-        // $header_subseq = $section->addHeader();
-        // $header_subseq->addText('လျှို့ဝှက်', null, [
-        //     'align' => 'center',
-        //     'spaceBefore' => 0,
-        //     'spaceAfter' => 0,
-        //     'lineHeight' => 1,
-        // ]);
-
-        // $header_subseq->addPreserveText('{PAGE}', ['name' => 'Pyidaungsu Numbers', 'size' => 13], ['alignment' => 'center', 'spaceBefore' => 0, 'spaceAfter' => 0]);
-        // $footer = $section->addFooter();
-        // $footer->addText('လျှို့ဝှက်',null,array('align'=>'center', 'spaceBefore' => 200));
+        
         $pStyle_7=array('align' => 'center', 'spaceAfter' => 0, 'spaceBefore' => 0);
         $phpWord->addTitleStyle(1, ['bold' => true, 'size' => 13], ['alignment' => 'center','spaceBefore' => 200,'lineHeight' => 1]);
         $phpWord->addTitleStyle(2, ['bold' => true, 'size' => 13], ['alignment' => 'center','lineHeight' => 1]);
-        // $phpWord->addTitleStyle(2, ['bold' => true, 'size' => 10], ['alignment' => 'center']);
         $section->addTitle('ရင်းနှီးမြှုပ်နှံမှုနှင့်နိုင်ငံခြားစီးပွားဆက်သွယ်ရေးဝန်ကြီးဌာန', 1);
         $section->addTitle('ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန', 1);
-        // $section->addTitle(mmDateFormat($this->year, $this->month). 'အတွင်း တာဝန်ပျက်ကွက်သူဝန်ထမ်းများအား အရေးယူဆောင်ရွက်ပြီးစီးမှုနှင့် ဆောင်ရွက်ဆဲစာရင်း', 2);
-        // $selectedRankName = Rank::find($this->selectedRankId)?->name ?? '';
-        // $signID = $this->getSignName($this->signID);
-        // $ageText = en2mm($this->age ?? '');
-        // $fullText = " {$selectedRankName} ရာထူးတွင် အသက်{$ageText} {$signID} အသက်အုပ်စုစာရင်း";
-       
         $selectedRankName = Rank::find($this->selectedRankId)?->name ?? '';
     $signID = $this->getSignName($this->signID);
     $ageText = en2mm($this->age ?? '');
     $age=en2mm($this->ageTwo ?? '');
     $fullText = "{$selectedRankName} ရာထူးတွင် အသက်{$ageText} နှင့်{$age} {$signID}အသက်အုပ်စုစာရင်း";
-     $section->addTitle($fullText, 1);
-        
 
-       
-       
+     $section->addTitle($fullText, 1);
         $table = $section->addTable(['borderSize' => 6, 'cellMargin' => 80]);
         $table->addRow(50, ['tblHeader' => true]);
-        $table->addCell(1000,['vMerge' => 'restart'])->addText('စဥ်',['font'=>'Pyidaungsu','size'=>11,'bold' => true],['alignment'=>'center','spaceBefore'=>600]);
-        $table->addCell(4000,['vMerge' => 'restart'])->addText('အမည်',['font'=>'Pyidaungsu','size'=>11,'bold' => true],['alignment'=>'center','spaceBefore'=>600]);
-        $table->addCell(4500,['vMerge' => 'restart'])->addText('ရာထူး',['font'=>'Pyidaungsu','size'=>11,'bold' => true],['alignment'=>'center','spaceBefore'=>600]);
-        $table->addCell(3000,['vMerge' => 'restart'])->addText('မွေးသက္ကရာဇ်',['font'=>'Pyidaungsu','size'=>11,'bold' => true],['alignment'=>'center','spaceBefore'=>600]);
-        $table->addCell(3000,['vMerge' => 'restart'])->addText('အသက်',['font'=>'Pyidaungsu','size'=>11,'bold' => true],['alignment'=>'center','spaceBefore'=>600]);
-        $table->addCell(2000, ['gridSpan' => 2, 'valign' => 'center'])->addText('အသက်'.$ageText.'နှင့်'.$age.$signID,['font'=>'Pyidaungsu','size'=>11,'bold' => true],['alignment'=>'center','spaceBefore'=>200]);
-        $table->addCell(2000,['vMerge' => 'restart'])->addText('မှတ်ချက်',['font'=>'Pyidaungsu','size'=>11,'bold' => true],['alignment'=>'center','spaceBefore'=>600]);
+        $table->addCell(1000,['vMerge' => 'restart'])->addText('စဥ်',['bold' => true],['alignment'=>'center','spaceBefore'=>50]);
+        $table->addCell(4000,['vMerge' => 'restart'])->addText('အမည်',['bold' => true],['alignment'=>'center','spaceBefore'=>600]);
+        $table->addCell(4500,['vMerge' => 'restart'])->addText('ရာထူး',['bold' => true],['alignment'=>'center','spaceBefore'=>50]);
+        $table->addCell(3000,['vMerge' => 'restart'])->addText('မွေးသက္ကရာဇ်',['bold' => true],['alignment'=>'center','spaceBefore'=>50]);
+        $table->addCell(3000,['vMerge' => 'restart'])->addText('အသက်',['bold' => true],['alignment'=>'center','spaceBefore'=>50]);
+        $table->addCell(2000, ['gridSpan' => 2, 'valign' => 'center'])->addText('အသက်'.$ageText.'နှင့်'.$age.$signID,['bold' => true],['alignment'=>'center','spaceBefore'=>50]);
+        $table->addCell(2000,['vMerge' => 'restart'])->addText('မှတ်ချက်',['bold' => true],['alignment'=>'center','spaceBefore'=>50]);
 
         $table->addRow(50);
         $table->addCell(1000, ['vMerge' => 'continue']);
@@ -205,24 +154,24 @@ class AgeFilter extends Component
         $table->addCell(4500, ['vMerge' => 'continue']);
         $table->addCell(3000, ['vMerge' => 'continue']);
         $table->addCell(3000, ['vMerge' => 'continue']);
-        $table->addCell(1000)->addText('ကျား', ['font'=>'Pyidaungsu','size'=>11,'alignment' => 'center','spaceBefore'=>200]);
-        $table->addCell(1000)->addText('မ', ['font'=>'Pyidaungsu','size'=>11,'alignment' => 'center','spaceBefore'=>200]);
+        $table->addCell(1000)->addText('ကျား', ['alignment' => 'center','spaceBefore'=>50]);
+        $table->addCell(1000)->addText('မ', ['alignment' => 'center','spaceBefore'=>50]);
         $table->addCell(2000, ['vMerge' => 'continue']);
 
             foreach ($staffs as $index => $staff) {
 
                 $table->addRow();
-                $table->addCell(1000,['vMerge' => 'restart'])->addText(en2mm($index + 1),['font'=>'Pyidaungsu','size'=>11],['alignment'=>'center',]);
-                $table->addCell(4000,['vMerge' => 'restart'])->addText($staff->name,['font'=>'Pyidaungsu','size'=>11]);
-                $table->addCell(4500,['vMerge' => 'restart'])->addText($staff->currentRank?->name,['font'=>'Pyidaungsu','size'=>11]);
-                $table->addCell(3000,['vMerge' => 'restart'])->addText(formatDMYmm($staff->dob),['font'=>'Pyidaungsu','size'=>11]);
-                $table->addCell(3000,['vMerge' => 'restart'])->addText($staff->howOldAmI(),['font'=>'Pyidaungsu','size'=>11]);
+                $table->addCell(1000,['vMerge' => 'restart'])->addText(en2mm($index + 1),null, ['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
+                $table->addCell(4000,['vMerge' => 'restart'])->addText($staff->name, null, ['indentation' => ['left' => 100], 'alignment' => 'left', 'spaceBefore'=> 0,'spaceAfter'=>0]);
+                $table->addCell(4500,['vMerge' => 'restart'])->addText($staff->currentRank?->name,null, ['indentation' => ['left' => 100], 'alignment' => 'left', 'spaceBefore'=> 0,'spaceAfter'=>0]);
+                $table->addCell(3000,['vMerge' => 'restart'])->addText(formatDMYmm($staff->dob),null, ['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
+                $table->addCell(3000,['vMerge' => 'restart'])->addText($staff->howOldAmI(),null, ['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
                 if($staff->gender_id==1){
-                    $table->addCell(1000,['vMerge' => 'restart'])->addText("\u{2714}",null,['alignment'=>'center',]);
-                    $table->addCell(1000,['vMerge' => 'restart'])->addText();
+                    $table->addCell(1000,['vMerge' => 'restart'])->addText("\u{2714}",null, ['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
+                    $table->addCell(1000,['vMerge' => 'restart'])->addText('',null, ['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
                 }elseif($staff->gender_id==2){
-                    $table->addCell(1000,['vMerge' => 'restart'])->addText();
-                    $table->addCell(1000,['vMerge' => 'restart'])->addText("\u{2714}",null,['alignment'=>'center',]);
+                    $table->addCell(1000,['vMerge' => 'restart'])->addText('',null, ['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
+                    $table->addCell(1000,['vMerge' => 'restart'])->addText("\u{2714}",null, ['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
                 }
                 
                 $table->addCell(2000,['vMerge' => 'restart'])->addText();
@@ -236,7 +185,6 @@ class AgeFilter extends Component
    
     public function mount()
     {
-        // Initial values for divisions and genders
         $this->divisions = Division::all();
         $this->genders = Gender::all();
         $this->division_id = 11;
@@ -246,32 +194,7 @@ class AgeFilter extends Component
 
     public function render()
     {
-        // $now = Carbon::now();
-        // $query = Staff::query();
-
-        // if (!empty($this->age) && is_numeric($this->age)) {
-        //     $birthDate = $now->copy()->subYears($this->age);
-            
-            
-        //     if ($this->signID) {
-        //         if ($this->signID == '>') {
-
-        //             $query->whereYear('dob', '<=', $birthDate->year);
-        //         } elseif ($this->signID == '<') {
-                    
-        //             $query->whereYear('dob', '>', $birthDate->year);
-        //         } elseif ($this->signID == '=') {
-        //             $query->whereYear('dob', '=', $birthDate->year);
-        //         }
-        //          elseif ($this->signID == 'between' && !empty($this->ageTwo) && is_numeric($this->ageTwo)) {
-                    
-        //             $birthDateFrom = $now->copy()->subYears($this->age);
-        //             $birthDateTo = $now->copy()->subYears($this->ageTwo);
-        //             $query->whereBetween('dob', [$birthDateTo, $birthDateFrom]);
-        //         }
-        //     }
-        // }
-            $now = Carbon::now();
+    $now = Carbon::now();
     $query = Staff::query();
     if (!empty($this->age) && is_numeric($this->age)) {
         $birthDate = $now->copy()->subYears($this->age);
@@ -287,7 +210,6 @@ class AgeFilter extends Component
             $query->whereBetween('dob', [$birthDateTo, $birthDateFrom]);
         }
     }
-
         if ($this->division_id) {
             $query->where('current_division_id', $this->division_id);
         }
@@ -304,53 +226,3 @@ class AgeFilter extends Component
         return view('livewire.age-filter');
     }
 }
-
-
-// public function render()
-// {
-//     $now = Carbon::now();
-//     $query = Staff::query();
-//     if (!empty($this->age) && is_numeric($this->age)) {
-//         $birthDate = $now->copy()->subYears($this->age);
-//         if ($this->signID === '>') {
-//             $query->where('dob', '<=', $birthDate);
-//         } elseif ($this->signID === '<') {
-//             $query->where('dob', '>', $birthDate);
-//         } elseif ($this->signID === '=') {
-//             $query->whereYear('dob', '=', $birthDate->year);
-//         } elseif ($this->signID === 'between' && !empty($this->ageTwo) && is_numeric($this->ageTwo)) {
-//             $birthDateFrom = $now->copy()->subYears($this->age);
-//             $birthDateTo = $now->copy()->subYears($this->ageTwo);
-//             $query->whereBetween('dob', [$birthDateTo, $birthDateFrom]);
-//         }
-//     }
-//     if (!empty($this->selectedRankId)) {
-//         $query->where('current_rank_id', $this->selectedRankId);
-//     }
-//     $this->staffs = $query->with('currentRank')->get();
-//     $selectedRankName = null;
-//     if (!empty($this->selectedRankId)) {
-//         $selectedRankName = Rank::find($this->selectedRankId)?->name ?? 'ရာထူးအားလုံး';
-//     }
-
-//     if (!function_exists('getSignName')) {
-//         function getSignName($signID)
-//         {
-//             return match ($signID) {
-//                 'all' => 'အားလုံး',
-//                 'between' => 'နှစ်ကြား',
-//                 '>' => 'နှစ်အထက်',
-//                 '=' => 'နှစ်',
-//                 '<' => 'နှစ်အောက်',
-//                 default => '',
-//             };
-//         }
-//     }
-//     return view('livewire.f-t-r.foreign-gone-total', [
-//         'staffs' => $this->staffs,
-//         'ranks' => $this->ranks,
-//         'age' => $this->age,
-//         'signID' => $this->signID,
-//         'selectedRankName' => $selectedRankName,
-//     ]);
-// }

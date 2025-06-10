@@ -10,7 +10,6 @@ use Illuminate\Http\Request;
 use Livewire\Component;
 use Mccarlosen\LaravelMpdf\Facades\LaravelMpdf as PDF;
 use PhpOffice\PhpWord\SimpleType\Jc;
-
 class VacancyOverByDivision extends Component
 {
     public $letter_types;
@@ -59,15 +58,14 @@ public function go_word()
         'marginBottom' => \PhpOffice\PhpWord\Shared\Converter::inchToTwip(0.7),
     ]);
 
-    if (!is_null($this->selectedDivisionId)) {
-        $divisionName = getDivisionBy($this->selectedDivisionId)->name;
-        $section->addText($divisionName, ['bold' => true, 'size' => 14], ['align' => 'center']);
-    }
-
     $phpWord->addTitleStyle(1, ['bold' => true, 'size' => 13], ['alignment' => 'center']);
     $phpWord->addTitleStyle(2, ['bold' => false, 'size' => 13], ['alignment' => 'center']);
     $phpWord->addTitleStyle(3, ['bold' => false, 'font' => 'Pyidaungsu Number', 'size' => 13], ['alignment' => 'right']);
     $section->addTitle('ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုးဦးစီးဌာန', 1);
+    if (!is_null($this->selectedDivisionId)) {
+        $divisionName = getDivisionBy($this->selectedDivisionId)->name;
+        $section->addText($divisionName, ['bold' => true, 'size' => 13], ['align' => 'center']);
+    }
     $section->addTitle('ဖွဲ့စည်းပုံ ၊ ခွင့်ပြု ၊ လစ်လပ်အင်အားစာရင်း', 2);
     $section->addTitle(formatDMYmm(Carbon::now()), 3);
 
@@ -91,7 +89,7 @@ public function go_word()
             }) as $rank) {
                 $allowed = $rank->divisionRanks->where('division_id', $this->selectedDivisionId)->sum('allowed_qty');
                 $count = $rank->staffs->where('current_division_id', $this->selectedDivisionId)->count();
-                $diff = $allowed - $count;
+                $diff = $count-$allowed;
 
                 if ($allowed || $count) {
                     $table->addRow();
@@ -99,7 +97,7 @@ public function go_word()
                     $table->addCell(5000)->addText($rank->name, null, ['indentation' => ['left' => 100], 'alignment' => 'left', 'spaceBefore'=> 0,'spaceAfter'=>0]);
                     $table->addCell(3000)->addText($allowed ? en2mm($allowed) : '-', null, ['indentation' => ['center' => 100], 'alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
                     $table->addCell(4000)->addText($count ? en2mm($count) : '-', null, ['indentation' => ['center' => 100], 'alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
-                    $table->addCell(4000)->addText($diff ? en2mm($diff) : '-', null, ['indentation' => ['center' => 100], 'alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
+                    $table->addCell(4000)->addText($diff ?$diff > 0? '(+)'.en2mm($diff):en2mm($diff) :'-', null, ['indentation' => ['center' => 100], 'alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
                     $table->addCell(2000)->addText('', null, ['indentation' => ['left' => 100], 'alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
                 }
 

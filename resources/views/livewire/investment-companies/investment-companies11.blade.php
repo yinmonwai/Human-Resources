@@ -38,55 +38,33 @@
                         <th colspan="3" class="border border-black p-2 text-center">{{en2mm((int)$toDay)}}-{{mmMonth($Tomonth)}}-{{en2mm($Toyear)}}ထိအင်အားစုစုပေါင်း</th>
                         <th rowspan="2" class="border border-black p-2 text-center">မှတ်ချက်</th>
                     </tr>
-                    <tr>
-                        <th class="border border-black text-center p-2">ရာ</th>
-                        <th class="border border-black text-center p-2">မှု</th>
-                        <th class="border border-black text-center p-2">ပေါင်း</th>
-                        <th class="border border-black text-center p-2">ရာ</th>
-                        <th class="border border-black text-center p-2">မှု</th>
-                        <th class="border border-black text-center p-2">ရာ</th>
-                        <th class="border border-black text-center p-2">မှု</th>
-                        <th class="border border-black text-center p-2">ရာ</th>
-                        <th class="border border-black text-center p-2">မှု</th>
-                        <th class="border border-black text-center p-2">ရာ</th>
-                        <th class="border border-black text-center p-2">မှု</th>
-                        <th class="border border-black text-center p-2">ရာ</th>
-                        <th class="border border-black text-center p-2">မှု</th>
-                        <th class="border border-black text-center p-2">ရာ</th>
-                        <th class="border border-black text-center p-2">မှု</th>
-                        <th class="border border-black text-center p-2">ရာ</th>
-                        <th class="border border-black text-center p-2">မှု</th>
-                        <th class="border border-black text-center p-2">ရာ</th>
-                        <th class="border border-black text-center p-2">မှု</th>
-                        <th class="border border-black text-center p-2">ပေါင်း</th>
-                    </tr>
+                <tr>
+                    <th class="border border-black p-2 text-center">ရာ</th>
+                    <th class="border border-black p-2 text-center">မှု</th>
+                    <th class="border border-black p-2 text-center">ပေါင်း</th>
+                    <th class="border border-black p-2 text-center">ရာ</th>
+                    <th class="border border-black p-2 text-center">မှု</th>
+                    <th class="border border-black p-2 text-center">ရာ</th>
+                    <th class="border border-black p-2 text-center">မှု</th>
+                    <th class="border border-black p-2 text-center">ရာ</th>
+                    <th class="border border-black p-2 text-center">မှု</th>
+                    <th class="border border-black p-2 text-center">ရာ</th>
+                    <th class="border border-black p-2 text-center">မှု</th>
+                    <th class="border border-black p-2 text-center">ရာ</th>
+                    <th class="border border-black p-2 text-center">မှု</th>
+                    <th class="border border-black p-2 text-center">ရာ</th>
+                    <th class="border border-black p-2 text-center">မှု</th>
+                    <th class="border border-black p-2 text-center">ရာ</th>
+                    <th class="border border-black p-2 text-center">မှု</th>
+                    <th class="border border-black p-2 text-center">ရာ</th>
+                    <th class="border border-black p-2 text-center">မှု</th>
+                    <th class="border border-black p-2 text-center">ပေါင်း</th>
+                </tr>
                 </thead>
                 <tbody>
-                    <tr class="">
-                        <td class="p-2 border border-black text-center">၁</td>
-                        <td class="p-2 border border-black text-center">၂</td>
-                        <td class="p-2 border border-black text-center">၃</td>
-                        <td class="p-2 border border-black text-center">၄</td>
-                        <td class="p-2 border border-black text-center">၅</td>
-                        <td class="p-2 border border-black text-center">၆</td>
-                        <td class="p-2 border border-black text-center">၇</td>
-                        <td class="p-2 border border-black text-center">၈</td>
-                        <td class="p-2 border border-black text-center">၉</td>
-                        <td class="p-2 border border-black text-center">၁၀</td>
-                        <td class="p-2 border border-black text-center">၁၁</td>
-                        <td class="p-2 border border-black text-center">၁၂</td>
-                        <td class="p-2 border border-black text-center">၁၃</td>
-                        <td class="p-2 border border-black text-center">၁၄</td>
-                        <td class="p-2 border border-black text-center">၁၅</td>
-                        <td class="p-2 border border-black text-center">၁၆</td>
-                        <td class="p-2 border border-black text-center">၁၇</td>
-                        <td class="p-2 border border-black text-center">၁၈</td>
-                        <td class="p-2 border border-black text-center">၁၉</td>
-                        <td class="p-2 border border-black text-center">၂၀</td>
-                        <td class="p-2 border border-black text-center">၂၁</td>
-                        <td class="p-2 border border-black text-center">၂၂</td>
-                        <td class="p-2 border border-black text-center">၂၃</td>
-                    </tr>
+
+                    {{-- @dd($low_q->where('retire_type_id', 5)->count()) --}}
+                    
                     <tr>
                         <td rowspan="2" class="border border-black text-center p-2">၁</td>
                         <td class="border border-black text-center p-2">လုပ်သက်၁၀နှစ်အထက်</td>
@@ -113,7 +91,7 @@
                        $count2 = $high_q->where('retire_type_id', 2)->count();
                        $count3 = $high_q->whereIn('retire_type_id', [3, 4])->count();
                        $count4 = $high_q->where('retire_type_id', 1)->count();
-                       $total1 = $high_dlimit_staffs + $low_dlimit_staffs + $high_new_staffs +$high_transfer_new_staffs - $high_leave_staffs + $count1 + $count2 + $count3 +$count4;
+                       $total1 = ($high_dlimit_staffs + $high_new_staffs +$high_transfer_new_staffs) - ($high_leave_staffs + $count1 + $count2 + $count3 +$count4);
                      @endphp
                     {{en2mm($total1) }}
                         </td>
@@ -124,7 +102,7 @@
                             $count3 = $low_q->whereIn('retire_type_id', [3, 4])->count();
                             $count4 = $low_q->where('retire_type_id', 1)->count();
      
-                            $total2 = $low_dlimit_staffs2 +$low_new_staffs2 +            $low_transfer_new_staffs - $low_leave_staffs2 + $count1 + $count2 + $count3 +                    $count4;
+                            $total2 = ($low_dlimit_staffs +$low_new_staffs2 + $low_transfer_new_staffs) - ($low_leave_staffs2 + $count1 + $count2 + $count3 +$count4);
                           @endphp
                          {{en2mm($total2) }}
                          </td>
@@ -156,7 +134,7 @@
                        $count2 = $high_q2->where('retire_type_id', 2)->count();
                        $count3 = $high_q2->whereIn('retire_type_id', [3, 4])->count();
                        $count4 = $high_q2->where('retire_type_id', 1)->count();
-                       $total3 = $high_dlimit_staffs2 + $low_dlimit_staffs2 + $high_new_staffs2 +$high_transfer_new_staffs2 - $high_leave_staffs2 + $count1 + $count2 + $count3 +                    $count4;
+                       $total3 = ($high_dlimit_staffs2 + $high_new_staffs2 +$high_transfer_new_staffs2) - ($high_leave_staffs2 + $count1 + $count2 + $count3 +$count4);
                      @endphp
                           
                             {{ en2mm($total3)}}
@@ -167,7 +145,7 @@
                             $count2 = $low_q2->where('retire_type_id', 2)->count();
                             $count3 = $low_q2->whereIn('retire_type_id', [3, 4])->count();
                             $count4 = $low_q2->where('retire_type_id', 1)->count();
-                            $total4 = $low_dlimit_staffs2 + $low_dlimit_staffs2 + $low_new_staffs2 +                    $low_transfer_new_staffs2 - $low_leave_staffs2 + $count1 + $count2 + $count3 +$count4;
+                            $total4 = ($low_dlimit_staffs2  + $low_new_staffs2 + $low_transfer_new_staffs2) - ($low_leave_staffs2 + $count1 + $count2 + $count3 +$count4);
                           @endphp
                             {{en2mm($total4)}}
                         </td>

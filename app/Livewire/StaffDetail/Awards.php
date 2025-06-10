@@ -13,7 +13,7 @@ class Awards extends Component
             'column_names' => ['ဘွဲ့ထူး၊ ဂုဏ်ထူးတံဆိပ်အမည်', 'ဘွဲ့ထူး၊ ဂုဏ်ထူးတံဆိပ်', 'အမိန့်အမှတ်/ခုနှစ်','မှတ်ချက်'],
             'column_types' => [
                 [
-                    'type' => 'search_select',
+                    'type' => 'award_select',
                     'wire_array_name' => 'awards',
                     'wire_array_key' => 'award_type',
                     'select_values' => $award_types,
@@ -21,7 +21,8 @@ class Awards extends Component
                 ],
                
                 [
-                    'type' => 'search_select',
+                    // 'type' => 'search_select',
+                    'type' => 'select',
                     'wire_array_name' => 'awards',
                     'wire_array_key' => 'award_id',
                     'select_values' => $award_id,

@@ -54,7 +54,7 @@ public function styles(Worksheet $sheet)
     // $sheet->setPrintGridlines(true);
 
     // Dynamically calculate the highest row and column
-    $highestRow = $sheet->getHighestRow() - 1; // e.g. 19
+    $highestRow = $sheet->getHighestRow(); // e.g. 19
     $highestColumn = $sheet->getHighestColumn(); // e.g. 'N'
 
     $sheet->getColumnDimension('A')->setWidth(6.28);
@@ -84,7 +84,7 @@ public function styles(Worksheet $sheet)
     }
 
 
-    $sheet->removeRow(4);
+    // $sheet->removeRow(4);
 
     $sheet->getStyle('A1:A2')->applyFromArray([
         'font' => [
@@ -138,7 +138,7 @@ public function styles(Worksheet $sheet)
         ],
     ]);
 
-    $sheet->getStyle("B6:$highestColumn$highestRow")->applyFromArray([
+    $sheet->getStyle("B5:$highestColumn$highestRow")->applyFromArray([
         'font' => [
             'name' => 'Pyidaungsu',
             'size' => 13,
@@ -155,7 +155,7 @@ public function styles(Worksheet $sheet)
         ],
     ]);
 
-    $sheet->getStyle("C6:$highestColumn$highestRow")->applyFromArray([
+    $sheet->getStyle("C5:$highestColumn$highestRow")->applyFromArray([
         'font' => [
             'name' => 'Pyidaungsu',
             'size' => 13,

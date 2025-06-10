@@ -95,7 +95,11 @@ class PA01 implements FromView ,WithStyles
 
         $highestColumn = $sheet->getHighestColumn(); // e.g. 'N'
         // $row=5;
-       
+       // Set footer content
+// $sheet->getHeaderFooter()->setOddFooter('ကန့်သတ်');
+
+
+
         $sheet->getColumnDimension('A')->setWidth(4.73);
         $sheet->getColumnDimension('B')->setWidth(23);
         $sheet->getColumnDimension('C')->setWidth(7.82);
@@ -303,7 +307,21 @@ class PA01 implements FromView ,WithStyles
                 ],
             ],
         ]);
-        $sheet->removeRow(22);
+
+        $sheet->mergeCells("A23:T23");
+$sheet->setCellValue("A23", "ကန့်သတ်");
+$sheet->getStyle("A23")->applyFromArray([
+    'font' => [
+        'name' => 'Pyidaungsu',
+        'bold' => true,
+        'size' => 11,
+    ],
+    'alignment' => [
+        'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+        'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+    ],
+]);
+            $sheet->removeRow(21);
     return [];
 }
 }

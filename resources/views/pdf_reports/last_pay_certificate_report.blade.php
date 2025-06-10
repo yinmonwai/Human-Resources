@@ -191,18 +191,26 @@
     </style>
 </head>
 <body>
+
+@php
+    use Carbon\Carbon;
+@endphp
     <page size="A4">
         <h1>Last Pay Certificate</h1>
 
 <table class="border-none-td mb-2">
     <tr>
-        <td class="mb-2">Certificate ဒေါ/ဦး****(ဒုတိယဦးစီးမှူး)</td>
+        <td class="mb-2">Certificate 
+            {{-- {{ $staff->gender_id == 1 ? 'ဦး' : 'ေဒါ်' }} --}}
+                    {{ $staff->name }}
+                     ({{ $staff->currentRank->name ?? '' }} )
+            </td>
     </tr>
     <tr>
         <td class="text-justify">
-            <span>of the ...............ရင်းနှီးမြှပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန(ရုံးချုပ်).........................<br>
-            proceeding on...စစ်ကိုင်းတိုင်း‌‌‌ဒေသကြီးညွှန်ကြား‌ရေးမှူးရုံး သို့ ပြောင်းရွေ့တာဝန်ထမ်းဆောင်ခြင်း...............<br>
-            to-ရင်းနှီးမြှုပ်နှံမှုနှင့်နိုင်ငံခြားစီးပွားဆက်သွယ်ရေးဝန်ကြီးဌာန၊ရင်းနှီးမြှပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန၏ ၁၅-၅-၂၀၂၄ နေ့စွဲပါ စာအမှတ်၊၂၂/၂၁/၀၂(၀၉၇၀/၂၀၂၄) 
+            <span style="line-height: 2">of the {{ $staff->current_division->name }}<br>
+            proceeding on  {{ $toDivisionName }} သို့ ပြောင်းရွေ့တာဝန်ထမ်းဆောင်ခြင်း...............<br>
+            to-ရင်းနှီးမြှုပ်နှံမှုနှင့်နိုင်ငံခြားစီးပွားဆက်သွယ်ရေးဝန်ကြီးဌာန၊ရင်းနှီးမြှပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန၏  {{ en2mm($ordered_date) ?? '_________' }} နေ့စွဲပါ စာအမှတ်၊၂၂/၂၁/၀၂({{ en2mm($order_no) ?? '_________' }}) 
             </span>
         </td>
     </tr>
@@ -210,7 +218,7 @@
 
 <table class="border-none-td mb-4">
     <tr>
-        <td>2. He has been paid up to- .................၂၃-၅-၂၀၂၄.....................<br>at the following rates:</td>
+        <td>2. He has been paid up to-  {{ en2mm($paid_up_to_date) ?? '_________' }}<br>at the following rates:</td>
     </tr>
 </table>
 
@@ -223,12 +231,12 @@
     <tr class="flex-row">
         <td class="flex-cell"></td>
         <td class="flex-cell">................</td>
-        <td class="flex-cell rate-cell">၂၁၈,၀၀၀/--(၂၁၆၀၀၀-၂၀၀၀-၂၂၆၀၀၀)</td>
+        <td class="flex-cell rate-cell">{{ en2mm($amount) ?? '_________' }} / -- ({{ $staff->payscale->name ?? '' }})</td>
     </tr>
     <tr class="flex-row">
         <td class="flex-cell"></td>
         <td class="flex-cell">................</td>
-        <td class="flex-cell rate-cell">၁၆၁,၇၄၁/၉၃(ကျပ်တစ်သိန်းခြောက်သောင်းတစ်ထောင် ခုနှစ်ရာလေးဆယ့်တစ်နှင့်ပြားကိုးဆယ်တိတိ)</td>
+        <td class="flex-cell rate-cell">{{ en2mm($actualAmount) ?? '_________' }} / -- ({{ ToMMKText($actualAmount) }} တိတိ)</td>
     </tr>
 </table>
 
@@ -236,13 +244,13 @@
 
 <table class="border-none-td mb-4">
     <tr>
-        <td>....နိုင်ငံ့ဝန်ထမ်းထောက်ပံ့ကြေး ၁-၅-၂၀၂၄ မှ ၂၃-၅-၂၀၂၄ ထိ ၂၂၂၅၈/၀၆ အားထုတ်ပေးပြီးဖြစ်ပါသည်.......<br>...............................................</td>
+        <td>....နိုင်ငံ့ဝန်ထမ်းထောက်ပံ့ကြေး  {{ en2mm(getStartOfMonth($staff->payUpToDate->last()?->paid_up_to_date)) }} မှ  {{ en2mm($staff->payUpToDate->last()?->paid_up_to_date) }} ထိ {{ en2mm($actualaddition ?? '-') }} အားထုတ်ပေးပြီးဖြစ်ပါသည်.......<br>...............................................</td>
     </tr>
 </table>
 
 <table class="border-none-td mb-4">
     <tr>
-        <td>3. He made over charge of the office of <span class="underline">ရင်းနှီးမြှပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန(ရန်ကုန်ရုံးချုပ်)</span><br>on the <span class="underline">နံနက်ပိုင်း</span> noon of <span class="underline">၂၄-၅-၂၀၂၄</span>.</td>
+        <td>3. He made over charge of the office of <span class="underline">{{ $staff->current_division->name }}</span><br>on the <span class="underline">နံနက်ပိုင်း</span> noon of <span class="underline">{{ en2mm(getNextDay($staff->payUpToDate->last()?->paid_up_to_date)) }}</span>.</td>
     </tr>
 </table>
 
@@ -266,7 +274,8 @@
     <h3>Details of Recoveries</h3>
 
     <div class="mb-2">
-        <label>Nature of recovery ဒေါ/ဦး**** /ဒုတိယဦးစီးမှူး</label>
+        <label>Nature of recovery  {{ $staff->name }}
+                     ({{ $staff->currentRank->name ?? '' }} )</label>
         <p class="text-justify">
             <span> Amount K........................................................................................<br>To be recovered in ........................... instalments.</span> 
         </p>
@@ -309,116 +318,53 @@
                     </tr>
                 </thead>
                 <tbody>
-                        <tr>
-                            <td>June -2023</td>
-                            <td>၂၁၈,၀၀၀.၀၀</td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td>၂၁၈,၀၀၀.၀၀</td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td>July -2023</td>
-                            <td>၂၁၈,၀၀၀.၀၀</td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td>၂၁၈,၀၀၀.၀၀</td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td>August -2023</td>
-                            <td>၂၁၈,၀၀၀.၀၀</td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td>၂၁၈,၀၀၀.၀၀</td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td>September -2023</td>
-                            <td>၂၁၈,၀၀၀.၀၀</td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td>၂၁၈,၀၀၀.၀၀</td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td>October -2023</td>
-                            <td>၂၁၈,၀၀၀.၀၀</td>
-                            <td>၃၀,၀၀၀.၀၀</td>
-                            <td></td>
-                            <td></td>
-                            <td>၂၄၈,၀၀၀.၀၀</td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td>November -2023</td>
-                            <td>၂၁၈,၀၀၀.၀၀</td>
-                            <td>၃၀,၀၀၀.၀၀</td>
-                            <td></td>
-                            <td></td>
-                            <td>၂၄၈,၀၀၀.၀၀</td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td>December -2023</td>
-                            <td>၂၁၈,၀၀၀.၀၀</td>
-                            <td>၃၀,၀၀၀.၀၀</td>
-                            <td></td>
-                            <td></td>
-                            <td>၂၄၈,၀၀၀.၀၀</td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td>January -2024</td>
-                            <td>၂၁၈,၀၀၀.၀၀</td>
-                            <td>၃၀,၀၀၀.၀၀</td>
-                            <td></td>
-                            <td></td>
-                            <td>၂၄၈,၀၀၀.၀၀</td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td>February -2024</td>
-                            <td>၂၁၈,၀၀၀.၀၀</td>
-                            <td>၃၀,၀၀၀.၀၀</td>
-                            <td></td>
-                            <td></td>
-                            <td>၂၄၈,၀၀၀.၀၀</td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td>March -2024</td>
-                            <td>၂၁၈,၀၀၀.၀၀</td>
-                            <td>၃၀,၀၀၀.၀၀</td>
-                            <td></td>
-                            <td></td>
-                            <td>၂၄၈,၀၀၀.၀၀</td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td>April -2024</td>
-                            <td>၂၁၈,၀၀၀.၀၀</td>
-                            <td>၃၀,၀၀၀.၀၀</td>
-                            <td></td>
-                            <td></td>
-                            <td>၂၄၈,၀၀၀.၀၀</td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td>May -2024</td>
-                            <td>၁၆၁,၇၄၁.၉၃</td>
-                            <td>၂၂,၂၅၈.၀၆</td>
-                            <td></td>
-                            <td></td>
-                            <td>၁၈၃,၉၉၉.၉၉</td>
-                            <td>၂၃-၅-၂၄ အထိလစာပေးပြီး</td>
-                        </tr>
-                        
-                    
+                         <tr>
+                                <td style="width: 200px;">
+                                @foreach ($year as $y)
+                                <div style="display: flex">
+                                    <div>{{ Carbon::parse($y)->format('F')}}</div><div> - </div><div>{{ Carbon::parse($y)->format('Y')}}</div>
+                                </div>
+                                @endforeach
+                                <div>
+                                    <div>{{ Carbon::parse($paid_up_to_date)->format('F')}}</div><div> - </div><div>{{ Carbon::parse($paid_up_to_date)->format('Y')}}</div>
+                                </div>
+                            </td>
+                            <td>
+                                @foreach ($actual_current_salary as $month => $salary)
+                                <div>{{ en2mm($salary ?? '-') }}</div>
+                                @endforeach
+                                <div>{{ en2mm($actualAmount ?? '-') }}</div>
+                            </td>
+
+                            <td>
+                                @foreach ($addition as $month => $additions)
+                                <div>{{ en2mm($additions ?? '-') }}</div>
+                                @endforeach
+                                <div>{{ en2mm($actualaddition ?? '-') }}</div>
+                            </td>
+                            <td>
+                                @foreach ($gratuity as $month => $gratuities)
+                                <div>{{ en2mm($gratuities ?? '-') }}</div>
+                                @endforeach
+                                <div>{{ en2mm($actualgratuity ?? '-') }}</div>
+                            </td>
+                            <td>
+                                
+                            </td>
+                            <td>
+                                @foreach ($tax as $month => $taxs)
+                                <div>{{ en2mm($taxs ?? '-') }}</div>
+                                @endforeach
+                                <div>{{ en2mm($actualTax ?? '-') }}</div>
+                            </td>
+
+                            <td>
+                                @foreach ($year as $y)
+                                <div>-</div>
+                                @endforeach
+                                <di>{{ en2mm($staff->payUpToDate->last()?->paid_up_to_date) ?? '_________' }} အထိလစာပေးပြီး</div>
+                            </td>
+                            </tr>
                 </tbody>
             </table>
         </div>

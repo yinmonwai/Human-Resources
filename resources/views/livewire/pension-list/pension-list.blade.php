@@ -14,9 +14,10 @@
                 <x-text-input wire:model.live='nameSearch' class=" w-5/6"/>
                 </div> --}}
                 <div   class=" w-44">
-                    <x-text-input 
+                    {{-- <x-text-input 
                         wire:model.live='searchName'
-                    />
+                    /> --}}
+                    <x-text-input wire:model.live="nameSearch" placeholder="အမည်ဖြင့်ရှာရန်"/>
                 </div>
 
             <div class="overflow-x-auto mt-5">
@@ -48,30 +49,36 @@
                                     {{-- {{$staff->postings->map(function ($posting) {
                                         return $posting->rank?->name;
                                     })->join(', ')}} --}}
-                                    {{$staff->postings->sortByDesc('to_date')->first()?->rank?->name}}
+                                    {{-- {{$staff->postings->sortByDesc('to_date')->first()?->rank?->name}} --}}
+                                    {{$staff->current_rank?->name}}
 
                                 </td>
+                                @php
+                            $latestposting = $staff->postings->sortByDesc('from_date')->first();
+                        @endphp
                                 <td class="border border-black text-right p-1">
                                    
-                                    {{-- {{$staff->postings->map(function ($posting) {
-                                        return $posting->division?->name;
-                                    })->join(', ')}} --}}
-                                    {{$staff->postings->sortByDesc('to_date')->first()?->division?->name}}
+                                   
+                                    {{$staff->current_division?->name }}
                                 </td>
                                 <td class="border border-black text-right p-1">{{ en2mm(Carbon\Carbon::parse($staff->dob)->format('d-m-y')) }}</td>
-                                <td class="border border-black text-right p-1"> @php
-                                    $currentDate = Carbon\Carbon::now();
-                                    $rankDate = Carbon\Carbon::parse($staff->current_rank_date);
-                                    $diff = $rankDate->diff($currentDate);
+                                <td class="border border-black text-right p-1"> 
+                                    @php
+                                    $currentDateM = Carbon\Carbon::parse($staff->retire_date)->format('m');
+                                    $rankDateM = Carbon\Carbon::parse($staff->government_staff_started_date)->format('m');
+                                    $diffM = $currentDateM - $rankDateM;
+                                    $currentDatY = Carbon\Carbon::parse($staff->retire_date)->format('Y');
+                                    $rankDateY = Carbon\Carbon::parse($staff->government_staff_started_date)->format('Y');
+                                    $diffY = $currentDatY - $rankDateY;
                                 @endphp
-                                {{ $diff->y == 0 ? '' : en2mm($diff->y) .' နှစ်'}} {{ $diff->m == 0 ? '' : en2mm($diff->m) .' လ' }} {{ $diff->d == 0 ? '' : en2mm($diff->d) .' ရက်' }}</td>
+                                {{ $diffY == 0 ? '' : en2mm($diffY) .' နှစ်'}} {{ $diffM == 0 ? '' : en2mm($diffM) .'၊ လ' }}</td>
                                 <td class="border border-black text-right p-1">  {{ $staff->pension_type?->name}}</td>
                                 <td class="border border-black text-right p-1">{{ formatDMYmm($staff->retire_date)}}</td>
                                 <td class="border border-black text-right p-1">{{ en2mm($staff->pension_salary)}}</td>
                                 <td class="border border-black text-right p-1">{{ en2mm($staff->gratuity)}}</td>
                                 <td class="border border-black text-right p-1">{{ $staff->pension_bank}}</td>
                                 <td class="border border-black text-right p-1">{{ $staff->pension_office_order }}</td>
-                                <td class="border border-black text-right p-1">{{ $staff->permanent_address_ward.'၊'.$staff->permanent_address_street.'၊'.$staff->permanent_address_township_or_town?->name.'၊'.$staff->permanent_address_region?->name }}၊{{ $staff->phone}}</td>
+                                <td class="border border-black text-right p-1">{{ $staff->permanent_address_ward.'၊'.$staff->permanent_address_street.'၊'.$staff->permanent_address_township_or_town?->name.'၊'.$staff->permanent_address_region?->name }}၊{{ $staff->mobile}}</td>
                             </tr>
                        @endforeach
                     </tbody> 

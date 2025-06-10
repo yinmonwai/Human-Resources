@@ -43,8 +43,6 @@ class Postings extends Component
                     'wire_array_key' => 'ministry',
                     'select_values' => $ministrys,
                     'require' => true,
-
-
                 ],
                 [
                     'type' => 'select',

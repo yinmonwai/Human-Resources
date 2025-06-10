@@ -45,7 +45,7 @@
                 <th class="border border-black p-2">ရက်</th>
                 <th class="border border-black p-2"></th>
             </tr>
-            <tr>
+            {{-- <tr>
                 <th class="border border-black p-2" colspan="2">(၁)</th>
                 <th class="border border-black p-2" colspan="3">(၂)</th>
                 <th class="border border-black p-2" colspan="2">(၃)</th>
@@ -59,7 +59,7 @@
                 <th class="border border-black p-2" colspan="2">(၁၁)</th>
                 <th class="border border-black p-2" colspan="2">(၁၂)</th>
                  <th class="border border-black p-2">(၁၃)</th>
-            </tr>
+            </tr> --}}
         </thead>
         <tbody>
             @php
@@ -73,9 +73,8 @@
                         $workEndDate = Carbon\Carbon::parse($leave->from_date)->subDay()->toDateString();
                         $work_diff = dateDiff($workStartDate, $workEndDate);
                     @endphp
-
                     <td class="border border-black p-2">{{ formatDMYmm($workStartDate) }}</td>
-                        <td class="border border-black p-2"> {{ formatDMYmm($workEndDate) }}</td>
+                    <td class="border border-black p-2"> {{ formatDMYmm($workEndDate) }}</td>
                     <td class="border border-black p-2">
                         {{ $work_diff->y > 0 ? en2mm($work_diff->y) . ' နှစ် ' : '-' }}
                     </td>

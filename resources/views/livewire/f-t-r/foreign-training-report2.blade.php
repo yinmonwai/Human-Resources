@@ -6,7 +6,7 @@
             <br><br>
             <h1 class="text-center text-sm font-bold mb-2">ပြည်ပသင်တန်းများတတ်ရောက်မှု</h1>
             <div class=" w-52">
-                <x-text-input wire:model.live='nameSearch' />
+                <x-text-input wire:model.live='nameSearch' placeholder="အမည်ဖြင့်ရှာရန်"/>
             </div>
 
             <table class="md:w-full mt-6">
@@ -43,7 +43,7 @@
                             @foreach ($staff->abroads as $index => $abroad)
                                 <tr>
                                     <td class="border border-black {{$loop->last ? '' : 'border-b-0'}} border-t-0 text-center p-2">
-                                        {{ $index == 0 ? $serialNumber++ : null }}
+                                        {{ en2mm($index == 0 ? $serialNumber++ : null) }}
                                     </td> <!-- Use and increment serialNumber -->
                                     <td class="border border-black {{$loop->last ? '' : 'border-b-0'}} border-t-0 text-center p-2">
                                         {{ $index == 0 ? $staff->name : null }}
@@ -54,7 +54,16 @@
 
                                     <td class="border border-black text-center p-2">{{ formatDMYmm($abroad->from_date) }}</td>
                                     <td class="border border-black text-center p-2">{{ formatDMYmm($abroad->to_date) }}</td>
-                                    <td class="border border-black text-center p-2">{{ $abroad->country?->name }}</td>
+                                    
+                                    <td class="border border-black text-center p-2">
+                                        @foreach ($abroad->abroadCountries as $index => $c)
+                                            {{ $c->country->name ?? "" }}
+                                            @if ($index != $abroad->abroadCountries->count() - 1)
+                                                ,
+                                            @endif
+                                        @endforeach
+                                </td>
+
                                     <td class="border border-black text-center p-2">{{ $abroad->particular }}</td>
                                     <td class="border border-black text-center p-2">{{ en2mm($travel_count++) }}</td>
                                     <td class="border border-black text-center p-2"></td>

@@ -247,6 +247,13 @@ class PA14 implements FromView, WithStyles
             ],
         ]);
 
+        $sheet->getStyle("A28:$highestColumn$28")->applyFromArray([
+            'font' => [
+                'name' => 'Pyidaungsu',
+                'size' => 13,
+                'bold' => true,
+            ],
+        ]);
         $sheet->getStyle("C6:$highestColumn$highestRow")->applyFromArray([
             'font' => [
                 'name' => 'Pyidaungsu',

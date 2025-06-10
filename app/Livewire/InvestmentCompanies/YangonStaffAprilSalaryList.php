@@ -348,10 +348,8 @@ $totaltwentytwoStaff = $twentytwo_salaries->unique('staff_id')->count();
         return view('livewire.investment-companies.yangon-staff-april-salary-list',[ 
             'first_salaries'=>$first_salaries,
             'totalfirstStaff' =>$totalfirstStaff,
-         
             'second_salaries' => $second_salaries,
             'totalsecondStaff' => $totalsecondStaff,
-         
             'third_salaries' => $third_salaries,
             'totalthirdStaff' => $totalthirdStaff,
             'fourth_salaries' => $fourth_salaries,

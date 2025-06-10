@@ -196,6 +196,8 @@ class A06 implements FromView ,WithStyles
             ],
         ],
     ]);
+
+    $sheet->getStyle("G7:G$highestRow")->getAlignment()->setWrapText(true);
     $sheet->getStyle("A5:$highestColumn$highestRow")->applyFromArray([
         'font' => [
             'name' => 'Pyidaungsu',

@@ -1,15 +1,15 @@
-<>
-    <x-slot name="header">
-        <h1 class="text-white font-semibold italic font-arial">Report1</h1>
-    </x-slot>
+    
     <div class="flex justify-center w-full h-[83vh] overflow-y-auto">
         <div class="w-full mx-auto px-3 py-4">
+            <x-slot name="header">
+        <h1 class="text-white font-semibold italic font-arial">Report1</h1>
+    </x-slot>
             <x-primary-button type="button" wire:click="go_pdf()">PDF</x-primary-button>
             <x-primary-button type="button" wire:click="go_word()">WORD</x-primary-button>
             <h1 class="text-center font-bold text-sm mb-2">Report - 1</h1>
             <div class=" w-52 ">
 
-                <x-text-input wire:model.live='nameSearch' />
+                <x-text-input wire:model.live='nameSearch' placeholder="အမည်ဖြင့်ရှာရန်"/>
             </div>
             <table class="md:w-full mt-6">
                 <thead>
@@ -65,4 +65,3 @@
             </table>
         </div>
     </div>
-</>

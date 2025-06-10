@@ -33,8 +33,6 @@
                                 <td class="border border-black p-2">-</td>
                                 <td class="border border-black p-2">-</td>
                             </tr>
-
-
                             @php
                                 $filteredPayscales = $payscales->filter(function ($payscale) {
                                     $rankName = $payscale->ranks[0]->name;
@@ -43,6 +41,9 @@
 
                                 $totalAllowedQty = $filteredPayscales->sum('allowed_qty');
                                 $totalStaffCount = $filteredPayscales->sum(fn($payscale) => $payscale->staff->count());
+                                   $withRetireType = $filteredPayscales->flatMap->staff->whereNotNull('retire_type_id')->count();
+                                $finalStaffCount = $totalStaffCount-$withRetireType;
+
                             @endphp
                             @php
                                 $count = 1;
@@ -63,12 +64,15 @@
                                         @endif
                                     </td>
                                     <td class="border border-black p-2">{{ en2mm($payscale->allowed_qty) }}</td>
-                                    @php
-                                    $staffcount=$payscale->staff->count()
-                                    @endphp
+                                     @php
+                             // Total staff
+                               $totalStaff = $payscale->staff->count();
+                              $withRetireType = $payscale->staff->whereNotNull('retire_type_id')->count();
+                             $staffcount = $totalStaff - $withRetireType;
+                                 @endphp
                                     <td class="border border-black p-2">{{ $staffcount ? en2mm($staffcount):'-'}}</td>
                                     @php
-                                    $staffVacancy =$payscale->staff->count() - $payscale->allowed_qty
+                                    $staffVacancy =$staffcount - $payscale->allowed_qty
                                     @endphp
                                     <td class="border border-black p-2">
                                        {{ $staffVacancy ? en2mm($staffVacancy):'-'}}</td>
@@ -82,9 +86,22 @@
                                 <td style="font-weight:bold;" class="border border-black p-2">
                                     {{ $totalAllowedQty ? en2mm($totalAllowedQty) : '-' }}</td>
                                 <td style="font-weight:bold;" class="border border-black p-2">
-                                    {{ $totalStaffCount ? en2mm($totalStaffCount) : '-' }}</td>
+
+                                    @php
+
+                                   $firstpayscalestaffcount1 = 
+                                   $filteredPayscales->sum(fn($scale) => $scale->staff->count());
+
+                                    // Retired staff in all first payscales
+                                    $retiredCount = 
+                                    $filteredPayscales->sum(fn($scale) => $scale->staff->whereNotNull('retire_type_id')->count());
+
+                                       // Staff excluding retired
+                                     $finalStaffCount = $firstpayscalestaffcount1 - $retiredCount;
+                                        @endphp
+                                    {{ $finalStaffCount ? en2mm($finalStaffCount) : '-' }}</td>
                                 <td style="font-weight:bold;" class="border border-black p-2">
-                                    {{ en2mm($totalStaffCount - $totalAllowedQty) }}</td>
+                                    {{ en2mm($finalStaffCount - $totalAllowedQty) }}</td>
                             </tr>
 
 

@@ -89,17 +89,16 @@ class PA02 implements FromView ,WithStyles
         $sheet->getPageMargins()->setRight(0.2);
         $sheet->getPageMargins()->setBottom(0.75);
         $sheet->getPageMargins()->setFooter(0.3);
-        // Enable gridlines for unbordered areas
         $sheet->setShowGridlines(true);
         // $sheet->setPrintGridlines(true);
 
         $highestRow = $sheet->getHighestRow()-3;
         
         $highestColumn = $sheet->getHighestColumn(); // e.g. 'N'
-        // $row=5;
+        $row=5;
 
 
-        $sheet->getHeaderFooter()->setOddFooter('&C&H&"Pyidaungsu"&12' . 'ကန့်သတ်'); 
+        // $sheet->getHeaderFooter()->setOddFooter('&C&H&"Pyidaungsu"&12' . 'ကန့်သတ်'); 
         $sheet->getColumnDimension('A')->setWidth(5);
         $sheet->getColumnDimension('B')->setWidth(31.91);
         $sheet->getColumnDimension('C')->setWidth(8.27);
@@ -385,6 +384,22 @@ class PA02 implements FromView ,WithStyles
                 ],
             ],
         ]);
+         $sheet->mergeCells("A24:AJ24");
+$sheet->setCellValue("A24", "ကန့်သတ်");
+$sheet->getStyle("A24")->applyFromArray([
+    'font' => [
+        'name' => 'Pyidaungsu',
+        'bold' => true,
+        'size' => 11,
+    ],
+    'alignment' => [
+        'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+        'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+    ],
+]);
+        // $sheet->removeRow(22);
+        
+       
     return [];
 }
 }

@@ -129,12 +129,8 @@ class Staff extends Component
     // }
     public function render()
     {
-       
-       
-       
-
         $staffQuery = ModelsStaff::with(['currentRank', 'current_department', 'current_division'])
-            ->where('status_id', $this->status)
+            ->where('status_id', $this->status)->whereNull('retire_type_id')
             ->when(Auth::user()->role_id != 2 && Auth::user()->role_id != 3 && Auth::user()->role_id != 5, function ($q) {
                 // dd(Auth::user());
                 if (Auth::user()->division_id !== 1) {
@@ -150,7 +146,7 @@ class Staff extends Component
 
         // Base query for staff
         $staffQuery = ModelsStaff::with(['currentRank', 'current_department', 'current_division'])
-            ->where('status_id', $this->status)
+            ->where('status_id', $this->status)->whereNull('retire_type_id')
             ->when(Auth::user()->role_id != 2 && Auth::user()->role_id != 3 && Auth::user()->role_id != 5, function ($q) {
                 // return $q->where('current_division_id', Auth::user()->division_id);
                 if (Auth::user()->division_id !== 1) {
@@ -161,8 +157,7 @@ class Staff extends Component
                 }
             });
 
-
-
+    
              if (Auth::user()->role_id != 2 && Auth::user()->role_id != 3 && Auth::user()->role_id != 5) {
 
                 if(Auth::user()->division_id == 1){
@@ -178,9 +173,13 @@ class Staff extends Component
             $resubmitCount = ModelsStaff::where('status_id', 4)->
                 where('current_section_id', Auth::user()->section_id)
                 ->count();
-            $approveCount = ModelsStaff::where('status_id', 5)->
+            $approve = ModelsStaff::where('status_id', 5)->
+                where('current_section_id', Auth::user()->section_id)->count();
+            $retireCount = ModelsStaff::where('status_id', 5)->
+            whereNotNull('retire_type_id')->
                 where('current_section_id', Auth::user()->section_id)->count();
                 
+                $approveCount = $approve - $retireCount;
                 }
                 else{
                     $saveDraftCount = ModelsStaff::where('status_id', 1)
@@ -195,16 +194,25 @@ class Staff extends Component
             $resubmitCount = ModelsStaff::where('status_id', 4)->
                 where('current_division_id', Auth::user()->division_id)
                 ->count();
-            $approveCount = ModelsStaff::where('status_id', 5)->
+            $approve = ModelsStaff::where('status_id', 5)->
                 where('current_division_id', Auth::user()->division_id)
                 ->count();
+
+            $retireCount = ModelsStaff::where('status_id', 5)->
+            where('current_division_id', Auth::user()->division_id)
+            ->whereNotNull('retire_type_id')
+            ->count();
+            $approveCount = $approve - $retireCount;
+
                 }
         } else {
             $saveDraftCount = ModelsStaff::where('status_id', 1)->count();
             $submitCount = ModelsStaff::where('status_id',  2)->count();
             $rejectCount = ModelsStaff::where('status_id', 3)->count();
             $resubmitCount = ModelsStaff::where('status_id', 4)->count();
-            $approveCount = ModelsStaff::where('status_id', 5)->count();
+            $approve = ModelsStaff::where('status_id', 5)->count();
+            $retireCount = ModelsStaff::where('status_id', 5)->whereNotNull('retire_type_id')->count();
+            $approveCount = $approve - $retireCount;
         }
 
             
@@ -218,15 +226,46 @@ class Staff extends Component
                 $query->where('id', $this->selectedRank);
             });
         }
-        if ($this->retire_type_filter) {
-            $staffQuery->whereNotNull('retire_type_id');
-        }
+
+        if($this->retire_type_filter){
+            $staffQuery = ModelsStaff::with(['currentRank', 'current_department', 'current_division'])
+            ->where('status_id', $this->status)->whereNotNull('retire_type_id')
+            ->when(Auth::user()->role_id != 2 && Auth::user()->role_id != 3 && Auth::user()->role_id != 5, function ($q) {
+                // dd(Auth::user());
+                if (Auth::user()->division_id !== 1) {
+                   
+                    return $q->where('current_division_id', Auth::user()->division_id);
+                } else {
+                    return $q->where('current_section_id', Auth::user()->section_id);
+                }
+            });
+       
+            $staffSearch = '%' . $this->staff_search . '%';
+        $this->modal_title = 'Choose Report Type';
+
+        // Base query for staff
+        $staffQuery = ModelsStaff::with(['currentRank', 'current_department', 'current_division'])
+            ->where('status_id', $this->status)->whereNotNull('retire_type_id')
+            ->when(Auth::user()->role_id != 2 && Auth::user()->role_id != 3 && Auth::user()->role_id != 5, function ($q) {
+                // return $q->where('current_division_id', Auth::user()->division_id);
+                if (Auth::user()->division_id !== 1) {
+                   
+                    return $q->where('current_division_id', Auth::user()->division_id);
+                } else {
+                    return $q->where('current_section_id', Auth::user()->section_id);
+                }
+            });
+
+          
+        
         if ($this->selectedRetireType) {
             $staffQuery->where('retire_type_id', $this->selectedRetireType);
         }
+
         if ($this->retire_type_filter && $this->selectedRetireType == 5 && $this->selectedPensionType) {
             $staffQuery->where('pension_type_id', $this->selectedPensionType);
         }
+    }
 
         // Apply search filter if search query is present
         if ($this->staff_search) {

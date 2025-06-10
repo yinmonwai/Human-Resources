@@ -239,7 +239,7 @@ if ($imagePath && file_exists($imagePath) && exif_imagetype($imagePath)) {
         if ($staff->current_address_region_id == 1) {
         $region_text = $staff->current_address_region?->name.'။';
     } else {
-    $region_text = $staff->current_address_region?->name . 'ဒေသကြီး။';
+    $region_text = $staff->current_address_region?->name;
     }
     $table->addCell(13000)->addText(
     $staff->current_address_house_no . 
@@ -260,7 +260,7 @@ if ($imagePath && file_exists($imagePath) && exif_imagetype($imagePath)) {
         if ($staff->permanent_address_region_id == 1) {
         $region_text = $staff->permanent_address_region->name.'။';
     } else {
-    $region_text = $staff->permanent_address_region->name . 'ဒေသကြီး။';
+    $region_text = $staff->permanent_address_region->name;
     }
     $table->addCell(13000)->addText(
     $staff->permanent_address_house_no . 
@@ -365,7 +365,7 @@ if ($imagePath && file_exists($imagePath) && exif_imagetype($imagePath)) {
         if ($staff->father_address_region_id == 1) {
         $region_text = $staff->father_address_region->name.'။';
     } else {
-    $region_text = $staff->father_address_region->name . 'ဒေသကြီး။';
+    $region_text = $staff->father_address_region->name;
     }
     $table->addCell(13000)->addText(
     $staff->father_address_house_no . 
@@ -390,7 +390,7 @@ if ($imagePath && file_exists($imagePath) && exif_imagetype($imagePath)) {
         if ($staff->mother_address_region_id == 1) {
         $region_text = $staff->mother_address_region->name.'။';
     } else {
-    $region_text = $staff->mother_address_region->name . 'ဒေသကြီး။';
+    $region_text = $staff->mother_address_region->name;
     }
     $table->addCell(13000)->addText(
     $staff->mother_address_house_no . 

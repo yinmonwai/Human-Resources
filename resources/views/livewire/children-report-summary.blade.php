@@ -96,7 +96,7 @@
 
                         <td class="border border-black text-center p-2">
 
-                            {{ en2mm($children->where('gender_id', 1)->count()) }}
+                            {{ en2mm($children->where('gender_id', 2)->count()) }}
                         </td>
                         <td class="border border-black text-center p-2">
                             {{ en2mm($children->count()) }}

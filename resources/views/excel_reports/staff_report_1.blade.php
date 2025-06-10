@@ -68,9 +68,9 @@
                     {{formatDMYmm(Carbon\Carbon::now())}}ရက်နေ့ လက်ရှိဌာနသို့ ရောက်ရှိတာဝန်ထမ်းဆောင်သည့်စာရင်း
                 </th>
             </tr>
-          
+
         </table>
-    
+
         <table>
             <thead>
                 <tr class="bg-gray">
@@ -89,69 +89,85 @@
             </thead>
             <tbody>
                 @foreach($staffs as $staff)
-                            <tr>
+                          <tr>
                                 <td>
-                                    {{ en2mm($loop->index + 1)}}
+                                    {{ en2mm($loop->index + 1) }}
                                 </td>
                                 <td>{{ $staff->name }}
                                 </td>
                                 <td>
-                                {{ $staff->current_rank?->name }}
+                                    {{ $staff->current_rank?->name }}
                                 </td>
                                 <td>
-                                    {{ $staff->nrc_region_id->name . $staff->nrc_township_code->name . $staff->nrc_sign->name  . $staff->nrc_code }}
+                                    {{ $staff->nrc_region_id->name . $staff->nrc_township_code->name . $staff->nrc_sign->name . $staff->nrc_code }}
                                 </td>
                                 @php
-                                $dob = \Carbon\Carbon::parse($staff->dob);
-                                $diff = $dob->diff(\Carbon\Carbon::now());
-                                $age =  $diff->y . ' နှစ် ၊'  . $diff->m . ' လ';
-                            @endphp
+                                    $dob = \Carbon\Carbon::parse($staff->dob);
+                                    $now = \Carbon\Carbon::now()->endOfMonth();
+                                    // $years = $dob->diff($now)->y;
+                                    $diff = $dob->diff($now);
+                                    // $months = ceil($dob->copy()->addYears($years)->diffInMonths($now));
+                                    $age = $diff->y . ' နှစ် ၊ ' . $diff->m . ' လ';
+                                @endphp
+                                {{-- <td>
+                                    {{ formatDMYmm($staff->dob) }}<br>{{ en2mm($age) }}
+                                </td> --}}
                                 <td>
-                                    {{formatDMYmm($staff->dob) }}<br>{{ en2mm($age)}}
+                                    {{ formatDMYmm($staff->dob) }}<br>{{ en2mm($age) }}
                                 </td>
                                 @php
-                                $government_staff_started_date = \Carbon\Carbon::parse($staff->government_staff_started_date);
-                                $diff = $government_staff_started_date->diff(\Carbon\Carbon::now());
-                                $age =  $diff->y . ' နှစ် ၊'  . $diff->m . ' လ';
-                            @endphp
+                                    $government_staff_started_date = \Carbon\Carbon::parse($staff->government_staff_started_date,);
+                                    $now = \Carbon\Carbon::now()->endOfMonth();
+
+                                     $diff = $government_staff_started_date->diff($now);
+
+                                    $age = $diff->y . ' နှစ် ၊ ' . $diff->m . ' လ';
+
+                                @endphp
                                 <td>
                                     {{ formatDMYmm($staff->government_staff_started_date) }}
                                     <br>
-                                   {{ en2mm($age) }}
+                                    {{ en2mm($age) }}
                                 </td>
                                 @php
-                                $current_rank_date = \Carbon\Carbon::parse($staff->current_rank_date);
-                                $diff = $current_rank_date->diff(\Carbon\Carbon::now());
-                                $age =  $diff->y . ' နှစ် ၊'  . $diff->m . ' လ';
-                            @endphp
+                                    $current_rank_date = \Carbon\Carbon::parse($staff->current_rank_date);
+                                    $now = \Carbon\Carbon::now()->endOfMonth();
+                                    $years = $current_rank_date->diff($now)->y;
+                                     $diff = $current_rank_date->diff($now);
+                                   $age = $diff->y . ' နှစ် ၊ ' . $diff->m . ' လ';
+
+
+                                @endphp
                                 <td>
-                                    {{ formatDMYmm($staff->current_rank_date)}}
+                                    {{ formatDMYmm($staff->current_rank_date) }}
                                     <br>{{ en2mm($age) }}
                                 </td>
                                 @php
-                                $join_date = \Carbon\Carbon::parse($staff->join_date);
-                                $diff = $join_date->diff(\Carbon\Carbon::now());
-                                $age =  $diff->y . ' နှစ် ၊'  . $diff->m . ' လ';
-                            @endphp
+                                    $join_date = \Carbon\Carbon::parse($staff->join_date);
+                                    $now = \Carbon\Carbon::now()->endOfMonth();
+                                   $diff = $join_date->diff($now);
+                                   $age = $diff->y . ' နှစ် ၊ ' . $diff->m . ' လ';
+                                @endphp
                                 <td>
-                                   {{ formatDMYmm($staff->join_date)}}<br>
-                                   {{ en2mm($age)}}
+                                    {{ formatDMYmm($staff->join_date) }}<br>
+                                    {{ en2mm($age) }}
                                 </td>
                                 <td>
                                     {{ $staff->current_division?->name }}
                                 </td>
                                 <td>
                                     @foreach ($staff->staff_educations as $edu)
-                                        <div class="mb-2">
-                                          
+                                        <div >
+
                                             <span>{{ $edu->education?->name }}</span>
-                                    </div>@endforeach
+                                        </div>
+                                    @endforeach
                                 </td>
                                 <td>
-                                   
                                     {{ formatDMYmm(Carbon\Carbon::parse($staff->dob)->addYears($pension)->format('d-m-Y')) }}
                                 </td>
                             </tr>
+
                         @endforeach
             </tbody>
         </table>

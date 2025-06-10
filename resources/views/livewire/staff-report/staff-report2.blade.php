@@ -3,12 +3,12 @@
             {{-- <x-primary-button type="button" wire:click="go_pdf()">PDF</x-primary-button> --}}
             {{-- <x-primary-button type="button" wire:click="go_word()">WORD</x-primary-button> --}}
             <x-primary-button type="button" wire:click="go_excel()">Excel</x-primary-button>
-            
+
             <h1 class="text-center mt-2 text-sm font-bold">
                 ရင်းနှီးမြှုပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>
-                {{formatDMYmm(Carbon\Carbon::now())}} ရက်နေ့၏ ဝန်ထမ်းများစာရင်း  
+                {{formatDMYmm(Carbon\Carbon::now())}} ရက်နေ့၏ ဝန်ထမ်းများစာရင်း
                </h1>
-                
+
             <div class="flex items-center space-x-6 mb-6 mt-10">
                 <div class="w-48">
                     <select wire:model.live="rankId" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
@@ -47,17 +47,39 @@
                                 <td class="px-4 py-2 text-center text-sm text-gray-600">{{$staff->name}}</td>
                                 <td class="px-4 py-2 text-center text-sm text-gray-600">{{$staff->currentRank?->name}}</td>
                                 <td class="px-4 py-2 text-center text-sm text-gray-600">{{$staff->nrc_region_id?->name . $staff->nrc_township_code?->name . $staff->nrc_sign?->name .en2mm( $staff->nrc_code ) }}</td>
-                                
+
+                                 @php
+                                    $dob = \Carbon\Carbon::parse($staff->dob);
+                                  $now = \Carbon\Carbon::now()->endOfMonth();
+                                  $diff = $dob->diff($now);
+                                    $age = $diff->y . ' နှစ် ၊ ' . $diff->m . ' လ';
+                                @endphp
+
                                 <td class="px-4 py-2 text-center text-sm text-gray-600">
                                     {{formatDMYmm($staff->dob)}}
                                     <br>
-                                    {{dateDiffYMDWithoutDays($staff->dob, now())}}
+                                    {{ en2mm($age) }}
                                 </td>
+
+                                @php
+                                    $government_staff_started_date = \Carbon\Carbon::parse($staff->government_staff_started_date,);
+                                  $now = \Carbon\Carbon::now()->endOfMonth();
+                                   $diff = $government_staff_started_date->diff($now);
+                                    $age = $diff->y . ' နှစ် ၊ ' . $diff->m . ' လ';
+                                @endphp
                                 <td class="px-4 py-2 text-center text-sm text-gray-600">
                                     {{formatDMYmm($staff->government_staff_started_date)}}
                                     <br>
-                                    {{dateDiffYMDWithoutDays($staff->government_staff_started_date, now())}}
+                                    {{ en2mm($age) }}
                                 </td>
+
+                                @php
+                                    $current_rank_date = \Carbon\Carbon::parse($staff->current_rank_date);
+                                  $now = \Carbon\Carbon::now()->endOfMonth();
+                                      $diff = $current_rank_date->diff($now);
+                                    $age = $diff->y . ' နှစ် ၊ ' . $diff->m . ' လ';
+
+                                @endphp
                                 <td class="px-4 py-2 text-center text-sm text-gray-600">
                                     {{-- {{formatDMYmm($staff->postings->sortByDesc('from_date')
                                     ->slice(1, 1)
@@ -66,7 +88,7 @@
                                     {{dateDiffYMDWithoutDays(Carbon\Carbon::parse($staff->postings->sortByDesc('from_date')->first()?->from_date)->format('j-n-Y') , now())}} --}}
                                     {{formatDMYmm($staff->current_rank_date)}}
                                     <br>
-                                    {{dateDiffYMDWithoutDays($staff->current_rank_date, now())}}
+                                    {{ en2mm($age) }}
 
                                 </td>
                                 <td class="px-4 py-2 text-center text-sm text-gray-600">{{$staff->current_division?->name}}</td>
@@ -74,16 +96,16 @@
                                     @foreach ($staff->staff_educations as  $key=>  $edu)
                                         <div class="mb-2">
                                             <span>{{ $edu->education?->name }}</span>
-                                            @if($key > 0 ) 
+                                            @if($key > 0 )
                                             ,
-                                            @endif 
+                                            @endif
                                         </div>
                                     @endforeach
                                 </td>
                                  <td class="text-sm text-left font-medium text-gray-600 px-2 py-3">
                                     {{ formatDMYmm(Carbon\Carbon::parse($staff->dob)->addYears($pension)->format('d-m-Y')) }}
-                                </td> 
-                                
+                                </td>
+
                             </tr>
                           @endforeach
                     </tbody>

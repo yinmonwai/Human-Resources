@@ -284,12 +284,16 @@ class StaffDetail extends Component
         'life_insurance_proposal' => '',
         'life_insurance_policy_no' => '',
         'life_insurance_premium' => '',
+        'current_rank_id' => 'required',
+        'current_rank_date' => 'required|date',
+        'payscale_id' => 'required|exists:payscales,id',
+
     ];
 
     protected $job_info_rules = [
         'is_parents_citizen_when_staff_born' => 'required',
-        'current_rank_id' => 'required',
-        'current_rank_date' => 'required|date',
+        // 'current_rank_id' => 'required',
+        // 'current_rank_date' => 'required|date',
         'current_department_id' => 'required',
         'transfer_division_id' => '',
         'transfer_remark' => '',
@@ -303,7 +307,7 @@ class StaffDetail extends Component
         'join_date' => 'required|date',
         'is_newly_appointed' => 'required',
         'is_direct_appointed' => '',
-        'payscale_id' => 'required|exists:payscales,id',
+        // 'payscale_id' => 'required|exists:payscales,id',
         'current_salary' => 'required|integer',
         'current_increment_time' => 'integer',
         'last_increment_date' => '',
@@ -393,23 +397,43 @@ class StaffDetail extends Component
         }
     }
 
-public $payscale;
-    public function updatedCurrentRankId($value)
+
+//validation for NRC duplicate
+public function validateNrc()
 {
-    $rank = Rank::with('payscale')
-    ->where('id', $this->current_rank_id)
-    ->find($value);
-    
-    if ($rank && $rank->payscale_id) {
-        $this->payscale_id = $rank->payscale_id;
-        $this->payscale = $rank->payscale->name;
-    } else {
-        $this->payscale_id = null;
+   
+        $exists = Staff::where('nrc_code', $this->nrc_code)
+            ->where('nrc_sign_id', $this->nrc_sign_id)
+            ->where('nrc_township_code_id', $this->nrc_township_code_id)
+            ->where('nrc_region_id_id', $this->nrc_region_id)
+            ->when($this->staff_id, fn($q) => $q->where('id', '!=', $this->staff_id))
+            ->exists();
+
+        if ($exists) {
+            $this->dispatch('alert', ['message' => 'This NRC is already registered!', 'type' => 'Validation Error']);
+            return false;
+        
     }
+    return true;
 }
+
+    public $payscale;
+    public function updatedCurrentRankId($value)
+    {
+        $rank = Rank::with('payscale')
+            ->where('id', $this->current_rank_id)
+            ->find($value);
+
+        if ($rank && $rank->payscale_id) {
+            $this->payscale_id = $rank->payscale_id;
+            $this->payscale = $rank->payscale->name;
+        } else {
+            $this->payscale_id = null;
+        }
+    }
     public function mount()
     {
-        
+
         $this->educations_all = Education::all();
         $this->saveDraftCheck = false;
         $this->cancel_action = 'close_master_modal';
@@ -457,15 +481,18 @@ public $payscale;
                 $this->_countries = Country::all();
                 $this->nrc_region_ids = NrcRegionId::all();
                 $this->nrc_signs = NrcSign::all();
+                $this->ranks = Rank::all();
+                $rank = Rank::with('payscale')->find($this->current_rank_id);
+                $this->payscales = Payscale::all();
                 break;
 
             case 'job_info':
 
-               
+
 
                 $this->posts = Post::all();
                 // $this->ranks = $this->withoutScopeRanks;
-                $this->ranks = Rank::all();
+                $this->ranks = Rank::where('is_dica', 1)->get();
 
                 $this->ministrys = Ministry::all();
                 $this->departments = Department::all();
@@ -473,11 +500,12 @@ public $payscale;
 
                 $this->current_department_id = Department::where('id', 129)->first()->id;
 
+                // $rank = Rank::where('is_dica', 1)->get();
 
                 $this->divisions = Division::all();
-                $rank = Rank::with('payscale')->find($this->current_rank_id);
-    
-                $this->payscales = Payscale::all();
+                // $rank = Rank::with('payscale')->find($this->current_rank_id);
+
+                // $this->payscales = Payscale::all();
                 $this->sections = Section::all();
                 break;
 
@@ -549,7 +577,7 @@ public $payscale;
                 $recommendations = Recommendation::where('staff_id', $staff_id)->get();
                 $postings = Posting::where('staff_id', $staff_id)->orderBy('rank_id', 'desc')->get();
                 $working_departments = WorkingDepartment::where('staff_id', $staff_id)->get();
-               
+
 
                 // dd($postings);
 
@@ -567,7 +595,7 @@ public $payscale;
                         'to_date' => $working_department->to_date,
                     ];
                 }
-                
+
 
 
 
@@ -578,12 +606,12 @@ public $payscale;
                     // dd( $post->rank);
                     $this->postings[] = [
                         'id' => $post->id,
-                        'rank' => $post->rank->name?? "",
+                        'rank' => $post->rank->name ?? "",
                         'from_date' => Carbon::parse($post->from_date)->format('d/m/Y'),
                         'to_date' => Carbon::parse($post->to_date)->format('d/m/Y'),
 
                         // 'post' => $post->post_id,
-                        'ministry' => $post->ministry->name,
+                        'ministry' => $post->ministry->name ?? "",
                         'department' => $post->department?->name,
                         // 'departments' => Department::where('ministry_id', $post->ministry_id)->get(),
                         'sub_department' => $post->sub_department,
@@ -817,6 +845,8 @@ public $payscale;
         }
     }
 
+
+    
     private function loadStaffData($staff_id)
     {
         $this->staff = Staff::find($staff_id);
@@ -828,7 +858,7 @@ public $payscale;
 
     private function fillPersonalInfo($staff)
     {
-        $this->staff_photo = $staff->staff_photo  ;
+        $this->staff_photo = $staff->staff_photo;
         $this->name = $staff->name;
         $this->nick_name = $staff->nick_name;
         $this->other_name = $staff->other_name;
@@ -892,12 +922,17 @@ public $payscale;
         $this->life_insurance_proposal = $staff->life_insurance_proposal;
         $this->life_insurance_policy_no = $staff->life_insurance_policy_no;
         $this->life_insurance_premium = $staff->life_insurance_premium;
+        $this->current_rank_id = $staff->current_rank_id;
+        $this->current_rank_date = $staff->current_rank_date;
+        $this->payscale_id = $staff->payscale_id;
+        $this->payscale = $staff->payscale->name ?? "";
+       
     }
 
     private function fillJobInfo($staff)
     {
-        $this->current_rank_id = $staff->current_rank_id;
-        $this->current_rank_date = $staff->current_rank_date;
+        // $this->current_rank_id = $staff->current_rank_id;
+        // $this->current_rank_date = $staff->current_rank_date;
 
 
         $this->current_department_id = $this->current_department_id ?? $staff->current_department_id;
@@ -915,8 +950,8 @@ public $payscale;
 
         $this->is_newly_appointed = $staff->is_newly_appointed;
         $this->is_direct_appointed = $staff->is_direct_appointed;
-        $this->payscale_id = $staff->payscale_id;
-        $this->payscale = $staff->payscale->name ?? "";
+        // $this->payscale_id = $staff->payscale_id;
+        // $this->payscale = $staff->payscale->name ?? "";
         $this->current_section_id = $staff->current_section_id;
         $this->current_salary = $staff->current_salary;
         $this->current_increment_time = $staff->current_increment_time ?? 0;
@@ -1152,9 +1187,9 @@ public $payscale;
         $this->removeModel('educations', StaffEducation::class, $index, $attaches);
     }
     public function remove_working_departments($index)
-{
-    $this->removeModel('working_departments', WorkingDepartment::class, $index, []);
-}
+    {
+        $this->removeModel('working_departments', WorkingDepartment::class, $index, []);
+    }
 
     public function remove_schools($index)
     {
@@ -1199,10 +1234,15 @@ public $payscale;
     public function submit_staff()
     {
 
+        if (!$this->validateNrc()) {
+            $this->dispatch('validation', ['message' => 'This NRC is already exists!', 'type' => 'Validation Error']);
+
+        return; 
+    }
 
         $_status = $this->staff_status_id;
         // dd($_status);
-        if($_status ==4 && auth()->user()->role_id != 4){
+        if ($_status == 4 && auth()->user()->role_id != 4) {
             return $this->commentStaff();
 
         }
@@ -1242,6 +1282,7 @@ public $payscale;
             }
         }
 
+        
         $personal_info = [
             'staff_photo' => $staff?->staff_photo ?: ($this->photo ? $_photo : null),
             'name' => $this->name == '' ? null : $this->name,
@@ -1304,12 +1345,16 @@ public $payscale;
             'life_insurance_proposal' => $this->life_insurance_proposal == '' ? null : $this->life_insurance_proposal,
             'life_insurance_policy_no' => $this->life_insurance_policy_no == '' ? null : $this->life_insurance_policy_no,
             'life_insurance_premium' => $this->life_insurance_premium == '' ? null : $this->life_insurance_premium,
-        ];
-
-        $job_info = [
-            'is_parents_citizen_when_staff_born' => $this->is_parents_citizen_when_staff_born == '' ? null : $this->is_parents_citizen_when_staff_born,
             'current_rank_id' => $this->current_rank_id == '' ? null : $this->current_rank_id,
             'current_rank_date' => $this->current_rank_date == '' ? null : $this->current_rank_date,
+            'payscale_id' => $this->payscale_id == '' ? null : $this->payscale_id,
+
+        ];
+    
+        $job_info = [
+            'is_parents_citizen_when_staff_born' => $this->is_parents_citizen_when_staff_born == '' ? null : $this->is_parents_citizen_when_staff_born,
+            // 'current_rank_id' => $this->current_rank_id == '' ? null : $this->current_rank_id,
+            // 'current_rank_date' => $this->current_rank_date == '' ? null : $this->current_rank_date,
             'current_department_id' => $this->current_department_id == '' ? null : $this->current_department_id,
             'transfer_division_id' => $this->transfer_division_id == '' ? null : $this->transfer_division_id,
             'transfer_remark' => $this->transfer_remark == '' ? null : $this->transfer_remark,
@@ -1323,7 +1368,7 @@ public $payscale;
             'current_division_join_date' => $this->current_division_join_date == '' ? null : $this->current_division_join_date,
             'is_newly_appointed' => $this->is_newly_appointed == '' ? null : $this->is_newly_appointed,
             'is_direct_appointed' => $this->is_direct_appointed == '' ? null : $this->is_direct_appointed,
-            'payscale_id' => $this->payscale_id == '' ? null : $this->payscale_id,
+            // 'payscale_id' => $this->payscale_id == '' ? null : $this->payscale_id,
             'current_section_id' => $this->current_section_id == '' ? null : $this->current_section_id,
             'current_salary' => $this->current_salary == '' ? null : $this->current_salary,
             'current_increment_time' => $this->current_increment_time == '' ? null : $this->current_increment_time,
@@ -1396,8 +1441,15 @@ public $payscale;
                     Storage::disk('upload')->delete($staff->request_attach);
                 }
             }
+
             $staff_create['status_id'] = $_status;
+        //      if($this->current_rank_id == 23){
+        //    $staff_create['status_id'] = 5;
+        // }else{
+        //     $staff_create['status_id'] = $_status;
+        // }
         }
+
         // $staff = Staff::updateOrCreate(['id' => $this->staff_id,'created_by'=>Auth::user()->id,'updated_by'=>Auth::user()->id], $staff_create);
         $staff = Staff::updateOrCreate(
             ['id' => $this->staff_id],
@@ -1406,8 +1458,9 @@ public $payscale;
                 'updated_by' => Auth::user()->id,
                 // dd($this->current_division_join_date)
             ])
-            
+
         );
+
         $this->staff_id = $staff->id;
         $this->staff_photo = $staff->staff_photo;
         $this->staff_nrc_front = $staff->nrc_front;
@@ -1416,11 +1469,11 @@ public $payscale;
 
         switch ($this->tab) {
             case 'personal_info':
-                
+
                 break;
 
             case 'job_info':
-                
+
                 break;
 
             case 'relative':
@@ -1436,7 +1489,7 @@ public $payscale;
         $this->loadStaffData($staff->id);
         $this->message = 'Saved Successfully';
         if ($_status != null) {
-            if ($_status == 5 || $_status == 3 ||  ($_status == 2 && Auth::user()->role_id != 2)) {
+            if ($_status == 5 || $_status == 3 || ($_status == 2 && Auth::user()->role_id != 2)) {
                 $message = match ($_status) {
                     2 => 'Submitted Successfully',
                     5 => 'Approved Successfully',
@@ -1464,8 +1517,8 @@ public $payscale;
             $this->staff_status_id = 3;
         }
         $this->displayAlertBox = true;
-        
-        
+
+
     }
 
     public function submitCondition($status = null)
@@ -1499,8 +1552,8 @@ public $payscale;
         };
 
         $this->reset('request_attach');
-        $this->displayAlertBox = false;
-     return $this->redirectRoute('staff', ['status' => $status], navigate: true);
+        $this->displayAlertBox = true;
+        return $this->redirectRoute('staff', ['status' => $status], navigate: true);
 
     }
 
@@ -1524,15 +1577,16 @@ public $payscale;
     {
         $this->mother_townships = Township::where('region_id', $value)->get();
     }
-public function setStaffStatus($status)
-{
-    $this->staff_status_id = $status;
-    session()->flash('message', 'Staff status updated successfully.');
-}
+    public function setStaffStatus($status)
+    { 
+        $this->staff_status_id = $status;
+        session()->flash('message', 'Staff status updated successfully.');
+    }
 
-public function showConfirmStatus($status){
-    $this->dispatch('confirm', ['message' => 'Are you sure you want to change the status?', $status]);
-}
+    public function showConfirmStatus($status)
+    {
+        $this->dispatch('confirm', ['message' => 'Are you sure you want to change the status?', $status]);
+    }
 
     public function handleCustomColumnUpdate($array, $index, $field, $arr_ini, $value, $model, $model_related)
     {
@@ -1578,7 +1632,6 @@ public function showConfirmStatus($status){
 
     public function render()
     {
-
         if ($this->tab == 'relative') {
             $this->relatives = [
                 'siblings' => ['label' => 'ညီကိုမောင်နှမ', 'data' => $this->siblings],
@@ -1649,7 +1702,7 @@ public function showConfirmStatus($status){
 
     public array $searchResults = [];
 
-    
+
 
 
 
@@ -1728,30 +1781,30 @@ public function showConfirmStatus($status){
         } else if ($this->method == 'edit') {
             if (array_key_exists($this->editId, $this->recommendations)) {
                 $id = $this->recommendations[$this->editId]['id'];
-        
+
                 $recommendation = $chrecommendations->setEditData(
                     $id,
                     $this->staff->id,
                     $this->recommendations_recommend_by
                 );
-        
+
                 \Log::info('Updated recommendation:', ['id' => $recommendation->id, 'recommend_by' => $recommendation->recommend_by]);
-        
+
                 $this->recommendations[$this->editId] = [
                     'id' => $recommendation->id,
                     'recommend_by' => $recommendation->recommend_by,
                 ];
-        
+
                 $this->dispatch('alert', ['type' => 'success', 'message' => 'Updated successfully!']);
             } else {
                 \Log::warning('Recommendation not found for edit:', ['editId' => $this->editId]);
             }
         }
-        
+
         $this->add_model = null;
-        
+
     }
-       public function confirmRemoveRecommendation($index, $id)
+    public function confirmRemoveRecommendation($index, $id)
     {
         $this->dispatch('showRemoveConfirmation', index: $index, id: $id);
     }
@@ -1767,8 +1820,8 @@ public function showConfirmStatus($status){
 
         $this->dispatch('alert', ['type' => 'success', 'message' => 'Deleted successfully!']);
     }
-public $working_departments_department_name,$working_departments_from_date,$working_departments_to_date;
- 
+    public $working_departments_department_name, $working_departments_from_date, $working_departments_to_date;
+
 
     public function add_working_departments_modal($type, $index = null)
     {
@@ -1793,7 +1846,7 @@ public $working_departments_department_name,$working_departments_from_date,$work
         }
 
         // ----------------- Languages -----------------
-        $this->data = chWorkingDepartments::datas($this->working_departments_department_name,$this->working_departments_from_date,$this->working_departments_to_date);
+        $this->data = chWorkingDepartments::datas($this->working_departments_department_name, $this->working_departments_from_date, $this->working_departments_to_date);
 
         $this->add_model = $type;
         $this->submit_form = "save_working_departments_modal";
@@ -1840,7 +1893,7 @@ public $working_departments_department_name,$working_departments_from_date,$work
         } else if ($this->method == 'edit') {
             if (array_key_exists($this->editId, $this->working_departments)) {
                 $id = $this->working_departments[$this->editId]['id'];
-        
+
                 $working_department = $chworking_departments->setEditData(
                     $id,
                     $this->staff->id,
@@ -1848,47 +1901,48 @@ public $working_departments_department_name,$working_departments_from_date,$work
                     $this->working_departments_from_date,
                     $this->working_departments_to_date
                 );
-        
-                \Log::info('Updated working_department:', ['id' => $working_department->id,
-                 'department_name' => $working_department->department_name,
-                 'from_date'=>$working_department->from_date,
-                 'to_date' => $working_department->to_date
 
-                 
+                \Log::info('Updated working_department:', [
+                    'id' => $working_department->id,
+                    'department_name' => $working_department->department_name,
+                    'from_date' => $working_department->from_date,
+                    'to_date' => $working_department->to_date
+
+
                 ]);
-        
+
                 $this->working_departments[$this->editId] = [
                     'id' => $working_department->id,
                     'department_name' => $working_department->department_name,
-                    'from_date' =>$working_department->from_date,
+                    'from_date' => $working_department->from_date,
                     'to_date' => $working_department->to_date,
                 ];
-        
+
                 $this->dispatch('alert', ['type' => 'success', 'message' => 'Updated successfully!']);
             } else {
                 \Log::warning('Working Department not found for edit:', ['editId' => $this->editId]);
             }
         }
-        
+
         $this->add_model = null;
-        
+
     }
-  public function confirmRemoveWorkingDepartment($index, $id)
-{
-    $this->dispatch('showRemoveConfirmation', index: $index, id: $id);
-}
-#[On('removeWorkingDepartment')]
-public function removeWorkingDepartment($index, $id)
-{
-    $working_department = WorkingDepartment::findOrFail($id);
-    $working_department->delete();
+    public function confirmRemoveWorkingDepartment($index, $id)
+    {
+        $this->dispatch('showRemoveConfirmation', index: $index, id: $id);
+    }
+    #[On('removeWorkingDepartment')]
+    public function removeWorkingDepartment($index, $id)
+    {
+        $working_department = WorkingDepartment::findOrFail($id);
+        $working_department->delete();
 
-    // Optionally remove from the array used in the component
-    unset($this->working_departments[$index]);
-    $this->working_departments = array_values($this->working_departments);
+        // Optionally remove from the array used in the component
+        unset($this->working_departments[$index]);
+        $this->working_departments = array_values($this->working_departments);
 
-    $this->dispatch('alert', ['type' => 'success', 'message' => 'Working Department deleted successfully!']);
-}
+        $this->dispatch('alert', ['type' => 'success', 'message' => 'Working Department deleted successfully!']);
+    }
 
 
 
@@ -1898,13 +1952,13 @@ public function removeWorkingDepartment($index, $id)
     // -----------------လုပ်ကိုင်ခဲ့ဖူးသည့်အလုပ်အကိုင်--------------------
     public $postings_rank, $postings_from_date, $postings_to_date, $postings_ministry, $postings_department, $postings_sub_department, $postings_location, $postings_remark;
 
-    
+
 
 
 
     public $schools_education_group, $schools_education_type, $schools_education, $schools_school_name, $schools_town, $schools_from_date, $schools_to_date, $schools_remark;
 
-    public $trainings_training_type,$trainings_diploma_name, $trainings_from_date, $trainings_location, $trainings_country, $trainings_to_date, $trainings_training_location, $trainings_batch, $trainings_remark;
+    public $trainings_training_type, $trainings_diploma_name, $trainings_from_date, $trainings_location, $trainings_country, $trainings_to_date, $trainings_training_location, $trainings_batch, $trainings_remark;
 
     public $awards_award_type, $awards_award_id, $awards_order_no, $awards_remark;
     public $punishments_penalty_type, $punishments_reason, $punishments_from_date, $punishments_to_date;
@@ -2751,6 +2805,13 @@ public function removeWorkingDepartment($index, $id)
         $this->educations_education_group = $eduG->id;
     }
 
+    public function handleAwardUpdate($value)
+    {
+        $award = Award::where('award_type_id', $value)->get();
+        $this->award_id = $award;
+        $this->data = ChAwards::datas($this->award_types, $this->award_id);
+
+    }
     // public function deleteEducationCertificate($index)
     // {
     //     if (!isset($this->educations[$index])) {
@@ -3060,7 +3121,7 @@ public function removeWorkingDepartment($index, $id)
             $this->trainings_to_date,
             $this->trainings_location,
             $this->trainings_country,
-            
+
             $this->trainings_training_location,
             $this->trainings_batch,
             $this->trainings_remark
@@ -3259,7 +3320,7 @@ public function removeWorkingDepartment($index, $id)
         if ($this->editIndex === null) {
             $this->editId = null;
         }
-        
+
         $abroad = $abroads->setCreate(
             $this->editId,
             $this->staff->id,
@@ -3350,11 +3411,11 @@ public function removeWorkingDepartment($index, $id)
 
     public $fullText = '';
 
-public function showFullText($text)
-{
-    $this->fullText = $text;
-    $this->add_model = 'particular_modal';
-}
+    public function showFullText($text)
+    {
+        $this->fullText = $text;
+        $this->add_model = 'particular_modal';
+    }
     public function save_punishments_modal()
     {
         try {
@@ -3408,7 +3469,7 @@ public function showFullText($text)
 
         $this->add_model = null;
     }
-    
+
     public function add_socials_modal($type, $index = null)
     {
         if ($index !== null) {
@@ -3691,81 +3752,81 @@ public function showFullText($text)
         $this->add_model = null;
     }
     public function save_postings_modal()
-{
-    try {
-        $this->validate(
-            ChPostings::rules(),
-            ChPostings::messages()
-        );
-    } catch (ValidationException $e) {
-        $errors = $e->validator->errors()->all();
-        $this->dispatch('validation', [
-            'type' => 'Validation Error',
-            'message' => $errors[0],
-        ]);
-        return;
-    }
-
-    $chpostings = new ChPostings;
-
-    if ($this->editIndex === null) {
-        $this->editId = null;
-    }
-
-    $posting = $chpostings->postingsCreate(
-        $this->editId,
-        $this->staff->id,
-        $this->postings_rank,
-        $this->postings_from_date,
-        $this->postings_to_date,
-        $this->postings_department,
-        $this->postings_sub_department,
-        $this->postings_location,
-        $this->postings_remark,
-        $this->postings_ministry
-    );
-
-    if ($posting) {
-        $display = [
-            // 'id' => $posting->id,
-            // 'rank' => $posting->rank ?? null,
-            // 'from_date' => Carbon::parse($posting->from_date)->format('d/m/Y'),
-            // 'to_date' => Carbon::parse($posting->to_date)->format('d/m/Y'),
-            // 'department' => $posting->department ?? null,
-            // 'sub_department' => $posting->sub_department ?? null,
-            // 'location' => $posting->location ?? null,
-            // 'remark' => $posting->remark ?? null,
-            // 'ministry' => $posting->ministry ?? null,
-                    'id' => $posting->id,
-                        'rank' => $posting->rank->name,
-                        'from_date' => Carbon::parse($posting->from_date)->format('d/m/Y'),
-                        'to_date' => Carbon::parse($posting->to_date)->format('d/m/Y'),
-                        'ministry' => $posting->ministry->name,
-                        'department' => $posting->department?->name,
-                        'sub_department' => $posting->sub_department,
-                        'location' => $posting->location,
-                        'remark' => $posting->remark,
-        ];
-
-
-        
-        if ($this->editId  === null ) {
-            // dd($this->editIndex);
-            $this->postings[] = $display;
-            $this->alert_messages = 'Created Successfully!';
-        } else {
-
-            // dd($this->editId);
-
-            $this->postings[$this->editIndex] = $display;
-            $this->alert_messages = 'Updated successfully!';
+    {
+        try {
+            $this->validate(
+                ChPostings::rules(),
+                ChPostings::messages()
+            );
+        } catch (ValidationException $e) {
+            $errors = $e->validator->errors()->all();
+            $this->dispatch('validation', [
+                'type' => 'Validation Error',
+                'message' => $errors[0],
+            ]);
+            return;
         }
+
+        $chpostings = new ChPostings;
+
+        if ($this->editIndex === null) {
+            $this->editId = null;
+        }
+
+        $posting = $chpostings->postingsCreate(
+            $this->editId,
+            $this->staff->id,
+            $this->postings_rank,
+            $this->postings_from_date,
+            $this->postings_to_date,
+            $this->postings_department,
+            $this->postings_sub_department,
+            $this->postings_location,
+            $this->postings_remark,
+            $this->postings_ministry
+        );
+
+        if ($posting) {
+            $display = [
+                // 'id' => $posting->id,
+                // 'rank' => $posting->rank ?? null,
+                // 'from_date' => Carbon::parse($posting->from_date)->format('d/m/Y'),
+                // 'to_date' => Carbon::parse($posting->to_date)->format('d/m/Y'),
+                // 'department' => $posting->department ?? null,
+                // 'sub_department' => $posting->sub_department ?? null,
+                // 'location' => $posting->location ?? null,
+                // 'remark' => $posting->remark ?? null,
+                // 'ministry' => $posting->ministry ?? null,
+                'id' => $posting->id,
+                'rank' => $posting->rank->name,
+                'from_date' => Carbon::parse($posting->from_date)->format('d/m/Y'),
+                'to_date' => Carbon::parse($posting->to_date)->format('d/m/Y'),
+                'ministry' => $posting->ministry->name,
+                'department' => $posting->department?->name,
+                'sub_department' => $posting->sub_department,
+                'location' => $posting->location,
+                'remark' => $posting->remark,
+            ];
+
+
+
+            if ($this->editId === null) {
+                // dd($this->editIndex);
+                $this->postings[] = $display;
+                $this->alert_messages = 'Created Successfully!';
+            } else {
+
+                // dd($this->editId);
+
+                $this->postings[$this->editIndex] = $display;
+                $this->alert_messages = 'Updated successfully!';
+            }
+        }
+
+        $this->dispatch('alert', ['type' => 'success', 'message' => $this->alert_messages]);
+
+        $this->add_model = null;
     }
-
-    $this->dispatch('alert', ['type' => 'success', 'message' => $this->alert_messages]);
-
-    $this->add_model = null;
-}
 
     // ----------------- end save -----------------
 
@@ -3831,23 +3892,19 @@ public function showFullText($text)
             $this->removeModel('educations', StaffLanguage::class, $index, []);
             $this->alert_messages = 'Educations deleted successfully!';
 
-        } 
-        elseif ($del_method == 'removeRecommendation') {
+        } elseif ($del_method == 'removeRecommendation') {
             $recommendations = Recommendation::findOrFail($id);
-            
+
             $recommendations->delete();
             $this->removeModel('recommendations', Recommendation::class, $index, []);
             $this->alert_messages = 'Recommendation deleted successfully!';
 
-        }
-        elseif($del_method == 'removeWorkingDepartment'){
+        } elseif ($del_method == 'removeWorkingDepartments') {
             $working_departments = WorkingDepartment::findOrFail($id);
             $working_departments->delete();
-            $this->removeModel('working_departments',WorkingDepartment::class,$index,[]);
+            $this->removeModel('working_departments', WorkingDepartment::class, $index, []);
             $this->alert_messages = 'Working Department deleted successfully!';
-        }
-       
-        elseif ($del_method == 'removeSchool') {
+        } elseif ($del_method == 'removeSchool') {
 
             $schools = School::findOrFail($id);
             $schools->delete();

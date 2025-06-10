@@ -152,7 +152,7 @@ $endOfPreviousMonth = Carbon::createFromDate($this->previousYear, $this->previou
 // Apply filter to query
 $results = Staff::whereBetween('current_rank_date', [$startOfPreviousMonth, $endOfPreviousMonth])->get();
 
-        $high_staffs = Staff::whereHas('currentRank', fn($q) => 
+        $high_staffs = Staff::whereHas('currentRank', fn($q) =>
         $q->where('staff_type_id', 1)
     )->where(function ($query) use ($previousMonthDate) {
         $query->where(function ($subQuery) use ($previousMonthDate) {
@@ -165,8 +165,8 @@ $results = Staff::whereBetween('current_rank_date', [$startOfPreviousMonth, $end
     ->whereMonth('join_date', '<=', $previousMonthDate->month) // Ensures they joined on or before the previous month
     ->count();
 
-      
-        $low_staffs = Staff::whereHas('currentRank', fn($q) => 
+
+        $low_staffs = Staff::whereHas('currentRank', fn($q) =>
         $q->where('staff_type_id', 2)
     )->where(function ($query) use ($previousMonthDate) {
         $query->where(function ($subQuery) use ($previousMonthDate) {
@@ -240,13 +240,15 @@ $results = Staff::whereBetween('current_rank_date', [$startOfPreviousMonth, $end
         $total_leave_staffs = $high_leave_staffs + $low_leave_staffs;
 
         $high_transfer_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))
-            ->whereYear('retire_date', $this->year)
-            ->whereMonth('retire_date', $this->month)
+             ->where('is_newly_appointed', false)
+            ->whereYear('join_date', $this->year)
+            ->whereMonth('join_date', $this->month)
             ->count();
         $low_transfer_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 2))
-        ->whereYear('retire_date', $this->year)
-        ->whereMonth('retire_date', $this->month)
-        ->count();
+         ->where('is_newly_appointed', false)
+            ->whereYear('join_date', $this->year)
+            ->whereMonth('join_date', $this->month)
+            ->count();
         $total_transfer_staffs = $high_transfer_staffs + $low_transfer_staffs;
 
         $high_reduced_total = Staff::whereIn('retire_type_id', [1, 2, 4, 5])

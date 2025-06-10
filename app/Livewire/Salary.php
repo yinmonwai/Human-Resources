@@ -33,6 +33,7 @@ class Salary extends Component
     public $total_salary = null;
     public $message = null;
     public $status,$rank, $difference,$salary;
+    public $retire_type_filter;
     public $staffId;
     public $currentRankId, $ranks,$currentDivisionId,$divisions;
     public $current_salary_from_date,$current_salary_to_date,$before_increment_from_date,$before_increment_to_date,$before_promotion_from_date,$before_promotion_to_date;

@@ -150,12 +150,12 @@ class InvestmentCompanies7 extends Component
     }
     // public $year, $month, $filterRange;
     // public $previousYear, $previousMonthDate, $previousMonth;
-    public function go_excel() 
+    public function go_excel()
     {
         return Excel::download(new PA07($this->year,$this->month,$this->filterRange,$this->previousMonthDate,$this->previousMonth
     ), 'PA07.xlsx');
     }
-   
+
     public function go_word()
     {
         [$year, $month] = explode('-', $this->filterRange);
@@ -197,9 +197,9 @@ class InvestmentCompanies7 extends Component
             'marginRight' => 600,
             'marginTop' => 600,
             'marginBottom' => 600,
-           
+
         ]);
-        
+
         $phpWord->addTitleStyle(1, ['bold' => true, 'size' => 13], ['alignment' => 'center']);
         $section->addTitle('ရင်းနှီးမြှပ်နှံမှုနှင့် နိုင်ငံခြားစီးပွားဆက်သွယ်ရေးဝန်ကြီးဌာန', 1);
         $section->addTitle('ရင်းနှီးမြှပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန', 1);
@@ -352,7 +352,7 @@ $endOfPreviousMonth = Carbon::createFromDate($this->previousYear, $this->previou
 // Apply filter to query
 $results = Staff::whereBetween('current_rank_date', [$startOfPreviousMonth, $endOfPreviousMonth])->get();
 
-        $high_staffs = Staff::whereHas('currentRank', fn($q) => 
+        $high_staffs = Staff::whereHas('currentRank', fn($q) =>
         $q->where('staff_type_id', 1)
     )->where(function ($query) use ($previousMonthDate) {
         $query->where(function ($subQuery) use ($previousMonthDate) {
@@ -365,8 +365,8 @@ $results = Staff::whereBetween('current_rank_date', [$startOfPreviousMonth, $end
     ->whereMonth('join_date', '<=', $previousMonthDate->month) // Ensures they joined on or before the previous month
     ->count();
 
-      
-        $low_staffs = Staff::whereHas('currentRank', fn($q) => 
+
+        $low_staffs = Staff::whereHas('currentRank', fn($q) =>
         $q->where('staff_type_id', 2)
     )->where(function ($query) use ($previousMonthDate) {
         $query->where(function ($subQuery) use ($previousMonthDate) {
@@ -440,13 +440,15 @@ $results = Staff::whereBetween('current_rank_date', [$startOfPreviousMonth, $end
         $total_leave_staffs = $high_leave_staffs + $low_leave_staffs;
 
         $high_transfer_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))
-            ->whereYear('retire_date', $this->year)
-            ->whereMonth('retire_date', $this->month)
+             ->where('is_newly_appointed', false)
+            ->whereYear('join_date', $this->year)
+            ->whereMonth('join_date', $this->month)
             ->count();
         $low_transfer_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 2))
-        ->whereYear('retire_date', $this->year)
-        ->whereMonth('retire_date', $this->month)
-        ->count();
+ ->where('is_newly_appointed', false)
+            ->whereYear('join_date', $this->year)
+            ->whereMonth('join_date', $this->month)
+            ->count();
         $total_transfer_staffs = $high_transfer_staffs + $low_transfer_staffs;
 
         $high_reduced_total = Staff::whereIn('retire_type_id', [1, 2, 4, 5])
@@ -454,6 +456,7 @@ $results = Staff::whereBetween('current_rank_date', [$startOfPreviousMonth, $end
             ->whereYear('retire_date', $this->year)
             ->whereMonth('retire_date', $this->month)
             ->count();
+
         $low_reduced_total = Staff::whereIn('retire_type_id', [1, 2, 4, 5])
             ->whereHas('currentRank', fn($q) => $q->where('staff_type_id', 2))
             ->whereYear('retire_date', $this->year)

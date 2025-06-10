@@ -55,7 +55,7 @@ class AwardReport extends Component
                 if ($isFirstAwardings) {
                     $table->addCell(1000, ['vMerge' => 'restart'])->addText(en2mm($index++), null, ['indentation' => ['left' => 100]]);
                     $table->addCell(3500, ['vMerge' => 'restart'])->addText($staff->name, null, ['indentation' => ['left' => 100]]);
-                    $table->addCell(5000, ['vMerge' => 'restart'])->addText($staff->current_rank->name, null, ['indentation' => ['left' => 100]]);
+                    $table->addCell(5000, ['vMerge' => 'restart'])->addText($staff->current_rank->name ?? "", null, ['indentation' => ['left' => 100]]);
                     $isFirstAwardings = false; 
                 } else {
                     $table->addCell(1000, ['vMerge' => 'continue']);

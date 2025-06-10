@@ -5,8 +5,12 @@ namespace App\Livewire;
 use App\Models\Staff;
 use Livewire\Component;
 
+use Livewire\WithPagination;
 class Labour extends Component
 {
+
+    use WithPagination;
+
     public $confirm_delete = false;
     public $confirm_edit = false;
     public $confirm_add = false;

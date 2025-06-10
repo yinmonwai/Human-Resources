@@ -9,8 +9,6 @@
                 <h1 class="text-center text-sm font-bold mt-2">ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန</h1>
                 <h1 class="text-center text-sm font-bold mt-2">
                      {{ $From }} မှ {{ $To }} အတွင်းတက်ရောက်ခဲ့သည့်သင်တန်းများ</h1>
-
-
                 <div>
 
                     <x-select class="mt-4" wire:model.live='trainingLocation' :values="[
@@ -64,7 +62,6 @@
                                 <td class="border border-black border-b-0 text-left p-1">
                                     {{ $staff->currentRank?->name }}
                                 </td>
-                                <!-- First training record -->
                                 <td class="border border-black text-center p-2">
                                     {{ $firstTraining->diploma_name }}
                                 </td>

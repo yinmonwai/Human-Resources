@@ -68,7 +68,7 @@ public function go_word()
 
             if ($isFirstTraining) {
                 $table->addCell(700, ['vMerge' => 'restart'])->addText(en2mm($index + 1), null, $pStyle_7);
-                $table->addCell(5000, ['vMerge' => 'restart'])->addText($staff->name."\n".$staff->currentRank->name ?? '', null, $pStyle_7);
+                $table->addCell(5000, ['vMerge' => 'restart'])->addText($staff->name?? ""."\n".$staff->currentRank->name ?? '', null, $pStyle_7);
                 $table->addCell(4000, ['vMerge' => 'restart'])->addText($staff->current_division->name ?? '', null, $pStyle_7);
                 $isFirstTraining = false;
             } else {

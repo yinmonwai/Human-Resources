@@ -1,7 +1,6 @@
 <?php
 
 namespace App\Livewire\InvestmentCompanies;
-
 use App\Exports\PA15;
 use App\Models\Rank;
 use App\Models\Staff;

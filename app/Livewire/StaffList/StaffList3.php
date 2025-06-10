@@ -3,6 +3,7 @@
 namespace App\Livewire\StaffList;
 use App\Exports\SSL02;
 use App\Models\Rank;
+use App\Models\Staff;
 use Carbon\Carbon;
 use Livewire\Component;
 use Maatwebsite\Excel\Facades\Excel;
@@ -78,13 +79,24 @@ class StaffList3 extends Component
         $table->addCell(2000)->addText('ကျား',['bold' => true, 'size' => 13],['alignment' => 'center', 'spaceBefore'=> 50]);
         $table->addCell(2000)->addText('မ',['bold' => true, 'size' => 13],['alignment' => 'center', 'spaceBefore'=> 50]);
         $table->addCell(2000)->addText('စုစုပေါင်း',['bold' => true, 'size' => 13],['alignment' => 'center', 'spaceBefore'=> 50]);
-        $first_ranks = Rank::where('staff_type_id', 1)->where('is_dica', 1)->withCount('staffs')->get();
+        $first_ranks = Rank::where('staff_type_id', 1)->where('is_dica', 1)->withCount('staffs')
+        ->with(['staffs' => function ($query) {
+            $query->whereNull('retire_type_id');
+        }])
+        ->get();
     
-    $second_ranks = Rank::where('staff_type_id', 2)->where('is_dica', 1)->withCount('staffs')->get();
+    $second_ranks = Rank::where('staff_type_id', 2)->where('is_dica', 1)->withCount('staffs')
+        ->with(['staffs' => function ($query) {
+            $query->whereNull('retire_type_id');
+        }])
+    ->get();
     
     $first_second_ranks = Rank::whereIn('staff_type_id', [1, 2])
         ->where('is_dica', 1)
         ->withCount('staffs')
+        ->with(['staffs' => function ($query) {
+            $query->whereNull('retire_type_id');
+        }])
         ->get();
     
     $third_ranks = Rank::where('staff_type_id', 3)
@@ -113,11 +125,11 @@ class StaffList3 extends Component
         $table->addCell(700)->addText('',['bold' => true],['alignment'=>'center','spaceBefore'=> 0,'spaceAfter'=>0,'indentation' => ['left' => 100]]);
         $table->addCell(5000)->addText('အရာထမ်းပေါင်း',['bold'=>true],$pStyle_1);
         $totalfirstmaleStaff = $first_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 1)->count());
-        $table->addCell(2000)->addText($totalfirstmaleStaff ? en2mm($totalfirstmaleStaff):'-', null,['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
+        $table->addCell(2000)->addText($totalfirstmaleStaff ? en2mm($totalfirstmaleStaff):'-', ['bold'=>true],['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
         $totalfirstfemaleStaff = $first_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 2)->count());
-        $table->addCell(2000)->addText($totalfirstfemaleStaff ? en2mm($totalfirstfemaleStaff): '-', null,['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
+        $table->addCell(2000)->addText($totalfirstfemaleStaff ? en2mm($totalfirstfemaleStaff): '-', ['bold'=>true],['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
         $totalfirstmalefemaleStaff =$first_ranks->sum(fn($rank) => $rank->staffs->where('gender_id', 1)->count() + $rank->staffs->where('gender_id', 2)->count()); 
-        $table->addCell(2000)->addText($totalfirstmalefemaleStaff ? en2mm($totalfirstmalefemaleStaff) :'-', null,['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
+        $table->addCell(2000)->addText($totalfirstmalefemaleStaff ? en2mm($totalfirstmalefemaleStaff) :'-', ['bold'=>true],['alignment'=>'center','spaceBefore'=> 50,'spaceAfter'=>0]);
     
        
         foreach ($second_ranks as  $rank) {
@@ -176,7 +188,8 @@ class StaffList3 extends Component
 
     public function render()
     {
-        
+        $staff = Staff::all();
+
         $first_ranks = Rank::where('staff_type_id', 1)
     ->where('is_dica', 1)
     ->withCount('staffs')
@@ -207,6 +220,7 @@ $all_ranks = Rank::where('is_dica', 1)
             'first_second_ranks' => $first_second_ranks,
             'third_ranks' => $third_ranks,
             'all_ranks' => $all_ranks,
+            'staff' => $staff,
         ]);
     }
 }

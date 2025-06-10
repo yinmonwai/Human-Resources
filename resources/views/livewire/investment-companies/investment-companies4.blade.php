@@ -28,13 +28,16 @@
                                     <td class="border border-black p-2">{{ en2mm(++$count) }}</td>
                                     <td class="border border-black p-2">{{$payscale->name}}</td>
                                     <td class="border border-black p-2">{{en2mm($payscale->allowed_qty)}}</td>
-                                    @php
-                                    $firststaffcount1=$payscale->staff->count()
-                                    @endphp
+                                  @php
+                             // Total staff
+                                $totalStaff = $payscale->staff->count();
+                                $withRetireType = $payscale->staff->whereNotNull('retire_type_id')->count();
+                                $firststaffcount1 = $totalStaff - $withRetireType;
+                                 @endphp
+                                   
                                     <td class="border border-black p-2">{{ $firststaffcount1 ? en2mm($firststaffcount1):'-'}}</td>
                                     @php
-                                    $firsttotalstaff1=$payscale->staff->count()  - $payscale->allowed_qty
-                                        
+                                    $firsttotalstaff1=$firststaffcount1  - $payscale->allowed_qty;
                                     @endphp
                                     <td class="border border-black p-2">{{ $firsttotalstaff1 ? en2mm($firsttotalstaff1):'-'}}</td>
                                 </tr>
@@ -43,17 +46,20 @@
                                 <td class="border border-black p-2 font-semibold" colspan="2">{{$first_payscales[0]->staff_type->name}}ပေါင်း</td>
                                 <td class="border border-black p-2 font-semibold">{{ en2mm($first_payscales->sum('allowed_qty')) }}</td>
                                 @php
-                                $firstpayscalestaffcount1=$first_payscales->sum(fn($scale) => $scale->staff->count())
-                                @endphp
-                                <td class="border border-black p-2 font-semibold">{{ $firstpayscalestaffcount1 ? en2mm($firstpayscalestaffcount1):'-'}}</td>
+  
+                                   $firstpayscalestaffcount1 = $first_payscales->sum(fn($scale) => $scale->staff->count());
+
+                                    // Retired staff in all first payscales
+                                    $retiredCount = $first_payscales->sum(fn($scale) => $scale->staff->whereNotNull('retire_type_id')->count());
+
+                                       // Staff excluding retired
+                                     $activeStaffCount1 = $firstpayscalestaffcount1 - $retiredCount;
+                                        @endphp
+                                <td class="border border-black p-2 font-semibold">{{  $activeStaffCount1 ? en2mm( $activeStaffCount1):'-'}}</td>
                                 @php
-                                $firstVacancy=(
-                               $first_payscales->sum(fn($scale) => $scale->staff->count())  - $first_payscales->sum('allowed_qty')
-                                )
+                                $firstVacancy =$activeStaffCount1 - $first_payscales->sum('allowed_qty')
                                 @endphp
-                                <td class="border border-black p-2 font-semibold">{{ en2mm((
-                               $first_payscales->sum(fn($scale) => $scale->staff->count())  - $first_payscales->sum('allowed_qty')
-                                )) }}</td>
+                                <td class="border border-black p-2 font-semibold">{{ $firstVacancy ? en2mm($firstVacancy):'-'}}</td>
                             </tr>
 
                             @foreach ($second_payscales as $payscale)
@@ -61,9 +67,13 @@
                                     <td class="border border-black p-2">{{ en2mm(++$count) }}</td>
                                     <td class="border border-black p-2">{{$payscale->name}}</td>
                                     <td class="border border-black p-2">{{en2mm($payscale->allowed_qty)}}</td>
+                                    
                                     @php
-                                        $secondstaffcount=$payscale->staff->count()
-                                    @endphp
+                             // Total staff
+                               $totalStaff = $payscale->staff->count();
+                               $withRetireType = $payscale->staff->whereNotNull('retire_type_id')->count();
+                             $secondstaffcount = $totalStaff - $withRetireType;
+                                 @endphp
                                     <td class="border border-black p-2">{{ $secondstaffcount ? en2mm($secondstaffcount) : '-'}}</td>
                                     <td class="border border-black p-2">{{en2mm( 
                                         
@@ -74,17 +84,26 @@
                             <tr>
                                 <td class="border border-black p-2 font-semibold" colspan="2">{{$second_payscales[0]->staff_type->name}}ပေါင်း</td>
                                 <td class="border border-black p-2 font-semibold">{{ en2mm($second_payscales->sum('allowed_qty')) }}</td>
-                                <td class="border border-black p-2 font-semibold">{{ en2mm($second_payscales->sum(fn($scale) => $scale->staff->count())) }}</td>
-                                <td class="border border-black p-2 font-semibold">{{ en2mm(
-                                     $second_payscales->sum(fn($scale) => $scale->staff->count() ) - $second_payscales->sum('allowed_qty')
-                                    ) }}</td>
+                                 @php
+  
+                                   $secondpayscalestaffcount1 = $second_payscales->sum(fn($scale) => $scale->staff->count());
+                                    // $retiredCount = $second_payscales->sum(fn($scale) => $scale->staff->whereNotNull('retire_type_id')->count());
+                                    $retiredCount = $second_payscales->sum(fn($scale) => $scale->staff->whereNotNull('retire_type_id')->count());
+                                    $activeStaffCount2 = $secondpayscalestaffcount1 - $retiredCount;
+                                        @endphp
+                                <td class="border border-black p-2 font-semibold">{{  $activeStaffCount2 ? en2mm($activeStaffCount2):'-'}}</td>
+                                @php
+                                $secondVancancy =  $activeStaffCount2 - $second_payscales->sum('allowed_qty');
+                                @endphp
+                                <td class="border border-black p-2 font-semibold">{{ $secondVancancy ? en2mm($secondVancancy):'-'}}</td>
                             </tr>
 
                             <tr>
                                 <td class="border border-black p-2 font-semibold" colspan="2">ပေါင်း</td>
                                 <td class="border border-black p-2 font-semibold">{{ en2mm($second_payscales->sum('allowed_qty') + $first_payscales->sum('allowed_qty')) }}</td>
-                                <td class="border border-black p-2 font-semibold">{{ en2mm($second_payscales->sum(fn($scale) => $scale->staff->count()) + $first_payscales->sum(fn($scale) => $scale->staff->count())) }}</td>
-                                <td class="border border-black p-2 font-semibold">{{ en2mm($second_payscales->sum(fn($scale) => $scale->staff->count() ) - $second_payscales->sum('allowed_qty') + $first_payscales->sum(fn($scale) => $scale->staff->count() ) - $first_payscales->sum('allowed_qty')) }}</td>
+                                {{-- @dd($activeStaffCount1,$activeStaffCount2) --}}
+                                <td class="border border-black p-2 font-semibold">{{$activeStaffCount1+ $activeStaffCount2 ? en2mm($activeStaffCount1+ $activeStaffCount2):'-'}}</td>
+                                <td class="border border-black p-2 font-semibold">{{$secondVancancy +  $firstVacancy ? en2mm($secondVancancy +  $firstVacancy):'-' }}</td>
                             </tr>
 
 

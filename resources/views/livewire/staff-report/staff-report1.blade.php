@@ -80,12 +80,9 @@
                                 </td>
                                 @php
                                     $dob = \Carbon\Carbon::parse($staff->dob);
-                                    $now = \Carbon\Carbon::now();
-
-                                    $years = $dob->diff($now)->y;
-                                    $months = ceil($dob->copy()->addYears($years)->diffInMonths($now));
-
-                                    $age = $years . ' နှစ် ၊ ' . $months . ' လ';
+                                    $now = \Carbon\Carbon::now()->endOfMonth();
+                                    $diff = $dob->diff($now);
+                                    $age = $diff->y . ' နှစ် ၊ ' . $diff->m . ' လ';
                                 @endphp
                                 {{-- <td class="text-sm text-left font-medium text-gray-600 px-2 py-3">
                                     {{ formatDMYmm($staff->dob) }}<br>{{ en2mm($age) }}
@@ -94,11 +91,13 @@
                                     {{ formatDMYmm($staff->dob) }}<br>{{ en2mm($age) }}
                                 </td>
                                 @php
-                                    $government_staff_started_date = \Carbon\Carbon::parse(
-                                        $staff->government_staff_started_date,
-                                    );
-                                    $diff = $government_staff_started_date->diff(\Carbon\Carbon::now());
-                                    $age = $diff->y . ' နှစ် ၊' . $diff->m . ' လ';
+                                    $government_staff_started_date = \Carbon\Carbon::parse($staff->government_staff_started_date,);
+                                    $now = \Carbon\Carbon::now()->endOfMonth();
+
+                                     $diff = $government_staff_started_date->diff($now);
+
+                                    $age = $diff->y . ' နှစ် ၊ ' . $diff->m . ' လ';
+
                                 @endphp
                                 <td class="text-sm text-left font-medium text-gray-600 px-2 py-3">
                                     {{ formatDMYmm($staff->government_staff_started_date) }}
@@ -107,8 +106,12 @@
                                 </td>
                                 @php
                                     $current_rank_date = \Carbon\Carbon::parse($staff->current_rank_date);
-                                    $diff = $current_rank_date->diff(\Carbon\Carbon::now());
-                                    $age = $diff->y . ' နှစ် ၊' . $diff->m . ' လ';
+                                    $now = \Carbon\Carbon::now()->endOfMonth();
+                                    $years = $current_rank_date->diff($now)->y;
+                                     $diff = $current_rank_date->diff($now);
+                                   $age = $diff->y . ' နှစ် ၊ ' . $diff->m . ' လ';
+
+
                                 @endphp
                                 <td class="text-sm text-left font-medium text-gray-600 px-2 py-3">
                                     {{ formatDMYmm($staff->current_rank_date) }}
@@ -116,8 +119,9 @@
                                 </td>
                                 @php
                                     $join_date = \Carbon\Carbon::parse($staff->join_date);
-                                    $diff = $join_date->diff(\Carbon\Carbon::now());
-                                    $age = $diff->y . ' နှစ် ၊' . $diff->m . ' လ';
+                                    $now = \Carbon\Carbon::now()->endOfMonth();
+                                   $diff = $join_date->diff($now);
+                                   $age = $diff->y . ' နှစ် ၊ ' . $diff->m . ' လ';
                                 @endphp
                                 <td class="text-sm text-left font-medium text-gray-600 px-2 py-3">
                                     {{ formatDMYmm($staff->join_date) }}<br>
@@ -135,7 +139,6 @@
                                     @endforeach
                                 </td>
                                 <td class="text-sm text-left font-medium text-gray-600 px-2 py-3">
-
                                     {{ formatDMYmm(Carbon\Carbon::parse($staff->dob)->addYears($pension)->format('d-m-Y')) }}
                                 </td>
                             </tr>

@@ -1,15 +1,20 @@
 <div class="w-full {{ isset($header) ? 'h-[83vh]' : 'h-[90vh]' }} overflow-y-auto">
     <div class="flex justify-left items-center space-x-1 px-3 mt-10">
-         <!-- hide button when auth user role_id is 1,2 -->
-        
-         @if (!(Auth::user()->role_id == 1 || Auth::user()->role_id == 2 || Auth::user()->role_id == 3 || Auth::user()->role_id == 5))      
-           <a href="{{ route('staff', ['status' => 1]) }}" wire:navigate wire:ignore
-            class="{{ $status == 1 ? 'bg-yellow-400' : 'bg-green-500' }} text-white hover:bg-yellow-400 font-semibold py-2 px-4 rounded-md shadow-lg transition duration-300 ease-in-out">
-            အချက်အလက်အကြမ်းစာရင်း  {{-- {{saveDraft}} --}}
-            <span class="inline-flex items-center justify-center px-2 py-1 text-white bg-blue-700 rounded-full">
-                {{ $saveDraftCount }}
-            </span>
-        </a> 
+        <!-- hide button when auth user role_id is 1,2 -->
+
+        @if (
+            !(Auth::user()->role_id == 1 ||
+                Auth::user()->role_id == 2 ||
+                Auth::user()->role_id == 3 ||
+                Auth::user()->role_id == 5
+            ))
+            <a href="{{ route('staff', ['status' => 1]) }}" wire:navigate wire:ignore
+                class="{{ $status == 1 ? 'bg-yellow-400' : 'bg-green-500' }} text-white hover:bg-yellow-400 font-semibold py-2 px-4 rounded-md shadow-lg transition duration-300 ease-in-out">
+                အချက်အလက်အကြမ်းစာရင်း {{-- {{saveDraft}} --}}
+                <span class="inline-flex items-center justify-center px-2 py-1 text-white bg-blue-700 rounded-full">
+                    {{ $saveDraftCount }}
+                </span>
+            </a>
         @else
         @endif
         <!-- <a href="{{ route('staff', ['status' => 1]) }}" wire:navigate wire:ignore
@@ -19,7 +24,7 @@
                 {{ $saveDraftCount }}
             </span>
         </a>  -->
-         
+
         <a href="{{ route('staff', ['status' => 2]) }}" wire:navigate wire:ignore
             class="{{ request()->path() == 'staff/2' ? 'bg-yellow-400' : 'bg-green-500' }} text-white hover:bg-yellow-400 font-semibold py-2 px-4 rounded-md shadow-lg transition duration-300 ease-in-out">
             တင်ပြထားသည့်စာရင်း{{-- Submit --}}
@@ -50,8 +55,8 @@
             <span class="inline-flex items-center justify-center px-2 py-1 text-white bg-blue-600 rounded-full">
                 {{ $approveCount }}
             </span>
-            
-        </a>   
+
+        </a>
     </div>
     @if (session('message'))
         <div id="alert-border-1"
@@ -96,20 +101,22 @@
 
             @php
                 $tableData = [
-                    'data_values' => $staffs,$ranks,$divisions,
+                    'data_values' => $staffs,
+                    $ranks,
+                    $divisions,
                     'modal' => '',
                     'is_crud_modal' => $status == 5,
                     'comment' => $status == 4 || $status == 3 || $status == 5,
                     'id' => $staff_id,
                     'title' => $status == 5 ? 'ဝန်ထမ်း' : '',
                     'search_id' => 'staff_search',
-                    'selectedRank'=> 'selectedRank',
+                    'selectedRank' => 'selectedRank',
                     'retire_type_filter' => $retire_type_filter,
-                    'selectedDivision'=> 'selectedDivision',
-                    'selectedRetireType'=> 'selectedRetireType',
-                    'selectedPensionType'=> 'selectedPensionType',
-                    'ranks_id'=> 'ranks',
-                    'divisions_id'=> 'divisions',
+                    'selectedDivision' => 'selectedDivision',
+                    'selectedRetireType' => 'selectedRetireType',
+                    'selectedPensionType' => 'selectedPensionType',
+                    'ranks_id' => 'ranks',
+                    'divisions_id' => 'divisions',
                     'columns' => array_filter([
                         'စဉ်',
                         'အမည်',
@@ -117,11 +124,18 @@
                         'ဌာန',
                         'ဌာနခွဲ',
                         'လုပ်ဆောင်ချက်',
-                        ((Auth::user()->role_id == 1 || Auth::user()->role_id == 2 || Auth::user()->role_id == 3 || Auth::user()->role_id == 5) ? 
-            ($status == 5 ? 'ဆောင်ရွက်ချက်' : (in_array($status, [3, 4]) ? 'မှတ်ချက်' : null)) 
-            : null),
+
+                        Auth::user()->role_id == 1 ||  Auth::user()->role_id == 2 || Auth::user()->role_id == 3 || (Auth::user()->role_id == 5 && !$retire_type_filter) ?
+                         ($status == 5 && !$retire_type_filter ? 'ဆောင်ရွက်ချက်' : (in_array($status, [3, 4]) ? 'မှတ်ချက်' : null)) : null,
                         
-                        $status == 5 || $status == 2 ? 'မှတ်ချက်' : null,
+                         Auth::user()->role_id == 1 || Auth::user()->role_id == 2 || Auth::user()->role_id == 3 || (Auth::user()->role_id == 5 && $retire_type_filter) ?
+                          ($status == 5 && $retire_type_filter ? 'Retire date'  : null) : null,
+                        
+                        Auth::user()->role_id == 1 || Auth::user()->role_id == 2 || Auth::user()->role_id == 3 || (Auth::user()->role_id == 5 && $retire_type_filter) ?
+                         ($status == 5 && $retire_type_filter ? 'ပြုန်းတီးအမျိုးအစား' : null) : null,
+                        
+                         $status == 5 && !$retire_type_filter || ($status == 2 )  ? 'မှတ်ချက်' : null,
+                         $status == 5 && $retire_type_filter ? "Detalis" : null,
                     ]),
                     'column_vals' => ['name', 'currentRank', 'current_department', 'current_division'],
                 ];
@@ -129,18 +143,17 @@
                 if ($status == 5) {
                     $tableData['ranks'] = \App\Models\Rank::where('is_dica', 1)->get();
                     $tableData['divisions'] = \App\Models\Division::all();
-                    
                 }
                 if ($status == 5 && $retire_type_filter) {
-                    $tableData['retire_type']= \App\Models\RetireType::all();
-                    $tableData['selectedRetireType']= $selectedRetireType;
+                    $tableData['retire_type'] = \App\Models\RetireType::all();
+                    $tableData['selectedRetireType'] = $selectedRetireType;
                 }
-                if ($status ==5 && $retire_type_filter && $selectedRetireType == 5){
-                    $tableData['pension_type']= \App\Models\PensionType::all();
+                if ($status == 5 && $retire_type_filter && $selectedRetireType == 5) {
+                    $tableData['pension_type'] = \App\Models\PensionType::all();
                 }
             @endphp
-            
-            
+
+
             @include('table_report', $tableData)
 
             @if ($open_staff_report)

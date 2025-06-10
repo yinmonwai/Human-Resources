@@ -114,7 +114,7 @@
                         @endif
                         <x-confirm-button confirm-status="5"> Approve </x-confirm-button>
                         {{-- <x-primary-button wire:click="setStaffStatus(3)"> Reject </x-primary-button> --}}
-                        <x-primary-button wire:click="setStaffStatus(4)"> Send Back </x-primary-button>
+                        <x-primary-button wire:click="setStaffStatus(4)"> Send Back</x-primary-button>
                         {{-- <x-confirm-button confirm-status="4"> Send Back </x-confirm-button> --}}
                         @break
                         @case(5)

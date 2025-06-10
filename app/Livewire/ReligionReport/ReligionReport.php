@@ -46,7 +46,7 @@ class ReligionReport extends Component
         
         // $section->addTitle('Religion Report', 1);
         $phpWord->setDefaultFontSize(12); 
-        $section->addText('ရင်းနှီးမြှပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန', ['bold' => true, 'size' => 11], ['align' => 'center']);
+        $section->addText('ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန', ['bold' => true, 'size' => 11], ['align' => 'center']);
         $religionName = $this->selectedReligion ? Religion::find($this->selectedReligion)->name : 'All Religions';
 
 
@@ -86,7 +86,7 @@ class ReligionReport extends Component
             $table->addRow();
             $table->addCell(1500)->addText(en2mm($index + 1),null,$pStyle_1); 
             $table->addCell(3000)->addText($staff->name,null,$pStyle_1); 
-            $table->addCell(5000)->addText($staff->current_rank->name,null,$pStyle_1); 
+            $table->addCell(5000)->addText($staff->current_rank->name ?? '',null,$pStyle_1); 
             $religions = [
                 'Buddhist' => 1,
                 'Christian' => 2,

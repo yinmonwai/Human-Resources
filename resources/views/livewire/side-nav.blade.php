@@ -1,5 +1,5 @@
 <aside id="side_bar" class="transition-[width] duration-700 ease-in-out left-0 z-40 overflow-hidden
-           {{ $collapsed ? 'w-32' : 'w-64' }} {{ isset($header) ? 'h-[83vh]' : 'h-[100vh]' }}">
+           {{ $collapsed ? 'w-32' : 'w-72' }} {{ isset($header) ? 'h-[83vh]' : 'h-[100vh]' }}">
     <div class="overflow-y-auto py-5 px-3 h-full bg-green-700 border-r border-gray-200">
             <div class="relative py-3 sm:max-w-xl mx-auto">
                 <nav>
@@ -104,14 +104,14 @@
                     count="" />
             </li>
             @endif
-            {{-- <li>
+            <li>
                 <livewire:side-nav-button label="နေ့စား"
                     icon='
                         <i class="fa-solid fa-user size-2 text-yellow-300 group-hover:text-yellow-500"></i>
                     '
                     route_name="labour"
                     count="" />
-            </li> --}}
+            </li>
             @if(isAdmins())
             <li>
                 @php

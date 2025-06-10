@@ -17,8 +17,8 @@
         <x-input-error class="mt-1" :messages="$errors->get('photo')" />
     </div>
     <div>
-        <x-input-label for="အမည်" :value="__('အမည်')" />
-        <x-text-input wire:model="name" id="name" name="name" type="text" class="block w-full mt-1"
+        <x-input-label for="အမည်" :value="__('အမည်')"/>
+        <x-text-input wire:model="name" id="name" name="name" type="text" class="block w-full mt-1 required"
             required />
         <x-input-error class="mt-2" :messages="$errors->get('name')" required />
     </div>
@@ -143,6 +143,36 @@
             class="block w-full mt-1" required />
         <x-input-error class="mt-2" :messages="$errors->get('place_of_birth')" required />
     </div>
+
+    <div>
+        <x-input-label for="လက်ရှိအလုပ်အကိုင်နှင့်အဆင့်" :value="__('လက်ရှိအလုပ်အကိုင်နှင့်အဆင့်')" />
+        {{-- <x-searchable-select property="current_rank_id" :values="$ranks" placeholder="လက်ရှိအလုပ်အကိုင်နှင့်အဆင့်ရွေးပါ" id="current_rank_id" name="current_rank_id" class="block w-full p-2 text-sm border rounded font-arial mt-1" required/> --}}
+        <x-searchable-select
+    wire:model="current_rank_id"
+    property="current_rank_id"
+    :values="$ranks"
+    placeholder="လက်ရှိအလုပ်အကိုင်နှင့်အဆင့်ရွေးပါ"
+    id="current_rank_id"
+    name="current_rank_id"
+    class="block w-full p-2 text-sm border rounded font-arial mt-1"
+    required
+/>
+
+        <x-input-error class="mt-2" :messages="$errors->get('current_rank_id')" />
+    </div>
+    <div>
+        <x-input-label for="လက်ရှိရာထူးရသည့်နေ့" :value="__('လက်ရှိရာထူးရသည့်နေ့ (ရက် ၊ လ ၊ နှစ်)')" />
+        <x-date-select wire:model="current_rank_date" id="current_rank_date" class="mt-1 block w-full" required/>
+        <x-input-error class="mt-2" :messages="$errors->get('current_rank_date')" />
+    </div>
+
+    <div>
+        <x-input-label for="လစာဝင်ငွေ" :value="__('လစာဝင်ငွေ')" />
+        <input type="text" wire:model.live="payscale"  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500
+        w-full p-2.5 font-arial" readonly/>
+
+        <x-input-error class="mt-2" :messages="$errors->get('payscale_id')" />
+    </div>
     <div class="col-span-4">
         <div class="block">
             <x-input-label class="mt-4" :value="__('နိုင်ငံသားစိစစ်ရေးကတ်ပြားအမှတ်(တိုင်းဒေသကြီး/ပြည်နယ်, မြို့/မြို့နယ်, အမှတ်အသား, ကုဒ်)')" />
@@ -164,7 +194,7 @@
                     <x-nrc-input wire:model="nrc_code" id="nrc_code" placeholder="Code" name="nrc_code"
                         type="text" class="block w-full mt-1" required />
                 </div>
-                <x-input-error class="mt-2" :messages="$errors->get('nrc_code')" />
+                {{-- <x-input-error class="mt-2" :messages="$errors->get('nrc_code')" /> --}}
             </div>
         </div>
         <br>

@@ -42,73 +42,95 @@
             </thead>
             <tbody>
                 <tr></tr>
-                @foreach ($first_ranks as $rank)
-                <tr>
-                    <td>{{en2mm(++$count)}}</td>
-                    <td>{{$rank->name}}</td>
-                    <td>{{$rank->payscale?->name}}</td>
-                    <td>{{en2mm($rank->allowed_qty)}}</td>
-                    @php
-                        $staffcount1=$rank->staffs->count()
-                    @endphp
-                    <td>{{ $staffcount1 ? en2mm($staffcount1): '-'}}</td>
-                    @php
-                    $totalcount1=- $rank->allowed_qty + $rank->staffs->count()
-                    @endphp
-                    <td>{{ $totalcount1  ? en2mm($totalcount1) : '-'}}</td>
-                </tr>
-                @endforeach
-                <tr>
-                    <td colspan="3" style="font-weight: bold">{{$first_ranks[0]->staff_type->name}}စုစုပေါင်း</td>
-                    @php
-                    $firsttotalAllowQty=$first_ranks->sum('allowed_qty')
-                    @endphp
-                    <td>{{ $firsttotalAllowQty ? en2mm($firsttotalAllowQty) : '-'}}</td>
-                    @php
-                    $firsttotalStaff=$first_ranks->sum(fn($rank) => $rank->staffs->count())
-                    @endphp
-                    <td>{{ $firsttotalStaff ? en2mm($firsttotalStaff) : '-'}}</td>
-                    <td>{{ en2mm( - $first_ranks->sum('allowed_qty') + $first_ranks->sum(fn($rank) => $rank->staffs->count())) }}</td>
-                </tr>
-                @foreach ($second_ranks as $rank)
-                    <tr>
-                        <td>{{en2mm(++$count)}}</td>
-                        <td>{{$rank->name}}</td>
-                        <td>{{$rank->payscale?->name}}</td>
-                        <td>{{en2mm($rank->allowed_qty)}}</td>
-                        @php
-                        $staffcount2=$rank->staffs->count()
-                        @endphp
-                        <td>{{ $staffcount2 ? en2mm($staffcount2) : '-'}}</td>
-                      
-                        @php
-                        $result = -$rank->allowed_qty + $rank->staffs->count();
-                    @endphp
-                    
-                    <td>
-                        {{$result ? en2mm($result) : '-'}}
-                    </td>
-                    
+                 @foreach ($first_ranks as $rank)
+                            <tr>
+                                <td>{{en2mm(++$count)}}</td>
+                                <td>{{$rank->name}}</td>
+                                <td>{{$rank->payscale?->name}}</td>
+                                <td>{{en2mm($rank->allowed_qty)}}</td>
+                                 @php
+                             // Total staff
+                               $totalStaff = $rank->staffs->count();
+                              $withRetireType = $rank->staffs->whereNotNull('retire_type_id')->count();
+                             $staffcount1 = $totalStaff - $withRetireType;
+                                 @endphp
+                                <td>{{ $staffcount1 ? en2mm($staffcount1): '-'}}</td>
+                                @php
+                                $totalcount1=- $rank->allowed_qty + $staffcount1
+                                @endphp
+                                <td>{{ $totalcount1  ? en2mm($totalcount1) : '-'}}</td>
+                            </tr>
+                            @endforeach
+                            <tr>
+                                <td colspan="3" style="font-weight: bold">{{$first_ranks[0]->staff_type->name}}စုစုပေါင်း</td>
+                                @php
+                                $firsttotalAllowQty=$first_ranks->sum('allowed_qty')
+                                @endphp
+                                <td style="font-weight: bold">{{ $firsttotalAllowQty ? en2mm($firsttotalAllowQty) : '-'}}</td>
+                              
+                                @php
+  
+                                   $firstrankstaffcount1 = $first_ranks->sum(fn($rank) => $rank->staffs->count());
 
-                    </tr>
-                @endforeach
-                <tr>
-                    <td colspan="3" style="font-weight: bold">{{$second_ranks[0]->staff_type->name}}စုစုပေါင်း</td>
-                    <td>{{ en2mm($second_ranks->sum('allowed_qty')) }}</td>
-                    <td>{{ en2mm($second_ranks->sum(fn($rank) => $rank->staffs->count())) }}</td>
-                    <td>{{ en2mm( - $second_ranks->sum('allowed_qty') +  $second_ranks->sum(fn($rank) => $rank->staffs->count())) }}</td>
-                </tr>
+                                    // Retired staff in all first payscales
+                                    $retiredCount = $first_ranks->sum(fn($rank) => $rank->staffs->whereNotNull('retire_type_id')->count());
+                                     $firsttotalStaff = $firstrankstaffcount1 - $retiredCount;
+                                        @endphp
+                                <td style="font-weight: bold">{{ $firsttotalStaff ? en2mm($firsttotalStaff) : '-'}}</td>
 
-                <tr>
-                    <td colspan="3" style="font-weight:bold">စုစုပေါင်း</td>
-                    <td>{{ en2mm($first_ranks->sum('allowed_qty') + $second_ranks->sum('allowed_qty')) }}</td>
-                    <td>{{ en2mm($first_ranks->sum(fn($rank) => $rank->staffs->count()) + $second_ranks->sum(fn($rank) => $rank->staffs->count())) }}</td>
-                    @php
-                    $totalstaff=$second_ranks->sum(fn($rank) => $rank->staffs->count()) - $second_ranks->sum('allowed_qty') + $first_ranks->sum(fn($rank) => $rank->staffs->count()) - $first_ranks->sum('allowed_qty')
-                    @endphp
+                                <td style="font-weight: bold">{{ en2mm( - $firsttotalAllowQty + $firsttotalStaff) }}</td>
+                            </tr>
+                            @foreach ($second_ranks as $rank)
+                                <tr>
+                                    <td>{{en2mm(++$count)}}</td>
+                                    <td>{{$rank->name}}</td>
+                                    <td>{{$rank->payscale?->name}}</td>
+                                    <td>{{en2mm($rank->allowed_qty)}}</td>
+                                     @php
+                             // Total staff
+                               $totalStaff = $rank->staffs->count();
+                              $withRetireType = $rank->staffs->whereNotNull('retire_type_id')->count();
+                             $staffcount2 = $totalStaff - $withRetireType;
+                                 @endphp
+                                    <td>{{ $staffcount2 ? en2mm($staffcount2) : '-'}}</td>
+                                  
+                                    @php
+                                    $result = -$rank->allowed_qty + $staffcount2;
+                                @endphp
+                                
+                                <td>
+                                    {{$result ? en2mm($result) : '-'}}
+                                </td>
+                                
 
-                    <td>{{ $totalstaff ? en2mm($totalstaff) : '-'}}</td>
-                </tr>
+                                </tr>
+                            @endforeach
+                            <tr>
+                                <td colspan="3" style="font-weight: bold">{{$second_ranks[0]->staff_type->name}}စုစုပေါင်း</td>
+                                <td style="font-weight: bold">{{ en2mm($second_ranks->sum('allowed_qty')) }}</td>
+
+                                 @php
+  
+                                   $secondrankstaffcount = $second_ranks->sum(fn($rank) => $rank->staffs->count());
+
+                                    // Retired staff in all first payscales
+                                    $retiredCount = $second_ranks->sum(fn($rank) => $rank->staffs->whereNotNull('retire_type_id')->count());
+                                     $secondtotalStaff = $secondrankstaffcount - $retiredCount;
+                                        @endphp
+                                <td style="font-weight: bold">{{ $secondtotalStaff ? en2mm($secondtotalStaff):'-'}}</td>
+                                <td style="font-weight: bold">{{ en2mm( - $second_ranks->sum('allowed_qty') +$secondtotalStaff  ) }}</td>
+                            </tr>
+
+                            <tr>
+                                <td colspan="3" style="font-weight: bold">စုစုပေါင်း</td>
+                                <td style="font-weight: bold">{{ en2mm($first_ranks->sum('allowed_qty') + $second_ranks->sum('allowed_qty')) }}</td>
+                                <td style="font-weight: bold">{{ $secondtotalStaff+$firsttotalStaff ? en2mm($secondtotalStaff+$firsttotalStaff):'-' }}</td>
+                                @php
+                                $totalstaff=$firsttotalStaff-$firsttotalAllowQty +$secondtotalStaff-$second_ranks->sum('allowed_qty');
+                                @endphp
+
+                                <td style="font-weight: bold">{{ $totalstaff ? en2mm($totalstaff) : '-'}}</td>
+                            </tr>
             </tbody>
         </table>
     </div>

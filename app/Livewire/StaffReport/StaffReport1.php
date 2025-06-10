@@ -43,6 +43,7 @@ class StaffReport1 extends Component
     {
         // Get filtered staff records
         $staffs = Staff::query()
+            ->whereNull('retire_type_id')
             ->when($this->divId, function ($query) {
                 $query->where('current_division_id', $this->divId);
             })
@@ -131,7 +132,8 @@ class StaffReport1 extends Component
     $this->previousYear = $previousMonthDate->year;
     $this->previousMonth = $previousMonthDate->month;
 
-    $staffQuery = Staff::query();
+    $staffQuery = Staff::query()
+    ->whereNull('retire_type_id');
 
     if (!is_null($this->divId)) {
         $staffQuery->where('current_division_id', $this->divId);

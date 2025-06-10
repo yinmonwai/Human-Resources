@@ -19,19 +19,8 @@ class Staff extends Model
     {
         static::addGlobalScope(new StaffOrder);
     }
-
-    // public function scopeLabour(Builder $query)
-    // {
-    //     return $query->withoutGlobalScope(NotLabourScope::class)
-    //                  ->whereHas('payscale', function ($subQuery) {
-    //                      $subQuery->where('staff_type_id', '=', 3);
-    //                  });
-    // }
-
-
-
     protected $casts = [
-        'increment_date' => 'date',  // Or 'datetime' if you need time as well
+        'increment_date' => 'date', 
     ];
     public function staff_educations()
     {

@@ -5,10 +5,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Schema;
-
-
 use App\Models\AbroadsTypes;
-
 class AbroadsTypesSeeder extends Seeder
 {
     /**

@@ -1,4 +1,4 @@
-<div class="w-full">
+{{-- <div class="w-full"> --}}
     <div class="flex justify-center w-full h-[83vh] overflow-y-auto">
         <div class="w-full mx-auto px-3 py-4">
             {{-- <x-primary-button type="button" wire:click="go_pdf()">PDF</x-primary-button> --}}
@@ -142,37 +142,6 @@
                                             <td class="border border-black text-center p-2">
                                                 {{$staff->permanent_address_house_no . '၊' . $staff?->permanent_address_street . '၊' . $staff?->permanent_address_ward . '၊' . $staff?->permanent_address_region?->name . '၊' . $staff?->permanent_address_township_or_town?->name }}
                                             </td>
-                                            <td class="border border-black text-center p-2">{{ $staff?->gender?->name }}</td>
-                                            <td class="border border-black text-center p-2">
-                                                {{ en2mm($staff?->children?->where('gender_id', 1)?->count()) }}</td>
-                                            <td class="border border-black text-center p-2">
-                                                {{ en2mm($staff?->children?->where('gender_id', 2)?->count()) }}</td>
-                                            <td class="border border-black text-center p-2">
-                                                {{ $staff?->spouse_name != null ? 'ရှိ' : 'မရှိ'}}</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="border border-black text-center p-2">{{ en2mm($loop?->index + 1) }}</td>
-                                            <td class="border border-black text-center p-2">{{ $staff?->name }}</td>
-                                            <td class="border border-black text-center p-2">{{ $staff?->current_rank?->name }}</td>
-                                            @php
-                                                $dob = \Carbon\Carbon::parse($staff->dob);
-                                                $diff = $dob->diff(\Carbon\Carbon::now());
-                                                $age = '(' . $diff->y . ' )နှစ် ' . '(' . $diff->m . ' )လ';
-                                            @endphp
-                                            <td class="border border-black text-center p-2">
-                                                {{ ' (' . en2mm($dob->format('d-m-Y')) . ')' . en2mm($age) }}</td>
-                                            @php
-                                                $current_rank_date = \Carbon\Carbon::parse($staff->current_rank_date);
-                                                $diff = $current_rank_date->diff(\Carbon\Carbon::now());
-                                                $age = '(' . $diff->y . ' )နှစ် ' . '(' . $diff->m . ' )လ';
-                                            @endphp
-                                            <td class="border border-black text-center p-2">
-                                                {{  ' (' . en2mm($current_rank_date->format('d-m-Y')) . ')' . en2mm($age)  }}</td>
-                                            <td class="border border-black text-center p-2">{{ $staff?->ethnic?->name }}</td>
-                                            <td class="border border-black text-center p-2">{{ $staff?->religion?->name }}</td>
-                                            <td class="border border-black text-center p-2">
-                                                {{ $staff->current_address_house_no . '၊' . $staff?->current_address_street . '၊' . $staff?->current_address_ward . '၊' . $staff?->current_address_region?->name . '၊' . $staff?->current_address_township_or_town?->name }}
-                                            </td>
                                             <td class="border border-black text-center p-2">
                                                 {{$staff->permanent_address_house_no . '၊' . $staff?->permanent_address_street . '၊' . $staff?->permanent_address_ward . '၊' . $staff?->permanent_address_region?->name . '၊' . $staff?->permanent_address_township_or_town?->name }}
                                             </td>
@@ -184,13 +153,14 @@
                                             <td class="border border-black text-center p-2">
                                                 {{ $staff?->spouse_name != null ? 'ရှိ' : 'မရှိ'}}</td>
                                         </tr>
+                                       
                     @endforeach
                 </tbody>
             </table>
 
         </div>
     </div>
-</div>
+{{-- </div> --}}
 
 @push('styles')
     <link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.css" rel="stylesheet">

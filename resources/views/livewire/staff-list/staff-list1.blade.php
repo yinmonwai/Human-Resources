@@ -43,24 +43,28 @@
                             </td>
                             <td class="border border-black text-left p-2">{{ $division->name }}</td>
                             @php
-                            $officerstaff = $division->staffs->filter(fn($staff) => $staff->currentRank && $staff->currentRank->staff_type_id ==1 
-                                 )->count()
+                            $officerstaff = $division->staffs->filter(fn($staff) => $staff->currentRank && $staff->currentRank->staff_type_id ==1 && $staff->retire_type_id == null)->count();
+                           
                             @endphp
                             <td class="border border-black text-center p-2">
                                 {{ $officerstaff  ? en2mm($officerstaff) : '-' }}
                             </td>
+                            
                             @php
-                            $Employeestaff = $division->staffs->filter(fn($staff) => $staff->currentRank && $staff->currentRank->staff_type_id == 2)->count()
+                            $Employeestaff = $division->staffs->filter(fn($staff) => $staff->currentRank && $staff->currentRank->staff_type_id == 2 && $staff->retire_type_id == null)->count();
                             @endphp
                             <td class="border border-black text-center p-2">
                                 {{ $Employeestaff ? en2mm($Employeestaff) : '-'}}
                             </td>
+                            
                             @php
-                            $totalstaff = $division->staffs->count() 
+                            // $totalstaff = $division->staffs->count() 
+                            $totalstaff = $Employeestaff + $officerstaff
                             @endphp
                             <td class="border border-black text-center p-2">{{ $totalstaff ? en2mm($totalstaff) : '-'}}</td>
+                            
                             @php
-                            $labourstaff = $division->staffs->filter(fn($staff) => $staff->currentRank && $staff->currentRank->staff_type_id == 3)->count()
+                            $labourstaff = $division->staffs->filter(fn($staff) => $staff->currentRank && $staff->current_rank->staff_type_id == 3 && $staff->retire_type_id == null)->count()
                             @endphp
                             <td class="border border-black text-center p-2">
                                 {{ $labourstaff ? en2mm($labourstaff):'-' }}
@@ -83,7 +87,7 @@
                         $divisionStaffCount = $divisions->sum(function($division) {
                             
                             return $division->staffs->filter(function($staff) {
-                                return $staff->currentRank && $staff->currentRank->staff_type_id == 1;
+                                return $staff->currentRank && $staff->currentRank->staff_type_id == 1 && $staff->retire_type_id == null;
                             })->count();
                         });
                     @endphp
@@ -96,7 +100,7 @@
                     $secondPayscale = $divisions->sum(function($division) {
                         
                         return $division->staffs->filter(function($staff) {
-                            return $staff->currentRank && $staff->currentRank->staff_type_id == 2;
+                            return $staff->currentRank && $staff->currentRank->staff_type_id == 2 && $staff->retire_type_id == null;
                         })->count();
                     });
                 @endphp
@@ -117,7 +121,7 @@
             $labour = $divisions->sum(function($division) {
                 
                 return $division->staffs->filter(function($staff) {
-                    return $staff->currentRank && $staff->currentRank->staff_type_id ==3;
+                    return $staff->currentRank && $staff->currentRank->staff_type_id ==3 && $staff->retire_type_id == null;
                 })->count();
             });
         @endphp

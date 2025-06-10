@@ -76,6 +76,8 @@ public function getTotalSalaryProperty()
     }
     public function go_excel() 
 {
+
+    // dd($this->selectedMonth);
     if (!$this->selectedMonth) {
         session()->flash('error', 'Please select a month before exporting.');
         return;

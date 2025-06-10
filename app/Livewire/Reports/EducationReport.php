@@ -88,9 +88,13 @@ $staffs = Staff::where('current_rank_id', '!=', 23)->whereNull('retire_type_id')
             $educationNames = $staff->staff_educations->map(fn($edu) => $edu->education?->name)->implode(', ');
             $table->addCell(3000)->addText($educationNames);
         }
+        // $fileName = 'E07.docx';
+        // $phpWord->save($fileName, 'Word2007');
+        // return response()->download($fileName)->deleteFileAfterSend(true);
         $fileName = 'E07.docx';
-        $phpWord->save($fileName, 'Word2007');
-        return response()->download($fileName)->deleteFileAfterSend(true);
+        $tempFile = tempnam(sys_get_temp_dir(), 'E07') . '.docx';
+        $phpWord->save($tempFile, 'Word2007');
+        return response()->download($tempFile, $fileName)->deleteFileAfterSend(true);
     }
 public function render()
 {

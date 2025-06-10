@@ -40,7 +40,8 @@ class PA17 implements FromView, WithStyles
 
     public function view(): View
     {
-        $staffQuery = Staff::query();
+        $staffQuery = Staff::query()
+        ->whereNull('retire_type_id');
 
         // Apply rank filter
         if ($this->rankId) {

@@ -84,7 +84,7 @@
                 </td>        
                 @else
 
-                <td class="px-4 py-4 ">{{$column_val[$value]}}</td>
+                <td class="px-4 py-4 ">{{$column_val[$value] ?? "-"}}</td>
 
                 @endif
 

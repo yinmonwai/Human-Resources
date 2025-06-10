@@ -71,7 +71,7 @@
                                     <td class="border border-black p-2">{{ $rank->name }}</td>
                                     <td class="border border-black text-right p-2">{{ $allowed ? en2mm($allowed) : '-' }}</td>
                                     <td class="border border-black text-right p-2">{{ $count ? en2mm($count) : '-' }}</td>
-                                    <td class="border border-black text-right p-2">{{ $diff ? en2mm($diff) : '-' }}</td>
+                                    <td class="border border-black text-right p-2">{{ $diff ?$diff > 0? '(+)'.en2mm($diff):en2mm($diff) :'-' }}</td>
                                     <td class="border border-black p-2"></td>
                                 </tr>
                     @endif
