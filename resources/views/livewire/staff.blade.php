@@ -59,7 +59,10 @@
         </a>
 
         {{-- <livewire:backup-button /> --}}
+
+        @if(Auth::user()->role_id == 1 || Auth::user()->role_id == 2)
          @livewire('backup-button')
+         @endif
     </div>
     @if (session('message'))
         <div id="alert-border-1"
