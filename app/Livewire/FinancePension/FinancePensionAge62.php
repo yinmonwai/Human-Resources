@@ -56,7 +56,7 @@ class FinancePensionAge62 extends Component
         $pStyle_1 = ['align' => 'right', 'spaceAfter' => 0, 'spaceBefore' => 0, 'right' => -0.75];
         $pStyle_2 = ['align' => 'center', 'spaceAfter' => 0, 'spaceBefore' => 0];
         $pStyle_3 = ['align' => 'left', 'spaceAfter' => 0, 'spaceBefore' => 0, 'indentation' => ['left' => 100]];
-        $pStyle_6 = ['align' => 'center', 'spaceAfter' => 0, 'spaceBefore' => 0];
+        $pStyle_6 = ['align' => 'left', 'spaceAfter' => 0, 'spaceBefore' => 0];
         $pStyle_right = ['align' => 'right'];
         $tableStyle = [
             'alignment' => Jc::END,
@@ -74,7 +74,7 @@ class FinancePensionAge62 extends Component
         ]);
         $table->addRow();
         $table->addCell(2000)->addText('စဥ်', ['bold' => true], $pStyle_3);
-        $table->addCell(5000)->addText('အမည်/ရာထူး', ['bold' => true], $pStyle_3);
+        $table->addCell(5500)->addText('အမည်/ရာထူး', ['bold' => true], $pStyle_3);
         $table->addCell(4000)->addText('မွေးသက္ကရာဇ်', ['bold' => true], $pStyle_3);
         $table->addCell(4000)->addText("အလုပ်စတင်\nဝင်ရောက်သည့်\nနေ့စွဲ", ['bold' => true], $pStyle_2);
         $table->addCell(4500)->addText("ကြိုတင်\nပြင်ဆင်ခွင့်", ['bold' => true], $pStyle_2);
@@ -87,7 +87,7 @@ class FinancePensionAge62 extends Component
             $retire_date = $dob->copy()->addYears(62);
             $table->addRow();
             $table->addCell(2000)->addText(en2mm($index + 1), null, ['align' => 'center']);
-            $table->addCell(4000)->addText($staff->name, null . "\n" .  $staff->currentRank?->name, null, $pStyle_6);
+            $table->addCell(5500)->addText($staff->name  . "\n" .  $staff->current_rank->name, null, $pStyle_6);
 
             $table->addCell(4000)->addText(formatDMYmm($staff->dob),null, ['alignment' => 'center', 'spaceBefore'=> 0,'spaceAfter'=>0]);
             $table->addCell(4000)->addText(formatDMYmm($staff->government_staff_started_date),null, ['alignment' => 'center', 'spaceBefore'=> 50]);
