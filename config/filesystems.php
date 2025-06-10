@@ -35,6 +35,10 @@ return [
             'root' => storage_path('app'),
             'throw' => false,
         ],
+        'backups' => [
+    'driver' => 'local',
+    'root' => env('BACKUP_PATH', storage_path('app/backups')),
+],
 
         'public' => [
             'driver' => 'local',
@@ -64,6 +68,15 @@ return [
         ],
 
     ],
+
+
+
+
+// 'backups' => [
+//     'driver' => 'local',
+//     'root' => env('BACKUP_PATH', 'C:\\Users\\Pc\\Downloads'),
+// ],
+
 
     /*
     |--------------------------------------------------------------------------

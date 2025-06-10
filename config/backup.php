@@ -43,6 +43,14 @@ return [
         'retry_delay' => 0,
     ],
 
+   'database_dumpers' => [
+    Spatie\DbDumper\Databases\MySql::class => [
+        'dump_binary_path' => 'C:\\Program Files\\MySQL\\MySQL Server 8.0\\bin',
+    ],
+],
+
+
+
     'notifications' => [
         'notifications' => [
             \Spatie\Backup\Notifications\Notifications\BackupHasFailedNotification::class => ['mail'],
