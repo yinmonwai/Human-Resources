@@ -44,7 +44,10 @@
 
                     <tbody>
                         @php
+<<<<<<< Updated upstream
                         $index = 0;
+=======
+>>>>>>> Stashed changes
                         function getDivisionStaffCount($rank, $divisionId = 1) {
                             return $rank->staffs->where('current_division_id', $divisionId)->count();
                         }
@@ -56,6 +59,7 @@
                                 return $rank->is_dica == 1 && ($selectedDivisionId == 1 || !in_array($rank->id, [1, 2]));
                             }) as $rank)
                                 @php
+<<<<<<< Updated upstream
                                     $allowed = $allowed = $rank->divisionRanks->where('division_id', $selectedDivisionId)->sum('allowed_qty');
                                     $count = getDivisionStaffCount($rank, $selectedDivisionId);
                                     $diff = $count - $allowed;
@@ -73,6 +77,22 @@
                     @endif
                             @endforeach
                             
+=======
+                                    $allowed = $rank->allowed_qty;
+                                    $count = getDivisionStaffCount($rank, 1);
+                                    $diff = $count - $allowed;
+                                @endphp
+                    
+                                <tr>
+                                    <td class="border border-black p-2">{{ en2mm(++$count) }}</td>
+                                    <td class="border border-black p-2">{{ $rank->name }}</td>
+                                    <td class="border border-black text-right p-2">{{ $allowed ? en2mm($allowed) : '' }}</td>
+                                    <td class="border border-black text-right p-2">{{ $count ? en2mm($count) : '' }}</td>
+                                    <td class="border border-black text-right p-2">{{ $diff ? en2mm($diff) : '' }}</td>
+                                    <td class="border border-black p-2"></td>
+                                </tr>
+                            @endforeach
+>>>>>>> Stashed changes
                         @endforeach
                     @endforeach
                         <tr class="font-bold">

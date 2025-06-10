@@ -15,7 +15,11 @@
             <x-select wire:model.live="selectedDivisionId" :values="$divisions" />
 
             <h1 class="font-bold text-center text-base mb-4">
+<<<<<<< Updated upstream
                 ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>
+=======
+                ရင်းနှီးမြှပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန<br>
+>>>>>>> Stashed changes
                 {{ getDivisionBy($selectedDivisionId)->name }}
                 ကျားမအင်အားစာရင်း
             </h1>
@@ -38,6 +42,7 @@
                     @endphp
                     @foreach ($first_ranks as $rank)
                         @php
+<<<<<<< Updated upstream
                              $male = $rank->staffs
                                 ->where('current_division_id', $selectedDivisionId)
                                 ->where('gender_id', 1)
@@ -64,10 +69,31 @@
                                 <td class="border border-black text-center p-2">{{ $male ? en2mm($male) : '-' }}</td>
                                 <td class="border border-black text-center p-2">{{ $female ? en2mm($female) : '-' }}</td>
                                 <td class="border border-black text-center p-2">{{ $total ? en2mm($total) : '-' }}</td>
+=======
+                            $male = $rank->staffs->where('current_division_id', 11)->where('gender_id', 1)->count();
+                            $female = $rank->staffs->where('current_division_id', 11)->where('gender_id', 2)->count();
+                            $total = $male + $female;
+                        @endphp
+
+                        @if ($total > 0)
+                            <tr>
+                                <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
+                                <td class="border border-black text-center p-2">{{ $rank->name }}</td>
+                                <td class="border border-black text-center p-2">
+                                    {{ $male ? en2mm($male) : '' }}
+                                </td>
+                                <td class="border border-black text-center p-2">
+                                    {{ $female ? en2mm($female) : '' }}
+                                </td>
+                                <td class="border border-black text-center p-2">
+                                    {{ $total ? en2mm($total) : '' }}
+                                </td>
+>>>>>>> Stashed changes
                             </tr>
                         @endif
                     @endforeach
 
+<<<<<<< Updated upstream
                     {{-- First Rank Total --}}
                     <tr class="font-bold">
                         <td class="border border-black text-center p-2"></td>
@@ -188,12 +214,82 @@
                         $male = $first_second_ranks->sum(
                             fn($rank) => $rank->staffs
                                 ->where('current_division_id', $selectedDivisionId)
+=======
+                    {{-- <tr class="font-bold">
+                        <td class="border border-black text-center p-2"></td>
+                        <td class="border border-black text-center p-2">စုစုပေါင်း အရာထမ်း</td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($first_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id',
+                            11)->where('gender_id', 1)->count())) }}
+                        </td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($first_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id',
+                            11)->where('gender_id', 2)->count())) }}
+                        </td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($first_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id',
+                            11)->where('gender_id', 1)->count() + $rank->staffs->where('current_division_id',
+                            11)->where('gender_id', 2)->count())) }}
+                        </td>
+                    </tr> --}}
+                    @foreach ($second_ranks as $rank)
+                        @php
+                            $male = $rank->staffs->where('current_division_id', 11)->where('gender_id', 1)->count();
+                            $female = $rank->staffs->where('current_division_id', 11)->where('gender_id', 2)->count();
+                            $total = $male + $female;
+                        @endphp
+
+                        @if ($total > 0)
+                            <tr>
+                                <td class="border border-black text-center p-2">
+                                    {{ en2mm($loop->index + 1 + $first_ranks->count()) }}
+                                </td>
+                                <td class="border border-black text-center p-2">{{ $rank->name }}</td>
+                                <td class="border border-black text-center p-2">
+                                    {{ $male ? en2mm($male) : '' }}
+                                </td>
+                                <td class="border border-black text-center p-2">
+                                    {{ $female ? en2mm($female) : '' }}
+                                </td>
+                                <td class="border border-black text-center p-2">
+                                    {{ $total ? en2mm($total) : '' }}
+                                </td>
+                            </tr>
+                        @endif
+                    @endforeach
+
+                    {{-- <tr class="font-bold">
+                        <td class="border border-black text-center p-2"></td>
+                        <td class="border border-black text-center p-2">စုစုပေါင်း အမှုထမ်း</td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($second_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id',
+                            11)->where('gender_id', 1)->count())) }}
+                        </td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($second_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id',
+                            11)->where('gender_id', 2)->count())) }}
+                        </td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($second_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id',
+                            11)->where('gender_id', 1)->count() + $rank->staffs->where('current_division_id',
+                            11)->where('gender_id', 2)->count())) }}
+                        </td>
+                    </tr> --}}
+                    @php
+                        $male = $first_second_ranks->sum(
+                            fn($rank) => $rank->staffs
+                                ->where('current_division_id', 11)
+>>>>>>> Stashed changes
                                 ->where('gender_id', 1)
                                 ->count(),
                         );
                         $female = $first_second_ranks->sum(
                             fn($rank) => $rank->staffs
+<<<<<<< Updated upstream
                                 ->where('current_division_id', $selectedDivisionId)
+=======
+                                ->where('current_division_id', 11)
+>>>>>>> Stashed changes
                                 ->where('gender_id', 2)
                                 ->count(),
                         );
@@ -203,12 +299,65 @@
                     @if ($total > 0)
                         <tr class="font-bold">
                             <td class="border border-black text-center p-2"></td>
+<<<<<<< Updated upstream
                             <td class="border border-black text-center p-2">စုစုပေါင်းဝန်ထမ်းဦးရေ</td>
                             <td class="border border-black text-center p-2">{{ $male ? en2mm($male):'-' }}</td>
                             <td class="border border-black text-center p-2">{{ $female ? en2mm($female) :'-' }}</td>
                             <td class="border border-black text-center p-2">{{ $total ? en2mm($total) :'-' }}</td>
                         </tr>
                     @endif
+=======
+                            <td class="border border-black text-center p-2">စုစုပေါင်း</td>
+                            <td class="border border-black text-center p-2">{{ $male ? en2mm($male) : '' }}</td>
+                            <td class="border border-black text-center p-2">{{ $female ? en2mm($female) : '' }}</td>
+                            <td class="border border-black text-center p-2">{{ en2mm($total) }}</td>
+                        </tr>
+                    @endif
+
+                    @php
+                        $male = $third_ranks->sum(
+                            fn($rank) => $rank->staffs
+                                ->where('current_division_id', 11)
+                                ->where('gender_id', 1)
+                                ->count(),
+                        );
+                        $female = $third_ranks->sum(
+                            fn($rank) => $rank->staffs
+                                ->where('current_division_id', 11)
+                                ->where('gender_id', 2)
+                                ->count(),
+                        );
+                        $Labourtotal = $male + $female;
+                    @endphp
+
+                    @if ($Labourtotal > 0)
+                        <tr>
+                            <td class="border border-black text-center p-2"></td>
+                            <td class="border border-black text-center p-2">နေ့စား</td>
+                            <td class="border border-black text-center p-2">{{ en2mm($male) }}</td>
+                            <td class="border border-black text-center p-2">{{ en2mm($female) }}</td>
+                            <td class="border border-black text-center p-2">{{ en2mm($total) }}</td>
+                        </tr>
+                    @endif
+
+                    {{-- <tr class="font-bold">
+                        <td class="border border-black text-center p-2"></td>
+                        <td class="border border-black text-center p-2">စုစုပေါင်း ဝန်ထမ်းဦးရေ</td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($all_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id',
+                            11)->where('gender_id', 1)->count())) }}
+                        </td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($all_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id',
+                            11)->where('gender_id', 2)->count())) }}
+                        </td>
+                        <td class="border border-black text-center p-2">
+                            {{ en2mm($all_ranks->sum(fn($rank) => $rank->staffs->where('current_division_id',
+                            11)->where('gender_id', 1)->count() + $rank->staffs->where('current_division_id',
+                            11)->where('gender_id', 2)->count())) }}
+                        </td>
+                    </tr> --}}
+>>>>>>> Stashed changes
                 </tbody>
             </table>
         </div>

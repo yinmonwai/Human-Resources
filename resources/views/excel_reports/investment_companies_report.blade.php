@@ -101,6 +101,10 @@
                             $totalfirstAllowQty = 0;
                         @endphp
 
+<<<<<<< Updated upstream
+=======
+
+>>>>>>> Stashed changes
                         @foreach ($first_ranks as $rank)
                             <tr>
                                 <td>{{ en2mm(++$count) }}</td>
@@ -407,24 +411,24 @@
                             @endphp
 
                             <tr>
-                                <td>{{ en2mm($count) }}</td>
-                                <td>{{ $payscaleName }}</td>
+                                <td >{{ en2mm($count) }}</td>
+                                <td >{{ $payscaleName }}</td>
                                 <td>{{ en2mm($sumAllowedQty) }}</td>
 
                                 @foreach ($divisions as $id => $key)
-                                    <td>
+                                    <td class="border border-black p-2 text-right">
                                         {{ $divisionTotals[$key] ? en2mm($divisionTotals[$key]) : '-' }}
                                     </td>
                                 @endforeach
 
-                                <td>
+                                <td class="border border-black p-2 text-right">
                                     {{ $totalRow ? en2mm($totalRow) : '-' }}
                                 </td>
                             </tr>
                         @endforeach
 
                         <tr>
-                            <td colspan="2" style="font-weight: bold">
+                            <td colspan="2">
                                 {{ $second_ranks[0]->staff_type->name }} ပေါင်း
                             </td>
                             <td>
@@ -484,7 +488,8 @@
                             </td>
                         </tr>
                     </tbody>
-                </table>
+                    </table>
+                </div>
             </div>
           
         </div>
