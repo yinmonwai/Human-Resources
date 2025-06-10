@@ -146,7 +146,7 @@
                         @endphp
                         <tr>
                             <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
-                            <td class="border border-black text-center p-2">{{ $rank->name }}</td>
+                            <td class="border border-black text-left p-2">{{ $rank->name }}</td>
                                 @php
                                 $ygnAllowQty=$rank->ranks->where('division_id', 12)->first()?->allowed_qty
                                 @endphp

@@ -195,7 +195,7 @@ class PA15 implements FromView ,WithStyles
                 'size' => 13,
             ],
             'alignment' => [
-                'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+                'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_LEFT,
                 'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
             ],
             'borders' => [
@@ -205,7 +205,6 @@ class PA15 implements FromView ,WithStyles
                 ],
             ],
         ]);
-
         $sheet->getStyle("C6:$highestColumn$highestRow")->applyFromArray([
             'font' => [
                 'name' => 'Pyidaungsu',
@@ -220,6 +219,14 @@ class PA15 implements FromView ,WithStyles
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => 'FF000000'], // Black border
                 ],
+            ],
+        ]);
+
+        $sheet->getStyle("A28:$highestColumn$highestRow")->applyFromArray([
+            'font' => [
+                'name' => 'Pyidaungsu',
+                'size' => 13,
+                'bold' => true,
             ],
         ]);
         // $sheet->getStyle("B28")->applyFromArray([
