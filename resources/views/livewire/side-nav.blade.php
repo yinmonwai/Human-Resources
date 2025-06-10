@@ -104,6 +104,7 @@
                     count="" />
             </li>
             @endif
+             @if(!isFinanceAdmin())
             <li>
                 <livewire:side-nav-button label="နေ့စား"
                     icon='
@@ -112,6 +113,7 @@
                     route_name="labour"
                     count="" />
             </li>
+            @endif
             @if(isAdmins())
             <li>
                 @php
