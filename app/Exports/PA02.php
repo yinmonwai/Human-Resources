@@ -157,6 +157,30 @@ class PA02 implements FromView ,WithStyles
 
         $sheet->getRowDimension(22)->setRowHeight(33.8);
 
+
+         $sheet->getStyle('A13:AJ13')->applyFromArray([
+            'font' => [
+                'name' => 'Pyidaungsu',
+                'size' => 12,
+                'bold' => true,
+            ],
+         ]);
+
+         $sheet->getStyle("A20:$highestColumn$highestRow")->applyFromArray([
+            'font' => [
+                'name' => 'Pyidaungsu',
+                'size' => 12,
+                'bold' => true,
+            ],
+         ]);
+         $sheet->getStyle('A22:AJ22')->applyFromArray([
+            'font' => [
+                'name' => 'Pyidaungsu',
+                'size' => 12,
+                'bold' => true,
+            ],
+         ]);
+
         $sheet->getStyle('A1:A2')->applyFromArray([
             'font' => [
                 'name' => 'Pyidaungsu',

@@ -402,6 +402,14 @@ $results = Staff::whereBetween('current_rank_date', [$startOfPreviousMonth, $end
             ],
         ]);
 
+        $sheet->getStyle("A8:$highestColumn$highestRow")->applyFromArray([
+            'font' => [
+                'name' => 'Pyidaungsu',
+                'size' => 12,
+                'bold' => true,
+            ],
+         ]);
+
         $sheet->getStyle("A7:$highestColumn$highestRow")->applyFromArray([
             'font' => [
                 'name' => 'Pyidaungsu',
