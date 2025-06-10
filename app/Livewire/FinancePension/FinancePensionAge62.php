@@ -28,6 +28,9 @@ class FinancePensionAge62 extends Component
         $cutoffDate = Carbon::now()->subYears(62)->toDateString();
         $staffs = Staff::where('dob', '<=', $cutoffDate)->get();
 
+        $startDate = null;
+        $endDate = null;
+
         if (is_numeric($this->startDate) && is_numeric($this->endDate)) {
             $startDate = Carbon::create($this->startDate, 4); // April of start year
             $endDate = Carbon::create($this->endDate, 3)->endOfMonth(); // End of March of end year

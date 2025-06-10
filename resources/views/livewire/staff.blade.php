@@ -57,6 +57,9 @@
             </span>
 
         </a>
+
+        {{-- <livewire:backup-button /> --}}
+         @livewire('backup-button')
     </div>
     @if (session('message'))
         <div id="alert-border-1"
