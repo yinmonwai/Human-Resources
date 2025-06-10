@@ -6,11 +6,7 @@
             <div class="w-full mb-4">
                 <h2 class="font-semibold text-base">ဝန်ကြီးဌာန၊ရင်းနှီးမြှုပ်နှံမှုနှင့်
                     နိုင်ငံခြားစီးပွားဆက်သွယ်ရေးဝန်ကြီးဌာန</h2>
-<<<<<<< Updated upstream
                 <h2 class="font-semibold text-base">ဦးစီးဌာန ၊ ရင်းနှီးမြှုပ်နှံမှုကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန</h2>
-=======
-                <h2 class="font-semibold text-base">ဦးစီးဌာန ၊ ရင်းနှီးမြှပ်နှံမှုကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန</h2>
->>>>>>> Stashed changes
                 <table class="w-full text-center">
                     <thead>
                         <tr class="bg-gray-100">

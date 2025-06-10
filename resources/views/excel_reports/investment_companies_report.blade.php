@@ -1,14 +1,14 @@
-
-        <div class="">
-            <div class="">
-                <table class="">
+{{-- 
+        <div>
+            <div> --}}
+                <table>
             <tr>
                 <th colspan="20">
                     ကန့်သတ်<br>၂
                 </th>
             </tr>
         </table>
-        <table class="">
+        <table>
             <tr>
                 <th colspan="10">
                     ဝန်ကြီးဌာန၊ ရင်းနှီးမြှုပ်နှံမှုနှင့် နိုင်ငံခြားစီးပွားဆက်သွယ်ရေးဝန်ကြီးဌာန
@@ -56,7 +56,7 @@
                     </tr>
                     </thead>
                     <tbody class="text-center h-8 p-2">
-                        <tr class="">
+                        <tr>
                         <td style="font-weight:bold;">၁</td>
                         <td style="font-weight:bold;">၂</td>
                         <td style="font-weight:bold;">၃</td>
@@ -101,10 +101,6 @@
                             $totalfirstAllowQty = 0;
                         @endphp
 
-<<<<<<< Updated upstream
-=======
-
->>>>>>> Stashed changes
                         @foreach ($first_ranks as $rank)
                             <tr>
                                 <td>{{ en2mm(++$count) }}</td>
@@ -489,8 +485,6 @@
                         </tr>
                     </tbody>
                     </table>
-                </div>
-            </div>
-              --}}
-          
-        </div>
+                {{-- </div>
+            </div>        
+        </div> --}}
