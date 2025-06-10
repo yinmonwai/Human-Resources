@@ -17,8 +17,10 @@
                 ပင်စင်ခံစားမည့်စာရင်း</h2>
 
 
-            <input type="text" wire:model.live='startDate'>
-            <input type="text" wire:model.live='endDate'><br><br>
+            <div class="flex gap-2 w-96 mb-4">
+            <x-text-input type="text" wire:model.live='startDate'/>
+            <x-text-input type="text" wire:model.live='endDate'/><br><br>
+            </div>
 
 
             <table class="md:w-full">

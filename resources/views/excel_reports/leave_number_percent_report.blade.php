@@ -1,74 +1,4 @@
 
-{{-- <style type="text/css">
-    page{
-        background: white;
-    }
-
-    page[size="A4"] {
-        width: 210mm;
-        height: 297mm;
-    }
-
-    @media print {
-        body, page {
-            margin: 0;
-            box-shadow: 0;
-        }
-    }
-
-    body {
-       font-family: 'pyidaungsu', sans-serif !important;
-        font-size: 13px;
-    }
-
-    .container {
-        width: 100%;
-        margin-bottom: 16px;
-    }
-    .heading {
-        font-weight: bold;
-        font-size: 16px;
-        margin-bottom: 8px;
-        text-align: center;
-    }
-    .sub-heading {
-        font-weight: bold;
-        font-size: 16px;
-        margin-bottom: 8px;
-        text-align: center;
-    }
-    .table-container {
-        width: 100%;
-        border-radius: 8px;
-    }
-    table {
-        width: 100%;
-        border-collapse: collapse;
-    }
-    th, td {
-        border: 1px solid black;
-        text-align: center;
-        padding: 8px;
-    }
-    th {
-        font-weight: bold;
-    }
-    .note-container {
-        display: flex;
-        justify-content: flex-start;
-        font-weight: bold;
-        margin-top: 16px;
-    }
-    .note-label {
-        width: 20%;
-        margin-left: 40px;
-    }
-    .note-content {
-        width: 60%;
-    }
-
-</style>
-</head> --}}
 <body>
 
     <div class="container">
@@ -136,10 +66,12 @@
                     <tr>
                       <td class="border border-black text-center p-2">{{ $loop->index + 1 }}</td>
                       <td class="border border-black text-center p-2">{{ $division->name }}</td>
-                      <td class="border border-black text-center p-2">{{ en2mm($division->staffs->count()) }}</td>
-                      <td class="border border-black text-center p-2">{{ en2mm($division->leaveCount($division ,  $YearMonth)) }}</td>
+                      <td class="border border-black text-center p-2">{{ en2mm($division->staffCount) }}</td>
+                      <td class="border border-black text-center p-2">{{ en2mm($division->leaveCount) }}</td>
                       @foreach($leave_types as $leave_type)
-                      <td class="border border-black text-center p-2"> {{en2mm($division->leaveCountWithLeaveType($division->id, $YearMonth,$leave_type->id))}}</td>
+                      <td class="border border-black text-center p-2">
+                         {{en2mm($division->leaveCountWithLeaveType($division->id, $YearMonth,$leave_type->id))}}
+                        </td>
                       @endforeach
                       <td class="border border-black text-center p-2">
                           {{ en2mm(number_format($division->staffCount > 0 ? ($division->leaveCount / $division->staffCount) * 100 : 0, 2)) }}%

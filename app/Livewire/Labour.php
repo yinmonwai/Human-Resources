@@ -39,10 +39,20 @@ class Labour extends Component
         Staff::find($id)->delete();
         $this->confirm_delete = false;
     }
+    
     public function edit_modal($id)
     {
-        return redirect()->route('labourDetails', ['id' => $id]);
+        $this->confirm_add = 0;
+        $this->confirm_edit = 1;
+        $this->staff_id = $id;
+        $this->redirect(route('staff_detail', [
+            'confirm_add' => $this->confirm_add,
+            'confirm_edit' => $this->confirm_edit,
+            'staff_id' => $this->staff_id,
+            'tab' => 'personal_info',
+        ]), navigate: true);
     }
+
 
     public function add_new()
     {

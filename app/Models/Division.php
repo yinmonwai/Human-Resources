@@ -40,22 +40,48 @@ class Division extends Model
 
     }
 
-    public function leaveCount($division, $YearMonth)
-    {
-        [$year, $month] = explode('-', $YearMonth);
-        $totalLeaveCount = 0;
-        $staffs = Staff::where("current_division_id", $division)->get();
-        foreach ($staffs as $staff) {
-            $leave = Leave::Where('staff_id', $staff->id)->whereYear('created_at', $year)->whereMonth('created_at', $month)->distinct('staff_id')->count('staff_id');
-            $totalLeaveCount += $leave;
-        }
-        return $totalLeaveCount;
+    // public function leaveCount($division, $YearMonth)
+    // {
+    //     [$year, $month] = explode('-', $YearMonth);
+    //     $totalLeaveCount = 0;
+    //     $staffs = Staff::where("current_division_id", $division)->get();
+    //     foreach ($staffs as $staff) {
+    //         $leave = Leave::Where('staff_id', $staff->id)->whereYear('created_at', $year)->whereMonth('created_at', $month)->distinct('staff_id')->count('staff_id');
+    //         $totalLeaveCount += $leave;
+    //     }
+    //     return $totalLeaveCount;
+    // }
+
+   public function leaveCount($divisionId, $YearMonth)
+{
+    [$year, $month] = explode('-', $YearMonth);
+    $totalLeaveCount = 0;
+
+    $staffs = Staff::where("current_division_id", $divisionId)
+        ->where('current_rank_id', '!=', 23)
+        ->whereNull('retire_type_id')
+        ->get();
+
+    foreach ($staffs as $staff) {
+        $leave = Leave::where('staff_id', $staff->id)
+            ->whereYear('created_at', $year)
+            ->whereMonth('created_at', $month)
+            ->count();
+        $totalLeaveCount += $leave;
     }
+
+    return $totalLeaveCount;
+}
+
+
     public function leaveCountWithLeaveType($division, $YearMonth, $leaveTypeId)
     {
         [$year, $month] = explode('-', $YearMonth);
         $totalLeaveCount = 0;
-        $staffs = Staff::where("current_division_id", $division)->get();
+        $staffs = Staff::where("current_division_id", $division)
+        ->where('current_rank_id', '!=', 23)
+        ->whereNull('retire_type_id')
+        ->get();
         foreach ($staffs as $staff) {
             $leave = Leave::where('staff_id', $staff->id)->where('leave_type_id', $leaveTypeId)->whereYear('created_at', $year)->whereMonth('created_at', $month)->count();
             $totalLeaveCount += $leave;
@@ -64,7 +90,10 @@ class Division extends Model
     }
 
     public function staffCountTotal(){
-        return   Staff::where("current_division_id", $this->id)->count();
+        return   Staff::where("current_division_id", $this->id)
+        ->whereNull('retire_type_id')
+        ->where('current_rank_id', '!=', 23)
+        ->count();
     }
     public function leaves()
 {

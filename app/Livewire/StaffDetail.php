@@ -953,7 +953,7 @@ public function validateNrc()
         // $this->payscale_id = $staff->payscale_id;
         // $this->payscale = $staff->payscale->name ?? "";
         $this->current_section_id = $staff->current_section_id;
-        $this->current_salary = $staff->current_salary;
+        $this->current_salary = $staff->current_salary ?? 0;
         $this->current_increment_time = $staff->current_increment_time ?? 0;
         $this->last_increment_date = $staff->last_increment_date;
         $this->is_parents_citizen_when_staff_born = $staff->is_parents_citizen_when_staff_born;
@@ -1442,12 +1442,12 @@ public function validateNrc()
                 }
             }
 
+            // $staff_create['status_id'] = $_status;
+             if($this->current_rank_id == 23){
+           $staff_create['status_id'] = 5;
+        }else{
             $staff_create['status_id'] = $_status;
-        //      if($this->current_rank_id == 23){
-        //    $staff_create['status_id'] = 5;
-        // }else{
-        //     $staff_create['status_id'] = $_status;
-        // }
+        }
         }
 
         // $staff = Staff::updateOrCreate(['id' => $this->staff_id,'created_by'=>Auth::user()->id,'updated_by'=>Auth::user()->id], $staff_create);
@@ -1489,7 +1489,7 @@ public function validateNrc()
         $this->loadStaffData($staff->id);
         $this->message = 'Saved Successfully';
         if ($_status != null) {
-            if ($_status == 5 || $_status == 3 || ($_status == 2 && Auth::user()->role_id != 2)) {
+            if (($_status == 5 && $this->current_rank_id != 23) || $_status == 3 || ($_status == 2 && Auth::user()->role_id != 2)) {
                 $message = match ($_status) {
                     2 => 'Submitted Successfully',
                     5 => 'Approved Successfully',
@@ -1581,6 +1581,12 @@ public function validateNrc()
     { 
         $this->staff_status_id = $status;
         session()->flash('message', 'Staff status updated successfully.');
+    }
+
+    public function setLabourStatus()
+    { 
+        $this->staff_status_id = 5;
+        session()->flash('message', 'Updated successfully.');
     }
 
     public function showConfirmStatus($status)

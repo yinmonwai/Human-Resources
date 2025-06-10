@@ -108,7 +108,8 @@
                         @if ($staff)
                         @switch($staff->status_id)
                         @case(2)
-                        @if(auth()->user()->role_id != 2 && auth()->user()->role_id != 1)
+                        {{-- @if(auth()->user()->role_id != 2 && auth()->user()->role_id != 1) --}}
+                        @if(auth()->user()->role_id == 4 )
                         <x-primary-button wire:click="setStaffStatus({{$staff->status_id}})"> Save
                         </x-primary-button>
                         @endif
@@ -118,14 +119,17 @@
                         {{-- <x-confirm-button confirm-status="4"> Send Back </x-confirm-button> --}}
                         @break
                         @case(5)
-                        @if(auth()->user()->role_id != 2 && auth()->user()->role_id != 1)
+                        {{-- @if(auth()->user()->role_id != 2 && auth()->user()->role_id != 1) --}}
+                        @if(auth()->user()->role_id == 4 )
 
                         <x-confirm-button confirm-status="null"> Save </x-confirm-button>
                         @endif
                         @break
                         @endswitch
                         @else
-                        @if(auth()->user()->role_id != 2 && auth()->user()->role_id != 1)
+                        {{-- @if(auth()->user()->role_id != 2 && auth()->user()->role_id != 1) --}}
+
+                        @if(auth()->user()->role_id == 4 )
 
                         <x-primary-button confirm-status="2"> Save </x-primary-button>
                         @endif
@@ -134,28 +138,52 @@
                         @if ($staff)
                         @switch($staff->status_id)
                         @case(1)
-                        @if(auth()->user()->role_id != 2 && auth()->user()->role_id != 1)
-
+                        {{-- @if(auth()->user()->role_id != 2 && auth()->user()->role_id != 1) --}}
+                        @if(auth()->user()->role_id == 4 )
                         <x-primary-button wire:click="setStaffStatus({{$staff->status_id}})"
                             wire:loading.attr="disabled"> Save</x-primary-button>
                         @endif
                         <x-confirm-button confirm-status="2"> Submit </x-confirm-button>
                         @break
                         @case(4)
-                        @if(auth()->user()->role_id != 2 && auth()->user()->role_id != 1)
+                        {{-- @if(auth()->user()->role_id != 2 && auth()->user()->role_id != 1) --}}
+                        @if(auth()->user()->role_id == 4 )
                         <x-primary-button wire:click="setStaffStatus({{$staff->status_id}})"
                             wire:loading.attr="disabled"> Save </x-primary-button>
-                        @endif
+                        
                         <x-confirm-button confirm-status="2"> Submit </x-confrm-button>
+                            @endif
                         @break
                         @case(5)
+
+
+                        @if($staff && $staff->current_rank_id != 23 && Auth::user()->role_id == 4)
                         <x-secondary-button wire:click="commentStaff(true)"> Request </x-primary-button>
+                        
+                        
+                            @elseif($staff && $staff->current_rank_id == 23 && $staff->status_id == 5 && Auth::user()->role_id == 4)
+
+
+                         <x-primary-button wire:click="setStaffStatus({{$staff->status_id}})"
+                            wire:loading.attr="disabled"> Save </x-primary-button>
+
+
+                        <x-confirm-button confirm-status="2"> Submit </x-confrm-button>
+                        @endif
                             @break
                             @endswitch
                             @else
                             <x-primary-button wire:click="setStaffStatus(1)"> Save Draft </x-primary-button>
                             @endif
                             @endif
+
+                    {{-- @if($staff && $staff->current_rank_id == 23 && $staff->status_id == 5 && auth()->user()->role_id != 2 && auth()->user()->role_id != 1)
+                    
+                         <x-primary-button wire:click="setLabourStatus"
+                            wire:loading.attr="disabled"> Save </x-primary-button>
+
+                        <x-confirm-button confirm-status="5"> Submit </x-confrm-button>
+                    @endif --}}
                     </div>
                 </div>
             </form>

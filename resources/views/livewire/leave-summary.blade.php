@@ -35,54 +35,6 @@
                 </thead>
 
                 <tbody>
-                    {{-- @php
-                        $totalStaffCount = 0;
-                        $totalLeaveCount = 0;
-                        $leaveTypeTotals = array_fill(0, count($leave_types), 0);
-                    @endphp
-
-                    @foreach ($divisionTypes as $divisionType)
-                        <tr>
-                            <td class="border border-black text-center p-2">{{ en2mm($loop->index + 1) }}</td>
-                            <td class="border border-black text-center p-2">{{ $divisionType->name }}</td>
-                            <td class="border border-black text-center p-2">
-                                {{ en2mm($divisionType->staffCount()) }}
-                                
-                            </td>
-                            <td class="border border-black text-center p-2">
-                                {{ en2mm($divisionType->leaveCount($dateRange)) }}
-                              
-                            </td>
-                            @foreach ($leave_types as $index => $leave_type)
-                                <td class="border border-black text-center p-2">
-                                    {{ en2mm($divisionType->leaveCountWithLeaveTypeForDivisionType($dateRange, $leave_type->id)) }}
-                                    @php $leaveTypeTotals[$index] += $divisionType->leaveCountWithLeaveTypeForDivisionType($dateRange, $leave_type->id); @endphp
-                                </td>
-                            @endforeach
-                            <td class="border border-black text-center p-2">
-                                {{ en2mm(number_format($divisionType->staffCount() > 0 ? ($divisionType->leaveCount($dateRange) / $divisionType->staffCount()) * 100 : 0, 2)) }}%
-                            </td>
-                        </tr>
-                    @endforeach
-
-                   
-                    @php $totalStaffCount += $divisionType->staffCount();
-                    $totalLeaveCount += $divisionType->leaveCount($dateRange); 
-                     @endphp
-                    <tr>
-                        <td class="border border-black text-center p-2" colspan="2"><strong>စုစုပေါင်း</strong></td>
-                        <td class="border border-black text-center p-2"><strong>{{ en2mm($totalStaffCount) }}</strong>
-                        </td>
-                        <td class="border border-black text-center p-2"><strong>{{ en2mm($totalLeaveCount) }}</strong>
-                        </td>
-                        @foreach ($leaveTypeTotals as $total)
-                            <td class="border border-black text-center p-2"><strong>{{ en2mm($total) }}</strong></td>
-                        @endforeach
-                        <td class="border border-black text-center p-2">
-                            <strong>{{ en2mm(number_format($totalStaffCount > 0 ? ($totalLeaveCount / $totalStaffCount) * 100 : 0, 2)) }}%</strong>
-                        </td>
-                    </tr> --}}
-
                     @php
     $totalStaffCount = 0;
     $totalLeaveCount = 0;

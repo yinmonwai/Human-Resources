@@ -130,7 +130,7 @@ class Staff extends Component
     public function render()
     {
         $staffQuery = ModelsStaff::with(['currentRank', 'current_department', 'current_division'])
-            ->where('status_id', $this->status)->whereNull('retire_type_id')
+            ->where('status_id', $this->status)->whereNull('retire_type_id')->where('current_rank_id', '!=', 23)
             ->when(Auth::user()->role_id != 2 && Auth::user()->role_id != 3 && Auth::user()->role_id != 5, function ($q) {
                 // dd(Auth::user());
                 if (Auth::user()->division_id !== 1) {
@@ -146,7 +146,7 @@ class Staff extends Component
 
         // Base query for staff
         $staffQuery = ModelsStaff::with(['currentRank', 'current_department', 'current_division'])
-            ->where('status_id', $this->status)->whereNull('retire_type_id')
+            ->where('status_id', $this->status)->whereNull('retire_type_id')->where('current_rank_id', '!=', 23)
             ->when(Auth::user()->role_id != 2 && Auth::user()->role_id != 3 && Auth::user()->role_id != 5, function ($q) {
                 // return $q->where('current_division_id', Auth::user()->division_id);
                 if (Auth::user()->division_id !== 1) {
@@ -173,8 +173,8 @@ class Staff extends Component
             $resubmitCount = ModelsStaff::where('status_id', 4)->
                 where('current_section_id', Auth::user()->section_id)
                 ->count();
-            $approve = ModelsStaff::where('status_id', 5)->
-                where('current_section_id', Auth::user()->section_id)->count();
+            $approve = ModelsStaff::where('status_id', 5)->where('current_rank_id', '!=', 23)
+                ->where('current_section_id', Auth::user()->section_id)->count();
             $retireCount = ModelsStaff::where('status_id', 5)->
             whereNotNull('retire_type_id')->
                 where('current_section_id', Auth::user()->section_id)->count();
@@ -194,8 +194,8 @@ class Staff extends Component
             $resubmitCount = ModelsStaff::where('status_id', 4)->
                 where('current_division_id', Auth::user()->division_id)
                 ->count();
-            $approve = ModelsStaff::where('status_id', 5)->
-                where('current_division_id', Auth::user()->division_id)
+            $approve = ModelsStaff::where('status_id', 5)->where('current_rank_id', '!=', 23)
+            ->where('current_division_id', Auth::user()->division_id)
                 ->count();
 
             $retireCount = ModelsStaff::where('status_id', 5)->
@@ -210,7 +210,7 @@ class Staff extends Component
             $submitCount = ModelsStaff::where('status_id',  2)->count();
             $rejectCount = ModelsStaff::where('status_id', 3)->count();
             $resubmitCount = ModelsStaff::where('status_id', 4)->count();
-            $approve = ModelsStaff::where('status_id', 5)->count();
+            $approve = ModelsStaff::where('status_id', 5)->where('current_rank_id', '!=', 23)->count();
             $retireCount = ModelsStaff::where('status_id', 5)->whereNotNull('retire_type_id')->count();
             $approveCount = $approve - $retireCount;
         }

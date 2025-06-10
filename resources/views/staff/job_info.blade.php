@@ -160,6 +160,7 @@
     </div>
 
     
+ @if($staff && $staff->current_rank_id != 23)
     <div>
         <x-input-label for="လက်ရှိလစာ" :value="__('လက်ရှိလစာ')" />
         <x-text-input wire:model="current_salary" id="current_salary" class="mt-1 block w-full" type="number" required/> {{--don't wanna write with burmese lang--}}
@@ -176,6 +177,13 @@
         <x-input-error class="mt-2" :messages="$errors->get('last_increment_date')" />
     </div>
 
+    @else
+    <div class=" hidden">
+        <x-input-label for="လက်ရှိလစာ" :value="__('လက်ရှိလစာ')" />
+        <x-text-input wire:model="current_salary" id="current_salary" class="mt-1 w-full block" type="number" value="0"/> {{--don't wanna write with burmese lang--}}
+        <x-input-error class="mt-2" :messages="$errors->get('current_salary')" />
+    </div>
+    @endif
     {{-- <div>
         <x-input-label for="current_section_id" :value="__('လက်ရှိဌာနစိတ်')" />
         <x-select

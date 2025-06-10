@@ -33,17 +33,21 @@
             class="block w-full mt-1" />
         <x-input-error class="mt-2" :messages="$errors->get('other_name')" />
     </div>
+     @if($staff && $staff->current_rank_id != 23)
     <div>
         <x-input-label for="ဝန်ထမ်းအမှတ်" :value="__('ဝန်ထမ်းအမှတ်')" />
         <x-text-input wire:model="staff_no" id="staff_no" name="staff_no" type="text" class="block w-full mt-1" />
         <x-input-error class="mt-2" :messages="$errors->get('staff_no')" />
     </div>
+    @endif
     <div>
         <x-input-label for="မွေးသက္ကရာဇ်" :value="__('မွေးသက္ကရာဇ် (ရက် ၊ လ ၊ နှစ်)')" />
         <x-date-select wire:model="dob" id="dob" name="dob" class="block w-full mt-1" required
             placeholder="dd-mm-yyyy" />
         <x-input-error class="mt-2" :messages="$errors->get('dob')" required />
     </div>
+
+     @if($staff && $staff->current_rank_id != 23)
     <div>
         <x-input-label for="Attendid" :value="__('Attend Id')" />
         <x-text-input wire:model="attendid" id="attendid" name="attendid" type="text" class="block w-full mt-1" />
@@ -56,6 +60,7 @@
         <x-input-error class="mt-2" :messages="$errors->get('gpms_staff_no')" />
     </div>
 
+    @endif
     <div>
         <x-input-label for="ကျား/မ" :value="__('ကျား/မ')" />
         <x-select wire:model="gender_id" :values="$genders" placeholder="ကျား/မရွေးပါ" name="gender_id"
@@ -160,11 +165,20 @@
 
         <x-input-error class="mt-2" :messages="$errors->get('current_rank_id')" />
     </div>
+
+    @if($staff && $staff->current_rank_id == 23)
+    <div>
+        <x-input-label for="နေ့စားအဖြစ်စတင်ခန့်အပ်သည့်နေ့" :value="__('နေ့စားအဖြစ်စတင်ခန့်အပ်သည့်နေ့ (ရက် ၊ လ ၊ နှစ်)')" />
+        <x-date-select wire:model="current_rank_date" id="current_rank_date" class="mt-1 block w-full" required/>
+        <x-input-error class="mt-2" :messages="$errors->get('current_rank_date')" />
+    </div>
+    @else
     <div>
         <x-input-label for="လက်ရှိရာထူးရသည့်နေ့" :value="__('လက်ရှိရာထူးရသည့်နေ့ (ရက် ၊ လ ၊ နှစ်)')" />
         <x-date-select wire:model="current_rank_date" id="current_rank_date" class="mt-1 block w-full" required/>
         <x-input-error class="mt-2" :messages="$errors->get('current_rank_date')" />
     </div>
+    @endif
 
     <div>
         <x-input-label for="လစာဝင်ငွေ" :value="__('လစာဝင်ငွေ')" />
@@ -348,6 +362,8 @@
             class="block w-full mt-1" />
         <x-input-error class="mt-2" :messages="$errors->get('previous_addresses')" />
     </div>
+
+     @if($staff && $staff->current_rank_id != 23)
     <div class="col-span-2"></div>
     <div>
         <x-input-label for="တပ်မတော်သို့ဝင်ခဲ့ဖူးလျှင်/တပ်မတော်သားဖြစ်လျှင်(က)ကိုယ်ပိုင်အမှတ်" :value="__('(က) တပ်မတော်သို့ဝင်ခဲ့ဖူးလျှင်/တပ်မတော်သားဖြစ်လျှင် ကိုယ်ပိုင်အမှတ်')" />
@@ -466,4 +482,5 @@
             id="military_service_id" name="military_service_id" class="block w-full mt-1" />
         <x-input-error class="mt-2" :messages="$errors->get('military_service_id')" />
     </div>
+    @endif
 </div>

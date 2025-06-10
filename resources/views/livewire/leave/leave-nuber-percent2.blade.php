@@ -69,8 +69,8 @@
                         @php
                                 $totalLeaveCount =  0 ;
                         foreach ($months as $YearMonth) {
-                            $totalLeaveCount = $this->leaveCount($division->id, $YearMonth );
-
+                            $leave = $this->leaveCount($division->id, $YearMonth );
+                            $totalLeaveCount += $leave;
                         }
                                 @endphp
                         {{en2mm($totalLeaveCount)}}

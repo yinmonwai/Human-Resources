@@ -151,9 +151,14 @@ public function go_excel()
 
         [$year, $month] = explode('-', $YearMonth);
         $totalLeaveCount = 0;
-        $staffs = Staff::where("current_division_id", $division)->get();
+        $staffs = Staff::where("current_division_id", $division)
+        ->where('current_rank_id', '!=', 23)
+        ->whereNull('retire_type_id')
+        ->get();
+
+       
         foreach ($staffs as $staff) {
-            $leave = Leave::where('staff_id', $staff->id)->whereYear('created_at', $year)->whereMonth('created_at', $month)->count('id');
+            $leave = Leave::where('staff_id', $staff->id)->whereYear('created_at', $year)->whereMonth('created_at', $month)->count();
             $totalLeaveCount += $leave;
         }
         return $totalLeaveCount;

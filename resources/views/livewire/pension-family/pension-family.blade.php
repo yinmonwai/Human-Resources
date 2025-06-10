@@ -6,8 +6,7 @@
             <br><br>
             <div   class=" w-44">
                 <x-text-input 
-                    wire:model.live='searchName'
-                />
+                    wire:model.live='searchName' placeholder="အမည်ဖြင့်ရှာရန်"/>
             </div>
             <div class="relative overflow-x-auto shadow-md mb-5 mt-6">
                 <table class="w-full text-sm text-gray-500 dark:text-gray-400">
