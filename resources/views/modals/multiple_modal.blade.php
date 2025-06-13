@@ -27,6 +27,40 @@
                                             placeholder="Select..." />
                                     @endif
                                 </div>
+                                
+                                @elseif($data['column_types'][$index]['type'] == 'number')
+                                <div class="m-3 w-full">
+                                    <label for="name"
+                                        class="block mb-2 text-gray-600 dark:text-green-500 font-arial text-base">
+                                        {{ isset($data['column_names'][$index]) ? $data['column_names'][$index] : '' }}
+                                        <span class="text-rose-700">
+                                            {{ isset($data['column_types'][$index]['require']) && $data['column_types'][$index]['require'] ? '*' : '' }}
+                                        </span>
+                                    </label>
+                                     <x-text-input
+                                        wire:model="{{ $data['column_types'][$index]['wire_array_name'] }}_{{ $data['column_types'][$index]['wire_array_key'] }}"
+                                        id="{{ $data['column_types'][$index]['wire_array_key'] }}"
+                                        name="{{ $data['column_types'][$index]['wire_array_key'] }}"
+                                        type="{{ $data['column_types'][$index]['type'] }}"
+                                        class="block w-full p-2 text-sm border rounded " />
+                                </div>
+                                @elseif($data['column_types'][$index]['type'] == 'text')
+                                <div class="m-3 w-full">
+                                    <label for="name"
+                                        class="block mb-2 text-gray-600 dark:text-green-500 font-arial text-base">
+                                        {{ isset($data['column_names'][$index]) ? $data['column_names'][$index] : '' }}
+                                        <span class="text-rose-700">
+                                            {{ isset($data['column_types'][$index]['require']) && $data['column_types'][$index]['require'] ? '*' : '' }}
+                                        </span>
+                                    </label>
+                                     <x-text-input
+                                        wire:model="{{ $data['column_types'][$index]['wire_array_name'] }}_{{ $data['column_types'][$index]['wire_array_key'] }}"
+                                        id="{{ $data['column_types'][$index]['wire_array_key'] }}"
+                                        name="{{ $data['column_types'][$index]['wire_array_key'] }}"
+                                        type="{{ $data['column_types'][$index]['type'] }}"
+                                        class="block w-full p-2 text-sm border rounded " />
+                                </div>
+
                             @elseif($data['column_types'][$index]['type'] == 'search_select')
                                 <div class="m-3 w-full">
                                     <label for="name"

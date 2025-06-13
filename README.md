@@ -219,3 +219,6 @@ gender null
 Gender Null /current_rank_id = 23
 
 
+ဦးရဲမင်းသူ payscale_id null
+
+

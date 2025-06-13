@@ -12,7 +12,7 @@ class Educations extends Component
 {
     use WithFileUploads;
 
-    public static function datas($educations, $_educations, $education_types, $education_groups, $_countries, )
+    public static function datas($educations, $_educations, $education_types, $education_groups, $_countries)
     {
         return  [
             'modal_title' => 'ပညာအရည်အချင်း',
@@ -21,6 +21,8 @@ class Educations extends Component
                 'ပညာအရည်အချင်း အုပ်စု',
                 'ပညာအရည်အချင်း အမျိုးအစား',
                 'ပေးအပ်သည့်နိုင်ငံ',
+                'ကျောင်းအမည်',
+                'ခုနှစ်',
                 'ဘွဲ့လက်မှတ်'
             ],
             'column_vals' => $educations,
@@ -78,6 +80,21 @@ class Educations extends Component
                     'require' => true
 
                 ],
+
+                [
+                    'type' => 'text',
+                    'wire_array_name' => 'educations',
+                    'wire_array_key' => 'school_name',
+                    'require' => true,
+                ],
+
+                [
+                    'type' => 'number',
+                    'wire_array_name' => 'educations',
+                    'wire_array_key' => 'year',
+                    'require' => true,
+                ],
+                
                 [
                     'type' => 'file',
                     'wire_array_name' => 'educations',
@@ -95,7 +112,8 @@ class Educations extends Component
         return [
             'educations_education' => 'required',
             'educations_country_id' => 'required',
-           
+            'educations_school_name' => 'required',
+            'educations_year' => 'required',
         ];
     }
 
@@ -106,11 +124,12 @@ class Educations extends Component
         return [
             'educations_education.required' => 'Education group field is required.',
             'educations_country_id.required' => 'Country field is required.',
-           
+            'educations_school_name.required' => 'School name field is required.',
+            'educations_year.required' => 'Year field is required.',
         ];
     }
 
-public function setCreate($id, $staffId, $education, $education_types, $education_groups, $country_id, $degree_certificate)
+public function setCreate($id, $staffId, $education, $education_types, $education_groups, $country_id, $degree_certificate, $year,$school_name)
 {
     $educationRecord = StaffEducation::find($id);
     $old_degree_path = $educationRecord ? $educationRecord->degree_certificate : null;
@@ -127,6 +146,8 @@ public function setCreate($id, $staffId, $education, $education_types, $educatio
             'education_id' => $education == '' ? null : $education,
             'staff_id' => $staffId,
             'country_id' => $country_id == '' ? null : $country_id,
+            'school_name' => $school_name=="" ? null : $school_name,
+            'year' => $year == "" ? now()->year : $year,
             'degree_certificate' => $degree_path == ''? null: $degree_path,
         ]
     );

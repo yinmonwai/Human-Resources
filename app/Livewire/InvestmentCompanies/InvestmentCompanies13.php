@@ -115,12 +115,9 @@ class InvestmentCompanies13 extends Component
 
     foreach ($staffs as $staff) {
     $educations = $staff->staff_educations;
-    $schools = $staff->schools->where('education_type_id', '<', 11)->values(); // Reset keys
 
     $eduCount = $educations->count();
-    $schoolCount = $schools->count();
-    $maxRows = max($eduCount, $schoolCount);
-
+    $maxRows = $eduCount;
     if ($maxRows === 0) {
         $table->addRow();
         $table->addCell(700)->addText(en2mm($serialNumber++));
@@ -146,23 +143,16 @@ class InvestmentCompanies13 extends Component
                 $table->addCell(3500, ['vMerge' => 'continue']);
             }
 
-            // Date
-            $schools = $staff->schools->where('education_type_id', '<', 11)->values(); // Reset keys
-
            
             // Education Info
             $education = $educations[$i] ?? null;
             $table->addCell(3500)->addText(optional($education?->education)->name ?? '', ['bold' => false],['alignment'=>'center','spaceBefore'=>0, 'spaceAfter'=>0, 'lineHeight' => 1.0]);
-
-             $schools = $schools[$i] ?? null;
-
-            $toDate = optional($schools)->to_date ?? '';
-            $table->addCell(2000)->addText(en2mm($toDate), ['bold' => false],['alignment'=>'center','spaceBefore'=>0, 'spaceAfter'=>0, 'lineHeight' => 1.0]); 
+            $table->addCell(2000)->addText(en2mm($education?->year), ['bold' => false],['alignment'=>'center','spaceBefore'=>0, 'spaceAfter'=>0, 'lineHeight' => 1.0]); 
             // $table->addCell(1500)->addText('');
 
             $table->addCell(2000)->addText(optional($education?->country)->name ?? '', ['bold' => false],['alignment'=>'center','spaceBefore'=>0, 'spaceAfter'=>0, 'lineHeight' => 1.0]);
 
-            $table->addCell(2000)->addText(optional($schools)->school_name ?? '', ['bold' => false],['alignment'=>'center','spaceBefore'=>0, 'spaceAfter'=>0, 'lineHeight' => 1.0]);
+            $table->addCell(2000)->addText($education?->school_name ?? '', ['bold' => false],['alignment'=>'center','spaceBefore'=>0, 'spaceAfter'=>0, 'lineHeight' => 1.0]);
         }
     }
 }

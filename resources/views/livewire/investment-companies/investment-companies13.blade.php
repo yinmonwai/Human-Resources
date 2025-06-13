@@ -80,18 +80,16 @@
                 {{ $staff->staff_educations[$i]->education->name ?? '' }}
             </td>
 
-            {{-- School To Date --}}
             <td class="border border-black text-center p-2">
-                {{ isset($filteredSchools[$i]) ? en2mm($filteredSchools[$i]->to_date) : '' }}
+                {{ $staff->staff_educations[$i]->year ?? '' }}
             </td>
-
             {{-- Country Name --}}
             <td class="border border-black text-center p-2">
                 {{ $staff->staff_educations[$i]->country->name ?? '' }}
             </td>
 
             <td class="border border-black text-center p-2">
-                {{ $filteredSchools[$i]->school_name ?? '' }}
+                {{ $staff->staff_educations[$i]->school_name ?? '' }}
             </td>
             
         </tr>

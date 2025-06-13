@@ -9,6 +9,8 @@ class StaffEducation extends Model
 {
     use HasFactory;
 
+    protected $guarded = [];
+
     public function education(){
         return $this->belongsTo(Education::class);
     }

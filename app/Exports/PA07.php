@@ -201,10 +201,12 @@ $results = Staff::whereBetween('current_rank_date', [$startOfPreviousMonth, $end
             ->get();
         $high_new_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 1))->whereYear('current_rank_date', $this->year) ->whereMonth('current_rank_date', $this->month)
             ->count();
+
         // $low_new_staffs = Staff::whereHas('currentRank', fn($q) => $q->whereIn('staff_type_id', [2, 3]))
         //     ->whereYear('current_rank_date', $this->year)
         //     ->whereMonth('current_rank_date', $this->month)
         //     ->count();
+        
         $low_new_staffs = Staff::whereHas('currentRank', fn($q) => $q->where('staff_type_id', 2))->whereYear('current_rank_date', $this->year) ->whereMonth('current_rank_date', $this->month)
         ->count();
         $total_new_staffs = $high_new_staffs + $low_new_staffs;

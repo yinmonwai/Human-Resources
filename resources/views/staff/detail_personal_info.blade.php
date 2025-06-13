@@ -11,9 +11,9 @@
         </button>
     </div>
     @include('livewire/tables/multiple', [
-    'column_names' => ['ပညာအရည်အချင်း' , 'ပညာအရည်အချင်း အုပ်စု', 'ပညာအရည်အချင်း အမျိုးအစား', 'ပေးအပ်သည့်နိုင်ငံ',
+    'column_names' => ['ပညာအရည်အချင်း' , 'ပညာအရည်အချင်း အုပ်စု', 'ပညာအရည်အချင်း အမျိုးအစား', 'ပေးအပ်သည့်နိုင်ငံ','ကျောင်းအမည်','ခုနှစ်',
     'ဘွဲ့လက်မှတ်'],
-    'columns'=>['education','education_type','education_group','country_id','degree_certificate'],
+    'columns'=>['education','education_type','education_group','country_id','school_name','year','degree_certificate'],
     'column_vals'=>$educations,
     'add_modal' => 'add_edu_modal', 
     'del_method' => 'removeEdu',

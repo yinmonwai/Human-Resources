@@ -727,6 +727,8 @@ public function validateNrc()
                         'country_id' => $country ? $country->name : 'Unknown',
                         'education_types' => EducationType::all(),
                         '_educations' => Education::all(),
+                        'school_name' => $edu->school_name,
+                        'year' => $edu->year,
                         'degree_certificate' => $edu->degree_certificate,
                     ];
                 }
@@ -1022,6 +1024,8 @@ public function validateNrc()
             'country_id' => null,
             'education_types' => [],
             '_educations' => [],
+            'school_name' => '',
+            'year' => '',
             'degree_certificate' => '',
         ];
     }
@@ -2791,7 +2795,7 @@ public function validateNrc()
     // ---------------------------------start detail personal info-----------------------------
     // ----------start educations------------
 
-    public $educations_education, $educations_education_type, $educations_education_group, $educations_country_id, $educations_degree_certificate,
+    public $educations_education, $educations_education_type, $educations_education_group, $educations_country_id,$educations_school_name, $educations_year, $educations_degree_certificate,
     $educations_education_type_text, $educations_education_group_text;
     public $abroads_towns, $abroads_particular, $abroads_abroad_type_id,
     $abroads_training_success_fail, $abroads_training_success_count,
@@ -2848,6 +2852,8 @@ public function validateNrc()
             $this->educations_education_type = $oldData->particular;
             $this->educations_education_group = $eduG->id;
             $this->educations_country_id = $oldData->country_id;
+            $this->educations_school_name = $oldData->school_name;
+            $this->educations_year = $oldData->year;
             // $this->educations_degree_certificate = $oldData->training_success_fail;
             $this->educations_degree_certificate = $oldData->degree_certificate;
 
@@ -2858,6 +2864,8 @@ public function validateNrc()
             $this->educations_education_type = null;
             $this->educations_education_group = null;
             $this->educations_country_id = null;
+            $this->educations_school_name = null;
+            $this->educations_year = null;
             $this->educations_degree_certificate = null;
 
 
@@ -2902,7 +2910,9 @@ public function validateNrc()
             $this->educations_education_type,
             $this->educations_education_group,
             $this->educations_country_id,
+            $this->educations_year,
             $this->educations_degree_certificate,
+            $this->educations_school_name,
 
         );
 
@@ -2917,6 +2927,8 @@ public function validateNrc()
                 'education_type' => $eduT ? $eduT->name : null,
                 'education' => $edu ? $edu->name : null,
                 'country_id' => $education ? $education->country->name : 'Unknown',
+                'school_name' => $education->school_name,
+                'year' => $education->year,
                 'degree_certificate' => $education->degree_certificate,
             ];
 

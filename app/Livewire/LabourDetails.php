@@ -38,7 +38,7 @@ class LabourDetails extends Component
     public $nrc_front, $nrc_back;
     public $_nrc_front, $_nrc_back;
     public $staff_nrc_front, $staff_nrc_back;
-    public $regions;
+    public $regions,$ranks;
     public $townships;
     public $current_address_street, $current_address_ward, $current_address_township_or_town_id, $current_address_region_id, $current_department_id, $current_division_id;
     public $current_address_townships;
