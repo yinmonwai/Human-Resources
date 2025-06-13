@@ -33,7 +33,7 @@
             class="block w-full mt-1" />
         <x-input-error class="mt-2" :messages="$errors->get('other_name')" />
     </div>
-     @if($staff && $staff->current_rank_id != 23)
+     @if($staff && $staff->current_rank_id != 23 || !$staff)
     <div>
         <x-input-label for="ဝန်ထမ်းအမှတ်" :value="__('ဝန်ထမ်းအမှတ်')" />
         <x-text-input wire:model="staff_no" id="staff_no" name="staff_no" type="text" class="block w-full mt-1" />
@@ -47,7 +47,7 @@
         <x-input-error class="mt-2" :messages="$errors->get('dob')" required />
     </div>
 
-     @if($staff && $staff->current_rank_id != 23)
+     @if($staff && $staff->current_rank_id != 23 || !$staff)
     <div>
         <x-input-label for="Attendid" :value="__('Attend Id')" />
         <x-text-input wire:model="attendid" id="attendid" name="attendid" type="text" class="block w-full mt-1" />
@@ -363,7 +363,7 @@
         <x-input-error class="mt-2" :messages="$errors->get('previous_addresses')" />
     </div>
 
-     @if($staff && $staff->current_rank_id != 23)
+     @if($staff && $staff->current_rank_id != 23 || !$staff)
     <div class="col-span-2"></div>
     <div>
         <x-input-label for="တပ်မတော်သို့ဝင်ခဲ့ဖူးလျှင်/တပ်မတော်သားဖြစ်လျှင်(က)ကိုယ်ပိုင်အမှတ်" :value="__('(က) တပ်မတော်သို့ဝင်ခဲ့ဖူးလျှင်/တပ်မတော်သားဖြစ်လျှင် ကိုယ်ပိုင်အမှတ်')" />
