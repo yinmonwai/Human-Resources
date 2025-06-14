@@ -1,10 +1,13 @@
-@if (
+{{-- @if (
     !(Auth::user()->role_id == 1 &&
         Auth::user()->role_id == 2 &&
-        Auth::user()->role_id == 3 &&
+        // Auth::user()->role_id == 3 &&
         Auth::user()->role_id == 5
     ) &&
-        ($status != 1 || Auth::user()->role_id == 4))
+        ($status != 1 || Auth::user()->role_id == 4 || Auth::user()->role_id == 3)) --}}
+        @if (!(Auth::user()->role_id == 1 && Auth::user()->role_id == 2 && Auth::user()->role_id == 5) && ($status != 1 || (Auth::user()->role_id == 3 || Auth::user()->role_id == 4)))
+
+
     <div class="relative overflow-x-auto shadow-md sm:rounded-lg mb-5">
         @if ($message)
             <div id="alert-border-1"
@@ -210,7 +213,7 @@
                                 @if (!$retire_type_filter)
                                     @if (Auth::user()->role_id == 1 ||
                                             Auth::user()->role_id == 2 ||
-                                            Auth::user()->role_id == 3 ||
+                                            // Auth::user()->role_id == 3 ||
                                             (Auth::user()->role_id == 5 && !$retire_type_filter))
                                         <td>
                                             <a class="font-arial text-green-600 dark:text-green-500 hover:underline"

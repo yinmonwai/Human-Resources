@@ -148,7 +148,6 @@ class InvestmentCompanies13 extends Component
             $education = $educations[$i] ?? null;
             $table->addCell(3500)->addText(optional($education?->education)->name ?? '', ['bold' => false],['alignment'=>'center','spaceBefore'=>0, 'spaceAfter'=>0, 'lineHeight' => 1.0]);
             $table->addCell(2000)->addText(en2mm($education?->year), ['bold' => false],['alignment'=>'center','spaceBefore'=>0, 'spaceAfter'=>0, 'lineHeight' => 1.0]); 
-            // $table->addCell(1500)->addText('');
 
             $table->addCell(2000)->addText(optional($education?->country)->name ?? '', ['bold' => false],['alignment'=>'center','spaceBefore'=>0, 'spaceAfter'=>0, 'lineHeight' => 1.0]);
 

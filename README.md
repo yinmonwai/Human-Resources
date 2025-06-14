@@ -222,3 +222,4 @@ Gender Null /current_rank_id = 23
 ဦးရဲမင်းသူ payscale_id null
 
 
+Admin finance account's section_id change null to 2

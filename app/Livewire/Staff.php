@@ -160,7 +160,7 @@ class Staff extends Component
     
              if (Auth::user()->role_id != 2 && Auth::user()->role_id != 5) {
 
-                if(Auth::user()->division_id == 1){
+                if(Auth::user()->division_id == 1 ||Auth::user()->role_id == 3){
                     $saveDraftCount = ModelsStaff::where('status_id', 1)
                 ->where('current_section_id', Auth::user()->section_id)
                 ->count();
