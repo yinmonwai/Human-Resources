@@ -492,8 +492,8 @@ public function validateNrc()
 
                 $this->posts = Post::all();
                 // $this->ranks = $this->withoutScopeRanks;
-                $this->ranks = Rank::where('is_dica', 1)->get();
-
+                // $this->ranks = Rank::where('is_dica', 1)->get();
+                $this->ranks = Rank::all();
                 $this->ministrys = Ministry::all();
                 $this->departments = Department::all();
                 $this->dica_departments = Department::where('id', 129)->get();
